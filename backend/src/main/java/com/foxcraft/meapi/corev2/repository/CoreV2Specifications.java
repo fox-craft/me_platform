@@ -91,6 +91,23 @@ public final class CoreV2Specifications {
         };
     }
 
+    /**
+     * The outcome filter's shared dimensions (KPI, program, project, admin area, disaggregate
+     * matched exactly: none means total rows) for any measurement: outcomes, targets or baselines.
+     * withPeriod false leaves out year/quarter/month, e.g. for baselines, which predate the period.
+     */
+    public static <T extends KpiMeasurement> Specification<T> measurementDimensions(OutcomeFilter f,
+            boolean withPeriod) {
+        return (root, query, cb) -> {
+            List<Predicate> p = new ArrayList<>();
+            addDimensions(p, root, cb, f.kpiId(), f.kpiCode(), f.programId(), f.projectId(),
+                    withPeriod ? f.year() : null, withPeriod ? f.quarter() : null, withPeriod ? f.month() : null,
+                    f.admin0En(), f.region(), f.admin1En());
+            p.add(disaggregateEquals(root, cb, parseDisaggregate(f.disaggregate())));
+            return cb.and(p.toArray(new Predicate[0]));
+        };
+    }
+
     public static Specification<KpiTargetBaseline> targetBaselines(TargetBaselineFilter f) {
         return (root, query, cb) -> {
             List<Predicate> p = new ArrayList<>();

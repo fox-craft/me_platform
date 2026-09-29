@@ -38,7 +38,6 @@ import { useDebounced } from "@/lib/use-debounced";
 import { usePermissions } from "@/lib/permissions";
 import type { Project } from "@/types/framework";
 
-/** Projects with their activity-based progress; open one to manage its indicators and activities. */
 export function ProjectsView() {
   const router = useRouter();
   const { has } = usePermissions();

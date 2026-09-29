@@ -8,13 +8,27 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 @Repository("v2ProjectKpiRepository")
 public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, JpaSpecificationExecutor<ProjectKpi> {
     boolean existsByAssetUidAndBlockKey(String assetUid, String blockKey);
+
+    /** [projectId, kpiId, programId] of the project indicators, optionally of one program and/or one project. */
+    @Query("""
+            select pk.project.id, pk.kpi.id, pk.program.id from V2ProjectKpi pk
+            where (:programId is null or pk.program.id = :programId)
+              and (:projectId is null or pk.project.id = :projectId)""")
+    List<Object[]> findKpiLinks(UUID programId, UUID projectId);
+
+    /** Distinct [programId, projectId] pairs: the projects reporting KPIs under each program. */
+    @Query("select distinct pk.program.id, pk.project.id from V2ProjectKpi pk where pk.program.id in :programIds")
+    List<Object[]> findProjectIdsByPrograms(Collection<UUID> programIds);
 
     boolean existsByAssetUidAndBlockKeyAndIdNot(String assetUid, String blockKey, UUID id);
 

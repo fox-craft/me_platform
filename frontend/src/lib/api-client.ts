@@ -26,8 +26,9 @@ async function toError(res: Response, method: string, path: string): Promise<Api
   return new ApiError(res.status, message + fieldText, body?.error, fields);
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
-  const res = await fetch(`/api/backend${path}`, { method: "GET" });
+/** `signal` lets TanStack Query cancel a request whose result is no longer needed. */
+export async function apiGet<T>(path: string, init?: { signal?: AbortSignal }): Promise<T> {
+  const res = await fetch(`/api/backend${path}`, { method: "GET", signal: init?.signal });
   if (!res.ok) throw await toError(res, "GET", path);
   return res.json();
 }

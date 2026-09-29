@@ -63,14 +63,26 @@ public class TrendCalculator {
         BigDecimal targetValue = target.getValue();
         BigDecimal baselineValue = baseline.getValue();
 
-        Double progress = targetValue.compareTo(baselineValue) == 0 ? null
-                : percent(actual.subtract(baselineValue), targetValue.subtract(baselineValue));
-        Double variance = targetValue.signum() == 0 ? null
-                : percent(actual.subtract(targetValue), targetValue);
+        Double progress = progress(actual, targetValue, baselineValue);
+        Double variance = variance(actual, targetValue);
 
         outcome.setTrend(new Trend(progress, variance));
         // Assumes higher is better, which holds for the current KPI catalogue.
         outcome.setOnTrack(actual.compareTo(targetValue) >= 0);
+    }
+
+    /** (actual − baseline) / (target − baseline) × 100; null when it can't be computed. */
+    public static Double progress(BigDecimal actual, BigDecimal target, BigDecimal baseline) {
+        if (actual == null || target == null || baseline == null || target.compareTo(baseline) == 0)
+            return null;
+        return percent(actual.subtract(baseline), target.subtract(baseline));
+    }
+
+    /** (actual − target) / target × 100; null when it can't be computed. */
+    public static Double variance(BigDecimal actual, BigDecimal target) {
+        if (actual == null || target == null || target.signum() == 0)
+            return null;
+        return percent(actual.subtract(target), target);
     }
 
     private static Double percent(BigDecimal numerator, BigDecimal denominator) {

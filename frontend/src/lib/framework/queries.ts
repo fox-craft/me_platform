@@ -92,6 +92,10 @@ export function useProgramOptions<R = Ref[]>(opts: Select<Program[], R> = {}) {
   });
 }
 
+export function useProgram<R = Program>(id: string, opts: Select<Program, R> = {}) {
+  return useQuery({ queryKey: qk.programs.detail(id), queryFn: () => frameworkApi.program(id), ...opts });
+}
+
 export function useSaveProgram() {
   return useApiMutation({
     mutationFn: ({ id, body }: { id?: string; body: ProgramRequest }) =>

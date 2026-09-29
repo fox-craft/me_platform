@@ -56,10 +56,14 @@ export function filterQuery(filters: DataLogFilters): string {
   if (!filters.latestOnly) params.set("latestOnly", "false");
   return params.toString();
 }
-const BAKEND_BASE_URL = process.env.NEXT_PUBLIC_API_URL
 export const DATA_LOG_GEOJSON_PATH = "/v2/data-logs/geojson";
-/** Tiles are fetched by the map itself, straight through the BFF proxy. */
-export const DATA_LOG_TILE_URL = `${BAKEND_BASE_URL}/v2/data-logs/tiles/{z}/{x}/{y}.mvt`;
+/**
+ * Tiles are fetched by the map itself through the BFF proxy (app/api/backend), which attaches
+ * the signed-in user's access token server-side, so the backend scopes the points to what the
+ * user may see and the token never reaches browser code. The proxy passes the backend's
+ * Cache-Control (private, 5 min) through, so the browser caches tiles.
+ */
+export const DATA_LOG_TILE_URL = "/api/backend/v2/data-logs/tiles/{z}/{x}/{y}.mvt";
 export const DATA_LOG_TILE_LAYER = "data_logs";
 
 // ---- layers ----

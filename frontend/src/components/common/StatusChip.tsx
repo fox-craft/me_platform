@@ -4,6 +4,7 @@ const STATUS_COLOR: Record<string, "statusOnTrack" | "statusAtRisk" | "statusDel
   "On track": "statusOnTrack",
   "At risk": "statusAtRisk",
   Delayed: "statusDelayed",
+  "Off track": "statusDelayed",
   Completed: "default",
 };
 

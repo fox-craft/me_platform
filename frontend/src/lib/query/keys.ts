@@ -12,6 +12,7 @@ export const qk = {
     all: ["programs"] as const,
     list: (params: object) => ["programs", "list", params] as const,
     options: () => ["programs", "options"] as const,
+    detail: (id: string) => ["programs", "detail", id] as const,
   },
   programKpis: {
     all: ["program-kpis"] as const,
@@ -32,6 +33,19 @@ export const qk = {
     byProject: (projectId: string) => ["activities", "list", projectId] as const,
     summary: (projectId: string) => ["activities", "summary", projectId] as const,
     summaries: (projectIds: string[]) => ["activities", "summaries", projectIds] as const,
+  },
+  dashboard: {
+    all: ["dashboard"] as const,
+    trends: (kpiIds: string[], filter: object, granularity: string) =>
+      ["dashboard", "trends", kpiIds, filter, granularity] as const,
+    programSummaries: (year: number | null) => ["dashboard", "program-summaries", year] as const,
+    projectSummaries: (params: object) => ["dashboard", "project-summaries", params] as const,
+    dataLogs: (projectId: string) => ["dashboard", "data-logs", projectId] as const,
+  },
+  gis: {
+    all: ["gis"] as const,
+    /** Data-log GeoJSON by its filter query string ("" = unfiltered). */
+    dataLogs: (query: string) => ["gis", "data-logs", query] as const,
   },
   iam: {
     users: {

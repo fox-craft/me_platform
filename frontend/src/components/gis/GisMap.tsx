@@ -1,16 +1,14 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import L from "leaflet";
 import { AttributionControl, Circle, CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
-import type { FeatureCollection, Point } from "geojson";
 import { Alert, Box, Snackbar, Stack } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { apiGet } from "@/lib/api-client";
+import { useDataLogGeoJson } from "@/lib/gis/queries";
 import {
   BASEMAPS,
-  DATA_LOG_GEOJSON_PATH,
   DEFAULT_FILTERS,
   INITIAL_OVERLAYS,
   OVERLAY_GAP,
@@ -23,7 +21,6 @@ import {
   type DataLogPointProps,
   type LayerStyle,
   type OverlayLayer,
-  type Ref,
 } from "./map-config";
 import { DataLogTileLayer } from "./DataLogTileLayer";
 import { DataLogClusterLayer } from "./DataLogClusterLayer";
@@ -33,8 +30,6 @@ import { LayerList } from "./LayerList";
 import { MapLegend, type LegendSection } from "./MapLegend";
 import { MapHeader } from "./MapHeader";
 import { MapFilterPanel } from "./MapFilterPanel";
-
-type DataLogCollection = FeatureCollection<Point, DataLogPointProps>;
 
 const AFRICA_CENTER: L.LatLngExpression = [2, 20];
 
@@ -51,8 +46,6 @@ export default function GisMap() {
     header: true,
   });
   const [filters, setFilters] = useState<DataLogFilters>(DEFAULT_FILTERS);
-  const [catalog, setCatalog] = useState<{ programs: Ref[]; projects: Ref[] }>({ programs: [], projects: [] });
-  const { programs, projects } = catalog;
   const [selected, setSelected] = useState<{ latlng: L.LatLng; props: DataLogPointProps } | null>(null);
   const [location, setLocation] = useState<{ latlng: L.LatLng; accuracy: number } | null>(null);
   const [locating, setLocating] = useState(false);
@@ -61,44 +54,25 @@ export default function GisMap() {
 
   const basemap = BASEMAPS.find((b) => b.id === basemapId) ?? BASEMAPS[0];
   const dataLogs = overlays.find((o) => o.id === "data-logs")!;
+
+  // Filter options and program colours: the programs and projects that have points, derived
+  // (select) from the unfiltered collection. The cluster layer reads the same cache entry
+  // while no filter is set, so it is fetched once.
+  const catalog = useDataLogGeoJson(filterQuery(DEFAULT_FILTERS), {
+    select: (data) => refsFromFeatures(data.features),
+  });
+  const programs = useMemo(() => catalog.data?.programs ?? [], [catalog.data]);
+  const projects = catalog.data?.projects ?? [];
   const colorFor = useMemo(() => programColors(programs), [programs]);
 
-  // GeoJSON responses by query string, so the unfiltered collection is fetched once and
-  // shared by the filter options and the (unfiltered) cluster view
-  const geoJsonCache = useRef(new Map<string, Promise<DataLogCollection>>());
-  const fetchGeoJson = useCallback((query: string) => {
-    let request = geoJsonCache.current.get(query);
-    if (!request) {
-      request = apiGet<DataLogCollection>(`${DATA_LOG_GEOJSON_PATH}${query ? `?${query}` : ""}`);
-      request.catch(() => geoJsonCache.current.delete(query)); // retry on the next use
-      geoJsonCache.current.set(query, request);
-    }
-    return request;
-  }, []);
-
-  // filter options and program colours: the programs and projects that have points
-  useEffect(() => {
-    fetchGeoJson(filterQuery(DEFAULT_FILTERS))
-      .then((data) => setCatalog(refsFromFeatures(data.features)))
-      .catch((e: Error) => setMessage(`Could not load data logs: ${e.message}`));
-  }, [fetchGeoJson]);
-
-  // GeoJSON is only needed for the cluster style; keyed by the query so stale responses are ignored
-  const geoJsonQuery = dataLogs.visible && dataLogs.style === "clusters" ? filterQuery(filters) : null;
-  const [geoJson, setGeoJson] = useState<{ query: string; data: DataLogCollection | null; error?: string } | null>(null);
-  useEffect(() => {
-    if (geoJsonQuery === null) return;
-    let cancelled = false;
-    fetchGeoJson(geoJsonQuery)
-      .then((data) => !cancelled && setGeoJson({ query: geoJsonQuery, data }))
-      .catch((e: Error) => !cancelled && setGeoJson({ query: geoJsonQuery, data: null, error: e.message }));
-    return () => {
-      cancelled = true;
-    };
-  }, [geoJsonQuery, fetchGeoJson]);
-  const clusterData = geoJson && geoJson.query === geoJsonQuery ? geoJson.data : null;
-  const loadingClusters = geoJsonQuery !== null && geoJson?.query !== geoJsonQuery;
-  const clusterError = geoJson && geoJson.query === geoJsonQuery ? geoJson.error : undefined;
+  // GeoJSON is only needed for the cluster style (points come as vector tiles)
+  const clustersShown = dataLogs.visible && dataLogs.style === "clusters";
+  const clusters = useDataLogGeoJson(filterQuery(filters), { enabled: clustersShown });
+  const clusterData = clustersShown ? (clusters.data ?? null) : null;
+  const loadingClusters = clustersShown && clusters.isFetching;
+  const clusterError = clustersShown && clusters.error ? clusters.error.message : undefined;
+  const catalogError = catalog.error ? `Could not load data logs: ${catalog.error.message}` : undefined;
+  const loadError = clusterError ? `Could not load data logs: ${clusterError}` : catalogError;
 
   const togglePanel = useCallback((panel: PanelKey) => setOpen((o) => ({ ...o, [panel]: !o[panel] })), []);
   const onSelect = useCallback((latlng: L.LatLng, props: DataLogPointProps) => setSelected({ latlng, props }), []);
@@ -307,11 +281,11 @@ export default function GisMap() {
       {open.legend && <MapLegend sections={legendSections} />}
 
       <Snackbar
-        open={Boolean(message || (clusterError && clusterError !== dismissedError))}
+        open={Boolean(message || (loadError && loadError !== dismissedError))}
         autoHideDuration={6000}
         onClose={() => {
           setMessage(null);
-          setDismissedError(clusterError);
+          setDismissedError(loadError);
         }}
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
@@ -320,10 +294,10 @@ export default function GisMap() {
           variant="filled"
           onClose={() => {
             setMessage(null);
-            setDismissedError(clusterError);
+            setDismissedError(loadError);
           }}
         >
-          {message ?? `Could not load data logs: ${clusterError}`}
+          {message ?? loadError}
         </Alert>
       </Snackbar>
     </Box>

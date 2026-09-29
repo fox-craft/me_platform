@@ -33,6 +33,7 @@ export const frameworkApi = {
 
   // ---- programs & their KPIs ----
   programs: (params: ListParams) => apiGet<Page<Program>>(`/v2/programs${list(params)}`),
+  program: (id: string) => apiGet<Program>(`/v2/programs/${id}`),
   createProgram: (body: ProgramRequest) => apiMutate<Program>("POST", "/v2/programs", body),
   updateProgram: (id: string, body: ProgramRequest) => apiMutate<Program>("PUT", `/v2/programs/${id}`, body),
   deleteProgram: (id: string) => apiMutate<void>("DELETE", `/v2/programs/${id}`),
