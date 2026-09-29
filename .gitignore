@@ -1,0 +1,6 @@
+# Google OAuth client credentials
+client_secret_*.json
+
+# macOS Finder metadata
+.DS_Store
+volumes/**

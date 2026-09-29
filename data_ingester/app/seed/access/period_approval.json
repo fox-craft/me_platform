@@ -1,0 +1,65 @@
+[
+  {
+    "program_id": "DEX",
+    "period": "2025-Q1",
+    "status": "approved",
+    "approved_by": "U-010",
+    "approved_at": "2025-04-15"
+  },
+  {
+    "program_id": "DEX",
+    "period": "2025-Q2",
+    "status": "approved",
+    "approved_by": "U-010",
+    "approved_at": "2025-07-15"
+  },
+  {
+    "program_id": "DEX",
+    "period": "2025-Q3",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null
+  },
+  {
+    "program_id": "CSC",
+    "period": "2025-Q1",
+    "status": "approved",
+    "approved_by": "U-070",
+    "approved_at": "2025-04-15"
+  },
+  {
+    "program_id": "CSC",
+    "period": "2025-Q2",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null
+  },
+  {
+    "program_id": "LVC",
+    "period": "2025-Q1",
+    "status": "approved",
+    "approved_by": "U-012",
+    "approved_at": "2025-04-15"
+  },
+  {
+    "program_id": "LVC",
+    "period": "2025-Q2",
+    "status": "approved",
+    "approved_by": "U-012",
+    "approved_at": "2025-07-15"
+  },
+  {
+    "program_id": "LVC",
+    "period": "2025-Q3",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null
+  },
+  {
+    "program_id": "RES",
+    "period": "2025-Q1",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null
+  }
+]

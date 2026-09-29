@@ -1,0 +1,21 @@
+staff_id,surname,given_names,sex,is_irs,station,employed_from,employed_to,orcid,researcher_id,emails
+S01,Okonkwo,Chidi Adaeze,female,True,Ibadan,2016-03-01,,0000-0001-1037-0091,,{chidi.okonkwo@cgiar.org}
+S02,Tonnang,Henri E. Z.,male,True,Nairobi,2014-09-01,,0000-0002-1074-0182,K-1207-2015,{henri.tonnang@cgiar.org}
+S03,Adebayo,Adewale,male,True,Ibadan,2018-01-15,,,,{adewale.adebayo@cgiar.org}
+S04,Mukamana,Marie Claire,female,True,Kigali,2019-06-01,,0000-0004-1148-0364,,{marie.mukamana@cgiar.org}
+S05,Habimana,Jean Bosco,male,False,Kigali,2017-02-01,,,,{jean.habimana@cgiar.org}
+S06,Van der Berg,Pieter,male,True,Nairobi,2012-05-01,,0000-0006-1222-0546,B-3311-2012,{pieter.vanderberg@cgiar.org}
+S07,Nakato,Grace,female,True,Kampala,2015-08-01,2023-12-31,0000-0007-1259-0637,,{grace.nakato@cgiar.org}
+S08,Wamalwa,Mark,male,True,Nairobi,2020-01-01,,,,{mark.wamalwa@cgiar.org}
+S09,Bello-Gonzalez,Maria Ines,female,True,Ibadan,2013-10-01,,0000-0009-1333-0819,,{maria.bellogonzalez@cgiar.org}
+S10,Kiptoo,Emmanuel,male,False,Nairobi,2018-04-01,,,,{emmanuel.kiptoo@cgiar.org}
+S11,Oluwaseun,Adebayo,male,True,Ibadan,2017-07-01,,0000-0001-1407-1001,,{adebayo.oluwaseun@cgiar.org}
+S12,Nandudu,Rebecca,female,True,Kampala,2022-07-01,,0000-0002-1444-1092,,{rebecca.nandudu@cgiar.org}
+S13,Zhang,Wei,male,True,Nairobi,2016-01-01,,0000-0003-1481-1183,,{wei.zhang@cgiar.org}
+S14,Mutuyimana,Rachel,female,False,Kigali,2019-09-01,,,,{rachel.mutuyimana@cgiar.org}
+S15,Sikubwabo,Emmanuel,male,True,Kigali,2011-11-01,,0000-0005-1555-1365,C-4488-2013,{emmanuel.sikubwabo@cgiar.org}
+S16,Adebayo,Aisha,female,True,Kampala,2019-03-01,,,,{aisha.adebayo@cgiar.org}
+S17,Ndayambaje,Theoneste,male,True,Kigali,2014-06-01,,0000-0007-1629-1547,,{theoneste.ndayambaje@cgiar.org}
+S18,Owusu-Ansah,Kwame,male,True,Ibadan,2015-01-01,,,,{kwame.owusuansah@cgiar.org}
+S19,Nabwire,Florence,female,True,Kampala,2020-10-01,,0000-0009-1703-1729,,{florence.nabwire@cgiar.org}
+S20,Ntawukuriryayo,Innocent,male,False,Kigali,2016-08-01,,,,{innocent.ntawukuriryayo@cgiar.org}

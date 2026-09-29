@@ -1,0 +1,499 @@
+[
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "project",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "finance",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "project",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "finance",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "project",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "finance",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "project",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "finance",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "project",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "finance",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "project",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "finance",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "researcher",
+    "action": "view",
+    "object": "project",
+    "scope": "all",
+    "qualifier": "titles and dates only; no finance"
+  },
+  {
+    "role": "partner",
+    "action": "view",
+    "object": "project",
+    "scope": "partner_projects",
+    "qualifier": null
+  },
+  {
+    "role": "donor",
+    "action": "view",
+    "object": "project",
+    "scope": "funded_projects",
+    "qualifier": null
+  },
+  {
+    "role": "donor",
+    "action": "view",
+    "object": "finance",
+    "scope": "funded_projects",
+    "qualifier": "where the grant grants financial visibility"
+  },
+  {
+    "role": "mel_staff",
+    "action": "edit",
+    "object": "targets",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "edit",
+    "object": "mapping",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "edit",
+    "object": "mapping",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "administer",
+    "object": "staging",
+    "scope": "all",
+    "qualifier": "run pulls, regenerate views, upload metrics"
+  },
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "record",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "record",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "record",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "record",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "record",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "record",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "enter",
+    "object": "record",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "enter",
+    "object": "record",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "enter",
+    "object": "record",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "enter",
+    "object": "record",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "edit",
+    "object": "record",
+    "scope": "project",
+    "qualifier": "while status = entered"
+  },
+  {
+    "role": "project_data_officer",
+    "action": "edit",
+    "object": "record",
+    "scope": "own",
+    "qualifier": "while status = entered"
+  },
+  {
+    "role": "mel_staff",
+    "action": "edit",
+    "object": "record",
+    "scope": "own",
+    "qualifier": "while status = entered"
+  },
+  {
+    "role": "data_manager",
+    "action": "edit",
+    "object": "record",
+    "scope": "own",
+    "qualifier": "while status = entered"
+  },
+  {
+    "role": "program_leader",
+    "action": "validate",
+    "object": "record",
+    "scope": "program",
+    "qualifier": "not own entries; while status = entered"
+  },
+  {
+    "role": "mel_staff",
+    "action": "validate",
+    "object": "record",
+    "scope": "all",
+    "qualifier": "not own entries; while status = entered"
+  },
+  {
+    "role": "data_manager",
+    "action": "validate",
+    "object": "record",
+    "scope": "all",
+    "qualifier": "not own entries; while status = entered"
+  },
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "finding",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "finding",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "finding",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "finding",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "finding",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "finding",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "validate",
+    "object": "finding",
+    "scope": "program",
+    "qualifier": "while disposition = open"
+  },
+  {
+    "role": "mel_staff",
+    "action": "validate",
+    "object": "finding",
+    "scope": "all",
+    "qualifier": "while disposition = open"
+  },
+  {
+    "role": "data_manager",
+    "action": "validate",
+    "object": "finding",
+    "scope": "all",
+    "qualifier": "while disposition = open"
+  },
+  {
+    "role": "program_leader",
+    "action": "approve",
+    "object": "period",
+    "scope": "program",
+    "qualifier": "while status = draft"
+  },
+  {
+    "role": "mel_staff",
+    "action": "approve",
+    "object": "period",
+    "scope": "all",
+    "qualifier": "while status = draft"
+  },
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "kpi_live",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "senior_management",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "researcher",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "all",
+    "qualifier": "published figures only"
+  },
+  {
+    "role": "partner",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "partner_projects",
+    "qualifier": "project level only"
+  },
+  {
+    "role": "donor",
+    "action": "view",
+    "object": "kpi_approved",
+    "scope": "funded_projects",
+    "qualifier": "project level only — donor-relevant KPIs"
+  },
+  {
+    "role": "senior_management",
+    "action": "export",
+    "object": "aggregate",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "program_leader",
+    "action": "export",
+    "object": "rows",
+    "scope": "program",
+    "qualifier": null
+  },
+  {
+    "role": "project_leader",
+    "action": "export",
+    "object": "rows",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "mel_staff",
+    "action": "export",
+    "object": "rows",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "data_manager",
+    "action": "export",
+    "object": "rows",
+    "scope": "all",
+    "qualifier": null
+  },
+  {
+    "role": "project_data_officer",
+    "action": "export",
+    "object": "rows",
+    "scope": "project",
+    "qualifier": null
+  },
+  {
+    "role": "researcher",
+    "action": "export",
+    "object": "aggregate",
+    "scope": "all",
+    "qualifier": "limited: approved figures"
+  },
+  {
+    "role": "donor",
+    "action": "export",
+    "object": "aggregate",
+    "scope": "funded_projects",
+    "qualifier": "reports only"
+  }
+]

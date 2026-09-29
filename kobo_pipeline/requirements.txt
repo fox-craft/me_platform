@@ -1,0 +1,11 @@
+# kobo_pipeline: dump, extract, run and scripts/synth_data_log.py
+# Install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Python >= 3.11. Kept in step with pyproject.toml.
+
+pandas>=2.2                # extract: outcomes per period x admin x disaggregate, trends
+psycopg[binary]>=3.2       # all DB access (me.data_log, me.project_kpi, me.kpi_outcome, ...)
+requests>=2.31             # dump: KoboToolbox API client
+urllib3>=2.0               # dump: HTTP retry policy (imported directly in app/kobo.py)
+
+# tests
+pytest>=8

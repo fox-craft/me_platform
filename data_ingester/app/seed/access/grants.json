@@ -1,0 +1,93 @@
+[
+  {
+    "grant_id": "GR-001",
+    "donor_org_id": "ORG-NDOTO",
+    "project_id": "DEX-01",
+    "financial_visibility": true,
+    "agreement_ref": "NDOTO/DEX-01/2020"
+  },
+  {
+    "grant_id": "GR-002",
+    "donor_org_id": "ORG-NDOTO",
+    "project_id": "DEX-02",
+    "financial_visibility": true,
+    "agreement_ref": "NDOTO/DEX-02/2021"
+  },
+  {
+    "grant_id": "GR-003",
+    "donor_org_id": "ORG-NDOTO",
+    "project_id": "DEX-03",
+    "financial_visibility": false,
+    "agreement_ref": "NDOTO/DEX-03/2022"
+  },
+  {
+    "grant_id": "GR-004",
+    "donor_org_id": "ORG-BAOBAB",
+    "project_id": "CSC-01",
+    "financial_visibility": true,
+    "agreement_ref": "BAOBAB/CSC-01/2023"
+  },
+  {
+    "grant_id": "GR-005",
+    "donor_org_id": "ORG-BAOBAB",
+    "project_id": "CSC-02",
+    "financial_visibility": false,
+    "agreement_ref": "BAOBAB/CSC-02/2024"
+  },
+  {
+    "grant_id": "GR-006",
+    "donor_org_id": "ORG-BAOBAB",
+    "project_id": "RES-02",
+    "financial_visibility": true,
+    "agreement_ref": "BAOBAB/RES-02/2025"
+  },
+  {
+    "grant_id": "GR-007",
+    "donor_org_id": "ORG-NLDA",
+    "project_id": "CSC-01",
+    "financial_visibility": false,
+    "agreement_ref": "NLDA/CSC-01/2026"
+  },
+  {
+    "grant_id": "GR-008",
+    "donor_org_id": "ORG-NLDA",
+    "project_id": "RES-01",
+    "financial_visibility": true,
+    "agreement_ref": "NLDA/RES-01/2027"
+  },
+  {
+    "grant_id": "GR-009",
+    "donor_org_id": "ORG-NLDA",
+    "project_id": "RES-04",
+    "financial_visibility": true,
+    "agreement_ref": "NLDA/RES-04/2028"
+  },
+  {
+    "grant_id": "GR-010",
+    "donor_org_id": "ORG-HARAMBEE",
+    "project_id": "LVC-01",
+    "financial_visibility": true,
+    "agreement_ref": "HARAMBEE/LVC-01/2019"
+  },
+  {
+    "grant_id": "GR-011",
+    "donor_org_id": "ORG-HARAMBEE",
+    "project_id": "LVC-02",
+    "financial_visibility": true,
+    "agreement_ref": "HARAMBEE/LVC-02/2020"
+  },
+  {
+    "grant_id": "GR-012",
+    "donor_org_id": "ORG-HARAMBEE",
+    "project_id": "LVC-04",
+    "financial_visibility": true,
+    "agreement_ref": "HARAMBEE/LVC-04/2021"
+  },
+  {
+    "grant_id": "GR-013",
+    "donor_org_id": "ORG-HARAMBEE",
+    "project_id": "LVC-05",
+    "financial_visibility": false,
+    "agreement_ref": "HARAMBEE/LVC-05/2022"
+  }
+]

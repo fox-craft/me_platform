@@ -1,0 +1,40 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Settings:
+    pg_dsn: str
+    kobo_server: str
+    kobo_token: str | None
+    page_size: int = 1000
+    timeout: int = 120
+
+
+def load_dotenv(path: Path = Path(".env")) -> None:
+    """Load KEY=VALUE lines from .env without overriding variables already set."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def load() -> Settings:
+    load_dotenv()
+    dsn = os.environ.get("PG_DSN")
+    if not dsn:
+        raise SystemExit("PG_DSN is not set (see .env.example)")
+    return Settings(
+        pg_dsn=dsn,
+        kobo_server=os.environ.get("KOBO_SERVER", "https://kf.kobotoolbox.org").rstrip("/"),
+        kobo_token=os.environ.get("KOBO_TOKEN") or None,
+        page_size=int(os.environ.get("KOBO_PAGE_SIZE", "1000")),
+        timeout=int(os.environ.get("KOBO_TIMEOUT", "120")),
+    )

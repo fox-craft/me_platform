@@ -1,0 +1,27 @@
+[project]
+name = "me-platform"
+version = "0.1.0"
+description = "IITA M&E platform — ingestion, KPI engine and synthetic data for the Program KPI dashboard PoC"
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg[binary]>=3.1",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# me_platform/export/worker.py — xlsx (openpyxl), pdf (reportlab), .sav/.dta
+# (pyreadstat, which writes from a DataFrame, hence pandas). CSV needs none of
+# it: the API writes that one itself.
+export = ["pyreadstat>=1.2", "pandas>=2.0", "openpyxl>=3.1", "reportlab>=4.0"]
+forms = ["openpyxl>=3.1"]                        # forms/ library builders
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["me_platform*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

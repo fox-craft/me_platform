@@ -1,0 +1,618 @@
+[
+  {
+    "project_id": "DEX-01",
+    "year": 2020,
+    "budget_usd": 492000,
+    "expenditure_usd": 403057,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-01",
+    "year": 2021,
+    "budget_usd": 876000,
+    "expenditure_usd": 699778,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-01",
+    "year": 2022,
+    "budget_usd": 856000,
+    "expenditure_usd": 749068,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-01",
+    "year": 2023,
+    "budget_usd": 775000,
+    "expenditure_usd": 706748,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-01",
+    "year": 2024,
+    "budget_usd": 771000,
+    "expenditure_usd": 688309,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-01",
+    "year": 2025,
+    "budget_usd": 583000,
+    "expenditure_usd": 219916,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "DEX-02",
+    "year": 2021,
+    "budget_usd": 366000,
+    "expenditure_usd": 364163,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-02",
+    "year": 2022,
+    "budget_usd": 573000,
+    "expenditure_usd": 480198,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-02",
+    "year": 2023,
+    "budget_usd": 636000,
+    "expenditure_usd": 652793,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-02",
+    "year": 2024,
+    "budget_usd": 630000,
+    "expenditure_usd": 556376,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-02",
+    "year": 2025,
+    "budget_usd": 509000,
+    "expenditure_usd": 185263,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "DEX-03",
+    "year": 2020,
+    "budget_usd": 264000,
+    "expenditure_usd": 225799,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-03",
+    "year": 2021,
+    "budget_usd": 381000,
+    "expenditure_usd": 308848,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-03",
+    "year": 2022,
+    "budget_usd": 394000,
+    "expenditure_usd": 390924,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-03",
+    "year": 2023,
+    "budget_usd": 288000,
+    "expenditure_usd": 268190,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-04",
+    "year": 2022,
+    "budget_usd": 185000,
+    "expenditure_usd": 162212,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-04",
+    "year": 2023,
+    "budget_usd": 303000,
+    "expenditure_usd": 241287,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-04",
+    "year": 2024,
+    "budget_usd": 274000,
+    "expenditure_usd": 228392,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-04",
+    "year": 2025,
+    "budget_usd": 233000,
+    "expenditure_usd": 111439,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2020,
+    "budget_usd": 693000,
+    "expenditure_usd": 646047,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2021,
+    "budget_usd": 1189000,
+    "expenditure_usd": 1020090,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2022,
+    "budget_usd": 1271000,
+    "expenditure_usd": 1222370,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2023,
+    "budget_usd": 1139000,
+    "expenditure_usd": 1058530,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2024,
+    "budget_usd": 1206000,
+    "expenditure_usd": 1215088,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-01",
+    "year": 2025,
+    "budget_usd": 941000,
+    "expenditure_usd": 410635,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "CSC-02",
+    "year": 2021,
+    "budget_usd": 355000,
+    "expenditure_usd": 287797,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-02",
+    "year": 2022,
+    "budget_usd": 531000,
+    "expenditure_usd": 518711,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-02",
+    "year": 2023,
+    "budget_usd": 502000,
+    "expenditure_usd": 455379,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-02",
+    "year": 2024,
+    "budget_usd": 490000,
+    "expenditure_usd": 467331,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-02",
+    "year": 2025,
+    "budget_usd": 426000,
+    "expenditure_usd": 222333,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "CSC-03",
+    "year": 2020,
+    "budget_usd": 310000,
+    "expenditure_usd": 267088,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-03",
+    "year": 2021,
+    "budget_usd": 499000,
+    "expenditure_usd": 466334,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-03",
+    "year": 2022,
+    "budget_usd": 488000,
+    "expenditure_usd": 438523,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-03",
+    "year": 2023,
+    "budget_usd": 513000,
+    "expenditure_usd": 526142,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-03",
+    "year": 2024,
+    "budget_usd": 358000,
+    "expenditure_usd": 341059,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-04",
+    "year": 2023,
+    "budget_usd": 213000,
+    "expenditure_usd": 204989,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-04",
+    "year": 2024,
+    "budget_usd": 401000,
+    "expenditure_usd": 416320,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-04",
+    "year": 2025,
+    "budget_usd": 311000,
+    "expenditure_usd": 135403,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2020,
+    "budget_usd": 410000,
+    "expenditure_usd": 391078,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2021,
+    "budget_usd": 633000,
+    "expenditure_usd": 569726,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2022,
+    "budget_usd": 654000,
+    "expenditure_usd": 530031,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2023,
+    "budget_usd": 638000,
+    "expenditure_usd": 625074,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2024,
+    "budget_usd": 648000,
+    "expenditure_usd": 547158,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-01",
+    "year": 2025,
+    "budget_usd": 514000,
+    "expenditure_usd": 314273,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "LVC-02",
+    "year": 2021,
+    "budget_usd": 308000,
+    "expenditure_usd": 276211,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-02",
+    "year": 2022,
+    "budget_usd": 566000,
+    "expenditure_usd": 571479,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-02",
+    "year": 2023,
+    "budget_usd": 596000,
+    "expenditure_usd": 598763,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-02",
+    "year": 2024,
+    "budget_usd": 401000,
+    "expenditure_usd": 356079,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-03",
+    "year": 2022,
+    "budget_usd": 262000,
+    "expenditure_usd": 264591,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-03",
+    "year": 2023,
+    "budget_usd": 491000,
+    "expenditure_usd": 402247,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-03",
+    "year": 2024,
+    "budget_usd": 421000,
+    "expenditure_usd": 353770,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-03",
+    "year": 2025,
+    "budget_usd": 320000,
+    "expenditure_usd": 158556,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "LVC-04",
+    "year": 2021,
+    "budget_usd": 598000,
+    "expenditure_usd": 507292,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-04",
+    "year": 2022,
+    "budget_usd": 883000,
+    "expenditure_usd": 784922,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-04",
+    "year": 2023,
+    "budget_usd": 954000,
+    "expenditure_usd": 884595,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-04",
+    "year": 2024,
+    "budget_usd": 1069000,
+    "expenditure_usd": 1025736,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-04",
+    "year": 2025,
+    "budget_usd": 737000,
+    "expenditure_usd": 394500,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "LVC-05",
+    "year": 2024,
+    "budget_usd": 199000,
+    "expenditure_usd": 158014,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-05",
+    "year": 2025,
+    "budget_usd": 259000,
+    "expenditure_usd": 151254,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2020,
+    "budget_usd": 967000,
+    "expenditure_usd": 954861,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2021,
+    "budget_usd": 1468000,
+    "expenditure_usd": 1297322,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2022,
+    "budget_usd": 1381000,
+    "expenditure_usd": 1304928,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2023,
+    "budget_usd": 1369000,
+    "expenditure_usd": 1091792,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2024,
+    "budget_usd": 1413000,
+    "expenditure_usd": 1161767,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-01",
+    "year": 2025,
+    "budget_usd": 1089000,
+    "expenditure_usd": 398326,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "RES-02",
+    "year": 2022,
+    "budget_usd": 481000,
+    "expenditure_usd": 394097,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-02",
+    "year": 2023,
+    "budget_usd": 819000,
+    "expenditure_usd": 716247,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-02",
+    "year": 2024,
+    "budget_usd": 806000,
+    "expenditure_usd": 811905,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-02",
+    "year": 2025,
+    "budget_usd": 683000,
+    "expenditure_usd": 269488,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "RES-03",
+    "year": 2021,
+    "budget_usd": 433000,
+    "expenditure_usd": 376849,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-03",
+    "year": 2022,
+    "budget_usd": 739000,
+    "expenditure_usd": 600023,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-03",
+    "year": 2023,
+    "budget_usd": 813000,
+    "expenditure_usd": 844062,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-03",
+    "year": 2024,
+    "budget_usd": 755000,
+    "expenditure_usd": 683877,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-03",
+    "year": 2025,
+    "budget_usd": 523000,
+    "expenditure_usd": 199083,
+    "currency": "USD",
+    "status": "in_progress"
+  },
+  {
+    "project_id": "RES-04",
+    "year": 2023,
+    "budget_usd": 250000,
+    "expenditure_usd": 212209,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-04",
+    "year": 2024,
+    "budget_usd": 458000,
+    "expenditure_usd": 376464,
+    "currency": "USD",
+    "status": "closed"
+  },
+  {
+    "project_id": "RES-04",
+    "year": 2025,
+    "budget_usd": 292000,
+    "expenditure_usd": 185506,
+    "currency": "USD",
+    "status": "in_progress"
+  }
+]

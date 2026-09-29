@@ -1,0 +1,12 @@
+target
+.git
+.idea
+*.iml
+.DS_Store
+http
+build.sh
+run.sh
+impact-api.log
+compose.yaml
+.gitignore
+.gitattributes

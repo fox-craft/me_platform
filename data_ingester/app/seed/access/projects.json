@@ -1,0 +1,155 @@
+[
+  {
+    "project_id": "DEX-01",
+    "program_id": "DEX",
+    "title": "BXW Advisory Rollout",
+    "description": "Scaling the BXW App advisory service to banana-growing districts through trained farmer promoters.",
+    "start_date": "2020-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "DEX-02",
+    "program_id": "DEX",
+    "title": "Chatbot Scaling",
+    "description": "Extending the ICT4BXW chatbot to new crops and languages and measuring sustained use.",
+    "start_date": "2021-04-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "DEX-03",
+    "program_id": "DEX",
+    "title": "Farmer Promoter Network",
+    "description": "Recruiting, training and equipping a network of farmer promoters as the last-mile channel for digital advice.",
+    "start_date": "2020-01-01",
+    "end_date": "2023-12-31",
+    "status": "closed"
+  },
+  {
+    "project_id": "DEX-04",
+    "program_id": "DEX",
+    "title": "845 Helpline Uptake",
+    "description": "Driving uptake of the 845 agricultural helpline through radio and promoter referrals.",
+    "start_date": "2022-07-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "CSC-01",
+    "program_id": "CSC",
+    "title": "Stumping & GAP Adoption",
+    "description": "Promoting stumping and good agricultural practice among smallholder coffee growers.",
+    "start_date": "2020-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "CSC-02",
+    "program_id": "CSC",
+    "title": "Shade Tree Integration",
+    "description": "Integrating shade trees into coffee systems to reduce heat stress and diversify income.",
+    "start_date": "2021-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "CSC-03",
+    "program_id": "CSC",
+    "title": "Fertilizer Optimization",
+    "description": "Site-specific fertilizer recommendations for coffee using soil and yield data.",
+    "start_date": "2020-01-01",
+    "end_date": "2024-12-31",
+    "status": "closed"
+  },
+  {
+    "project_id": "CSC-04",
+    "program_id": "CSC",
+    "title": "Farmer Business Models",
+    "description": "Cooperative business models that improve farm-gate coffee prices.",
+    "start_date": "2023-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "LVC-01",
+    "program_id": "LVC",
+    "title": "Decent Employment Tracer",
+    "description": "A tracer study following graduates of vocational programmes into decent employment.",
+    "start_date": "2020-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "LVC-02",
+    "program_id": "LVC",
+    "title": "Green Jobs Pipeline",
+    "description": "A pipeline from green-skills training to placement in nature-based enterprises.",
+    "start_date": "2021-01-01",
+    "end_date": "2024-12-31",
+    "status": "closed"
+  },
+  {
+    "project_id": "LVC-03",
+    "program_id": "LVC",
+    "title": "Income Diversification",
+    "description": "Household income diversification through off-farm enterprise support.",
+    "start_date": "2022-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "LVC-04",
+    "program_id": "LVC",
+    "title": "Youth Agripreneurs",
+    "description": "Youth agripreneur incubation with seed grants and mentoring.",
+    "start_date": "2021-06-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "LVC-05",
+    "program_id": "LVC",
+    "title": "Post-Harvest Services",
+    "description": "Post-harvest handling and storage services provided by youth-led enterprises.",
+    "start_date": "2024-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "RES-01",
+    "program_id": "RES",
+    "title": "Refugee Settlement Restoration",
+    "description": "Restoring degraded land around refugee settlements with host and refugee communities.",
+    "start_date": "2020-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "RES-02",
+    "program_id": "RES",
+    "title": "Carbon Sink Agroforestry",
+    "description": "Agroforestry systems designed for carbon sequestration and smallholder income.",
+    "start_date": "2022-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "RES-03",
+    "program_id": "RES",
+    "title": "Degraded Land Recovery",
+    "description": "Recovering degraded farmland through soil and water conservation structures.",
+    "start_date": "2021-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  },
+  {
+    "project_id": "RES-04",
+    "program_id": "RES",
+    "title": "Household Energy Transition",
+    "description": "Transition of households to clean cooking energy and reduced fuelwood demand.",
+    "start_date": "2023-01-01",
+    "end_date": "2025-12-31",
+    "status": "active"
+  }
+]

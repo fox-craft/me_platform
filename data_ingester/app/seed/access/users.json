@@ -1,0 +1,370 @@
+[
+  {
+    "user_id": "U-001",
+    "name": "Amina Okonkwo",
+    "email": "amina.okonkwo@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Senior management: every project, finance on all of them."
+  },
+  {
+    "user_id": "U-002",
+    "name": "Kwame Mensah",
+    "email": "kwame.mensah@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Senior management: same access as U-001 — two people, one role."
+  },
+  {
+    "user_id": "U-010",
+    "name": "Chantal Uwimana",
+    "email": "chantal.uwimana@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Program leader DEX: the four DEX projects with finance; every other project is 404."
+  },
+  {
+    "user_id": "U-011",
+    "name": "Tesfaye Bekele",
+    "email": "tesfaye.bekele@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Two roles: program leader CSC and project leader of RES-03 — access is the union."
+  },
+  {
+    "user_id": "U-012",
+    "name": "Grace Achieng",
+    "email": "grace.achieng@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Program leader LVC: five projects with finance; program-level finance available."
+  },
+  {
+    "user_id": "U-013",
+    "name": "Ibrahim Sow",
+    "email": "ibrahim.sow@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Program leader RES: four projects with finance."
+  },
+  {
+    "user_id": "U-020",
+    "name": "Jean-Paul Habimana",
+    "email": "jeanpaul.habimana@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of two projects (DEX-01, DEX-03); DEX program finance is 403 — not all of DEX."
+  },
+  {
+    "user_id": "U-021",
+    "name": "Fatima Diallo",
+    "email": "fatima.diallo@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of one project: exactly one project visible, with finance."
+  },
+  {
+    "user_id": "U-022",
+    "name": "Samuel Otieno",
+    "email": "samuel.otieno@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of DEX-04, a project with a partner but no donor."
+  },
+  {
+    "user_id": "U-023",
+    "name": "Lucy Wanjiru",
+    "email": "lucy.wanjiru@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of CSC-01, the co-funded project."
+  },
+  {
+    "user_id": "U-024",
+    "name": "Mohammed Abdi",
+    "email": "mohammed.abdi@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of CSC-02 — the same project U-060 used to lead."
+  },
+  {
+    "user_id": "U-025",
+    "name": "Esther Nakato",
+    "email": "esther.nakato@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of CSC-03, a closed project (ended 2024) still visible to its roles."
+  },
+  {
+    "user_id": "U-026",
+    "name": "David Kamau",
+    "email": "david.kamau@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of CSC-04, a staff-only project (no partner, no donor)."
+  },
+  {
+    "user_id": "U-027",
+    "name": "Aisha Bello",
+    "email": "aisha.bello@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of LVC-01."
+  },
+  {
+    "user_id": "U-028",
+    "name": "Peter Ochieng",
+    "email": "peter.ochieng@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of LVC-02, a closed project."
+  },
+  {
+    "user_id": "U-029",
+    "name": "Ruth Mwangi",
+    "email": "ruth.mwangi@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of LVC-03, a staff-only project."
+  },
+  {
+    "user_id": "U-030",
+    "name": "Joseph Tumusiime",
+    "email": "joseph.tumusiime@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of two projects (LVC-04, LVC-05)."
+  },
+  {
+    "user_id": "U-031",
+    "name": "Hawa Traoré",
+    "email": "hawa.traore@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of RES-01."
+  },
+  {
+    "user_id": "U-032",
+    "name": "Emmanuel Nkurunziza",
+    "email": "emmanuel.nkurunziza@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of RES-02."
+  },
+  {
+    "user_id": "U-033",
+    "name": "Zainab Yusuf",
+    "email": "zainab.yusuf@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of RES-03 — shared with U-011's second role."
+  },
+  {
+    "user_id": "U-034",
+    "name": "Daniel Mugisha",
+    "email": "daniel.mugisha@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project leader of RES-04."
+  },
+  {
+    "user_id": "U-040",
+    "name": "Alice Mukamana",
+    "email": "alice.mukamana@kivu-demo.org",
+    "org_id": "ORG-KIVU",
+    "active": true,
+    "demonstrates": "Partner (Kivu): three DEX projects visible, finance 403 on every one, partners list hidden."
+  },
+  {
+    "user_id": "U-041",
+    "name": "Robert Kiggundu",
+    "email": "robert.kiggundu@nile-demo.org",
+    "org_id": "ORG-NILE",
+    "active": true,
+    "demonstrates": "Partner (Nile) across two programs: DEX-01, RES-01, RES-03; program finance 403 for both."
+  },
+  {
+    "user_id": "U-042",
+    "name": "Mercy Chebet",
+    "email": "mercy.chebet@rift-demo.org",
+    "org_id": "ORG-RIFT",
+    "active": true,
+    "demonstrates": "Partner (Rift): CSC-01 and CSC-03."
+  },
+  {
+    "user_id": "U-043",
+    "name": "Patrick Byaruhanga",
+    "email": "p.byaruhanga@lakeshore-demo.edu",
+    "org_id": "ORG-LAKE",
+    "active": true,
+    "demonstrates": "Partner whose organisation collaborates on nothing: /projects is an empty list, /programs empty."
+  },
+  {
+    "user_id": "U-050",
+    "name": "Sarah Lindqvist",
+    "email": "sarah.lindqvist@ndoto-demo.org",
+    "org_id": "ORG-NDOTO",
+    "active": true,
+    "demonstrates": "Donor (Ndoto): three funded projects, finance on two — DEX-03's grant withholds financial visibility."
+  },
+  {
+    "user_id": "U-051",
+    "name": "Marco Rossi",
+    "email": "marco.rossi@baobab-demo.org",
+    "org_id": "ORG-BAOBAB",
+    "active": true,
+    "demonstrates": "Donor (Baobab): CSC-01 finance yes, CSC-02 finance no, RES-02 finance yes."
+  },
+  {
+    "user_id": "U-052",
+    "name": "Anke Fischer",
+    "email": "anke.fischer@nlda-demo.org",
+    "org_id": "ORG-NLDA",
+    "active": true,
+    "demonstrates": "Donor (NLDA): co-funds CSC-01 without financial visibility while Baobab has it."
+  },
+  {
+    "user_id": "U-053",
+    "name": "Nadia Hassan",
+    "email": "nadia.hassan@harambee-demo.org",
+    "org_id": "ORG-HARAMBEE",
+    "active": true,
+    "demonstrates": "Donor (Harambee): four LVC projects, finance on three; LVC program finance 403."
+  },
+  {
+    "user_id": "U-054",
+    "name": "Erik Solberg",
+    "email": "erik.solberg@fjord-demo.org",
+    "org_id": "ORG-FJORD",
+    "active": true,
+    "demonstrates": "Donor whose organisation funds nothing: sees no projects."
+  },
+  {
+    "user_id": "U-070",
+    "name": "Naomi Adeyemi",
+    "email": "naomi.adeyemi@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "MEL staff: sees everything, edits targets and mapping, validates records and findings, approves periods; the institution's sign-off role."
+  },
+  {
+    "user_id": "U-071",
+    "name": "Kofi Boateng",
+    "email": "kofi.boateng@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "MEL staff: same rights as U-070 — the author of R-019, so cannot validate that one record."
+  },
+  {
+    "user_id": "U-080",
+    "name": "Lindiwe Dlamini",
+    "email": "lindiwe.dlamini@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Data manager: sees everything, administers the data layer (pull, regenerate), edits mapping, validates — but cannot approve a period."
+  },
+  {
+    "user_id": "U-081",
+    "name": "Yusuf Kimani",
+    "email": "yusuf.kimani@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Data manager: same rights as U-080."
+  },
+  {
+    "user_id": "U-090",
+    "name": "Brenda Nyambura",
+    "email": "brenda.nyambura@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer DEX-01: enters admin records for one project, edits own entries while still 'entered', sees own project's findings; no validate."
+  },
+  {
+    "user_id": "U-091",
+    "name": "Tom Ssekandi",
+    "email": "tom.ssekandi@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer DEX-02."
+  },
+  {
+    "user_id": "U-092",
+    "name": "Wanjiku Ndung'u",
+    "email": "wanjiku.ndungu@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer CSC-01 — author of a rejected record (R-008)."
+  },
+  {
+    "user_id": "U-093",
+    "name": "Carlos Mendes",
+    "email": "carlos.mendes@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer for two projects (CSC-03, CSC-04)."
+  },
+  {
+    "user_id": "U-094",
+    "name": "Faith Auma",
+    "email": "faith.auma@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer LVC-04."
+  },
+  {
+    "user_id": "U-095",
+    "name": "Souleymane Diarra",
+    "email": "souleymane.diarra@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer RES-01."
+  },
+  {
+    "user_id": "U-096",
+    "name": "Olivia Nabirye",
+    "email": "olivia.nabirye@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Project data officer RES-02."
+  },
+  {
+    "user_id": "U-100",
+    "name": "Amara Nwosu",
+    "email": "amara.nwosu@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Researcher: approved (published) KPI figures for every program, limited export; live figures, records, findings and finance are all 403."
+  },
+  {
+    "user_id": "U-101",
+    "name": "Beatrice Koech",
+    "email": "beatrice.koech@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Researcher: same rights as U-100."
+  },
+  {
+    "user_id": "U-102",
+    "name": "Diego Fernandes",
+    "email": "d.fernandes@lakeshore-demo.edu",
+    "org_id": "ORG-LAKE",
+    "active": true,
+    "demonstrates": "External researcher at a partner university: the same researcher rights — the role, not the organisation, decides."
+  },
+  {
+    "user_id": "U-060",
+    "name": "Former Staff",
+    "email": "former.staff@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": false,
+    "demonstrates": "Inactive user with a role: token verifies, every endpoint is 403."
+  },
+  {
+    "user_id": "U-061",
+    "name": "No Role Yet",
+    "email": "no.role@iita-demo.org",
+    "org_id": "ORG-IITA",
+    "active": true,
+    "demonstrates": "Active user with no role: /me is 200 with empty access, everything else 403."
+  }
+]

@@ -1,0 +1,19 @@
+import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
+import AccountTreeRoundedIcon from "@mui/icons-material/AccountTreeRounded";
+import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
+import SummarizeRoundedIcon from "@mui/icons-material/SummarizeRounded";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
+import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
+import MapRoundedIcon from "@mui/icons-material/MapRounded";
+import type { ComponentType } from "react";
+import type { SvgIconProps } from "@mui/material/SvgIcon";
+
+export const ICONS: Record<string, ComponentType<SvgIconProps>> = {
+  Dashboard: DashboardRoundedIcon,
+  AccountTree: AccountTreeRoundedIcon,
+  Assignment: AssignmentRoundedIcon,
+  Summarize: SummarizeRoundedIcon,
+  Hub: HubRoundedIcon,
+  AdminPanelSettings: AdminPanelSettingsRoundedIcon,
+  Map: MapRoundedIcon,
+};

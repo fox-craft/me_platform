@@ -1,0 +1,52 @@
+[
+  {
+    "org_id": "ORG-IITA",
+    "name": "IITA",
+    "org_type": "host"
+  },
+  {
+    "org_id": "ORG-KIVU",
+    "name": "Kivu Agricultural Research Institute",
+    "org_type": "partner"
+  },
+  {
+    "org_id": "ORG-NILE",
+    "name": "Nile Basin Extension Service",
+    "org_type": "partner"
+  },
+  {
+    "org_id": "ORG-RIFT",
+    "name": "Rift Valley Crop Trust",
+    "org_type": "partner"
+  },
+  {
+    "org_id": "ORG-LAKE",
+    "name": "Lakeshore University",
+    "org_type": "partner"
+  },
+  {
+    "org_id": "ORG-NDOTO",
+    "name": "Ndoto Foundation",
+    "org_type": "donor"
+  },
+  {
+    "org_id": "ORG-BAOBAB",
+    "name": "Baobab Climate Fund",
+    "org_type": "donor"
+  },
+  {
+    "org_id": "ORG-NLDA",
+    "name": "Northern Lights Development Agency",
+    "org_type": "donor"
+  },
+  {
+    "org_id": "ORG-HARAMBEE",
+    "name": "Harambee Youth Trust",
+    "org_type": "donor"
+  },
+  {
+    "org_id": "ORG-FJORD",
+    "name": "Fjord Cooperation Agency",
+    "org_type": "donor"
+  }
+]

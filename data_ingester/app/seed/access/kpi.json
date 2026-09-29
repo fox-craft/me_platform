@@ -1,0 +1,44 @@
+[
+  {
+    "kpi_id": "KPI 1",
+    "name": "Papers in Thomson-indexed journals",
+    "unit": "papers",
+    "source": "publications"
+  },
+  {
+    "kpi_id": "KPI 6",
+    "name": "Delivery partners trained",
+    "unit": "people",
+    "source": "survey"
+  },
+  {
+    "kpi_id": "KPI 12",
+    "name": "Innovations taken on by scaling partners",
+    "unit": "people",
+    "source": "survey"
+  },
+  {
+    "kpi_id": "KPI 7",
+    "name": "National scientists trained",
+    "unit": "people",
+    "source": "admin"
+  },
+  {
+    "kpi_id": "KPI 13",
+    "name": "Collaborations with ARIs",
+    "unit": "partners",
+    "source": "admin"
+  },
+  {
+    "kpi_id": "KPI 16",
+    "name": "Invitations for presentations or seminars",
+    "unit": "invites",
+    "source": "admin"
+  },
+  {
+    "kpi_id": "KPI 17",
+    "name": "Direct engagements with senior policy makers",
+    "unit": "meetings",
+    "source": "admin"
+  }
+]

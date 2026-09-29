@@ -1,0 +1,18 @@
+[
+  {
+    "program_id": "DEX",
+    "name": "Digital Extension"
+  },
+  {
+    "program_id": "CSC",
+    "name": "Climate-Smart Coffee"
+  },
+  {
+    "program_id": "LVC",
+    "name": "Livelihoods & Value Chains"
+  },
+  {
+    "program_id": "RES",
+    "name": "Restoration & Resilience"
+  }
+]

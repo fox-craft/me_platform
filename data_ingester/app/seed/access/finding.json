@@ -1,0 +1,134 @@
+[
+  {
+    "finding_id": "F-001",
+    "source": "survey",
+    "check": "duplicate_key",
+    "program_id": "DEX",
+    "project_id": "DEX-01",
+    "description": "rsp_key BXW-RUL-0117 submitted twice in EF2 (sub 1042, 1057)",
+    "disposition": "excluded",
+    "decided_by": "U-070",
+    "decided_at": "2025-09-01"
+  },
+  {
+    "finding_id": "F-002",
+    "source": "survey",
+    "check": "reconcile_mismatch",
+    "program_id": "DEX",
+    "project_id": "DEX-02",
+    "description": "CB asset: source 35, warehouse 34 after pull of 2025-08-30",
+    "disposition": "resolved",
+    "decided_by": "U-080",
+    "decided_at": "2025-09-02"
+  },
+  {
+    "finding_id": "F-003",
+    "source": "survey",
+    "check": "consent_anomaly",
+    "program_id": "DEX",
+    "project_id": "DEX-01",
+    "description": "sub 1088: consent = yes but adm_consent_decline filled",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-004",
+    "source": "survey",
+    "check": "unmapped_path",
+    "program_id": "LVC",
+    "project_id": "LVC-01",
+    "description": "39 Tracer II extension paths not in crosswalk",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-005",
+    "source": "survey",
+    "check": "duplicate_key",
+    "program_id": "LVC",
+    "project_id": "LVC-04",
+    "description": "rsp_program_id OLM-SRK-04471 appears in TR2 and EF2 with different sex",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-006",
+    "source": "publications",
+    "check": "author_match",
+    "program_id": "CSC",
+    "project_id": null,
+    "description": "'Owusu, K' — surname truncated; 12 papers queued",
+    "disposition": "confirmed",
+    "decided_by": "U-071",
+    "decided_at": "2025-09-06"
+  },
+  {
+    "finding_id": "F-007",
+    "source": "publications",
+    "check": "author_match",
+    "program_id": "RES",
+    "project_id": null,
+    "description": "11 papers 'Adebayo, O' ambiguous between S05 and S14",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-008",
+    "source": "publications",
+    "check": "author_match",
+    "program_id": "DEX",
+    "project_id": null,
+    "description": "8 papers by student authors with IITA address",
+    "disposition": "not_staff",
+    "decided_by": "U-070",
+    "decided_at": "2025-09-08"
+  },
+  {
+    "finding_id": "F-009",
+    "source": "survey",
+    "check": "consent_anomaly",
+    "program_id": "RES",
+    "project_id": "RES-01",
+    "description": "6 refusals without a reason recorded",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-010",
+    "source": "publications",
+    "check": "retraction",
+    "program_id": "LVC",
+    "project_id": null,
+    "description": "WOS:000000000221 retracted 2025-07; counted in 2024 KPI 1",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  },
+  {
+    "finding_id": "F-011",
+    "source": "survey",
+    "check": "reconcile_mismatch",
+    "program_id": "CSC",
+    "project_id": "CSC-01",
+    "description": "TR2 asset: source 40, warehouse 40 — resolved on re-pull",
+    "disposition": "resolved",
+    "decided_by": "U-081",
+    "decided_at": "2025-09-03"
+  },
+  {
+    "finding_id": "F-012",
+    "source": "survey",
+    "check": "sex_count_integrity",
+    "program_id": "RES",
+    "project_id": "RES-03",
+    "description": "sub 517: hhd_n_m + hhd_n_f = 7, hhd_size = 8",
+    "disposition": "open",
+    "decided_by": null,
+    "decided_at": null
+  }
+]

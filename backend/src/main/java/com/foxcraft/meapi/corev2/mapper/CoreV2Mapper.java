@@ -1,0 +1,144 @@
+package com.foxcraft.meapi.corev2.mapper;
+
+import com.foxcraft.meapi.corev2.dto.request.ActivityRequest;
+import com.foxcraft.meapi.corev2.dto.request.DataLogRequest;
+import com.foxcraft.meapi.corev2.dto.request.KpiOutcomeRequest;
+import com.foxcraft.meapi.corev2.dto.request.KpiRequest;
+import com.foxcraft.meapi.corev2.dto.request.ProgramRequest;
+import com.foxcraft.meapi.corev2.dto.request.ProjectKpiRequest;
+import com.foxcraft.meapi.corev2.dto.request.ProjectRequest;
+import com.foxcraft.meapi.corev2.dto.request.TargetBaselineRequest;
+import com.foxcraft.meapi.corev2.dto.response.ActivityResponse;
+import com.foxcraft.meapi.corev2.dto.response.DataLogResponse;
+import com.foxcraft.meapi.corev2.dto.response.KpiOutcomeResponse;
+import com.foxcraft.meapi.corev2.dto.response.KpiResponse;
+import com.foxcraft.meapi.corev2.dto.response.MinimalRef;
+import com.foxcraft.meapi.corev2.dto.response.ProgramKpiResponse;
+import com.foxcraft.meapi.corev2.dto.response.ProgramResponse;
+import com.foxcraft.meapi.corev2.dto.response.ProjectKpiResponse;
+import com.foxcraft.meapi.corev2.dto.response.ProjectResponse;
+import com.foxcraft.meapi.corev2.dto.response.TargetBaselineResponse;
+import com.foxcraft.meapi.corev2.model.Activity;
+import com.foxcraft.meapi.corev2.model.DataLog;
+import com.foxcraft.meapi.corev2.model.Kpi;
+import com.foxcraft.meapi.corev2.model.KpiOutcome;
+import com.foxcraft.meapi.corev2.model.KpiTargetBaseline;
+import com.foxcraft.meapi.corev2.model.Program;
+import com.foxcraft.meapi.corev2.model.ProgramKpi;
+import com.foxcraft.meapi.corev2.model.Project;
+import com.foxcraft.meapi.corev2.model.ProjectKpi;
+import com.foxcraft.meapi.lib.AuditableEntity;
+import com.foxcraft.meapi.lib.dto.AuditResponse;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+
+@Mapper(config = CoreV2MapperConfig.class)
+public interface CoreV2Mapper {
+
+    // ---- references & audit ----
+
+    MinimalRef toRef(Kpi kpi);
+
+    MinimalRef toRef(Program program);
+
+    MinimalRef toRef(Project project);
+
+    default AuditResponse toAudit(AuditableEntity entity) {
+        return new AuditResponse(entity.getCreatedBy(), entity.getCreatedDate(),
+                entity.getLastModifiedBy(), entity.getLastModifiedDate());
+    }
+
+    // ---- Kpi / Program / Project ----
+
+    @Mapping(target = "audit", source = "entity")
+    KpiResponse toResponse(Kpi entity);
+
+    Kpi toEntity(KpiRequest request);
+
+    void update(KpiRequest request, @MappingTarget Kpi entity);
+
+    @Mapping(target = "audit", source = "entity")
+    ProgramResponse toResponse(Program entity);
+
+    // tenant ownership and links are set by the services, which check them against the caller's access
+
+    @Mapping(target = "ownerEntityId", ignore = true)
+    Program toEntity(ProgramRequest request);
+
+    @Mapping(target = "ownerEntityId", ignore = true)
+    void update(ProgramRequest request, @MappingTarget Program entity);
+
+    @Mapping(target = "audit", source = "entity")
+    ProjectResponse toResponse(Project entity);
+
+    @Mapping(target = "ownerEntityId", ignore = true)
+    @Mapping(target = "linkedEntityIds", ignore = true)
+    Project toEntity(ProjectRequest request);
+
+    @Mapping(target = "ownerEntityId", ignore = true)
+    @Mapping(target = "linkedEntityIds", ignore = true)
+    void update(ProjectRequest request, @MappingTarget Project entity);
+
+    // ---- ProgramKpi / ProjectKpi ----
+
+    ProgramKpiResponse toResponse(ProgramKpi entity);
+
+    @Mapping(target = "audit", source = "entity")
+    ProjectKpiResponse toResponse(ProjectKpi entity);
+
+    @Mapping(target = "project", ignore = true)
+    @Mapping(target = "program", ignore = true)
+    @Mapping(target = "kpi", ignore = true)
+    void update(ProjectKpiRequest request, @MappingTarget ProjectKpi entity);
+
+    // ---- KpiOutcome / KpiTargetBaseline ----
+
+    @Mapping(target = "audit", source = "entity")
+    KpiOutcomeResponse toResponse(KpiOutcome entity);
+
+    @Mapping(target = "kpi", ignore = true)
+    @Mapping(target = "program", ignore = true)
+    @Mapping(target = "project", ignore = true)
+    @Mapping(target = "trend", ignore = true)
+    @Mapping(target = "onTrack", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    @Mapping(target = "verifiedBy", ignore = true)
+    @Mapping(target = "verifiedDate", ignore = true)
+    @Mapping(target = "approvedBy", ignore = true)
+    @Mapping(target = "approvedDate", ignore = true)
+    void update(KpiOutcomeRequest request, @MappingTarget KpiOutcome entity);
+
+    @Mapping(target = "audit", source = "entity")
+    TargetBaselineResponse toResponse(KpiTargetBaseline entity);
+
+    @Mapping(target = "kpi", ignore = true)
+    @Mapping(target = "program", ignore = true)
+    @Mapping(target = "project", ignore = true)
+    void update(TargetBaselineRequest request, @MappingTarget KpiTargetBaseline entity);
+
+    // ---- Activity ----
+
+    @Mapping(target = "audit", source = "entity")
+    @Mapping(target = "projectId", source = "project.id")
+    @Mapping(target = "earnedValue", expression = "java(entity.earnedValue())")
+    @Mapping(target = "costVariance", expression = "java(entity.costVariance())")
+    ActivityResponse toResponse(Activity entity);
+
+    @Mapping(target = "project", ignore = true)
+    @Mapping(target = "progress", ignore = true)
+    @Mapping(target = "status", ignore = true)
+    void update(ActivityRequest request, @MappingTarget Activity entity);
+
+    // ---- DataLog ----
+
+    @Mapping(target = "audit", source = "entity")
+    @Mapping(target = "masked", constant = "false")
+    DataLogResponse toResponse(DataLog entity);
+
+    @Mapping(target = "project", ignore = true)
+    @Mapping(target = "program", ignore = true)
+    @Mapping(target = "submissionCount", ignore = true)
+    @Mapping(target = "geom", ignore = true)
+    DataLog toEntity(DataLogRequest request);
+}

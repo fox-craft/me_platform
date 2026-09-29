@@ -1,0 +1,22 @@
+program_id,name,parent_program_id,theme,program_type,sort_order,validation_status,source_url
+BIOTECH,Biotechnology,,Biotechnology and Genetic Improvement,research,10,unverified,https://iita.org/programs/
+BREED,Breeding,,Biotechnology and Genetic Improvement,research,20,unverified,https://iita.org/programs/
+BREED-BAN,Banana and Plantain Breeding Program,BREED,Biotechnology and Genetic Improvement,research,21,unverified,https://iita.org/programs/
+BREED-CAS,Cassava Breeding Program,BREED,Biotechnology and Genetic Improvement,research,22,unverified,https://iita.org/programs/
+BREED-COW,Cowpea Breeding Program,BREED,Biotechnology and Genetic Improvement,research,23,unverified,https://iita.org/programs/
+BREED-MZE,Maize Improvement Program,BREED,Biotechnology and Genetic Improvement,research,24,unverified,https://iita.org/programs/
+BREED-SOY,Soybean Breeding Program,BREED,Biotechnology and Genetic Improvement,research,25,unverified,https://iita.org/programs/
+BREED-YAM,Yam Improvement Program,BREED,Biotechnology and Genetic Improvement,research,26,unverified,https://iita.org/programs/
+GENEBANK,Genebank (Genetic Resources Centre),,Biotechnology and Genetic Improvement,research,30,unverified,https://iita.org/programs/
+SEED,Seed Systems,,"Plant Production, Plant Health, Nutrition and Food Technology",research,40,unverified,https://iita.org/programs/
+FSA,Farming Systems Agronomy,,Natural Resource Management,research,50,unverified,https://iita.org/programs/
+PH,Plant Health,,"Plant Production, Plant Health, Nutrition and Food Technology",research,60,unverified,https://iita.org/programs/
+NRM,Natural Resource Management,,Natural Resource Management,research,70,unverified,https://iita.org/programs/
+MECH,Mechanization,,"Plant Production, Plant Health, Nutrition and Food Technology",research,80,unverified,https://iita.org/programs/
+FIAS,"Foresight, Impact Assessment and Scaling",,Social Science and Agribusiness,research,90,unverified,https://iita.org/programs/
+GYSI,"Gender, Youth and Social Inclusion",,Social Science and Agribusiness,research,100,unverified,https://iita.org/programs/
+NH,Nutrition and Health,,"Plant Production, Plant Health, Nutrition and Food Technology",research,110,unverified,https://iita.org/programs/
+RCA,Resilience and Climate Adaptation,,Natural Resource Management,research,120,unverified,https://iita.org/programs/
+VCMA,"Value Chains, Markets and Agribusiness",,Social Science and Agribusiness,research,130,unverified,https://iita.org/programs/
+CDO,Capacity Development Office,,,support,200,unverified,https://iita.org/programs/
+DRM,Data and Research Methods,,,support,210,unverified,https://iita.org/programs/

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="202606072311" author="Steve Omondi">
+        <createTable tableName="app_entity">
+            <column name="id" type="uuid" defaultValueComputed="uuidv7()">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="type" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="abbrev" type="varchar(50)" />
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="profile_id" type="bigint" />
+
+            <column name="deleted" type="boolean" defaultValueBoolean="false" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="deleted_date" type="TIMESTAMP" />
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="created_by" type="varchar(200)" />
+            <column name="last_modified_by" type="varchar(200)" />
+        </createTable>
+    </changeSet>
+    <changeSet id="202606072311-1" author="s.ochieng">
+        <createTable tableName="app_user">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="first_name" type="varchar(30)">
+                <constraints nullable="false" />
+            </column>
+            <column name="last_name" type="varchar(30)">
+                <constraints nullable="false" />
+            </column>
+
+            <column name="email" type="varchar(100)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="last_login" type="timestamp" />
+            <column name="status" type="varchar(10)">
+                <constraints nullable="false" />
+            </column>
+            <column name="password" type="varchar(200)">
+                <constraints nullable="false" />
+            </column>
+            <column name="set_password" type="BOOLEAN" defaultValue="true" />
+
+            <column name="date_activated" type="timestamp" />
+            <column name="date_deactivated" type="timestamp" />
+            <column name="entity_id" type="bigint" />
+
+            <column name="deleted" type="boolean" defaultValueBoolean="false" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="deleted_date" type="TIMESTAMP" />
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="created_by" type="varchar(200)" />
+            <column name="last_modified_by" type="varchar(200)" />
+        </createTable>
+    </changeSet>
+    <changeSet id="202606072311-2" author="s.ochieng">
+        <createTable tableName="app_role">
+            <column name="id" type="bigserial" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="name" type="varchar(105)" />
+            <column name="deleted" type="boolean" defaultValueBoolean="false" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="deleted_date" type="TIMESTAMP" />
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="created_by" type="varchar(200)" />
+            <column name="last_modified_by" type="varchar(200)" />
+        </createTable>
+    </changeSet>
+    <changeSet id="202606072311-3" author="s.ochieng">
+        <createTable tableName="app_user_role">
+            <column name="user_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="role_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="202604301508-create-roles" author="omondi.steve">
+        <sql> insert into app_role(name, created_date, last_modified_date,
+            created_by,last_modified_by) VALUES ('SUPERADMIN', current_timestamp, current_timestamp,
+            'system', 'system'), ('ADMIN', current_timestamp, current_timestamp, 'system',
+            'system'), ('USER', current_timestamp, current_timestamp, 'system', 'system'); </sql>
+    </changeSet>
+</databaseChangeLog>

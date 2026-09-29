@@ -1,0 +1,18 @@
+logging:
+  level:
+    root: INFO
+    org:
+      hibernate:
+        SQL: OFF
+        stat: OFF
+      type.descriptor.sql: OFF
+      orm.jdbc.bind: OFF
+
+spring:
+  devtools:
+    restart:
+      log-condition-evaluation-delta: false
+
+app:
+  seed:
+    corev2: false

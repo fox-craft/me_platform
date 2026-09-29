@@ -1,0 +1,34 @@
+[
+  {
+    "org_id": "ORG-KIVU",
+    "project_id": "DEX-01"
+  },
+  {
+    "org_id": "ORG-KIVU",
+    "project_id": "DEX-02"
+  },
+  {
+    "org_id": "ORG-KIVU",
+    "project_id": "DEX-04"
+  },
+  {
+    "org_id": "ORG-NILE",
+    "project_id": "DEX-01"
+  },
+  {
+    "org_id": "ORG-NILE",
+    "project_id": "RES-01"
+  },
+  {
+    "org_id": "ORG-NILE",
+    "project_id": "RES-03"
+  },
+  {
+    "org_id": "ORG-RIFT",
+    "project_id": "CSC-01"
+  },
+  {
+    "org_id": "ORG-RIFT",
+    "project_id": "CSC-03"
+  }
+]

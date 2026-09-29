@@ -1,0 +1,2178 @@
+[
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 8
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 8
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 25
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 62
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 13
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 25
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 62
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 20
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 11
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 42
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 20
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 18
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q1",
+    "value": 11
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 42
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 14
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 5
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 14
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 27
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 33
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 70
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 25
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 31
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 20
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 66
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 50
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 13
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 50
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q3",
+    "value": 23
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q3",
+    "value": 34
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q3",
+    "value": 21
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q3",
+    "value": 28
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q3",
+    "value": 71
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q3",
+    "value": 17
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q3",
+    "value": 12
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "DEX-04",
+    "period": "2025-Q3",
+    "value": 12
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q3",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 8
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 8
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 23
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 34
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 78
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 23
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 34
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 78
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 48
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q1",
+    "value": 13
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 48
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q2",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q2",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q2",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q2",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q2",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q2",
+    "value": 29
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q2",
+    "value": 36
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q2",
+    "value": 71
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q2",
+    "value": 17
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q2",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q2",
+    "value": 49
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q3",
+    "value": 6
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q3",
+    "value": 8
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q3",
+    "value": 20
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q3",
+    "value": 38
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q3",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q3",
+    "value": 34
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q3",
+    "value": 91
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q3",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-02",
+    "period": "2025-Q3",
+    "value": 14
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "CSC-04",
+    "period": "2025-Q3",
+    "value": 23
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q3",
+    "value": 48
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 14
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 5
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 5
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 14
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 29
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 16
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 87
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 35
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 29
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 16
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 87
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 10
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 21
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 20
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 51
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q1",
+    "value": 9
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q1",
+    "value": 10
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 21
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q1",
+    "value": 20
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 51
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 6
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 20
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 6
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 20
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 27
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 17
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 14
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 68
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 27
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 17
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 14
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 68
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 17
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 71
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q2",
+    "value": 19
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 17
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q2",
+    "value": 24
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 71
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q3",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q3",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q3",
+    "value": 27
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q3",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q3",
+    "value": 23
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q3",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q3",
+    "value": 30
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q3",
+    "value": 82
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q3",
+    "value": 15
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-03",
+    "period": "2025-Q3",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q3",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "LVC-05",
+    "period": "2025-Q3",
+    "value": 25
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q3",
+    "value": 60
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q1",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q1",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q1",
+    "value": 5
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 13
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q1",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q1",
+    "value": 34
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q1",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q1",
+    "value": 25
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 89
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q1",
+    "value": 15
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q1",
+    "value": 8
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q1",
+    "value": 14
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q1",
+    "value": 10
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 40
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q2",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q2",
+    "value": 4
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q2",
+    "value": 6
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q2",
+    "value": 31
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q2",
+    "value": 27
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q2",
+    "value": 26
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q2",
+    "value": 90
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q2",
+    "value": 21
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q2",
+    "value": 11
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q2",
+    "value": 58
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q3",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q3",
+    "value": 7
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q3",
+    "value": 9
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q3",
+    "value": 8
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 1",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q3",
+    "value": 26
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q3",
+    "value": 29
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q3",
+    "value": 34
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q3",
+    "value": 38
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q3",
+    "value": 27
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 6",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q3",
+    "value": 109
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q3",
+    "value": 21
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q3",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-03",
+    "period": "2025-Q3",
+    "value": 19
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q3",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 12",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q3",
+    "value": 69
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 24
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q1",
+    "value": 24
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 24
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 13",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 13",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 13",
+    "level": "project",
+    "entity_id": "DEX-02",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 13",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "DEX-03",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "DEX-03",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 18
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "DEX-01",
+    "period": "2025-Q2",
+    "value": 3
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "DEX",
+    "period": "2025-Q2",
+    "value": 3
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 17",
+    "level": "project",
+    "entity_id": "CSC-03",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 17",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 17",
+    "level": "project",
+    "entity_id": "CSC-03",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 17",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "CSC-01",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "CSC",
+    "period": "2025-Q2",
+    "value": 22
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 52
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 52
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q1",
+    "value": 52
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q1",
+    "value": 52
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 35
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "LVC-01",
+    "period": "2025-Q2",
+    "value": 35
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 35
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "project",
+    "entity_id": "LVC-04",
+    "period": "2025-Q2",
+    "value": 2
+  },
+  {
+    "basis": "approved",
+    "kpi_id": "KPI 16",
+    "level": "program",
+    "entity_id": "LVC",
+    "period": "2025-Q2",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "project",
+    "entity_id": "RES-01",
+    "period": "2025-Q1",
+    "value": 28
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 7",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 28
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 13",
+    "level": "project",
+    "entity_id": "RES-02",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 13",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 2
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 17",
+    "level": "project",
+    "entity_id": "RES-04",
+    "period": "2025-Q1",
+    "value": 1
+  },
+  {
+    "basis": "live",
+    "kpi_id": "KPI 17",
+    "level": "program",
+    "entity_id": "RES",
+    "period": "2025-Q1",
+    "value": 1
+  }
+]

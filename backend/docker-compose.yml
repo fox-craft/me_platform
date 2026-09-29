@@ -1,0 +1,40 @@
+services:
+  medb:
+    image: postgis/postgis:18-3.6-alpine
+    platform: linux/amd64
+    container_name: medb
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    env_file:
+      - .env.local
+    volumes:
+      - ./volumes/pg_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - me-network
+  meapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meapi
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    env_file:
+      - .env.local
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      medb:
+        condition: service_healthy
+    networks:
+      - me-network
+
+networks:
+  me-network:
+    driver: bridge

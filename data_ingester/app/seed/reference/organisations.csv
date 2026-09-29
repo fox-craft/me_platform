@@ -1,0 +1,59 @@
+org_id,name,org_type,country_code
+NRCRI,National Root Crops Research Institute,nars,NGA
+IAR,"Institute for Agricultural Research, Zaria",nars,NGA
+NASC,National Agricultural Seeds Council,regulator,NGA
+FUNAAB,"Federal University of Agriculture, Abeokuta",nars,NGA
+TARI,Tanzania Agricultural Research Institute,nars,TZA
+TOSCI,Tanzania Official Seed Certification Institute,regulator,TZA
+KALRO,Kenya Agricultural and Livestock Research Organization,nars,KEN
+KEPHIS,Kenya Plant Health Inspectorate Service,regulator,KEN
+NARO,National Agricultural Research Organisation,nars,UGA
+RAB,Rwanda Agriculture and Animal Resources Development Board,nars,RWA
+ISABU,Institut des Sciences Agronomiques du Burundi,nars,BDI
+INERA,Institut National pour l'Etude et la Recherche Agronomiques,nars,COD
+CSIR-CRI,CSIR Crops Research Institute,nars,GHA
+CNRA,Centre National de Recherche Agronomique,nars,CIV
+CARBAP,Centre Africain de Recherches sur Bananiers et Plantains,nars,CMR
+WACCI,West Africa Centre for Crop Improvement,nars,GHA
+CORNELL,Cornell University,ari,
+BTI,Boyce Thompson Institute,ari,
+WUR,Wageningen University & Research,ari,
+CIRAD,CIRAD,ari,
+INRAE,INRAE,ari,
+NRI,"Natural Resources Institute, University of Greenwich",ari,
+KULEUVEN,KU Leuven,ari,
+UCDAVIS,"University of California, Davis",ari,
+CLEMSON,Clemson University,ari,
+USDA-ARS,USDA Agricultural Research Service,ari,
+JIRCAS,Japan International Research Center for Agricultural Sciences,ari,
+CIMMYT,CIMMYT,ari,
+ICRISAT,ICRISAT,ari,
+ABC,Alliance of Bioversity International and CIAT,ari,
+TAAT-CH,AfDB TAAT Clearinghouse,scaling_partner,
+MEDA,Mennonite Economic Development Associates,scaling_partner,
+CRS,Catholic Relief Services,scaling_partner,
+SAA,Sasakawa Africa Association,scaling_partner,
+IFDC,International Fertilizer Development Center,scaling_partner,
+FAO,Food and Agriculture Organization,scaling_partner,
+AGRA,AGRA,scaling_partner,
+HARVESTPLUS,HarvestPlus,scaling_partner,
+GOSEED,IITA GoSeed,private,NGA
+UMUDIKE-SEED,Umudike Seed,private,NGA
+HARVESTFIELD,Harvestfield Industries Ltd,private,NGA
+SFSA,Syngenta Foundation for Sustainable Agriculture,private,
+AATF,African Agricultural Technology Foundation,private,
+PAIRWISE,Pairwise Plants,private,
+BIP,IITA Business Incubation Platform,iita_internal,NGA
+IYA,IITA Youth Agripreneurs,iita_internal,NGA
+BMGF,Bill & Melinda Gates Foundation,donor,
+USAID,USAID,donor,
+AFDB,African Development Bank,donor,
+WORLDBANK,World Bank,donor,
+MCF,Mastercard Foundation,donor,
+EU,European Union,donor,
+GCF,Green Climate Fund,donor,
+DGIS,Netherlands DGIS,donor,
+IFAD,IFAD,donor,
+FCDO,UK FCDO,donor,
+CGIAR,CGIAR pooled funding,donor,
+ALLIANCE-FUND,The Alliance (funder of record),donor,

@@ -1,0 +1,89 @@
+package com.foxcraft.meapi.auth.access;
+
+import com.foxcraft.meapi.auth.domain.DataScope;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * The built-in roles and their default access, from the platform's access matrix
+ * (View / Enter / Edit / Validate / Approve / Export / Administer per role).
+ * RoleSeeder creates missing roles from these; admins may then change them, and
+ * POST /roles/{id}/reset restores these defaults.
+ */
+public final class RoleDefaults {
+    public static final String SUPER_ADMIN = "SUPER_ADMIN";
+    public static final String ADMIN = "ADMIN";
+
+    public record Definition(String name, String displayName, String description, DataScope scope,
+            boolean publishedOnly, boolean donorKpisOnly, boolean aggregatesOnly, List<String> permissionPatterns) {
+
+        public List<String> permissions() {
+            return PermissionCatalog.expand(permissionPatterns);
+        }
+    }
+
+    /** What every internal viewer gets: dashboards, framework, outcomes and targets. */
+    private static final List<String> VIEW = List.of("dashboard:*", "reports:view", "programs:view",
+            "projects:view", "kpis:view", "targets:view", "outcomes:view");
+
+    /** VIEW plus mappings (data source config); not given to external users. */
+    private static final List<String> INTERNAL_VIEW = with(VIEW, "mappings:view");
+
+    public static final List<Definition> ROLES = List.of(
+            new Definition(SUPER_ADMIN, "Super Admin", "Full access across all tenants.",
+                    DataScope.GLOBAL, false, false, false, List.of("*")),
+            new Definition(ADMIN, "Administrator",
+                    "Manages users, roles and tenants within their tenant.",
+                    DataScope.TENANT, false, false, false,
+                    with(INTERNAL_VIEW, "admin:*", "users:*", "roles:*", "tenants:*")),
+            new Definition("SENIOR_MANAGEMENT", "Senior Management", "Views all KPIs and exports.",
+                    DataScope.TENANT, false, false, false, with(VIEW, "export:*")),
+            new Definition("PROGRAM_LEADER", "Program Leader",
+                    "Views, validates and approves the outcomes of their own programs.",
+                    DataScope.PROGRAM, false, false, false,
+                    with(INTERNAL_VIEW, "outcomes:validate", "outcomes:approve", "export:*")),
+            new Definition("PROJECT_LEADER", "Project Leader",
+                    "Views, enters and edits data of their own projects.",
+                    DataScope.PROJECT, false, false, false,
+                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "targets:enter", "targets:edit",
+                            "projects:edit", "export:*")),
+            new Definition("MEL_STAFF", "MEL/MELIA Staff",
+                    "Views all data, enters, edits mappings and targets, validates and approves.",
+                    DataScope.TENANT, false, false, false,
+                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "outcomes:validate", "outcomes:approve",
+                            "targets:*", "mappings:*", "kpis:*", "programs:create", "programs:edit",
+                            "projects:create", "projects:edit", "data:view", "data:sensitive:view",
+                            "admin:framework:*", "export:*")),
+            new Definition("DATA_MANAGER", "Data Manager",
+                    "Views all data, enters, edits staging/mappings, validates and administers the data layer.",
+                    DataScope.TENANT, false, false, false,
+                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "outcomes:validate", "mappings:*",
+                            "data:*", "admin:framework:view", "export:*")),
+            new Definition("PROJECT_DATA_OFFICER", "Project Data Officer",
+                    "Enters data for their own projects and edits only their own entries.",
+                    DataScope.PROJECT, false, false, false,
+                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit:own", "projects:edit:own", "export:*")),
+            new Definition("RESEARCHER", "Researcher", "Views published KPIs; limited export.",
+                    DataScope.TENANT, true, false, false, with(VIEW, "export:aggregates")),
+            new Definition("PARTNER", "Partner",
+                    "Views aggregates of the projects their organisation is linked to; enters data where agreed.",
+                    DataScope.TENANT, false, false, true, with(VIEW, "outcomes:enter")),
+            new Definition("DONOR", "Donor / External User",
+                    "Views published, donor-relevant KPI aggregates of their projects; exports reports.",
+                    DataScope.TENANT, true, true, true, with(VIEW, "export:reports")));
+
+    private RoleDefaults() {
+    }
+
+    public static Optional<Definition> find(String name) {
+        return ROLES.stream().filter(r -> r.name().equalsIgnoreCase(name)).findFirst();
+    }
+
+    private static List<String> with(List<String> base, String... more) {
+        List<String> all = new ArrayList<>(base);
+        all.addAll(List.of(more));
+        return List.copyOf(all);
+    }
+}

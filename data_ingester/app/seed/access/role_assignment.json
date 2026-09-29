@@ -1,0 +1,345 @@
+[
+  {
+    "assignment_id": 1,
+    "user_id": "U-001",
+    "role": "senior_management",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 2,
+    "user_id": "U-002",
+    "role": "senior_management",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 3,
+    "user_id": "U-010",
+    "role": "program_leader",
+    "scope_type": "program",
+    "scope_id": "DEX"
+  },
+  {
+    "assignment_id": 4,
+    "user_id": "U-011",
+    "role": "program_leader",
+    "scope_type": "program",
+    "scope_id": "CSC"
+  },
+  {
+    "assignment_id": 5,
+    "user_id": "U-012",
+    "role": "program_leader",
+    "scope_type": "program",
+    "scope_id": "LVC"
+  },
+  {
+    "assignment_id": 6,
+    "user_id": "U-013",
+    "role": "program_leader",
+    "scope_type": "program",
+    "scope_id": "RES"
+  },
+  {
+    "assignment_id": 7,
+    "user_id": "U-020",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "DEX-01"
+  },
+  {
+    "assignment_id": 8,
+    "user_id": "U-021",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "DEX-02"
+  },
+  {
+    "assignment_id": 9,
+    "user_id": "U-020",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "DEX-03"
+  },
+  {
+    "assignment_id": 10,
+    "user_id": "U-022",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "DEX-04"
+  },
+  {
+    "assignment_id": 11,
+    "user_id": "U-023",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "CSC-01"
+  },
+  {
+    "assignment_id": 12,
+    "user_id": "U-024",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "CSC-02"
+  },
+  {
+    "assignment_id": 13,
+    "user_id": "U-025",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "CSC-03"
+  },
+  {
+    "assignment_id": 14,
+    "user_id": "U-026",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "CSC-04"
+  },
+  {
+    "assignment_id": 15,
+    "user_id": "U-027",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "LVC-01"
+  },
+  {
+    "assignment_id": 16,
+    "user_id": "U-028",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "LVC-02"
+  },
+  {
+    "assignment_id": 17,
+    "user_id": "U-029",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "LVC-03"
+  },
+  {
+    "assignment_id": 18,
+    "user_id": "U-030",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "LVC-04"
+  },
+  {
+    "assignment_id": 19,
+    "user_id": "U-030",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "LVC-05"
+  },
+  {
+    "assignment_id": 20,
+    "user_id": "U-031",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "RES-01"
+  },
+  {
+    "assignment_id": 21,
+    "user_id": "U-032",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "RES-02"
+  },
+  {
+    "assignment_id": 22,
+    "user_id": "U-033",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "RES-03"
+  },
+  {
+    "assignment_id": 23,
+    "user_id": "U-034",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "RES-04"
+  },
+  {
+    "assignment_id": 24,
+    "user_id": "U-011",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "RES-03"
+  },
+  {
+    "assignment_id": 25,
+    "user_id": "U-040",
+    "role": "partner",
+    "scope_type": "org",
+    "scope_id": "ORG-KIVU"
+  },
+  {
+    "assignment_id": 26,
+    "user_id": "U-041",
+    "role": "partner",
+    "scope_type": "org",
+    "scope_id": "ORG-NILE"
+  },
+  {
+    "assignment_id": 27,
+    "user_id": "U-042",
+    "role": "partner",
+    "scope_type": "org",
+    "scope_id": "ORG-RIFT"
+  },
+  {
+    "assignment_id": 28,
+    "user_id": "U-043",
+    "role": "partner",
+    "scope_type": "org",
+    "scope_id": "ORG-LAKE"
+  },
+  {
+    "assignment_id": 29,
+    "user_id": "U-050",
+    "role": "donor",
+    "scope_type": "org",
+    "scope_id": "ORG-NDOTO"
+  },
+  {
+    "assignment_id": 30,
+    "user_id": "U-051",
+    "role": "donor",
+    "scope_type": "org",
+    "scope_id": "ORG-BAOBAB"
+  },
+  {
+    "assignment_id": 31,
+    "user_id": "U-052",
+    "role": "donor",
+    "scope_type": "org",
+    "scope_id": "ORG-NLDA"
+  },
+  {
+    "assignment_id": 32,
+    "user_id": "U-053",
+    "role": "donor",
+    "scope_type": "org",
+    "scope_id": "ORG-HARAMBEE"
+  },
+  {
+    "assignment_id": 33,
+    "user_id": "U-054",
+    "role": "donor",
+    "scope_type": "org",
+    "scope_id": "ORG-FJORD"
+  },
+  {
+    "assignment_id": 34,
+    "user_id": "U-070",
+    "role": "mel_staff",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 35,
+    "user_id": "U-071",
+    "role": "mel_staff",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 36,
+    "user_id": "U-080",
+    "role": "data_manager",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 37,
+    "user_id": "U-081",
+    "role": "data_manager",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 38,
+    "user_id": "U-090",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "DEX-01"
+  },
+  {
+    "assignment_id": 39,
+    "user_id": "U-091",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "DEX-02"
+  },
+  {
+    "assignment_id": 40,
+    "user_id": "U-092",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "CSC-01"
+  },
+  {
+    "assignment_id": 41,
+    "user_id": "U-093",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "CSC-03"
+  },
+  {
+    "assignment_id": 42,
+    "user_id": "U-093",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "CSC-04"
+  },
+  {
+    "assignment_id": 43,
+    "user_id": "U-094",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "LVC-04"
+  },
+  {
+    "assignment_id": 44,
+    "user_id": "U-095",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "RES-01"
+  },
+  {
+    "assignment_id": 45,
+    "user_id": "U-096",
+    "role": "project_data_officer",
+    "scope_type": "project",
+    "scope_id": "RES-02"
+  },
+  {
+    "assignment_id": 46,
+    "user_id": "U-100",
+    "role": "researcher",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 47,
+    "user_id": "U-101",
+    "role": "researcher",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 48,
+    "user_id": "U-102",
+    "role": "researcher",
+    "scope_type": null,
+    "scope_id": null
+  },
+  {
+    "assignment_id": 49,
+    "user_id": "U-060",
+    "role": "project_leader",
+    "scope_type": "project",
+    "scope_id": "CSC-02"
+  }
+]
