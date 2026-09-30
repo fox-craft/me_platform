@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getToken } from "next-auth/jwt";
+import { readSessionToken } from "@/lib/backend/session-token";
 import { getMockApiResponse } from "@/lib/mocks/fixtures";
 import { BACKEND_API_URL, USE_MOCKS } from "@/lib/backend/backend-client";
 
@@ -25,7 +25,7 @@ import { BACKEND_API_URL, USE_MOCKS } from "@/lib/backend/backend-client";
 async function handler(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   // `getToken` decodes the encrypted session cookie server-side, giving us
   // the raw backend access token without ever exposing it to the browser.
-  const token = await getToken({ req: request, secret: process.env.AUTH_SECRET });
+  const token = await readSessionToken(request);
 
   if (!token) {
     return NextResponse.json({ message: "Not authenticated" }, { status: 401 });

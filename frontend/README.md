@@ -26,6 +26,11 @@ Open http://localhost:3000 — you'll land on `/login`. With the default
 Set `AZURE_AD_CLIENT_ID`/`GOOGLE_CLIENT_ID` (+ secrets) in `.env.local` to
 exercise the real OAuth flows instead of the demo picker.
 
+## Authentication regression tests
+
+Run `npm run test:auth` with Node.js 22.18 or later. These tests exercise the real
+Auth.js cookie encryption and decoding for HTTP, HTTPS, and reverse-proxy URLs.
+
 ## Architecture
 
 - **App Router route groups** — `src/app/(main)` (Dashboards, Programs,
