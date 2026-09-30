@@ -128,6 +128,21 @@ public class AccessService {
         return scope().permissions().contains(PermissionMatcher.ALL);
     }
 
+    /** Checks the effective policy too, including access restored by clearing overrides. */
+    public void requireGrantableAccess(Collection<String> permissions, AccessPolicy policy, String what) {
+        requireGrantable(permissions, policy.scope(), what);
+        AccessScope caller = scope();
+        if (caller.isSystem())
+            return;
+        AccessPolicy held = caller.policy();
+        if (policy.scope().widerThan(held.scope())
+                || held.publishedOnly() && !policy.publishedOnly()
+                || held.donorKpisOnly() && !policy.donorKpisOnly()
+                || held.aggregatesOnly() && !policy.aggregatesOnly()) {
+            throw new AccessDeniedException("You cannot grant " + what + ": it exceeds your data policy");
+        }
+    }
+
     AccessScope resolve(UserPrincipal principal) {
         if (principal == null) {
             return AccessScope.SYSTEM;

@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -168,6 +169,9 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Invalid refresh token.");
         }
         final UserDetails currentUserDetails = userService.getUserDetailsById(userId);
+        if (!currentUserDetails.isEnabled()) {
+            throw new DisabledException("This account is not active");
+        }
         final User refreshTokenUserDetails = refreshTokenRepository.findUserDetailsByToken(refreshToken);
         boolean valid = tokenProvider.validateToken(refreshToken, "Refresh") &&
                 refreshTokenUserDetails != null &&
@@ -197,11 +201,12 @@ public class AuthService {
     public GenericResponse<UserResponse> createPassword(CreatePassword passwordChange, UserPrincipal principal) {
         log.info("Password create request for user {}", principal.getId());
         User user = userService.getUserByEmailOrUsername(principal.getEmail());
+        requireActive(user);
         if (userService.passwordDoesNotMatch(passwordChange.getOldPassword(), user.getPassword())) {
             throw new AppException("Wrong password provided");
         }
         user.setPassword(userService.doPasswordEncoding(passwordChange.getNewPassword()));
-        user.activate();
+        user.setSetPassword(false);
         user = userService.save(user);
         return GenericResponse.<UserResponse>builder()
                 .message("Password updated")
@@ -214,11 +219,12 @@ public class AuthService {
             UserPrincipal principal) {
         UUID id = principal.getId();
         User user = userService.getUserById(id);
+        requireActive(user);
         log.info("Password change request for user [{}]", user.getId());
         if (userService.passwordDoesNotMatch(passwordChangeRequest.getOldPassword(), user.getPassword())) {
             throw new AppException("Wrong password provided");
         }
-        user.activate();
+        user.setSetPassword(false);
         user.setPassword(userService.doPasswordEncoding(passwordChangeRequest.getNewPassword()));
         log.debug("Password change success for user [{}]", user.getId());
 
@@ -250,5 +256,11 @@ public class AuthService {
         return GenericResponse.<UserResponse>builder()
                 .message("If an active account exists for that email, a temporary password has been sent to it.")
                 .build();
+    }
+
+    private static void requireActive(User user) {
+        if (!user.isEnabled()) {
+            throw new DisabledException("This account is not active");
+        }
     }
 }
