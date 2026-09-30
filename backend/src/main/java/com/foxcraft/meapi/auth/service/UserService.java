@@ -327,11 +327,20 @@ public class UserService {
         requireManageable(user);
         Set<Role> roles = request.roleNames() == null ? user.getRoles() : resolveRoles(request.roleNames());
         Set<Permission> granted = resolvePermissions(request.grantedPermissions());
+        Set<Permission> revoked = resolvePermissions(request.revokedPermissions());
         requireAssignable(request.roleNames() == null ? Set.of() : roles, granted, request.dataScope());
+
+        // Removing a revocation or an override can restore access from retained roles.
+        // Validate the proposed effective access before mutating the managed user.
+        User proposed = User.builder().roles(roles).grantedPermissions(granted).revokedPermissions(revoked)
+                .dataScope(request.dataScope()).publishedOnly(request.publishedOnly())
+                .donorKpisOnly(request.donorKpisOnly()).aggregatesOnly(request.aggregatesOnly()).build();
+        access.requireGrantableAccess(EffectiveAccess.permissions(proposed), EffectiveAccess.policy(proposed),
+                "this access configuration");
 
         user.setRoles(roles);
         user.setGrantedPermissions(granted);
-        user.setRevokedPermissions(resolvePermissions(request.revokedPermissions()));
+        user.setRevokedPermissions(revoked);
         user.setDataScope(request.dataScope());
         user.setPublishedOnly(request.publishedOnly());
         user.setDonorKpisOnly(request.donorKpisOnly());

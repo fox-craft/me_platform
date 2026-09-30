@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -61,6 +62,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     public Authentication getAuthentication(String token) {
         UUID userId = tokenProvider.getUserIdFromJWT(token, "Bearer");
         UserDetails userDetails = userService.getUserDetailsById(userId);
+        if (!userDetails.isEnabled()) {
+            throw new DisabledException("This account is not active");
+        }
 
         return new UsernamePasswordAuthenticationToken(userDetails, token, userDetails.getAuthorities());
     }
