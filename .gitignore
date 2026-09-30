@@ -4,3 +4,5 @@ client_secret_*.json
 # macOS Finder metadata
 .DS_Store
 volumes/**
+.env.local
+stack.env
