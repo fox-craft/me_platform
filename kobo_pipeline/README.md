@@ -13,6 +13,8 @@ Postgres `me` schema):
 
 Reruns are safe: earlier *unverified pipeline* outcomes of a ProjectKpi are replaced; cells
 that already hold a verified or manually entered outcome are skipped.
+Successful extractions with no qualifying submissions also clear earlier unverified
+pipeline outcomes. Missing dumps or failed sources preserve the group's earlier output.
 
 ## Setup
 
