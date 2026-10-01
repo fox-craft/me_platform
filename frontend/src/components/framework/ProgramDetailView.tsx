@@ -4,6 +4,7 @@ import * as React from "react";
 import NextLink from "next/link";
 import {
   Alert,
+  Box,
   Button,
   Card,
   Grid,
@@ -19,10 +20,11 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { StatusChip } from "@/components/common/StatusChip";
-import { ProgressBar, money, pct } from "@/components/framework/shared";
+import { ProgressBar, money, pct } from "./shared";
 import { KpiStatusDots } from "@/components/kpi/KpiStatusDots";
 import { yearsLabel } from "@/components/kpi/kpi-format";
 import { useProgramSummaries, useProjectSummaries } from "@/lib/dashboard/queries";
@@ -42,10 +44,10 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
 }
 
 /** A program: its KPI status, activity progress across its projects, and the projects themselves. */
-export function ProgramOverview({ programId }: { programId: string }) {
+export function ProgramDetailView({ programId }: { programId: string }) {
   const program = useProgram(programId);
   // the program's card from the shared (cached) program summaries
-  const summary = useProgramSummaries(undefined, { select: (list) => list.find((p) => p.programId === programId) });
+  const summary = useProgramSummaries({}, { select: (list) => list.find((p) => p.programId === programId) });
   const projects = useProjectSummaries({ programId });
   const projectIds = (projects.data ?? []).map((p) => p.projectId);
   const activities = useActivitySummaries(projectIds);
@@ -54,6 +56,16 @@ export function ProgramOverview({ programId }: { programId: string }) {
 
   return (
     <>
+      <Box sx={{ mb: 2 }}>
+        <Button
+          component={NextLink}
+          href="/admin/framework/programs"
+          startIcon={<ArrowBackRoundedIcon />}
+          size="small"
+        >
+          Programs
+        </Button>
+      </Box>
       <PageHeader
         title={program.data?.name ?? "…"}
         description={program.data ? [program.data.code, program.data.summary].filter(Boolean).join(" · ") : undefined}
@@ -152,7 +164,7 @@ export function ProgramOverview({ programId }: { programId: string }) {
                     <TableCell sx={{ maxWidth: 380 }}>
                       <Link
                         component={NextLink}
-                        href={`/projects/${project.projectId}`}
+                        href={`/admin/framework/projects/${project.projectId}`}
                         underline="hover"
                         sx={{ fontWeight: 600 }}
                       >
