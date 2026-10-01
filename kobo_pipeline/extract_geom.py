@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submission geopoints -> me.data_log.geom (PostGIS MultiPoint, SRID 4326).
+"""Submission geopoints -> data_log.geom (PostGIS MultiPoint, SRID 4326).
 
 A data_log row is one dump of an asset, so its geom collects one point per submission
 that has a usable geopoint. A submission's point is, in order of preference:
@@ -16,7 +16,7 @@ after every dump; --all recomputes every row. Rows with no usable point stay NUL
 
 Standalone: needs only psycopg and PG_DSN (environment or ./.env). The geom column must
 exist (the backend's DataLog entity creates it), e.g.
-  ALTER TABLE me.data_log ADD COLUMN geom geometry(MultiPoint, 4326);
+  ALTER TABLE data_log ADD COLUMN geom geometry(MultiPoint, 4326);
 
   python scripts/extract_geom.py                         # every data_log without geom
   python scripts/extract_geom.py --project PROSSIVA --all
@@ -96,7 +96,7 @@ def geom_column_exists(conn: psycopg.Connection) -> bool:
     return conn.execute(
         """
         SELECT 1 FROM information_schema.columns
-        WHERE table_schema = 'me' AND table_name = 'data_log' AND column_name = 'geom'
+        WHERE table_schema = 'public' AND table_name = 'data_log' AND column_name = 'geom'
         """
     ).fetchone() is not None
 
@@ -107,8 +107,8 @@ def select_rows(conn: psycopg.Connection, dataset_ids: list[UUID], projects: lis
     return conn.execute(
         f"""
         SELECT d.id, d.asset_uid, p.code AS project_code
-        FROM me.data_log d
-        LEFT JOIN me.project p ON p.id = d.project_id
+        FROM data_log d
+        LEFT JOIN project p ON p.id = d.project_id
         WHERE d.deleted_date IS NULL
           AND (cardinality(%(ids)s::uuid[]) = 0 OR d.id = ANY(%(ids)s::uuid[]))
           AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
@@ -122,7 +122,7 @@ def select_rows(conn: psycopg.Connection, dataset_ids: list[UUID], projects: lis
 def update_geom(conn: psycopg.Connection, dataset_id: UUID, points: list[tuple[float, float]]) -> None:
     conn.execute(
         """
-        UPDATE me.data_log
+        UPDATE data_log
         SET geom = CASE WHEN cardinality(%(lons)s::float8[]) = 0 THEN NULL ELSE
                 ST_SetSRID(ST_Multi(ST_Collect(ARRAY(
                     SELECT ST_MakePoint(lon, lat)
@@ -144,11 +144,11 @@ def extract_geom(conn: psycopg.Connection, dataset_ids: list[UUID] | None = None
     after a dump with the new dataset ids."""
     has_geom = geom_column_exists(conn)
     if not has_geom and not dry_run:
-        raise SystemExit("me.data_log.geom does not exist yet: add it to the backend's DataLog entity "
-                         "(or ALTER TABLE me.data_log ADD COLUMN geom geometry(MultiPoint, 4326))")
+        raise SystemExit("data_log.geom does not exist yet: add it to the backend's DataLog entity "
+                         "(or ALTER TABLE data_log ADD COLUMN geom geometry(MultiPoint, 4326))")
     report = GeomReport()
     for row in select_rows(conn, dataset_ids or [], projects or [], recompute, has_geom):
-        data = conn.execute("SELECT data FROM me.data_log WHERE id = %s", (row["id"],)).fetchone()["data"] or []
+        data = conn.execute("SELECT data FROM data_log WHERE id = %s", (row["id"],)).fetchone()["data"] or []
         points = [p for sub in data if (p := submission_point(sub, block, question)) is not None]
         report.skipped_points += len(data) - len(points)
         if not dry_run:

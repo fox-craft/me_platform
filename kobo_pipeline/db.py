@@ -1,4 +1,4 @@
-"""SQL against the backend's corev2 tables (schema "me", created by Hibernate).
+"""SQL against the backend's corev2 tables (public schema, created by Hibernate).
 
 Rows the backend soft deleted have deleted_date set; they are ignored here, the
 same way the backend's @SQLRestriction ignores them. Inserts set id = uuidv7() explicitly:
@@ -30,10 +30,10 @@ def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None =
                p.id AS project_id, p.code AS project_code,
                pg.id AS program_id, pg.code AS program_code,
                k.id AS kpi_id, k.code AS kpi_code, k.aggregation_method
-        FROM me.project_kpi pk
-        JOIN me.project p ON p.id = pk.project_id AND p.deleted_date IS NULL
-        JOIN me.program pg ON pg.id = pk.program_id AND pg.deleted_date IS NULL
-        JOIN me.kpi k ON k.id = pk.kpi_id AND k.deleted_date IS NULL
+        FROM project_kpi pk
+        JOIN project p ON p.id = pk.project_id AND p.deleted_date IS NULL
+        JOIN program pg ON pg.id = pk.program_id AND pg.deleted_date IS NULL
+        JOIN kpi k ON k.id = pk.kpi_id AND k.deleted_date IS NULL
         WHERE pk.deleted_date IS NULL
           AND pk.asset_uid IS NOT NULL AND pk.block_key IS NOT NULL
           AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
@@ -47,7 +47,7 @@ def insert_data_log(conn: psycopg.Connection, project_id: UUID, program_id: UUID
                     submissions: list[dict[str, Any]]) -> UUID:
     row = conn.execute(
         """
-        INSERT INTO me.data_log (id, project_id, program_id, asset_uid, submission_count, data, deleted,
+        INSERT INTO data_log (id, project_id, program_id, asset_uid, submission_count, data, deleted,
                                  created_by, created_date, last_modified_by, last_modified_date)
         VALUES (uuidv7(), %s, %s, %s, %s, %s, false, %s, now(), %s, now())
         RETURNING id
@@ -60,7 +60,7 @@ def insert_data_log(conn: psycopg.Connection, project_id: UUID, program_id: UUID
 def latest_data_log(conn: psycopg.Connection, project_id: UUID, asset_uid: str) -> dict[str, Any] | None:
     return conn.execute(
         """
-        SELECT id, data, created_date FROM me.data_log
+        SELECT id, data, created_date FROM data_log
         WHERE project_id = %s AND asset_uid = %s AND deleted_date IS NULL
         ORDER BY id DESC LIMIT 1  -- ids are uuidv7 from the DB, so time ordered for API and pipeline rows alike
         """,
@@ -74,7 +74,7 @@ def targets_baselines(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID,
         """
         SELECT type, period_year, period_quarter, period_month, admin0_en, region, admin1_en,
                disaggregate, value
-        FROM me.kpi_target_baseline
+        FROM kpi_target_baseline
         WHERE kpi_id = %s AND program_id = %s AND project_id = %s
           AND deleted_date IS NULL AND value IS NOT NULL
         """,
@@ -87,7 +87,7 @@ def delete_pipeline_unverified(conn: psycopg.Connection, kpi_id: UUID, program_i
     Manually entered outcomes (no dataset id) are left alone."""
     cur = conn.execute(
         """
-        DELETE FROM me.kpi_outcome
+        DELETE FROM kpi_outcome
         WHERE kpi_id = %s AND program_id = %s AND project_id = %s
           AND status = 'UNVERIFIED' AND dataset_id IS NOT NULL
         """,
@@ -101,7 +101,7 @@ def existing_cells(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID, pro
     rows = conn.execute(
         """
         SELECT period_year, period_quarter, period_month, admin0_en, region, admin1_en, disaggregate
-        FROM me.kpi_outcome
+        FROM kpi_outcome
         WHERE kpi_id = %s AND program_id = %s AND project_id = %s AND deleted_date IS NULL
         """,
         (kpi_id, program_id, project_id),
@@ -120,7 +120,7 @@ def cell_key(row: dict[str, Any]) -> tuple:
 
 
 INSERT_OUTCOME = """
-INSERT INTO me.kpi_outcome (
+INSERT INTO kpi_outcome (
     id, kpi_id, program_id, project_id, period_year, period_quarter, period_month,
     admin0_en, region, admin1_en, disaggregate, value, dataset_id,
     progress, variance, on_track, status, deleted,

@@ -20,12 +20,12 @@ import java.time.LocalDateTime;
  * are deleted outright (see KpiOutcomeService#delete).
  */
 @Entity(name = "V2KpiOutcome")
-@Table(name = "kpi_outcome", schema = "me", indexes = {
+@Table(name = "kpi_outcome", indexes = {
         @Index(name = "ix_kpi_outcome_kpi_period", columnList = "kpi_id, period_year, period_quarter"),
         @Index(name = "ix_kpi_outcome_project", columnList = "project_id"),
         @Index(name = "ix_kpi_outcome_program", columnList = "program_id")
 })
-@SQLDelete(sql = "UPDATE me.kpi_outcome SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@SQLDelete(sql = "UPDATE kpi_outcome SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class KpiOutcome extends KpiMeasurement {

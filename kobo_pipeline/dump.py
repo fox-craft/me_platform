@@ -1,4 +1,4 @@
-"""Operation 1: dump each project's Kobo submissions into me.data_log."""
+"""Operation 1: dump each project's Kobo submissions into data_log."""
 from __future__ import annotations
 
 import logging

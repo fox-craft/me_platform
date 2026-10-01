@@ -11,10 +11,10 @@ import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 
 @Entity(name = "V2KpiTargetBaseline")
-@Table(name = "kpi_target_baseline", schema = "me", indexes = {
+@Table(name = "kpi_target_baseline", indexes = {
         @Index(name = "ix_kpi_target_baseline_kpi", columnList = "kpi_id, type, period_year")
 })
-@SQLDelete(sql = "UPDATE me.kpi_target_baseline SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@SQLDelete(sql = "UPDATE kpi_target_baseline SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class KpiTargetBaseline extends KpiMeasurement {

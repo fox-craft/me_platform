@@ -7,7 +7,7 @@ services:
     ports:
       - 5432:5432
     env_file:
-      - .env.local
+      - ./backend/.env.local
     volumes:
       - ./volumes/pg_data:/var/lib/postgresql
     healthcheck:
@@ -26,7 +26,7 @@ services:
     ports:
       - 5000:5000
     env_file:
-      - .env.local
+      - ./backend/.env.local
     environment:
       - SPRING_PROFILES_ACTIVE=prod
     depends_on:
@@ -58,7 +58,7 @@ services:
   # --- REVERSE PROXY ---
   nginx:
     image: nginx:alpine
-    container_name: me-nginx-proxy
+    container_name: me-proxy
     restart: unless-stopped
     ports:
       - "80:80"

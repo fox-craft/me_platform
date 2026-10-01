@@ -31,7 +31,7 @@ public class DataLogGeoRepository {
     private static final String SELECTED_LOGS = """
             latest AS (  -- ids are uuidv7, so the greatest id is the newest dump of an asset
                 SELECT DISTINCT ON (project_id, asset_uid) id
-                FROM me.data_log
+                FROM data_log
                 WHERE deleted_date IS NULL
                 ORDER BY project_id, asset_uid, id DESC
             ),
@@ -40,9 +40,9 @@ public class DataLogGeoRepository {
                        d.project_id, p.code AS project_code,
                        d.program_id, pg.code AS program_code,
                        d.asset_uid, d.submission_count, d.created_date
-                FROM me.data_log d
-                LEFT JOIN me.project p ON p.id = d.project_id
-                LEFT JOIN me.program pg ON pg.id = d.program_id
+                FROM data_log d
+                LEFT JOIN project p ON p.id = d.project_id
+                LEFT JOIN program pg ON pg.id = d.program_id
                 WHERE d.deleted_date IS NULL AND d.geom IS NOT NULL
                   AND (CAST(:projectId AS uuid) IS NULL OR d.project_id = CAST(:projectId AS uuid))
                   AND (CAST(:programId AS uuid) IS NULL OR d.program_id = CAST(:programId AS uuid))
@@ -150,9 +150,9 @@ public class DataLogGeoRepository {
     public void ensureSpatialIndex() {
         try {
             jdbc.getJdbcTemplate().execute(
-                    "CREATE INDEX IF NOT EXISTS data_log_geom_gist_idx ON me.data_log USING GIST (geom)");
+                    "CREATE INDEX IF NOT EXISTS data_log_geom_gist_idx ON data_log USING GIST (geom)");
         } catch (RuntimeException e) {
-            log.warn("Could not create the spatial index on me.data_log.geom: {}", e.getMessage());
+            log.warn("Could not create the spatial index on data_log.geom: {}", e.getMessage());
         }
     }
 }

@@ -11,8 +11,8 @@ import org.hibernate.annotations.SQLDelete;
 import java.util.UUID;
 
 @Entity(name = "V2Program")
-@Table(name = "program", schema = "me")
-@SQLDelete(sql = "UPDATE me.program SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "program")
+@SQLDelete(sql = "UPDATE program SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class Program extends AbstractEntity {

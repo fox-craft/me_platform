@@ -12,8 +12,8 @@ import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.SQLDelete;
 
 @Entity(name = "V2Kpi")
-@Table(name = "kpi", schema = "me")
-@SQLDelete(sql = "UPDATE me.kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "kpi")
+@SQLDelete(sql = "UPDATE kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class Kpi extends AbstractEntity {

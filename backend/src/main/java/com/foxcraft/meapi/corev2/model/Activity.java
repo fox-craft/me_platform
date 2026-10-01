@@ -24,8 +24,8 @@ import java.time.LocalDate;
  * justifies, compared against what was actually spent.
  */
 @Entity(name = "V2Activity")
-@Table(name = "activity", schema = "me", indexes = @Index(name = "ix_activity_project", columnList = "project_id"))
-@SQLDelete(sql = "UPDATE me.activity SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "activity", indexes = @Index(name = "ix_activity_project", columnList = "project_id"))
+@SQLDelete(sql = "UPDATE activity SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class Activity extends AbstractEntity {

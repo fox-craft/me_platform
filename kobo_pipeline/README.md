@@ -1,14 +1,14 @@
 # kobo_pipeline
 
 Moves KoboToolbox survey data into the M&E framework (the backend's corev2 tables in the
-Postgres `me` schema):
+Postgres `public` schema):
 
 1. **dump** — for each project with Kobo-configured ProjectKpis, download every submission of
-   each asset and store it as one `me.data_log` row per asset. All of a project's assets are
+   each asset and store it as one `data_log` row per asset. All of a project's assets are
    downloaded first and written in one transaction, so a project gets a complete dump or none.
 2. **extract** — for each ProjectKpi, read its block from the project's latest dump, compute
    KPI values per period × admin area × disaggregate (pandas), add progress/variance/onTrack
-   from `me.kpi_target_baseline`, and write everything to `me.kpi_outcome` as `UNVERIFIED`
+   from `kpi_target_baseline`, and write everything to `kpi_outcome` as `UNVERIFIED`
    in one transaction.
 
 Reruns are safe: earlier *unverified pipeline* outcomes of a ProjectKpi are replaced; cells
@@ -22,7 +22,7 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 cp .env.example .env   # PG_DSN, KOBO_TOKEN, KOBO_SERVER
 ```
 
-The backend must have created the `me` schema (start it once).
+The backend must have created the corev2 tables (start it once).
 
 ## Run
 
@@ -37,7 +37,7 @@ The backend must have created the `me` schema (start it once).
 ### Synthetic data (no Kobo needed)
 
 `scripts/synth_data_log.py` is a standalone script (psycopg + `PG_DSN` only). It writes
-synthetic submissions to `me.data_log`, one row per project asset, using the data ingester's
+synthetic submissions to `data_log`, one row per project asset, using the data ingester's
 survey sample data. About `--total` submissions (default 2000) are written per run, each with a
 geopoint scattered across Africa. Run `extract` afterwards as usual.
 
@@ -49,7 +49,7 @@ geopoint scattered across Africa. Run `extract` afterwards as usual.
 
 ### Geometry
 
-`scripts/extract_geom.py` (standalone, psycopg + `PG_DSN`) sets `me.data_log.geom`. Each dump
+`scripts/extract_geom.py` (standalone, psycopg + `PG_DSN`) sets `data_log.geom`. Each dump
 gets a MultiPoint (SRID 4326) with one point per submission. The point comes from the geopoint
 in the `location` group, falling back to `_geolocation`. By default it only fills rows whose
 `geom` is NULL, so it can run after every dump.

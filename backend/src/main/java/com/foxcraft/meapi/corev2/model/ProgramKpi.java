@@ -11,8 +11,8 @@ import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 
 @Entity(name = "V2ProgramKpi")
-@Table(name = "program_kpi", schema = "me")
-@SQLDelete(sql = "UPDATE me.program_kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "program_kpi")
+@SQLDelete(sql = "UPDATE program_kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class ProgramKpi extends AbstractEntity {

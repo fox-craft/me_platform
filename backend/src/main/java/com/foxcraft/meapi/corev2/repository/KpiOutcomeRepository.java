@@ -29,6 +29,6 @@ public interface KpiOutcomeRepository extends JpaRepository<KpiOutcome, UUID>, J
 
     /** Unverified outcomes are pipeline output that can be regenerated, so they bypass the soft delete. */
     @Modifying
-    @Query(value = "DELETE FROM me.kpi_outcome WHERE id IN (:ids) AND status = 'UNVERIFIED'", nativeQuery = true)
+    @Query(value = "DELETE FROM kpi_outcome WHERE id IN (:ids) AND status = 'UNVERIFIED'", nativeQuery = true)
     int hardDeleteUnverified(Collection<UUID> ids);
 }

@@ -22,8 +22,8 @@ import java.util.Map;
  * is one section/block of the project's Kobo survey (asset).
  */
 @Entity(name = "V2ProjectKpi")
-@Table(name = "project_kpi", schema = "me")
-@SQLDelete(sql = "UPDATE me.project_kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "project_kpi")
+@SQLDelete(sql = "UPDATE project_kpi SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class ProjectKpi extends AbstractEntity {

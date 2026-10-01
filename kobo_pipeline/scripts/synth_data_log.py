@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic Kobo submissions -> me.data_log, for demos and testing `extract` without Kobo.
+"""Synthetic Kobo submissions -> data_log, for demos and testing `extract` without Kobo.
 
 Submissions have the same shape and sample values as the data ingester's survey synth
 (data_ingester/app/me_platform/synth/surveys.py): adm/rsp/kn/exp/use/per/out/eco groups,
@@ -9,7 +9,7 @@ Each submission also carries a geopoint in its own group, location/loc_gps
 ("lat lon alt accuracy", plus Kobo's _geolocation [lat, lon]), scattered across Africa
 around inland farming towns (adm_adm0 follows the point's country); ~3% have no fix.
 A run writes about --total submissions (default 2000) shared across the projects.
-scripts/extract_geom.py turns the geopoints into me.data_log.geom.
+scripts/extract_geom.py turns the geopoints into data_log.geom.
 
 One data_log row is written per project asset (with the asset's ProjectKpi program_id), all of a project's assets in one
 transaction, exactly like `python -m kobo_pipeline dump`. Assets are the project's
@@ -190,10 +190,10 @@ def project_assets(conn: psycopg.Connection, codes: list[str]) -> dict[tuple, di
     rows = conn.execute(
         """
         SELECT p.id, p.code, pk.asset_uid, pk.program_id
-        FROM me.project p
-        LEFT JOIN me.project_kpi pk ON pk.project_id = p.id AND pk.deleted_date IS NULL
+        FROM project p
+        LEFT JOIN project_kpi pk ON pk.project_id = p.id AND pk.deleted_date IS NULL
                                     AND pk.asset_uid IS NOT NULL
-        LEFT JOIN me.kpi k ON k.id = pk.kpi_id
+        LEFT JOIN kpi k ON k.id = pk.kpi_id
         WHERE p.deleted_date IS NULL
           AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
         ORDER BY p.code, k.code
@@ -219,7 +219,7 @@ def insert_data_log(conn: psycopg.Connection, project_id, program_id, asset_uid:
     # id is generated here: the backend generates ids in Hibernate, so there is no DB default
     return conn.execute(
         """
-        INSERT INTO me.data_log (id, project_id, program_id, asset_uid, submission_count, data, deleted,
+        INSERT INTO data_log (id, project_id, program_id, asset_uid, submission_count, data, deleted,
                                  created_by, created_date, last_modified_by, last_modified_date)
         VALUES (uuidv7(), %s, %s, %s, %s, %s, false, %s, now(), %s, now())
         RETURNING id
@@ -232,7 +232,7 @@ def wipe(conn: psycopg.Connection) -> None:
     """Soft delete, as the backend does: outcomes may still point at these dataset ids."""
     n = conn.execute(
         """
-        UPDATE me.data_log SET deleted = true, deleted_date = now(),
+        UPDATE data_log SET deleted = true, deleted_date = now(),
                                last_modified_by = %s, last_modified_date = now()
         WHERE created_by = %s AND deleted_date IS NULL
         """,

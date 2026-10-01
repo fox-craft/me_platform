@@ -55,7 +55,7 @@ def trend(actual: Decimal | None, target: Decimal | None, baseline: Decimal | No
 
 def add_trends(outcomes: pd.DataFrame, targets_baselines: list[dict[str, Any]]) -> pd.DataFrame:
     """Adds progress, variance and on_track columns. `targets_baselines` are the live
-    me.kpi_target_baseline rows of the same KPI, program and project."""
+    kpi_target_baseline rows of the same KPI, program and project."""
     targets: dict[tuple, Decimal] = {}
     baselines: dict[tuple, list[tuple[tuple, Decimal]]] = {}
     for tb in targets_baselines:

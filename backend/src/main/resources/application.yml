@@ -27,13 +27,14 @@ spring:
         open-in-view: false
         generate-ddl: false
         "[jdbc.lob.non_contextual_creation]": true
-        # creates the "me" schema used by corev2 entities
-        "[hbm2ddl.create_namespaces]": true
         naming-strategy: org.hibernate.cfg.ImprovedNamingStrategy
     show-sql: false
   sql:
     init:
       platform: postgres
+      # moves corev2 tables from the old "me" schema to public before Hibernate updates the schema
+      mode: always
+      schema-locations: classpath:db/me-to-public.sql
       continue-on-error: true
   mvc:
     pathmatch:
@@ -66,7 +67,7 @@ spring:
 app:
   seed:
     # seeds corev2 (KPIs, programs, projects, links, synthetic outcomes) into empty tables
-    corev2: ${APP_SEED_COREV2}
+    corev2: ${APP_SEED_COREV2:false}
   parent-entity:
     name: International Institute of Tropical Agriculture
     abbrev: IITA

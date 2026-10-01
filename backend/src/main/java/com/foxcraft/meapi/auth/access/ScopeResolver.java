@@ -36,26 +36,26 @@ public class ScopeResolver {
             SELECT count(*) FROM app_entity WHERE id = :id AND parent_id IS NULL AND deleted_date IS NULL""";
 
     private static final String TENANT_PROJECTS_SQL = """
-            SELECT p.id FROM me.project p
+            SELECT p.id FROM project p
             WHERE p.deleted_date IS NULL
               AND (p.owner_entity_id = ANY(%s)
                    OR (p.owner_entity_id IS NULL AND :includesRoot)
-                   OR EXISTS (SELECT 1 FROM me.project_entity pe
+                   OR EXISTS (SELECT 1 FROM project_entity pe
                               WHERE pe.project_id = p.id AND pe.entity_id = ANY(%s)))"""
             .formatted(ids("tenants"), ids("tenants"));
 
     private static final String TENANT_PROGRAMS_SQL = """
-            SELECT id FROM me.program
+            SELECT id FROM program
             WHERE deleted_date IS NULL
               AND (owner_entity_id = ANY(%s) OR (owner_entity_id IS NULL AND :includesRoot))"""
             .formatted(ids("tenants"));
 
     private static final String PROGRAMS_OF_PROJECTS_SQL = """
-            SELECT DISTINCT program_id FROM me.project_kpi
+            SELECT DISTINCT program_id FROM project_kpi
             WHERE deleted_date IS NULL AND project_id = ANY(%s)""".formatted(ids("ids"));
 
     private static final String PROJECTS_OF_PROGRAMS_SQL = """
-            SELECT DISTINCT project_id FROM me.project_kpi
+            SELECT DISTINCT project_id FROM project_kpi
             WHERE deleted_date IS NULL AND program_id = ANY(%s)""".formatted(ids("ids"));
 
     private final NamedParameterJdbcTemplate jdbc;

@@ -105,7 +105,7 @@ public class DataInitializer implements CommandLineRunner {
         if (parent == null) {
             return;
         }
-        for (String table : List.of("me.program", "me.project")) {
+        for (String table : List.of("program", "project")) {
             int n = jdbcTemplate.update("UPDATE " + table + " SET owner_entity_id = ? WHERE owner_entity_id IS NULL",
                     parent.getId());
             if (n > 0) {

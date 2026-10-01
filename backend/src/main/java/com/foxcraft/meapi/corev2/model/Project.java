@@ -16,8 +16,8 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity(name = "V2Project")
-@Table(name = "project", schema = "me")
-@SQLDelete(sql = "UPDATE me.project SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "project")
+@SQLDelete(sql = "UPDATE project SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class Project extends AbstractEntity {
@@ -40,7 +40,7 @@ public class Project extends AbstractEntity {
 
     /** Partner and donor tenants linked to the project: their users see its data. */
     @ElementCollection
-    @CollectionTable(name = "project_entity", schema = "me", joinColumns = @JoinColumn(name = "project_id"))
+    @CollectionTable(name = "project_entity", joinColumns = @JoinColumn(name = "project_id"))
     @Column(name = "entity_id")
     private Set<UUID> linkedEntityIds = new HashSet<>();
 }

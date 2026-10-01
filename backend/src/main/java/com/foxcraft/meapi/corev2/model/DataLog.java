@@ -24,8 +24,8 @@ import java.util.Map;
  * each dump, and GET /v2/data-logs/tiles/{z}/{x}/{y}.mvt serves it as vector tiles.
  */
 @Entity(name = "V2DataLog")
-@Table(name = "data_log", schema = "me")
-@SQLDelete(sql = "UPDATE me.data_log SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
+@Table(name = "data_log")
+@SQLDelete(sql = "UPDATE data_log SET deleted_date = CURRENT_TIMESTAMP, deleted = true WHERE id = ?")
 @Getter
 @Setter
 public class DataLog extends AbstractEntity {

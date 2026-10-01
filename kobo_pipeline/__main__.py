@@ -1,7 +1,7 @@
 """python -m kobo_pipeline <command>
 
-  dump      Kobo submissions -> me.data_log, one atomic dump per project
-  extract   latest dumps -> KPI outcomes (with trends) -> me.kpi_outcome as UNVERIFIED
+  dump      Kobo submissions -> data_log, one atomic dump per project
+  extract   latest dumps -> KPI outcomes (with trends) -> kpi_outcome as UNVERIFIED
   run       dump, then extract
 
 Options: --project CODE (repeatable) limits to those projects; extract/run take
