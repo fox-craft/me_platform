@@ -36,19 +36,6 @@ export const NOTIFICATIONS: NotificationItem[] = [
   { id: "n-3", title: "Data upload completed", description: "Cassava Seed Systems field data for August has been ingested.", timestamp: "2026-09-12T09:15:00Z", read: true },
 ];
 
-export const COUNTRIES = [
-  "All countries",
-  "Nigeria",
-  "Kenya",
-  "Tanzania",
-  "DR Congo",
-  "Benin",
-  "Ghana",
-  "Uganda",
-  "Zambia",
-];
-
-export const DATE_RANGE_PRESETS = ["Last 7 days", "Last 30 days", "This quarter", "This year", "All time"];
 
 /**
  * Extremely small router used only while `USE_MOCKS=true`. Keys are matched

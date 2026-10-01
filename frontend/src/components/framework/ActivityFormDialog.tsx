@@ -3,12 +3,14 @@
 import * as React from "react";
 import {
   Alert,
+  Autocomplete,
   Box,
   Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
   InputAdornment,
   MenuItem,
   Slider,
@@ -17,7 +19,8 @@ import {
   Typography,
 } from "@mui/material";
 import { money } from "./shared";
-import { useSaveActivity } from "@/lib/framework/queries";
+import { AdminAreasField } from "@/components/geo/AdminAreasField";
+import { useSaveActivity, useUserOptions } from "@/lib/framework/queries";
 import { errorMessage } from "@/lib/notify";
 import { ACTIVITY_STATUS_LABELS, type Activity, type ActivityRequest, type ActivityStatus } from "@/types/framework";
 
@@ -51,7 +54,15 @@ export function ActivityFormDialog({
     progress: activity?.progress ?? 0,
     // null lets the backend derive it from progress
     status: activity?.status ?? null,
+    assignedStaffIds: (activity?.assignedStaff ?? []).map((u) => u.id),
+    areas: activity?.areas ?? null,
   }));
+  const users = useUserOptions();
+  // staff already assigned stay listed even when the caller can't pick among their entity
+  const staffOptions = [
+    ...(users.data ?? []),
+    ...(activity?.assignedStaff ?? []).filter((s) => !(users.data ?? []).some((u) => u.id === s.id)),
+  ];
   const set = <K extends keyof ActivityRequest>(key: K, value: ActivityRequest[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
@@ -110,10 +121,28 @@ export function ActivityFormDialog({
               ))}
             </TextField>
           </Stack>
+          <Autocomplete
+            multiple
+            options={staffOptions}
+            loading={users.isLoading}
+            value={staffOptions.filter((u) => form.assignedStaffIds?.includes(u.id))}
+            onChange={(_, picked) =>
+              set(
+                "assignedStaffIds",
+                picked.map((u) => u.id),
+              )
+            }
+            getOptionLabel={(u) => u.name}
+            getOptionKey={(u) => u.id}
+            isOptionEqualToValue={(a, b) => a.id === b.id}
+            renderInput={(params) => (
+              <TextField {...params} label="Assigned staff" helperText="The platform users working on this activity." />
+            )}
+          />
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               type="date"
-              label="Start"
+              label="Start date"
               value={form.startDate ?? ""}
               onChange={(e) => set("startDate", e.target.value || null)}
               slotProps={{ inputLabel: { shrink: true } }}
@@ -121,7 +150,7 @@ export function ActivityFormDialog({
             />
             <TextField
               type="date"
-              label="End"
+              label="End date"
               value={form.endDate ?? ""}
               onChange={(e) => set("endDate", e.target.value || null)}
               error={datesInvalid}
@@ -180,6 +209,9 @@ export function ActivityFormDialog({
                   : `; ${money(variance, currency)} under what the progress justifies.`)}
             </Alert>
           )}
+          <Divider />
+          <Typography variant="subtitle2">Where the activity takes place</Typography>
+          <AdminAreasField value={form.areas} onChange={(areas) => set("areas", areas)} />
         </Stack>
       </DialogContent>
       <DialogActions>

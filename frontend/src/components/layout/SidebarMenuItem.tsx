@@ -16,10 +16,26 @@ import ExpandLessRounded from "@mui/icons-material/ExpandLessRounded";
 import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import type { MenuItem } from "@/types/index";
+import { ADMIN_MENU, VIEW_MENU } from "@/lib/constants/menu";
 import { ICONS } from "./icon-registry";
 
+/** Every page the menus link to, to tell a page of its own from a sub-page of another item. */
+const MENU_HREFS = [...VIEW_MENU, ...ADMIN_MENU].flatMap((item) => [item, ...(item.children ?? [])])
+  .map((item) => item.href)
+  .filter((href): href is string => !!href);
+
+const matches = (href: string, pathname: string) => pathname === href || pathname.startsWith(`${href}/`);
+
 function isItemActive(item: MenuItem, pathname: string): boolean {
-  if (item.href && (pathname === item.href || pathname.startsWith(`${item.href}/`))) return true;
+  // a page under this item's path that has a menu item of its own (e.g. Compare under the KPIs
+  // overview) belongs to that item, not this one
+  if (
+    item.href &&
+    matches(item.href, pathname) &&
+    !MENU_HREFS.some((href) => href.length > item.href!.length && matches(href, pathname))
+  ) {
+    return true;
+  }
   return item.children?.some((child) => isItemActive(child, pathname)) ?? false;
 }
 

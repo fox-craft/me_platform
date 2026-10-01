@@ -3,11 +3,10 @@
 import { Box, IconButton, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { PageBreadcrumbs, usePageTitle } from "./Breadcrumbs";
-import { TopFilters } from "./TopFilters";
 import { NotificationsMenu } from "./NotificationsMenu";
 import { useSidebar } from "@/lib/layout/sidebar-context";
 
-export function Topbar({ showFilters }: { showFilters: boolean }) {
+export function Topbar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const { setMobileOpen } = useSidebar();
@@ -49,11 +48,6 @@ export function Topbar({ showFilters }: { showFilters: boolean }) {
       </Stack>
 
       <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0, alignItems:"center" }}>
-        {showFilters && (
-          <Box sx={{ display: { xs: "none", lg: "flex" } }}>
-            <TopFilters />
-          </Box>
-        )}
         <NotificationsMenu />
       </Stack>
     </Box>

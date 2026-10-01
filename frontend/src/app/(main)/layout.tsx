@@ -1,5 +1,10 @@
 import { AppShell } from "@/components/layout/AppShell";
+import { DashboardFiltersProvider } from "@/lib/dashboard/filters";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell showFilters>{children}</AppShell>;
+  return (
+    <DashboardFiltersProvider>
+      <AppShell>{children}</AppShell>
+    </DashboardFiltersProvider>
+  );
 }

@@ -25,6 +25,7 @@ public class ProjectService {
     private final ProjectRepository repository;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final UserRefService users;
 
     public Page<ProjectResponse> list(String search, Pageable pageable) {
         Specification<Project> spec = CoreV2Specifications.<Project>codeOrNameContains(search).and(CoreV2Specifications.idIn(access.scope().projectIds()));
@@ -41,7 +42,9 @@ public class ProjectService {
         if (repository.existsByCodeIgnoreCase(request.code())) {
             throw CoreV2Errors.conflict("Project code already exists: " + request.code());
         }
+        requireYearsInOrder(request);
         Project entity = mapper.toEntity(request);
+        entity.setManager(users.resolve(request.managerId(), null));
         entity.setOwnerEntityId(owner(request.ownerEntityId()));
         if (request.linkedEntityIds() != null) {
             entity.setLinkedEntityIds(checkedTenants(request.linkedEntityIds()));
@@ -58,7 +61,9 @@ public class ProjectService {
         if (repository.existsByCodeIgnoreCaseAndIdNot(request.code(), id)) {
             throw CoreV2Errors.conflict("Project code already exists: " + request.code());
         }
+        requireYearsInOrder(request);
         mapper.update(request, entity);
+        entity.setManager(users.resolve(request.managerId(), entity.getManager()));
         if (request.ownerEntityId() != null) {
             entity.setOwnerEntityId(owner(request.ownerEntityId()));
         }
@@ -86,6 +91,12 @@ public class ProjectService {
 
     Project find(UUID id) {
         return repository.findById(id).orElseThrow(() -> CoreV2Errors.notFound("Project", id));
+    }
+
+    private static void requireYearsInOrder(ProjectRequest request) {
+        if (request.startYear() != null && request.endYear() != null && request.endYear() < request.startYear()) {
+            throw CoreV2Errors.badRequest("The end year is before the start year");
+        }
     }
 
     private UUID owner(UUID requested) {

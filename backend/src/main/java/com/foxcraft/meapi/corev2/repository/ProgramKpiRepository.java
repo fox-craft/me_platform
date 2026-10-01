@@ -23,6 +23,10 @@ public interface ProgramKpiRepository extends JpaRepository<ProgramKpi, UUID>, J
     @Query("select pk.program.id, pk.kpi.id from V2ProgramKpi pk where pk.program.id in :programIds")
     List<Object[]> findKpiIdsByPrograms(Collection<UUID> programIds);
 
+    /** The programs a KPI is linked to. */
+    @Query("select pk.program.id from V2ProgramKpi pk where pk.kpi.id = :kpiId")
+    List<UUID> findProgramIdsByKpi(UUID kpiId);
+
     @Nonnull
     @EntityGraph(attributePaths = { "program", "kpi" })
     Page<ProgramKpi> findAll(@Nonnull Specification<ProgramKpi> spec, @Nonnull Pageable pageable);

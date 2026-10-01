@@ -19,6 +19,8 @@ public final class PermissionCatalog {
             new Entry("dashboard:view", "Dashboards", "View dashboards and the GIS map"),
             new Entry("dashboard:institutional-kpis:view", "Dashboards", "View the institutional KPI dashboard"),
             new Entry("dashboard:program-kpis:view", "Dashboards", "View the program KPI dashboard"),
+            new Entry("dashboard:programs:view", "Dashboards", "View the programs overview dashboard"),
+            new Entry("dashboard:projects:view", "Dashboards", "View the projects overview dashboard"),
             new Entry("reports:view", "Reports", "View reports"),
 
             new Entry("programs:view", "Programs", "View programs"),

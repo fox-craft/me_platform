@@ -22,6 +22,7 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
+import { AdminAreasText } from "@/components/geo/AdminAreasField";
 import { ActivityFormDialog } from "./ActivityFormDialog";
 import { ProgressBar, money } from "./shared";
 import { useActivities, useDeleteActivity } from "@/lib/framework/queries";
@@ -103,6 +104,18 @@ export function ProjectActivitiesSection({ projectId, currency }: { projectId: s
                       {[a.lead, a.description].filter(Boolean).join(" · ")}
                     </Typography>
                   )}
+                  {a.assignedStaff.length > 0 && (
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      noWrap
+                      sx={{ display: "block" }}
+                      title={a.assignedStaff.map((u) => u.name).join(", ")}
+                    >
+                      Staff: {a.assignedStaff.map((u) => u.name).join(", ")}
+                    </Typography>
+                  )}
+                  <AdminAreasText areas={a.areas} />
                 </TableCell>
                 <TableCell sx={{ whiteSpace: "nowrap" }}>
                   <Typography variant="caption">

@@ -9,11 +9,9 @@ export function formatNumber(value: number, unit?: string | null): string {
   return value.toLocaleString(undefined, { maximumFractionDigits: Math.abs(value) < 10 ? 2 : 0 });
 }
 
-/** The point shown for a KPI: the selected year's, else its latest year with outcomes. */
-export function headline(trend: KpiTrend | undefined, year: number | null): TrendPoint | null {
-  if (!trend) return null;
-  if (year != null) return trend.points.find((p) => p.year === year) ?? null;
-  const withData = trend.points.filter((p) => p.outcomeCount > 0);
+/** The point shown for a KPI: its latest year with outcomes (among the filtered periods). */
+export function headline(trend: KpiTrend | undefined): TrendPoint | null {
+  const withData = (trend?.points ?? []).filter((p) => p.outcomeCount > 0);
   return withData.length ? withData[withData.length - 1] : null;
 }
 

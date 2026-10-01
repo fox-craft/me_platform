@@ -1,16 +1,24 @@
 package com.foxcraft.meapi.corev2.model;
 
+import com.foxcraft.meapi.auth.domain.User;
 import com.foxcraft.meapi.lib.AbstractEntity;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
 import org.hibernate.annotations.SQLDelete;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -43,4 +51,26 @@ public class Project extends AbstractEntity {
     @CollectionTable(name = "project_entity", joinColumns = @JoinColumn(name = "project_id"))
     @Column(name = "entity_id")
     private Set<UUID> linkedEntityIds = new HashSet<>();
+
+    /** The project runs from the start of startYear to the end of endYear. */
+    private Integer startYear;
+
+    private Integer endYear;
+
+    /** The total project budget, in `currency` (activity budgets are planned within it). */
+    @Column(precision = 20, scale = 2)
+    private BigDecimal budget;
+
+    /** Null on projects from before the status existed. */
+    @Enumerated(EnumType.STRING)
+    private ProjectStatus status;
+
+    /** The platform user managing the project; a deleted user reads as none. */
+    @ManyToOne
+    @JoinColumn(name = "manager_id")
+    @NotFound(action = NotFoundAction.IGNORE)
+    private User manager;
+
+    @Embedded
+    private AdminAreas areas;
 }

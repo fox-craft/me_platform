@@ -1,13 +1,20 @@
 package com.foxcraft.meapi.corev2.service;
 
 import com.foxcraft.meapi.corev2.dto.request.TrendGranularity;
+import com.foxcraft.meapi.corev2.dto.response.KpiBreakdownResponse;
+import com.foxcraft.meapi.corev2.dto.response.KpiDetailResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiTrendResponse;
 import com.foxcraft.meapi.corev2.dto.response.TrendPointResponse;
 import com.foxcraft.meapi.corev2.model.KpiStatus;
+import com.foxcraft.meapi.corev2.model.AdminAreas;
 import com.foxcraft.meapi.corev2.model.AdminLevel;
+import com.foxcraft.meapi.corev2.model.Program;
+import com.foxcraft.meapi.corev2.model.Project;
 import com.foxcraft.meapi.corev2.model.AggregationMethod;
 import com.foxcraft.meapi.corev2.model.KpiTargetBaseline;
 import com.foxcraft.meapi.corev2.model.Period;
+import com.foxcraft.meapi.corev2.repository.CoreV2Specifications;
+import com.foxcraft.meapi.corev2.service.TrendService.DisaggregateSum;
 import com.foxcraft.meapi.corev2.service.TrendService.PeriodSum;
 import com.foxcraft.meapi.lib.Quarter;
 import org.junit.jupiter.api.Test;
@@ -109,11 +116,11 @@ class TrendServiceTest {
     }
 
     @Test
-    void tallyJudgesEachKpiOnTheYearOrItsLatestAndTakesTheWorstStatus() {
+    void tallyJudgesEachKpiOnItsLatestYearWithDataAndTakesTheWorstStatus() {
         KpiTrendResponse onTrackIn2024 = trend(point(2024, KpiStatus.ON_TRACK, 5), point(2025, KpiStatus.AT_RISK, 5));
         KpiTrendResponse noData = trend(point(2026, KpiStatus.NO_TARGET, 0)); // target only
 
-        TrendService.Tally latest = TrendService.tally(List.of(onTrackIn2024, noData), null);
+        TrendService.Tally latest = TrendService.tally(List.of(onTrackIn2024, noData));
         assertThat(latest.count(KpiStatus.AT_RISK)).isEqualTo(1);
         assertThat(latest.count(KpiStatus.NO_TARGET)).isEqualTo(1);
         assertThat(latest.worst()).isEqualTo(KpiStatus.AT_RISK);
@@ -121,9 +128,7 @@ class TrendServiceTest {
         assertThat(latest.lastYear()).isEqualTo(2025);
         assertThat(latest.outcomes()).isEqualTo(10);
 
-        TrendService.Tally in2024 = TrendService.tally(List.of(onTrackIn2024), 2024);
-        assertThat(in2024.worst()).isEqualTo(KpiStatus.ON_TRACK);
-        assertThat(TrendService.tally(List.of(noData), null).worst()).isEqualTo(KpiStatus.NO_TARGET);
+        assertThat(TrendService.tally(List.of(noData)).worst()).isEqualTo(KpiStatus.NO_TARGET);
     }
 
     private static TrendPointResponse point(int year, KpiStatus status, long outcomes) {
@@ -141,5 +146,104 @@ class TrendServiceTest {
         b.setPeriod(new Period(year, null, null));
         b.setValue(new BigDecimal(value));
         return b;
+    }
+
+    @Test
+    void breakdownsRollUpPerDisaggregateValueAndYearAndSkipCrossedRows() {
+        List<DisaggregateSum> rows = List.of(
+                new DisaggregateSum(Map.of("sex", "female"), q(2024, Quarter.Q1, "30", 1)),
+                new DisaggregateSum(Map.of("sex", "female"), q(2024, Quarter.Q2, "20", 1)),
+                new DisaggregateSum(Map.of("sex", "male"), q(2024, Quarter.Q1, "40", 1)),
+                new DisaggregateSum(Map.of("sex", "female"), q(2025, Quarter.Q1, "70", 1)),
+                new DisaggregateSum(Map.of("age_group", "youth"), q(2024, Quarter.Q1, "25", 1)),
+                new DisaggregateSum(Map.of("sex", "female", "age_group", "youth"), q(2024, Quarter.Q1, "15", 1)));
+
+        List<KpiBreakdownResponse> breakdowns = TrendService.breakdowns(AggregationMethod.SUM, rows);
+
+        assertThat(breakdowns).extracting(KpiBreakdownResponse::key).containsExactly("age_group", "sex");
+        KpiBreakdownResponse sex = breakdowns.get(1);
+        assertThat(sex.segments()).extracting(KpiBreakdownResponse.Segment::value).containsExactly("female", "male");
+        assertThat(sex.segments().get(0).years().get(2024)).isEqualByComparingTo("50");
+        assertThat(sex.segments().get(0).years().get(2025)).isEqualByComparingTo("70");
+        assertThat(sex.segments().get(1).years()).containsOnlyKeys(2024);
+        assertThat(breakdowns.get(0).segments().get(0).years().get(2024)).isEqualByComparingTo("25");
+    }
+
+    @Test
+    void disaggregateCombosTreatValuesOfAKeyAsAlternativesAndCombineKeys() {
+        assertThat(CoreV2Specifications.disaggregateCombos(null)).containsExactly(Map.of());
+        assertThat(CoreV2Specifications.disaggregateCombos(List.of("sex:female", "sex:male")))
+                .containsExactly(Map.of("sex", "female"), Map.of("sex", "male"));
+        assertThat(CoreV2Specifications.disaggregateCombos(List.of("sex:female", "sex:male", "age_group:youth")))
+                .containsExactly(Map.of("sex", "female", "age_group", "youth"),
+                        Map.of("sex", "male", "age_group", "youth"));
+    }
+
+    @Test
+    void portfolioSpansTheProjectsYearsSumsBudgetsPerCurrencyAndUnitesTheirAreas() {
+        Project a = project(2020, 2024, "USD", "100", List.of("West Africa"), List.of("Nigeria", "Ghana"));
+        Project b = project(2022, 2027, "USD", "50", List.of("West Africa"), List.of("Nigeria"));
+        Project c = project(null, null, "NGN", "7", null, List.of("Benin"));
+        Project noBudget = project(2019, null, null, null, null, null);
+
+        TrendService.Portfolio portfolio = TrendService.portfolio(List.of(a, b, c, noBudget));
+
+        assertThat(portfolio.startYear()).isEqualTo(2019);
+        assertThat(portfolio.endYear()).isEqualTo(2027);
+        assertThat(portfolio.budgets()).containsOnlyKeys("NGN", "USD");
+        assertThat(portfolio.budgets().get("USD")).isEqualByComparingTo("150");
+        assertThat(portfolio.areas().getRegion()).containsExactly("West Africa");
+        assertThat(portfolio.areas().getAdmin0()).containsExactly("Benin", "Ghana", "Nigeria");
+        assertThat(TrendService.portfolio(List.of()).budgets()).isEmpty();
+    }
+
+    @Test
+    void aProgramsOwnYearsGrantAndAreasReplaceTheRollUpOfItsProjects() {
+        TrendService.Portfolio fromProjects = TrendService.portfolio(List.of(
+                project(2020, 2024, "USD", "100", List.of("West Africa"), List.of("Nigeria"))));
+
+        Program bare = new Program();
+        assertThat(fromProjects.preferring(bare)).isEqualTo(fromProjects);
+
+        Program own = new Program();
+        own.setStartYear(2018);
+        own.setBudget(new BigDecimal("900"));
+        own.setCurrency("EUR");
+        own.setAreas(new AdminAreas(List.of("East Africa"), List.of("Kenya"), null, null));
+        TrendService.Portfolio preferred = fromProjects.preferring(own);
+        assertThat(preferred.startYear()).isEqualTo(2018);
+        assertThat(preferred.endYear()).isEqualTo(2024);
+        assertThat(preferred.budgets()).containsOnlyKeys("EUR");
+        assertThat(preferred.areas().getAdmin0()).containsExactly("Kenya");
+    }
+
+    @Test
+    void performanceTakesTheLatestYearWithDataAndStatusCountsTallyTheLevels() {
+        KpiDetailResponse.Performance withData = TrendService.performance(null, "P1", "One", null, null,
+                trend(point(2024, KpiStatus.ON_TRACK, 5), point(2025, KpiStatus.AT_RISK, 5),
+                        point(2026, KpiStatus.NO_TARGET, 0)));
+        assertThat(withData.year()).isEqualTo(2025);
+        assertThat(withData.status()).isEqualTo(KpiStatus.AT_RISK);
+        assertThat(withData.outcomeCount()).isEqualTo(10);
+
+        KpiDetailResponse.Performance hidden = TrendService.performance(null, "P2", "Two", null, null, null);
+        assertThat(hidden.year()).isNull();
+        assertThat(hidden.status()).isEqualTo(KpiStatus.NO_TARGET);
+
+        KpiDetailResponse.StatusCounts counts = TrendService.statusCounts(List.of(withData, hidden));
+        assertThat(counts.atRisk()).isEqualTo(1);
+        assertThat(counts.noTarget()).isEqualTo(1);
+        assertThat(counts.onTrack()).isZero();
+    }
+
+    private static Project project(Integer start, Integer end, String currency, String budget, List<String> regions,
+            List<String> countries) {
+        Project p = new Project();
+        p.setStartYear(start);
+        p.setEndYear(end);
+        p.setCurrency(currency);
+        p.setBudget(budget == null ? null : new BigDecimal(budget));
+        p.setAreas(new AdminAreas(regions, countries, null, null));
+        return p;
     }
 }

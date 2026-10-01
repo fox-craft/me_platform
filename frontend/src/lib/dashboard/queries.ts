@@ -5,6 +5,9 @@ import { dashboardApi, type ProjectSummaryParams } from "./api";
 import { qk } from "@/lib/query/keys";
 import type {
   DataLogSummary,
+  FilterOptions,
+  KpiBreakdown,
+  KpiDetail,
   KpiTrend,
   OutcomeFilter,
   ProgramSummary,
@@ -35,14 +38,46 @@ export function useKpiTrends<R = KpiTrend[]>(
   });
 }
 
-/** Project cards (programId) or one project's header (projectId). */
+/** A KPI's disaggregate breakdowns over the outcomes matching the filter (its own disaggregate is ignored). */
+export function useKpiBreakdowns<R = KpiBreakdown[]>(
+  kpiId: string,
+  filter: OutcomeFilter = {},
+  opts: Select<KpiBreakdown[], R> = {},
+) {
+  return useQuery({
+    queryKey: qk.dashboard.breakdowns(kpiId, filter),
+    queryFn: () => dashboardApi.breakdowns(kpiId, filter),
+    ...opts,
+  });
+}
+
+/** One KPI across the institution, its programs and its projects (the compare page). */
+export function useKpiDetail(kpiId: string | null, filter: OutcomeFilter = {}) {
+  return useQuery<KpiDetail>({
+    queryKey: qk.dashboard.kpiDetail(kpiId ?? "", filter),
+    queryFn: () => dashboardApi.kpiDetail(kpiId!, filter),
+    enabled: !!kpiId,
+  });
+}
+
+/** The choices of the dashboard filters, within a program and/or project. */
+export function useFilterOptions(scope: Pick<OutcomeFilter, "programId" | "projectId"> = {}) {
+  return useQuery({
+    queryKey: qk.dashboard.filterOptions(scope),
+    queryFn: () => dashboardApi.filterOptions(scope),
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** Project cards (programId), one project's header (projectId) or a page of projects (projectIds). */
 export function useProjectSummaries<R = ProjectSummary[]>(
   params: ProjectSummaryParams,
   opts: Select<ProjectSummary[], R> = {},
+  filter: OutcomeFilter = {},
 ) {
   return useQuery({
-    queryKey: qk.dashboard.projectSummaries(params),
-    queryFn: () => dashboardApi.projectSummaries(params),
+    queryKey: qk.dashboard.projectSummaries(params, filter),
+    queryFn: () => dashboardApi.projectSummaries(params, filter),
     placeholderData: keepPreviousData,
     ...opts,
   });
@@ -57,10 +92,13 @@ export function useProjectDataLogs<R = DataLogSummary[]>(projectId: string, opts
   });
 }
 
-export function useProgramSummaries<R = ProgramSummary[]>(year?: number, opts: Select<ProgramSummary[], R> = {}) {
+export function useProgramSummaries<R = ProgramSummary[]>(
+  filter: OutcomeFilter = {},
+  opts: Select<ProgramSummary[], R> = {},
+) {
   return useQuery({
-    queryKey: qk.dashboard.programSummaries(year ?? null),
-    queryFn: () => dashboardApi.programSummaries(year),
+    queryKey: qk.dashboard.programSummaries(filter),
+    queryFn: () => dashboardApi.programSummaries(filter),
     placeholderData: keepPreviousData,
     ...opts,
   });

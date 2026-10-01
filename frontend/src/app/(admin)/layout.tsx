@@ -1,5 +1,5 @@
 import { AppShell } from "@/components/layout/AppShell";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell showFilters={false}>{children}</AppShell>;
+  return <AppShell>{children}</AppShell>;
 }

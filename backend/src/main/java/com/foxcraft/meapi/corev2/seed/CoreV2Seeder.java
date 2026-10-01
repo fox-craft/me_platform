@@ -13,6 +13,7 @@ import com.foxcraft.meapi.corev2.model.Program;
 import com.foxcraft.meapi.corev2.model.ProgramKpi;
 import com.foxcraft.meapi.corev2.model.Project;
 import com.foxcraft.meapi.corev2.model.ProjectKpi;
+import com.foxcraft.meapi.corev2.model.ProjectStatus;
 import com.foxcraft.meapi.corev2.model.TargetBaselineType;
 import com.foxcraft.meapi.corev2.repository.KpiOutcomeRepository;
 import com.foxcraft.meapi.corev2.repository.KpiRepository;
@@ -134,6 +135,10 @@ public class CoreV2Seeder implements CommandLineRunner {
             project.setName(r.get("name"));
             project.setSummary(String.format("%s (%s–%s, %s)", r.get("acronym"), r.get("start_year"),
                     r.get("end_year"), r.get("status")));
+            project.setStartYear(year(r.get("start_year")));
+            project.setEndYear(year(r.get("end_year")));
+            project.setStatus("closed".equalsIgnoreCase(r.get("status")) ? ProjectStatus.COMPLETED
+                    : ProjectStatus.ACTIVE);
             projectRepository.save(project);
 
             Program program = programs.get(r.get("program_id"));
@@ -146,6 +151,10 @@ public class CoreV2Seeder implements CommandLineRunner {
 
         log.info("corev2 seed: {} KPIs, {} programs, {} program KPIs, {} project KPIs", kpis.size(),
                 programs.size(), programKpis.size(), projectKpis.size());
+    }
+
+    private static Integer year(String text) {
+        return text != null && text.matches("\\d{4}") ? Integer.valueOf(text) : null;
     }
 
     private static ProjectKpi projectKpi(Project project, Program program, Kpi kpi, String assetUid) {

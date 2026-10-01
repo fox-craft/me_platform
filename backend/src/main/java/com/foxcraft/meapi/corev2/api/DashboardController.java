@@ -2,6 +2,9 @@ package com.foxcraft.meapi.corev2.api;
 
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
 import com.foxcraft.meapi.corev2.dto.request.TrendRequest;
+import com.foxcraft.meapi.corev2.dto.response.FilterOptionsResponse;
+import com.foxcraft.meapi.corev2.dto.response.KpiBreakdownResponse;
+import com.foxcraft.meapi.corev2.dto.response.KpiDetailResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiMetricResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiTrendResponse;
 import com.foxcraft.meapi.corev2.dto.response.ProgramSummaryResponse;
@@ -13,6 +16,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -44,27 +48,63 @@ public class DashboardController {
      */
     /**
      * Program cards for the institutional dashboard: projects, KPIs, years with data and KPI
-     * status counts (for `year`, else each KPI's latest year), per program the caller can see.
+     * status counts (each KPI's latest year with data), per program the caller can see, over the
+     * outcomes matching the filter.
      */
     @GetMapping("/program-summaries")
     @Operation(summary = "Per program: projects, KPIs, years with data and KPI status counts")
     @PreAuthorize("@access.has('dashboard:view')")
-    public List<ProgramSummaryResponse> programSummaries(@RequestParam(required = false) Integer year) {
-        return trendService.programSummaries(year);
+    public List<ProgramSummaryResponse> programSummaries(OutcomeFilter filter) {
+        return trendService.programSummaries(filter);
     }
 
     /**
-     * Project cards and headers: per project under `programId` (and/or just `projectId`, or `projectIds`), its KPI ids,
-     * years with data, KPI status counts (for `year`, else each KPI's latest year) and overall status.
+     * Project cards and headers: per project under the filter's programs (and/or just its projects, or `projectIds`),
+     * its KPI ids, years with data, KPI status counts (each KPI's latest year with data) and overall status, over
+     * the outcomes matching the filter.
      */
     @GetMapping("/project-summaries")
     @Operation(summary = "Per project: KPI ids, years with data, KPI status counts and overall status")
     @PreAuthorize("@access.has('dashboard:view')")
-    public List<ProjectSummaryResponse> projectSummaries(@RequestParam(required = false) UUID programId,
-            @RequestParam(required = false) UUID projectId,
-            @RequestParam(required = false) List<UUID> projectIds,
-            @RequestParam(required = false) Integer year) {
-        return trendService.projectSummaries(programId, projectId, projectIds, year);
+    public List<ProjectSummaryResponse> projectSummaries(@RequestParam(required = false) List<UUID> projectIds,
+            OutcomeFilter filter) {
+        return trendService.projectSummaries(projectIds, filter);
+    }
+
+    /**
+     * One KPI's values by disaggregate (sex, age group, …) per year, over the outcomes matching
+     * the filter (kpiId required; its disaggregate is ignored). Empty when the KPI has no
+     * breakdown rows the caller may see.
+     */
+    @GetMapping("/breakdowns")
+    @Operation(summary = "A KPI's yearly values along each of its disaggregates")
+    @PreAuthorize("@access.has('dashboard:view')")
+    public List<KpiBreakdownResponse> breakdowns(OutcomeFilter filter) {
+        return trendService.breakdowns(filter);
+    }
+
+    /**
+     * One KPI in depth, for comparing it across programs and projects: its institution-level
+     * figures, the number of programs and projects reporting it and how many are on track, at
+     * risk or off track, and each one's own performance. Heavier than /metrics (one trend per
+     * program and project), hence its own endpoint.
+     */
+    @GetMapping("/kpis/{kpiId}/detail")
+    @Operation(summary = "A KPI's metrics at institution level and per program and project reporting it")
+    @PreAuthorize("@access.has('dashboard:view')")
+    public KpiDetailResponse kpiDetail(@PathVariable UUID kpiId, OutcomeFilter filter) {
+        return trendService.kpiDetail(kpiId, filter);
+    }
+
+    /**
+     * The years, admin areas and disaggregates found in the outcomes the caller can see, within
+     * the filter's programs/projects: the choices of the dashboard filters.
+     */
+    @GetMapping("/filter-options")
+    @Operation(summary = "Years, admin areas and disaggregates the outcomes can be filtered by")
+    @PreAuthorize("@access.has('dashboard:view')")
+    public FilterOptionsResponse filterOptions(OutcomeFilter filter) {
+        return service.filterOptions(filter);
     }
 
     @PostMapping("/trends")

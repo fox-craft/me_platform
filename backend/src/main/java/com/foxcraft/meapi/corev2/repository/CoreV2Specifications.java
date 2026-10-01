@@ -75,18 +75,18 @@ public final class CoreV2Specifications {
             List<Predicate> p = new ArrayList<>();
             addDimensions(p, root, cb, f.kpiId(), f.kpiCode(), f.programId(), f.projectId(), f.year(), f.quarter(),
                     f.month(), f.admin0En(), f.region(), f.admin1En());
-            Map<String, String> pairs = parseDisaggregate(f.disaggregate());
+            List<Map<String, String>> combos = disaggregateCombos(f.disaggregate());
             if (exactDisaggregate) {
-                p.add(disaggregateEquals(root, cb, pairs));
-            } else if (!pairs.isEmpty()) {
-                p.add(disaggregateContains(root, cb, pairs));
+                p.add(anyOf(cb, combos.stream().map(c -> disaggregateEquals(root, cb, c)).toList()));
+            } else if (has(f.disaggregate())) {
+                p.add(anyOf(cb, combos.stream().map(c -> disaggregateContains(root, cb, c)).toList()));
             }
-            if (f.status() != null)
-                p.add(cb.equal(root.get("status"), f.status()));
+            if (has(f.status()))
+                p.add(root.get("status").in(f.status()));
             if (f.onTrack() != null)
                 p.add(cb.equal(root.get("onTrack"), f.onTrack()));
-            if (f.datasetId() != null)
-                p.add(cb.equal(root.get("datasetId"), f.datasetId()));
+            if (has(f.datasetId()))
+                p.add(root.get("datasetId").in(f.datasetId()));
             return cb.and(p.toArray(new Predicate[0]));
         };
     }
@@ -103,7 +103,8 @@ public final class CoreV2Specifications {
             addDimensions(p, root, cb, f.kpiId(), f.kpiCode(), f.programId(), f.projectId(),
                     withPeriod ? f.year() : null, withPeriod ? f.quarter() : null, withPeriod ? f.month() : null,
                     f.admin0En(), f.region(), f.admin1En());
-            p.add(disaggregateEquals(root, cb, parseDisaggregate(f.disaggregate())));
+            p.add(anyOf(cb, disaggregateCombos(f.disaggregate()).stream()
+                    .map(c -> disaggregateEquals(root, cb, c)).toList()));
             return cb.and(p.toArray(new Predicate[0]));
         };
     }
@@ -111,8 +112,9 @@ public final class CoreV2Specifications {
     public static Specification<KpiTargetBaseline> targetBaselines(TargetBaselineFilter f) {
         return (root, query, cb) -> {
             List<Predicate> p = new ArrayList<>();
-            addDimensions(p, root, cb, f.kpiId(), f.kpiCode(), f.programId(), f.projectId(), f.year(), f.quarter(),
-                    f.month(), f.admin0En(), f.region(), f.admin1En());
+            addDimensions(p, root, cb, one(f.kpiId()), one(f.kpiCode()), one(f.programId()), one(f.projectId()),
+                    one(f.year()), one(f.quarter()), one(f.month()), one(f.admin0En()), one(f.region()),
+                    one(f.admin1En()));
             Map<String, String> pairs = parseDisaggregate(f.disaggregate());
             if (!pairs.isEmpty())
                 p.add(disaggregateContains(root, cb, pairs));
@@ -137,6 +139,11 @@ public final class CoreV2Specifications {
             }
             return p;
         };
+    }
+
+    /** Breakdown rows only: everything but the total rows ({}). */
+    public static <T extends KpiMeasurement> Specification<T> breakdownRows() {
+        return (root, query, cb) -> cb.not(disaggregateEquals(root, cb, Map.of()));
     }
 
     public static <T extends KpiMeasurement> Specification<T> visibleMeasurements(AccessScope scope) {
@@ -195,28 +202,51 @@ public final class CoreV2Specifications {
     }
 
     private static void addDimensions(List<Predicate> p, Root<? extends KpiMeasurement> root, CriteriaBuilder cb,
-            UUID kpiId, String kpiCode, UUID programId, UUID projectId, Integer year, Quarter quarter,
-            Integer month, String admin0En, String region, String admin1En) {
-        if (kpiId != null)
-            p.add(cb.equal(root.get("kpi").get("id"), kpiId));
-        if (kpiCode != null)
-            p.add(cb.equal(cb.lower(root.get("kpi").get("code")), kpiCode.toLowerCase()));
-        if (programId != null)
-            p.add(cb.equal(root.get("program").get("id"), programId));
-        if (projectId != null)
-            p.add(cb.equal(root.get("project").get("id"), projectId));
-        if (year != null)
-            p.add(cb.equal(root.get("period").get("year"), year));
-        if (quarter != null)
-            p.add(cb.equal(root.get("period").get("quarter"), quarter));
-        if (month != null)
-            p.add(cb.equal(root.get("period").get("month"), month));
-        if (admin0En != null)
-            p.add(cb.equal(cb.lower(root.get("admin").get("admin0En")), admin0En.toLowerCase()));
-        if (region != null)
-            p.add(cb.equal(cb.lower(root.get("admin").get("region")), region.toLowerCase()));
-        if (admin1En != null)
-            p.add(cb.equal(cb.lower(root.get("admin").get("admin1En")), admin1En.toLowerCase()));
+            List<UUID> kpiId, List<String> kpiCode, List<UUID> programId, List<UUID> projectId, List<Integer> year,
+            List<Quarter> quarter, List<Integer> month, List<String> admin0En, List<String> region,
+            List<String> admin1En) {
+        if (has(kpiId))
+            p.add(root.get("kpi").get("id").in(kpiId));
+        if (has(kpiCode))
+            p.add(lowerIn(cb, root.get("kpi").get("code"), kpiCode));
+        if (has(programId))
+            p.add(root.get("program").get("id").in(programId));
+        if (has(projectId))
+            p.add(root.get("project").get("id").in(projectId));
+        if (has(year))
+            p.add(root.get("period").get("year").in(year));
+        if (has(quarter)) {
+            // an outcome reported for a month belongs to that month's quarter
+            List<Integer> months = quarter.stream()
+                    .flatMap(q -> java.util.stream.IntStream.rangeClosed(q.ordinal() * 3 + 1, q.ordinal() * 3 + 3).boxed())
+                    .toList();
+            p.add(cb.or(root.get("period").get("quarter").in(quarter),
+                    cb.and(cb.isNull(root.get("period").get("quarter")), root.get("period").get("month").in(months))));
+        }
+        if (has(month))
+            p.add(root.get("period").get("month").in(month));
+        if (has(admin0En))
+            p.add(lowerIn(cb, root.get("admin").get("admin0En"), admin0En));
+        if (has(region))
+            p.add(lowerIn(cb, root.get("admin").get("region"), region));
+        if (has(admin1En))
+            p.add(lowerIn(cb, root.get("admin").get("admin1En"), admin1En));
+    }
+
+    private static boolean has(List<?> values) {
+        return values != null && !values.isEmpty();
+    }
+
+    private static <V> List<V> one(V value) {
+        return value == null ? null : List.of(value);
+    }
+
+    private static Predicate lowerIn(CriteriaBuilder cb, Expression<String> path, List<String> values) {
+        return cb.lower(path).in(values.stream().map(String::toLowerCase).toList());
+    }
+
+    private static Predicate anyOf(CriteriaBuilder cb, List<Predicate> alternatives) {
+        return alternatives.size() == 1 ? alternatives.get(0) : cb.or(alternatives.toArray(new Predicate[0]));
     }
 
     // jsonb comparisons go through Postgres functions: jsonb_contains is what the @> operator calls.
@@ -255,5 +285,39 @@ public final class CoreV2Specifications {
             pairs.put(item.substring(0, i).trim(), item.substring(i + 1).trim());
         }
         return pairs;
+    }
+
+    private static final int MAX_DISAGGREGATE_COMBOS = 200;
+
+    /**
+     * The disaggregates the {@code key:value} pairs select: values of one key are alternatives,
+     * keys combine, so sex:female, sex:male, age_group:youth gives {female, youth} and
+     * {male, youth}. No pairs gives the single empty disaggregate (the total rows).
+     */
+    public static List<Map<String, String>> disaggregateCombos(List<String> raw) {
+        Map<String, Set<String>> valuesByKey = new LinkedHashMap<>();
+        if (raw != null) {
+            for (String item : raw) {
+                parseDisaggregate(List.of(item)).forEach(
+                        (k, v) -> valuesByKey.computeIfAbsent(k, x -> new java.util.LinkedHashSet<>()).add(v));
+            }
+        }
+        List<Map<String, String>> combos = new ArrayList<>();
+        combos.add(new LinkedHashMap<>());
+        for (Map.Entry<String, Set<String>> entry : valuesByKey.entrySet()) {
+            List<Map<String, String>> next = new ArrayList<>();
+            for (Map<String, String> combo : combos) {
+                for (String value : entry.getValue()) {
+                    Map<String, String> extended = new LinkedHashMap<>(combo);
+                    extended.put(entry.getKey(), value);
+                    next.add(extended);
+                }
+            }
+            if (next.size() > MAX_DISAGGREGATE_COMBOS) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "too many disaggregate combinations");
+            }
+            combos = next;
+        }
+        return combos;
     }
 }

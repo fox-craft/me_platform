@@ -5,6 +5,7 @@ import type {
   ActivityRequest,
   ActivitySummary,
   Kpi,
+  MinimalUser,
   KpiRequest,
   Program,
   ProgramKpi,
@@ -58,8 +59,13 @@ export const frameworkApi = {
     apiMutate<ProjectKpi>("PUT", `/v2/project-kpis/${id}`, body),
   deleteProjectKpi: (id: string) => apiMutate<void>("DELETE", `/v2/project-kpis/${id}`),
 
+  /** The users a project manager or activity staff can be picked from (needs a projects edit permission). */
+  userOptions: () => apiGet<MinimalUser[]>("/v2/users/options"),
+
   // ---- project activities ----
-  activities: (projectId: string) => apiGet<Activity[]>(`/v2/projects/${projectId}/activities`),
+  activities: (projectId: string) => apiGet<Activity[]>(`/v2/projects/${projectId}/activities`).then((list) =>
+      list.map((a) => ({ ...a, assignedStaff: a.assignedStaff ?? [] })),
+    ),
   activitySummary: (projectId: string) => apiGet<ActivitySummary>(`/v2/projects/${projectId}/activities/summary`),
   activitySummaries: (projectIds: string[]) =>
     projectIds.length

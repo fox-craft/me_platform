@@ -1,7 +1,9 @@
 package com.foxcraft.meapi.corev2.service;
 
+import com.foxcraft.meapi.auth.access.AccessScope;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
+import com.foxcraft.meapi.corev2.dto.response.FilterOptionsResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiMetricResponse;
 import com.foxcraft.meapi.corev2.model.Kpi;
 import com.foxcraft.meapi.corev2.model.KpiOutcome;
@@ -14,6 +16,7 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Selection;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -26,6 +29,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -85,6 +90,54 @@ public class DashboardService {
         }
         metrics.sort(Comparator.comparing(KpiMetricResponse::kpiCode, CoreV2Codes.NATURAL_ORDER));
         return metrics;
+    }
+
+    /**
+     * What the caller's outcomes (within the filter's programs/projects) can be filtered by.
+     * Roles limited to aggregates get no admin1 areas, and with the usual row rules no
+     * disaggregates (nor those of sensitive KPIs without data:sensitive:view).
+     */
+    public FilterOptionsResponse filterOptions(OutcomeFilter filter) {
+        AccessScope scope = access.scope();
+        OutcomeFilter within = new OutcomeFilter(null, null, filter.programId(), filter.projectId(), null, null, null,
+                null, null, null, null, null, null, null);
+        Specification<KpiOutcome> spec = CoreV2Specifications.outcomes(within)
+                .and(CoreV2Specifications.visibleOutcomes(scope));
+        boolean aggregatesOnly = scope.policy().aggregatesOnly();
+
+        List<Integer> years = distinct(spec, root -> List.of(root.get("period").get("year"))).stream()
+                .map(t -> t.get(0, Integer.class)).filter(Objects::nonNull)
+                .sorted(Comparator.reverseOrder()).toList();
+
+        List<FilterOptionsResponse.Area> areas = distinct(spec, root -> List.of(root.get("admin").get("admin0En"),
+                root.get("admin").get("region"), root.get("admin").get("admin1En"))).stream()
+                .map(t -> new FilterOptionsResponse.Area(t.get(0, String.class), t.get(1, String.class),
+                        aggregatesOnly ? null : t.get(2, String.class)))
+                .filter(a -> a.admin0En() != null || a.region() != null || a.admin1En() != null)
+                .distinct().toList();
+
+        Map<String, TreeSet<String>> values = new TreeMap<>();
+        for (Tuple row : distinct(spec.and(CoreV2Specifications.breakdownRows()),
+                root -> List.of(root.get("disaggregate")))) {
+            if (row.get(0) instanceof Map<?, ?> disaggregate) {
+                disaggregate.forEach((k, v) -> values.computeIfAbsent(String.valueOf(k), x -> new TreeSet<>())
+                        .add(String.valueOf(v)));
+            }
+        }
+        Map<String, List<String>> disaggregates = new TreeMap<>();
+        values.forEach((k, v) -> disaggregates.put(k, List.copyOf(v)));
+        return new FilterOptionsResponse(years, areas, disaggregates);
+    }
+
+    /** The distinct combinations of some columns over the outcomes matching the spec. */
+    private List<Tuple> distinct(Specification<KpiOutcome> spec,
+            Function<Root<KpiOutcome>, List<Selection<?>>> columns) {
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Tuple> query = cb.createTupleQuery();
+        Root<KpiOutcome> root = query.from(KpiOutcome.class);
+        query.select(cb.tuple(columns.apply(root).toArray(new Selection<?>[0]))).distinct(true)
+                .where(spec.toPredicate(root, query, cb));
+        return entityManager.createQuery(query).getResultList();
     }
 
     private BigDecimal latestValue(Specification<KpiOutcome> spec, UUID kpiId) {

@@ -137,8 +137,8 @@ export default function GisMap() {
 
   const subtitle =
     dataLogs.visible && dataLogs.style === "clusters" && clusterData
-      ? `${clusterData.features.length.toLocaleString()} Kobo submission locations, coloured by program`
-      : "Kobo submission locations, coloured by program";
+      ? `${clusterData.features.length.toLocaleString()} Project activities log locations, coloured by program`
+      : "Project activities log locations, coloured by program";
 
   return (
     <Box
@@ -240,7 +240,7 @@ export default function GisMap() {
             overflowY: "auto",
           }}
         >
-          {open.header && <MapHeader title="GIS Map" subtitle={subtitle} loading={loadingClusters} />}
+          {open.header && <MapHeader title="Map Visualization" subtitle={subtitle} loading={loadingClusters} />}
           {open.filters && (
             <MapFilterPanel
               filters={filters}

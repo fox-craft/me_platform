@@ -1,6 +1,10 @@
 package com.foxcraft.meapi.corev2.dto.response;
 
+import com.foxcraft.meapi.corev2.model.AdminAreas;
+
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -14,6 +18,12 @@ import java.util.UUID;
  * @param firstYear first year with outcomes, null without data
  * @param lastYear  last year with outcomes, null without data
  * @param noTarget  KPIs without data or without a target for the year
+ * @param startYear the program's start year, else the earliest of its projects; null when none has one
+ * @param endYear   the program's end year, else the latest of its projects
+ * @param budgets   the program's grant value by its currency, else its projects' total budgets summed per
+ *                  currency ("" for none); amounts in different currencies are never added together
+ * @param areas     the regions, countries and sub-national areas recorded on the program, else those
+ *                  its projects cover
  */
 public record ProgramSummaryResponse(
         UUID programId,
@@ -29,5 +39,9 @@ public record ProgramSummaryResponse(
         long atRisk,
         long offTrack,
         long noTarget,
-        long outcomeCount) {
+        long outcomeCount,
+        Integer startYear,
+        Integer endYear,
+        Map<String, BigDecimal> budgets,
+        AdminAreas areas) {
 }

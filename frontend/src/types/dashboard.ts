@@ -1,6 +1,6 @@
 // Dashboard types, mirroring backend/.../corev2/dto (trends, program summaries).
 
-import type { AggregationMethod } from "./framework";
+import type { AdminAreas, AggregationMethod, MinimalUser, ProjectStatus } from "./framework";
 
 export type KpiStatus = "ON_TRACK" | "AT_RISK" | "OFF_TRACK" | "NO_TARGET";
 export type TrendGranularity = "YEARS" | "QUARTERS";
@@ -14,22 +14,39 @@ export const KPI_STATUS_LABELS: Record<KpiStatus, string> = {
   NO_TARGET: "No target",
 };
 
-/** The outcome filters shared by /v2/outcomes, /v2/dashboard/metrics and /v2/dashboard/trends. */
+export type OutcomeStatus = "UNVERIFIED" | "VERIFIED";
+
+/**
+ * The outcome filters shared by /v2/outcomes and the /v2/dashboard endpoints (backend
+ * OutcomeFilter). Every list takes several values: an outcome matches when, for each field
+ * given, it has one of its values.
+ */
 export interface OutcomeFilter {
-  kpiId?: string;
-  kpiCode?: string;
-  programId?: string;
-  projectId?: string;
-  year?: number;
-  quarter?: Quarter;
-  month?: number;
-  admin0En?: string;
-  region?: string;
-  admin1En?: string;
+  kpiId?: string[];
+  kpiCode?: string[];
+  programId?: string[];
+  projectId?: string[];
+  year?: number[];
+  quarter?: Quarter[];
+  /** 1–12 */
+  month?: number[];
+  /** country */
+  admin0En?: string[];
+  region?: string[];
+  admin1En?: string[];
   /** "key:value" pairs, e.g. "sex:female"; none means total rows */
   disaggregate?: string[];
-  status?: "UNVERIFIED" | "VERIFIED";
+  status?: OutcomeStatus[];
   onTrack?: boolean;
+  datasetId?: string[];
+}
+
+/** What the visible outcomes can be filtered by (backend FilterOptionsResponse). */
+export interface FilterOptions {
+  years: number[];
+  areas: { admin0En: string | null; region: string | null; admin1En: string | null }[];
+  /** values per disaggregate key, e.g. sex → [female, male] */
+  disaggregates: Record<string, string[]>;
 }
 
 export interface TrendPoint {
@@ -57,6 +74,61 @@ export interface KpiTrend {
   points: TrendPoint[];
 }
 
+/** How a set of programs or projects stands on a KPI. */
+export interface StatusCounts {
+  onTrack: number;
+  atRisk: number;
+  offTrack: number;
+  noTarget: number;
+}
+
+/** A KPI at one level: the institution, a program or a project (backend KpiDetailResponse.Performance). */
+export interface LevelPerformance {
+  /** the program or project; null for the institution */
+  id: string | null;
+  code: string | null;
+  name: string | null;
+  /** for a project: the program it reports the KPI under */
+  programId: string | null;
+  programCode: string | null;
+  /** the latest year with data, which the headline figures are for */
+  year: number | null;
+  value: number | null;
+  target: number | null;
+  baseline: number | null;
+  progress: number | null;
+  variance: number | null;
+  status: KpiStatus;
+  outcomeCount: number;
+  points: TrendPoint[];
+}
+
+/** One KPI across the levels it is reported at (backend KpiDetailResponse). */
+export interface KpiDetail {
+  kpiId: string;
+  kpiCode: string;
+  kpiName: string;
+  details?: string | null;
+  category?: string | null;
+  unit?: string | null;
+  aggregationMethod: AggregationMethod;
+  institution: LevelPerformance;
+  programCount: number;
+  projectCount: number;
+  programStatus: StatusCounts;
+  projectStatus: StatusCounts;
+  programs: LevelPerformance[];
+  /** one per project and program it reports the KPI under */
+  projects: LevelPerformance[];
+}
+
+/** A KPI's yearly values along one disaggregate (backend KpiBreakdownResponse). */
+export interface KpiBreakdown {
+  /** the disaggregate, e.g. "sex" */
+  key: string;
+  segments: { value: string; years: Record<string, number> }[];
+}
+
 export interface ProjectSummary {
   projectId: string;
   code: string;
@@ -76,6 +148,14 @@ export interface ProjectSummary {
   outcomeCount: number;
   /** worst status among the project's KPIs with a target */
   status: KpiStatus;
+  startYear?: number | null;
+  endYear?: number | null;
+  /** the total project budget, in `currency` */
+  budget?: number | null;
+  /** where the project is in its life; null when not set */
+  projectStatus?: ProjectStatus | null;
+  manager?: MinimalUser | null;
+  areas?: AdminAreas | null;
 }
 
 /** A raw Kobo data dump (backend DataLogSummaryResponse). */
@@ -105,4 +185,11 @@ export interface ProgramSummary {
   offTrack: number;
   noTarget: number;
   outcomeCount: number;
+  /** earliest start / latest end year of its projects */
+  startYear?: number | null;
+  endYear?: number | null;
+  /** its projects' total budgets per currency ("" = no currency); never added across currencies */
+  budgets: Record<string, number>;
+  /** where its projects work */
+  areas?: AdminAreas | null;
 }

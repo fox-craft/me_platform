@@ -23,6 +23,7 @@ public class ProgramService {
     private final ProgramRepository repository;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final UserRefService users;
 
     public Page<ProgramResponse> list(String search, Pageable pageable) {
         Specification<Program> spec = CoreV2Specifications.<Program>codeOrNameContains(search).and(CoreV2Specifications.idIn(access.scope().programIds()));
@@ -39,7 +40,9 @@ public class ProgramService {
         if (repository.existsByCodeIgnoreCase(request.code())) {
             throw CoreV2Errors.conflict("Program code already exists: " + request.code());
         }
+        requireYearsInOrder(request);
         Program entity = mapper.toEntity(request);
+        entity.setManager(users.resolve(request.managerId(), null));
         entity.setOwnerEntityId(owner(request.ownerEntityId()));
         return mapper.toResponse(repository.save(entity));
     }
@@ -51,7 +54,9 @@ public class ProgramService {
         if (repository.existsByCodeIgnoreCaseAndIdNot(request.code(), id)) {
             throw CoreV2Errors.conflict("Program code already exists: " + request.code());
         }
+        requireYearsInOrder(request);
         mapper.update(request, entity);
+        entity.setManager(users.resolve(request.managerId(), entity.getManager()));
         if (request.ownerEntityId() != null) {
             entity.setOwnerEntityId(owner(request.ownerEntityId()));
         }
@@ -66,6 +71,12 @@ public class ProgramService {
 
     Program find(UUID id) {
         return repository.findById(id).orElseThrow(() -> CoreV2Errors.notFound("Program", id));
+    }
+
+    private static void requireYearsInOrder(ProgramRequest request) {
+        if (request.startYear() != null && request.endYear() != null && request.endYear() < request.startYear()) {
+            throw CoreV2Errors.badRequest("The end year is before the start year");
+        }
     }
 
     /** The requested owner tenant (must be within the caller's tenants), else the caller's own tenant. */

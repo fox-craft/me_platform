@@ -31,6 +31,8 @@ import { useProgramSummaries, useProjectSummaries } from "@/lib/dashboard/querie
 import { useActivitySummaries, useProgram } from "@/lib/framework/queries";
 import { meanProgress } from "@/lib/dashboard/progress";
 import { KPI_STATUS_LABELS } from "@/types/dashboard";
+import { PROJECT_STATUS_LABELS } from "@/types/framework";
+import { AdminAreasText } from "@/components/geo/AdminAreasField";
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -56,16 +58,6 @@ export function ProgramDetailView({ programId }: { programId: string }) {
 
   return (
     <>
-      <Box sx={{ mb: 2 }}>
-        <Button
-          component={NextLink}
-          href="/admin/framework/programs"
-          startIcon={<ArrowBackRoundedIcon />}
-          size="small"
-        >
-          Programs
-        </Button>
-      </Box>
       <PageHeader
         title={program.data?.name ?? "…"}
         description={program.data ? [program.data.code, program.data.summary].filter(Boolean).join(" · ") : undefined}
@@ -74,12 +66,34 @@ export function ProgramDetailView({ programId }: { programId: string }) {
             variant="outlined"
             startIcon={<InsightsRoundedIcon />}
             component={NextLink}
-            href={`/dashboard/program-kpis/${programId}`}
+            href={`/dashboard/programs/${programId}`}
           >
             KPI dashboard
           </Button>
         }
       />
+      {program.data && (
+        <Stack direction="row" sx={{ flexWrap: "wrap", columnGap: 3, rowGap: 0.5, mb: 2, mt: -1.5, alignItems: "center" }}>
+          {(
+            [
+              ["Status", program.data.status && PROJECT_STATUS_LABELS[program.data.status]],
+              ["Duration", yearsLabel(program.data.startYear ?? program.data.endYear, program.data.endYear)],
+              ["Program manager", program.data.manager?.name],
+              ["Grant value", program.data.budget != null ? money(program.data.budget, program.data.currency) : null],
+            ] as const
+          )
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <Typography key={label} variant="body2">
+                <Typography component="span" variant="body2" color="text.secondary">
+                  {label}:
+                </Typography>{" "}
+                {value}
+              </Typography>
+            ))}
+          <AdminAreasText areas={program.data.areas} max={8} />
+        </Stack>
+      )}
       {program.error && (
         <Alert severity="error" sx={{ mb: 2 }}>
           {program.error.message}

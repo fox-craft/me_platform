@@ -1,16 +1,17 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Alert,
   Button,
   Card,
+  Chip,
   IconButton,
   InputAdornment,
   LinearProgress,
-  Link as MuiLink,
+  Link,
   Stack,
   Table,
   TableBody,
@@ -26,18 +27,28 @@ import {
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
+import { StatusChip } from "@/components/common/StatusChip";
+import { yearsLabel } from "@/components/kpi/kpi-format";
+import { AdminAreasText } from "@/components/geo/AdminAreasField";
 import { ProjectFormDialog } from "./ProjectFormDialog";
-import { ProgressBar, money } from "./shared";
-import { useActivitySummaries, useDeleteProject, useProjects } from "@/lib/framework/queries";
+import { ProgressBar, money, pct } from "./shared";
+import { useProjectSummaries } from "@/lib/dashboard/queries";
+import { useActivitySummaries, useDeleteProject, useProgramOptions, useProjects } from "@/lib/framework/queries";
 import { entityNames, useEntityTree } from "@/lib/iam/queries";
 import { useDebounced } from "@/lib/use-debounced";
 import { usePermissions } from "@/lib/permissions";
-import type { Project } from "@/types/framework";
+import { KPI_STATUS_LABELS, type ProjectSummary } from "@/types/dashboard";
+import { PROJECT_STATUS_LABELS, type Project } from "@/types/framework";
 
+/** select: summaries keyed by project id. */
+const byProjectId = (list: ProjectSummary[]) => new Map(list.map((p) => [p.projectId, p]));
+
+/** Projects of the framework, with their programs, activity progress, budget use and KPI status. */
 export function ProjectsView() {
   const router = useRouter();
   const { has } = usePermissions();
@@ -46,7 +57,12 @@ export function ProjectsView() {
   const [size, setSize] = React.useState(25);
   const projects = useProjects({ search: useDebounced(search), page, size });
   const ids = (projects.data?.content ?? []).map((p) => p.id);
-  const summaries = useActivitySummaries(ids);
+  // one request each for the page's KPI summaries and activity summaries
+  const summaries = useProjectSummaries({ projectIds: ids }, { select: byProjectId, enabled: ids.length > 0 });
+  const activities = useActivitySummaries(ids);
+  const programCodes = useProgramOptions({
+    select: (all) => Object.fromEntries(all.map((p) => [p.id, p.code])) as Record<string, string>,
+  });
   const owners = useEntityTree({ select: entityNames });
   const deleteProject = useDeleteProject();
   const [form, setForm] = React.useState<{ project: Project | null } | null>(null);
@@ -87,7 +103,7 @@ export function ProjectsView() {
             sx={{ width: 360, maxWidth: "100%" }}
           />
         </Stack>
-        {projects.isFetching && <LinearProgress />}
+        {(projects.isFetching || summaries.isFetching || activities.isFetching) && <LinearProgress />}
         {projects.error && (
           <Alert severity="error" sx={{ mx: 2, mb: 2 }}>
             {projects.error.message}
@@ -97,41 +113,99 @@ export function ProjectsView() {
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell>Code</TableCell>
                 <TableCell>Project</TableCell>
+                <TableCell>Programs</TableCell>
                 <TableCell>Owner</TableCell>
-                <TableCell>Progress</TableCell>
-                <TableCell align="right">Budget</TableCell>
-                <TableCell align="right">Spent</TableCell>
+                <TableCell>Data</TableCell>
+                <TableCell sx={{ width: 180 }}>Progress</TableCell>
+                <TableCell align="right">Budget used</TableCell>
+                <TableCell>KPI status</TableCell>
                 <TableCell align="right" />
               </TableRow>
             </TableHead>
             <TableBody>
               {(projects.data?.content ?? []).map((project) => {
-                const s = summaries.data?.[project.id];
+                const s = summaries.data?.get(project.id);
+                const a = activities.data?.[project.id];
                 const href = `/admin/framework/projects/${project.id}`;
                 return (
                   <TableRow key={project.id} hover>
-                    <TableCell sx={{ fontWeight: 600, whiteSpace: "nowrap" }}>{project.code}</TableCell>
-                    <TableCell sx={{ maxWidth: 360 }}>
-                      <MuiLink component={Link} href={href} underline="hover" color="inherit">
-                        <Typography variant="body2">{project.name}</Typography>
-                      </MuiLink>
-                      {s && (
+                    <TableCell sx={{ maxWidth: 380 }}>
+                      <Link component={NextLink} href={href} underline="hover" sx={{ fontWeight: 600 }}>
+                        {project.name}
+                      </Link>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                        {[
+                          project.code,
+                          project.status && PROJECT_STATUS_LABELS[project.status],
+                          yearsLabel(project.startYear ?? project.endYear, project.endYear),
+                          project.manager?.name,
+                          a?.activities ? `${a.completed}/${a.activities} activities completed` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </Typography>
+                      <AdminAreasText areas={project.areas} max={3} />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" sx={{ gap: 0.5, flexWrap: "wrap" }}>
+                        {(s?.programIds ?? []).map((id) => (
+                          <Chip
+                            key={id}
+                            size="small"
+                            variant="outlined"
+                            label={programCodes.data?.[id] ?? "…"}
+                            component={NextLink}
+                            href={`/admin/framework/programs/${id}`}
+                            clickable
+                          />
+                        ))}
+                        {!s?.programIds.length && "—"}
+                      </Stack>
+                    </TableCell>
+                    <TableCell>{(project.ownerEntityId && owners.data?.[project.ownerEntityId]) || "—"}</TableCell>
+                    <TableCell>
+                      <Typography variant="caption" color="text.secondary">
+                        {yearsLabel(s?.firstYear, s?.lastYear) ?? "no data yet"}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      {a?.activities ? (
+                        <ProgressBar value={a.progress} />
+                      ) : (
                         <Typography variant="caption" color="text.secondary">
-                          {s.activities ? `${s.completed}/${s.activities} activities completed` : "No activities yet"}
+                          no activities
                         </Typography>
                       )}
                     </TableCell>
-                    <TableCell>{(project.ownerEntityId && owners.data?.[project.ownerEntityId]) || "—"}</TableCell>
-                    <TableCell>{s ? <ProgressBar value={s.progress} /> : "—"}</TableCell>
                     <TableCell align="right" className="tabular-nums">
-                      {s?.budget ? money(s.budget, project.currency) : "—"}
+                      {a?.budget ? (
+                        <>
+                          <Typography variant="body2" component="span">
+                            {pct(a.budgetUsed)}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                            {money(a.spent, project.currency)} of {money(a.budget, project.currency)}
+                          </Typography>
+                        </>
+                      ) : (
+                        "—"
+                      )}
                     </TableCell>
-                    <TableCell align="right" className="tabular-nums">
-                      {s?.budget ? money(s.spent, project.currency) : "—"}
-                    </TableCell>
+                    <TableCell>{s ? <StatusChip status={KPI_STATUS_LABELS[s.status]} /> : "—"}</TableCell>
                     <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                      {/* the project dashboard lives under a program; a project in several opens its first */}
+                      {has("dashboard:program-kpis:view") && s?.programIds[0] && (
+                        <Tooltip title="View dashboard">
+                          <IconButton
+                            size="small"
+                            component={NextLink}
+                            href={`/dashboard/programs/${s.programIds[0]}/${project.id}`}
+                          >
+                            <InsightsRoundedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
                       {has(["projects:edit", "projects:edit:own"]) && (
                         <Tooltip title="Edit">
                           <IconButton size="small" onClick={() => setForm({ project })}>
@@ -158,7 +232,7 @@ export function ProjectsView() {
                         </Tooltip>
                       )}
                       <Tooltip title="Indicators & activities">
-                        <IconButton size="small" component={Link} href={href}>
+                        <IconButton size="small" component={NextLink} href={href}>
                           <OpenInNewRoundedIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
@@ -168,7 +242,7 @@ export function ProjectsView() {
               })}
               {projects.data?.content.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={7}>
+                  <TableCell colSpan={8}>
                     <Typography variant="body2" color="text.secondary" sx={{ py: 3, textAlign: "center" }}>
                       No projects found.
                     </Typography>

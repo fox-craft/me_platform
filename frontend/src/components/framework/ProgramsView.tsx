@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import NextLink from "next/link";
 import {
   Alert,
   Button,
@@ -8,6 +9,7 @@ import {
   IconButton,
   InputAdornment,
   LinearProgress,
+  Link,
   Stack,
   Table,
   TableBody,
@@ -24,24 +26,43 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
+import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
+import { KpiStatusDots } from "@/components/kpi/KpiStatusDots";
+import { yearsLabel } from "@/components/kpi/kpi-format";
 import { ProgramFormDialog } from "./ProgramFormDialog";
 import { ProgramKpisDialog } from "./ProgramKpisDialog";
-import { useDeleteProgram, usePrograms } from "@/lib/framework/queries";
+import { ProgressBar } from "./shared";
+import { useProgramSummaries } from "@/lib/dashboard/queries";
+import { meanProgress } from "@/lib/dashboard/progress";
+import { useActivitySummaries, useDeleteProgram, usePrograms } from "@/lib/framework/queries";
 import { entityNames, useEntityTree } from "@/lib/iam/queries";
 import { useDebounced } from "@/lib/use-debounced";
 import { usePermissions } from "@/lib/permissions";
+import type { ProgramSummary } from "@/types/dashboard";
 import type { Program } from "@/types/framework";
 
-/** Programs of the framework, and the KPIs each reports. */
+/** select: summaries keyed by program id. */
+const byProgramId = (list: ProgramSummary[]) => new Map(list.map((p) => [p.programId, p]));
+
+/**
+ * Programs of the framework: their projects, KPI status, years with data and activity progress,
+ * and the KPIs each reports.
+ */
 export function ProgramsView() {
   const { has } = usePermissions();
   const [search, setSearch] = React.useState("");
   const [page, setPage] = React.useState(0);
   const [size, setSize] = React.useState(25);
   const programs = usePrograms({ search: useDebounced(search), page, size });
+  const summaries = useProgramSummaries({}, { select: byProgramId });
+  // one request for the activity summaries of every project on the page
+  const projectIds = [
+    ...new Set((programs.data?.content ?? []).flatMap((p) => summaries.data?.get(p.id)?.projectIds ?? [])),
+  ].sort();
+  const activities = useActivitySummaries(projectIds);
   const owners = useEntityTree({ select: entityNames });
   const deleteProgram = useDeleteProgram();
   const [form, setForm] = React.useState<{ program: Program | null } | null>(null);
@@ -52,7 +73,7 @@ export function ProgramsView() {
     <>
       <PageHeader
         title="Programs"
-        description="Create and configure programs and the KPIs they report."
+        description="Create and configure programs and the KPIs they report, with their projects and progress."
         action={
           has("programs:create") && (
             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => setForm({ program: null })}>
@@ -83,7 +104,7 @@ export function ProgramsView() {
             sx={{ width: 360, maxWidth: "100%" }}
           />
         </Stack>
-        {programs.isFetching && <LinearProgress />}
+        {(programs.isFetching || summaries.isFetching || activities.isFetching) && <LinearProgress />}
         {programs.error && (
           <Alert severity="error" sx={{ mx: 2, mb: 2 }}>
             {programs.error.message}
@@ -93,62 +114,114 @@ export function ProgramsView() {
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell>Code</TableCell>
                 <TableCell>Program</TableCell>
                 <TableCell>Owner</TableCell>
+                <TableCell>Duration</TableCell>
+                <TableCell align="right">Projects</TableCell>
+                <TableCell>KPIs</TableCell>
+                <TableCell sx={{ width: 200 }}>Activity progress</TableCell>
                 <TableCell align="right" />
               </TableRow>
             </TableHead>
             <TableBody>
-              {(programs.data?.content ?? []).map((program) => (
-                <TableRow key={program.id} hover>
-                  <TableCell sx={{ fontWeight: 600 }}>{program.code}</TableCell>
-                  <TableCell>
-                    <Typography variant="body2">{program.name}</Typography>
-                    {program.summary && (
-                      <Typography variant="caption" color="text.secondary">
-                        {program.summary}
+              {(programs.data?.content ?? []).map((program) => {
+                const s = summaries.data?.get(program.id);
+                const { progress, withActivities } = meanProgress(s?.projectIds ?? [], activities.data);
+                return (
+                  <TableRow key={program.id} hover>
+                    <TableCell sx={{ maxWidth: 420 }}>
+                      <Link
+                        component={NextLink}
+                        href={`/admin/framework/programs/${program.id}`}
+                        underline="hover"
+                        sx={{ fontWeight: 600 }}
+                      >
+                        {program.name}
+                      </Link>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                        {program.code}
+                        {program.summary ? ` · ${program.summary}` : ""}
                       </Typography>
-                    )}
-                  </TableCell>
-                  <TableCell>{(program.ownerEntityId && owners.data?.[program.ownerEntityId]) || "—"}</TableCell>
-                  <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                    <Tooltip title="KPIs">
-                      <IconButton size="small" onClick={() => setKpisOf(program)}>
-                        <HubRoundedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                    {has("programs:edit") && (
-                      <Tooltip title="Edit">
-                        <IconButton size="small" onClick={() => setForm({ program })}>
-                          <EditRoundedIcon fontSize="small" />
+                    </TableCell>
+                    <TableCell>{(program.ownerEntityId && owners.data?.[program.ownerEntityId]) || "—"}</TableCell>
+                    <TableCell>
+                      <Typography variant="caption" color="text.secondary">
+                        {s ? (yearsLabel(s.firstYear, s.lastYear) ?? "no data yet") : "—"}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="right" className="tabular-nums">
+                      {s ? s.projects : "—"}
+                    </TableCell>
+                    <TableCell>
+                      {s ? (
+                        <Stack spacing={0.5}>
+                          <Typography variant="caption" color="text.secondary">
+                            {s.kpis} KPIs
+                          </Typography>
+                          <KpiStatusDots onTrack={s.onTrack} atRisk={s.atRisk} offTrack={s.offTrack} />
+                        </Stack>
+                      ) : (
+                        "—"
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {progress != null ? (
+                        <Tooltip title={`Mean of ${withActivities} project(s) with activities`}>
+                          <span>
+                            <ProgressBar value={progress} />
+                          </span>
+                        </Tooltip>
+                      ) : (
+                        <Typography variant="caption" color="text.secondary">
+                          no activities
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                      {has("dashboard:program-kpis:view") && (
+                        <Tooltip title="View dashboard">
+                          <IconButton size="small" component={NextLink} href={`/dashboard/programs/${program.id}`}>
+                            <InsightsRoundedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                      <Tooltip title="KPIs">
+                        <IconButton size="small" onClick={() => setKpisOf(program)}>
+                          <HubRoundedIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
-                    )}
-                    {has("programs:delete") && (
-                      <Tooltip title="Delete">
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            setConfirm({
-                              title: `Delete ${program.code}?`,
-                              message: "Its KPI links go too; recorded outcomes are kept.",
-                              confirmLabel: "Delete",
-                              destructive: true,
-                              onConfirm: () => deleteProgram.mutateAsync(program).catch(() => {}),
-                            })
-                          }
-                        >
-                          <DeleteOutlineRoundedIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
+                      {has("programs:edit") && (
+                        <Tooltip title="Edit">
+                          <IconButton size="small" onClick={() => setForm({ program })}>
+                            <EditRoundedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                      {has("programs:delete") && (
+                        <Tooltip title="Delete">
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              setConfirm({
+                                title: `Delete ${program.code}?`,
+                                message: "Its KPI links go too; recorded outcomes are kept.",
+                                confirmLabel: "Delete",
+                                destructive: true,
+                                onConfirm: () => deleteProgram.mutateAsync(program).catch(() => {}),
+                              })
+                            }
+                          >
+                            <DeleteOutlineRoundedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
               {programs.data?.content.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4}>
+                  <TableCell colSpan={7}>
                     <Typography variant="body2" color="text.secondary" sx={{ py: 3, textAlign: "center" }}>
                       No programs found.
                     </Typography>

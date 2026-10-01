@@ -10,6 +10,7 @@ import type {
   ActivityRequest,
   ActivitySummary,
   Kpi,
+  MinimalUser,
   KpiRequest,
   Program,
   ProgramKpi,
@@ -58,7 +59,8 @@ export function useSaveKpi() {
   return useApiMutation({
     mutationFn: ({ id, body }: { id?: string; body: KpiRequest }) =>
       id ? frameworkApi.updateKpi(id, body) : frameworkApi.createKpi(body),
-    invalidate: [qk.kpis.all],
+    // the dashboards show the KPI's name, unit and method too
+    invalidate: [qk.kpis.all, qk.dashboard.all],
     success: (kpi: Kpi, { id }) => `KPI ${kpi.code} ${id ? "updated" : "created"}`,
     silentError: true,
   });
@@ -254,4 +256,11 @@ export function useDeleteActivity() {
     invalidate: [qk.activities.all],
     success: (_, a) => `Activity "${a.name}" deleted`,
   });
+}
+
+// ---------------------------------------------------------------- users
+
+/** The users a project manager or activity staff can be picked from. */
+export function useUserOptions<R = MinimalUser[]>(opts: Select<MinimalUser[], R> = {}) {
+  return useQuery({ queryKey: qk.users.options(), queryFn: frameworkApi.userOptions, staleTime: 60_000, ...opts });
 }

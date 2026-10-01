@@ -26,6 +26,10 @@ public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, J
               and (:projectId is null or pk.project.id = :projectId)""")
     List<Object[]> findKpiLinks(UUID programId, UUID projectId);
 
+    /** Distinct [projectId, programId] pairs of the projects reporting a KPI, per program they report it under. */
+    @Query("select distinct pk.project.id, pk.program.id from V2ProjectKpi pk where pk.kpi.id = :kpiId")
+    List<Object[]> findLinksByKpi(UUID kpiId);
+
     /** Distinct [programId, projectId] pairs: the projects reporting KPIs under each program. */
     @Query("select distinct pk.program.id, pk.project.id from V2ProjectKpi pk where pk.program.id in :programIds")
     List<Object[]> findProjectIdsByPrograms(Collection<UUID> programIds);

@@ -38,9 +38,22 @@ export const qk = {
     all: ["dashboard"] as const,
     trends: (kpiIds: string[], filter: object, granularity: string) =>
       ["dashboard", "trends", kpiIds, filter, granularity] as const,
-    programSummaries: (year: number | null) => ["dashboard", "program-summaries", year] as const,
-    projectSummaries: (params: object) => ["dashboard", "project-summaries", params] as const,
+    kpiDetail: (kpiId: string, filter: object) => ["dashboard", "kpi-detail", kpiId, filter] as const,
+    breakdowns: (kpiId: string, filter: object) => ["dashboard", "breakdowns", kpiId, filter] as const,
+    filterOptions: (scope: object) => ["dashboard", "filter-options", scope] as const,
+    programSummaries: (filter: object) => ["dashboard", "program-summaries", filter] as const,
+    projectSummaries: (params: object, filter: object) => ["dashboard", "project-summaries", params, filter] as const,
     dataLogs: (projectId: string) => ["dashboard", "data-logs", projectId] as const,
+  },
+  users: {
+    /** The users a project manager or activity staff can be picked from. */
+    options: () => ["users", "options"] as const,
+  },
+  geo: {
+    /** A country's sub-national areas from GeoNames, by alpha-2 code. */
+    admin1: (countryCode: string) => ["geo", "admin1", countryCode] as const,
+    /** The admin 2 areas inside an admin 1 area (by GeoNames' code for it). */
+    admin2: (countryCode: string, admin1Code: string) => ["geo", "admin2", countryCode, admin1Code] as const,
   },
   gis: {
     all: ["gis"] as const,

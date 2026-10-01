@@ -1,9 +1,31 @@
 package com.foxcraft.meapi.corev2.dto.request;
 
+import com.foxcraft.meapi.corev2.model.AdminAreas;
+import com.foxcraft.meapi.corev2.model.ProjectStatus;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
-/** ownerEntityId: the owning tenant; defaults to the caller's tenant on create and is kept on update when null. */
-public record ProgramRequest(@NotBlank String code, @NotBlank String name, String summary, UUID ownerEntityId) {
+/**
+ * ownerEntityId: the owning tenant; defaults to the caller's tenant on create and is kept on update when null.
+ * managerId: the platform user leading the program; null for none.
+ * budget: the program's total grant value, in `currency`.
+ */
+public record ProgramRequest(
+        @NotBlank String code,
+        @NotBlank String name,
+        String summary,
+        UUID ownerEntityId,
+        @Pattern(regexp = "[A-Z]{3}", message = "must be a 3-letter currency code") String currency,
+        @Min(1900) @Max(2200) Integer startYear,
+        @Min(1900) @Max(2200) Integer endYear,
+        @DecimalMin("0") BigDecimal budget,
+        ProjectStatus status,
+        UUID managerId,
+        AdminAreas areas) {
 }

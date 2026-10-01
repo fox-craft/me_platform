@@ -23,6 +23,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { CountryName } from "@/components/geo/CountryFlag";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
@@ -133,7 +134,7 @@ export function EntitiesView() {
                       variant="outlined"
                     />
                   </TableCell>
-                  <TableCell>{entity.country || "—"}</TableCell>
+                  <TableCell>{entity.country ? <CountryName name={entity.country} /> : "—"}</TableCell>
                   <TableCell>{entity.contactEmail || "—"}</TableCell>
                   <TableCell>
                     <Chip

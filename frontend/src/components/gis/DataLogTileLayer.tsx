@@ -23,7 +23,7 @@ const TILE_SIZE = 256;
 const HIT_RADIUS = 8;
 
 function pointRadius(zoom: number) {
-  return zoom < 5 ? 2.5 : zoom < 8 ? 3.5 : zoom < 12 ? 4.5 : 5.5;
+  return zoom < 5 ? 4 : zoom < 8 ? 6 : zoom < 12 ? 7.5 : 8.5;
 }
 
 /** MVT attributes are snake_case strings; map them onto the GeoJSON property names. */

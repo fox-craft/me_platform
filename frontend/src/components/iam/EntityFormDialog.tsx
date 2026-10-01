@@ -12,6 +12,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
+import { CountrySelect } from "@/components/geo/CountrySelect";
 import { flattenTree } from "@/lib/iam/api";
 import { useSaveEntity } from "@/lib/iam/queries";
 import { errorMessage } from "@/lib/notify";
@@ -123,11 +124,11 @@ export function EntityFormDialog({
             )}
           </Stack>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <TextField
+            <CountrySelect
               label="Country / scope"
               value={form.country ?? ""}
-              onChange={(e) => set("country", e.target.value)}
-              fullWidth
+              onChange={(country) => set("country", country)}
+              freeSolo
             />
             <TextField
               label="Contact email"

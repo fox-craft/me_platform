@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import com.foxcraft.meapi.auth.domain.AuthProvider;
 import com.foxcraft.meapi.auth.domain.User;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -20,6 +21,10 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
     boolean existsByEmail(String email);
 
     boolean existsByEntityId(UUID entityId);
+
+    /** [id, firstName, lastName, email, entityId] of the active users, without loading their access. */
+    @Query("SELECT u.id, u.firstName, u.lastName, u.email, e.id FROM User u LEFT JOIN u.entity e WHERE u.status = com.foxcraft.meapi.auth.domain.Status.ACTIVE")
+    List<Object[]> findActiveRefs();
 
     /** The user who signed in with this provider account before. */
     @Query("SELECT i.user FROM UserIdentity i WHERE i.provider = :provider AND i.subject = :subject")

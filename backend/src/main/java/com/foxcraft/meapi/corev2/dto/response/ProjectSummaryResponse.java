@@ -1,7 +1,10 @@
 package com.foxcraft.meapi.corev2.dto.response;
 
+import com.foxcraft.meapi.corev2.model.AdminAreas;
+import com.foxcraft.meapi.corev2.model.ProjectStatus;
 import com.foxcraft.meapi.corev2.model.KpiStatus;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -13,6 +16,8 @@ import java.util.UUID;
  * @param programIds the programs the project reports KPIs under (only `programId` when filtered by it)
  * @param kpiIds  the project's KPIs (that the caller can see), for fetching its trends
  * @param status  the worst status among KPIs with a target; NO_TARGET when none has one
+ * @param budget  the total project budget, in `currency`
+ * @param projectStatus where the project is in its life (planned, active, …); null when not set
  */
 public record ProjectSummaryResponse(
         UUID projectId,
@@ -30,5 +35,11 @@ public record ProjectSummaryResponse(
         long offTrack,
         long noTarget,
         long outcomeCount,
-        KpiStatus status) {
+        KpiStatus status,
+        Integer startYear,
+        Integer endYear,
+        BigDecimal budget,
+        ProjectStatus projectStatus,
+        MinimalUser manager,
+        AdminAreas areas) {
 }

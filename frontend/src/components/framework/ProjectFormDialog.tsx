@@ -9,16 +9,23 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Divider,
+  InputAdornment,
+  MenuItem,
   Stack,
   TextField,
+  Typography,
 } from "@mui/material";
+import { AdminAreasField } from "@/components/geo/AdminAreasField";
 import { OwnerEntityField } from "./shared";
-import { useSaveProject } from "@/lib/framework/queries";
+import { useSaveProject, useUserOptions } from "@/lib/framework/queries";
 import { useEntityTree } from "@/lib/iam/queries";
 import { flattenTree } from "@/lib/iam/api";
 import { errorMessage } from "@/lib/notify";
 import type { Entity } from "@/types/iam";
-import type { Project, ProjectRequest } from "@/types/framework";
+import { PROJECT_STATUS_LABELS, type Project, type ProjectRequest, type ProjectStatus } from "@/types/framework";
+
+const toNumber = (v: string): number | null => (v.trim() === "" ? null : Number(v));
 
 /** Partner/donor entities a project can be linked to, derived from the cached entity tree. */
 const linkableEntities = (tree: Entity[]) =>
@@ -45,13 +52,28 @@ export function ProjectFormDialog({
     currency: project?.currency ?? "USD",
     ownerEntityId: project?.ownerEntityId ?? null,
     linkedEntityIds: project?.linkedEntityIds ?? [],
+    startYear: project?.startYear ?? null,
+    endYear: project?.endYear ?? null,
+    budget: project?.budget ?? null,
+    status: project?.status ?? (project ? null : "PLANNED"),
+    managerId: project?.manager?.id ?? null,
+    areas: project?.areas ?? null,
   }));
+  const users = useUserOptions();
+  // the current manager stays listed even when the caller can't pick among that user's entity
+  const managers = [
+    ...(users.data ?? []),
+    ...(project?.manager && !(users.data ?? []).some((u) => u.id === project.manager!.id) ? [project.manager] : []),
+  ];
+  const validYear = (y?: number | null) => y == null || (Number.isInteger(y) && y >= 1900 && y <= 2200);
+  const yearsInvalid = form.startYear != null && form.endYear != null && form.endYear < form.startYear;
+  const invalid = !validYear(form.startYear) || !validYear(form.endYear) || yearsInvalid || (form.budget ?? 0) < 0;
   const set = <K extends keyof ProjectRequest>(key: K, value: ProjectRequest[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
   const currencyValid = !form.currency || /^[A-Z]{3}$/.test(form.currency);
 
   return (
-    <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="sm" fullWidth>
+    <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="sm" fullWidth scroll="paper">
       <DialogTitle>{project ? `Edit ${project.code}` : "New project"}</DialogTitle>
       <DialogContent dividers>
         <Stack spacing={2}>
@@ -80,14 +102,80 @@ export function ProjectFormDialog({
             minRows={2}
             fullWidth
           />
-          <TextField
-            label="Currency"
-            value={form.currency ?? ""}
-            onChange={(e) => set("currency", e.target.value.toUpperCase().slice(0, 3) || null)}
-            error={!currencyValid}
-            helperText="3-letter code for activity budgets and expenses, e.g. USD, NGN, KES."
-            sx={{ maxWidth: 220 }}
-          />
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <TextField
+              select
+              label="Status"
+              value={form.status ?? ""}
+              onChange={(e) => set("status", (e.target.value || null) as ProjectStatus | null)}
+              fullWidth
+            >
+              <MenuItem value="">
+                <em>Not set</em>
+              </MenuItem>
+              {Object.entries(PROJECT_STATUS_LABELS).map(([v, l]) => (
+                <MenuItem key={v} value={v}>
+                  {l}
+                </MenuItem>
+              ))}
+            </TextField>
+            <Autocomplete
+              fullWidth
+              options={managers}
+              loading={users.isLoading}
+              value={managers.find((u) => u.id === form.managerId) ?? null}
+              onChange={(_, user) => set("managerId", user?.id ?? null)}
+              getOptionLabel={(u) => u.name}
+              getOptionKey={(u) => u.id}
+              isOptionEqualToValue={(a, b) => a.id === b.id}
+              renderInput={(params) => <TextField {...params} label="Project manager" />}
+            />
+          </Stack>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <TextField
+              type="number"
+              label="Start year"
+              value={form.startYear ?? ""}
+              onChange={(e) => set("startYear", toNumber(e.target.value))}
+              error={!validYear(form.startYear)}
+              slotProps={{ htmlInput: { min: 1900, max: 2200, step: 1 } }}
+              fullWidth
+            />
+            <TextField
+              type="number"
+              label="End year"
+              value={form.endYear ?? ""}
+              onChange={(e) => set("endYear", toNumber(e.target.value))}
+              error={!validYear(form.endYear) || yearsInvalid}
+              helperText={yearsInvalid ? "Before the start year" : undefined}
+              slotProps={{ htmlInput: { min: 1900, max: 2200, step: 1 } }}
+              fullWidth
+            />
+          </Stack>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <TextField
+              label="Currency"
+              value={form.currency ?? ""}
+              onChange={(e) => set("currency", e.target.value.toUpperCase().slice(0, 3) || null)}
+              error={!currencyValid}
+              helperText="3-letter code, e.g. USD, NGN, KES."
+              sx={{ minWidth: 160 }}
+            />
+            <TextField
+              type="number"
+              label="Total budget"
+              value={form.budget ?? ""}
+              onChange={(e) => set("budget", toNumber(e.target.value))}
+              helperText="The whole project's budget; activities are budgeted within it."
+              slotProps={{
+                htmlInput: { min: 0, step: "any" },
+                input: form.currency
+                  ? { startAdornment: <InputAdornment position="start">{form.currency}</InputAdornment> }
+                  : {},
+              }}
+              fullWidth
+            />
+          </Stack>
           <OwnerEntityField value={form.ownerEntityId} onChange={(id) => set("ownerEntityId", id)} />
           {!partners.isError && (
             <Autocomplete
@@ -111,6 +199,9 @@ export function ProjectFormDialog({
               )}
             />
           )}
+          <Divider />
+          <Typography variant="subtitle2">Where the project takes place</Typography>
+          <AdminAreasField value={form.areas} onChange={(areas) => set("areas", areas)} />
         </Stack>
       </DialogContent>
       <DialogActions>
@@ -119,7 +210,7 @@ export function ProjectFormDialog({
         </Button>
         <Button
           variant="contained"
-          disabled={save.isPending || !form.code.trim() || !form.name.trim() || !currencyValid}
+          disabled={save.isPending || !form.code.trim() || !form.name.trim() || !currencyValid || invalid}
           onClick={() =>
             save.mutate(
               { id: project?.id, body: form },

@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.mapper;
 
+import com.foxcraft.meapi.auth.domain.User;
 import com.foxcraft.meapi.corev2.dto.request.ActivityRequest;
 import com.foxcraft.meapi.corev2.dto.request.DataLogRequest;
 import com.foxcraft.meapi.corev2.dto.request.KpiOutcomeRequest;
@@ -13,6 +14,7 @@ import com.foxcraft.meapi.corev2.dto.response.DataLogResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiOutcomeResponse;
 import com.foxcraft.meapi.corev2.dto.response.KpiResponse;
 import com.foxcraft.meapi.corev2.dto.response.MinimalRef;
+import com.foxcraft.meapi.corev2.dto.response.MinimalUser;
 import com.foxcraft.meapi.corev2.dto.response.ProgramKpiResponse;
 import com.foxcraft.meapi.corev2.dto.response.ProgramResponse;
 import com.foxcraft.meapi.corev2.dto.response.ProjectKpiResponse;
@@ -27,11 +29,16 @@ import com.foxcraft.meapi.corev2.model.Program;
 import com.foxcraft.meapi.corev2.model.ProgramKpi;
 import com.foxcraft.meapi.corev2.model.Project;
 import com.foxcraft.meapi.corev2.model.ProjectKpi;
+import com.foxcraft.meapi.corev2.service.UserRefService;
 import com.foxcraft.meapi.lib.AuditableEntity;
 import com.foxcraft.meapi.lib.dto.AuditResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
 
 @Mapper(config = CoreV2MapperConfig.class)
 public interface CoreV2Mapper {
@@ -43,6 +50,19 @@ public interface CoreV2Mapper {
     MinimalRef toRef(Program program);
 
     MinimalRef toRef(Project project);
+
+    default MinimalUser toUser(User user) {
+        return user == null ? null
+                : new MinimalUser(user.getId(),
+                        UserRefService.name(user.getFirstName(), user.getLastName(), user.getEmail()));
+    }
+
+    /** By name, so the staff of an activity always list in the same order. */
+    default List<MinimalUser> toUsers(Set<User> users) {
+        return users == null ? List.of()
+                : users.stream().map(this::toUser)
+                        .sorted(Comparator.comparing(MinimalUser::name, String.CASE_INSENSITIVE_ORDER)).toList();
+    }
 
     default AuditResponse toAudit(AuditableEntity entity) {
         return new AuditResponse(entity.getCreatedBy(), entity.getCreatedDate(),
@@ -61,12 +81,14 @@ public interface CoreV2Mapper {
     @Mapping(target = "audit", source = "entity")
     ProgramResponse toResponse(Program entity);
 
-    // tenant ownership and links are set by the services, which check them against the caller's access
+    // tenant ownership, links and users are set by the services, which check them against the caller's access
 
     @Mapping(target = "ownerEntityId", ignore = true)
+    @Mapping(target = "manager", ignore = true)
     Program toEntity(ProgramRequest request);
 
     @Mapping(target = "ownerEntityId", ignore = true)
+    @Mapping(target = "manager", ignore = true)
     void update(ProgramRequest request, @MappingTarget Program entity);
 
     @Mapping(target = "audit", source = "entity")
@@ -74,10 +96,12 @@ public interface CoreV2Mapper {
 
     @Mapping(target = "ownerEntityId", ignore = true)
     @Mapping(target = "linkedEntityIds", ignore = true)
+    @Mapping(target = "manager", ignore = true)
     Project toEntity(ProjectRequest request);
 
     @Mapping(target = "ownerEntityId", ignore = true)
     @Mapping(target = "linkedEntityIds", ignore = true)
+    @Mapping(target = "manager", ignore = true)
     void update(ProjectRequest request, @MappingTarget Project entity);
 
     // ---- ProgramKpi / ProjectKpi ----
@@ -128,6 +152,7 @@ public interface CoreV2Mapper {
     @Mapping(target = "project", ignore = true)
     @Mapping(target = "progress", ignore = true)
     @Mapping(target = "status", ignore = true)
+    @Mapping(target = "assignedStaff", ignore = true)
     void update(ActivityRequest request, @MappingTarget Activity entity);
 
     // ---- DataLog ----

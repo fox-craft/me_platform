@@ -55,6 +55,15 @@ export interface Program {
   name: string;
   summary?: string | null;
   ownerEntityId?: string | null;
+  /** currency of `budget` */
+  currency?: string | null;
+  startYear?: number | null;
+  endYear?: number | null;
+  /** the program's total grant value, in `currency` */
+  budget?: number | null;
+  status?: ProjectStatus | null;
+  manager?: MinimalUser | null;
+  areas?: AdminAreas | null;
   audit?: Audit;
 }
 
@@ -63,6 +72,13 @@ export interface ProgramRequest {
   name: string;
   summary?: string;
   ownerEntityId?: string | null;
+  currency?: string | null;
+  startYear?: number | null;
+  endYear?: number | null;
+  budget?: number | null;
+  status?: ProjectStatus | null;
+  managerId?: string | null;
+  areas?: AdminAreas | null;
 }
 
 export interface ProgramKpi {
@@ -70,6 +86,32 @@ export interface ProgramKpi {
   program: Ref;
   kpi: Ref;
 }
+
+/** A platform user as shown beside a project or activity (backend MinimalUser). */
+export interface MinimalUser {
+  id: string;
+  name: string;
+}
+
+/** Where a project or activity takes place; each level can hold several areas (backend AdminAreas). */
+export interface AdminAreas {
+  /** regions of Africa */
+  region?: string[] | null;
+  /** countries */
+  admin0?: string[] | null;
+  admin1?: string[] | null;
+  admin2?: string[] | null;
+}
+
+export type ProjectStatus = "PLANNED" | "ACTIVE" | "ON_HOLD" | "COMPLETED" | "CANCELLED";
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  PLANNED: "Planned",
+  ACTIVE: "Active",
+  ON_HOLD: "On hold",
+  COMPLETED: "Completed",
+  CANCELLED: "Cancelled",
+};
 
 export interface Project {
   id: string;
@@ -79,6 +121,13 @@ export interface Project {
   currency?: string | null;
   ownerEntityId?: string | null;
   linkedEntityIds: string[];
+  startYear?: number | null;
+  endYear?: number | null;
+  /** the total project budget, in `currency` */
+  budget?: number | null;
+  status?: ProjectStatus | null;
+  manager?: MinimalUser | null;
+  areas?: AdminAreas | null;
   audit?: Audit;
 }
 
@@ -89,6 +138,12 @@ export interface ProjectRequest {
   currency?: string | null;
   ownerEntityId?: string | null;
   linkedEntityIds?: string[];
+  startYear?: number | null;
+  endYear?: number | null;
+  budget?: number | null;
+  status?: ProjectStatus | null;
+  managerId?: string | null;
+  areas?: AdminAreas | null;
 }
 
 export interface DisaggregatorConfig {
@@ -155,6 +210,9 @@ export interface Activity {
   earnedValue?: number | null;
   /** earnedValue − spent: negative when spending runs ahead of progress */
   costVariance?: number | null;
+  /** the platform users working on the activity */
+  assignedStaff: MinimalUser[];
+  areas?: AdminAreas | null;
   audit?: Audit;
 }
 
@@ -169,6 +227,8 @@ export interface ActivityRequest {
   spent?: number | null;
   progress: number;
   status?: ActivityStatus | null;
+  assignedStaffIds?: string[];
+  areas?: AdminAreas | null;
 }
 
 /** A project's progress from its non-cancelled activities. */

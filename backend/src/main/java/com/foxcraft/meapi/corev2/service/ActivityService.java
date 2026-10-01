@@ -37,6 +37,7 @@ public class ActivityService {
     private final ProjectService projectService;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final UserRefService users;
 
     public List<ActivityResponse> list(UUID projectId) {
         access.requireProject(projectId);
@@ -90,6 +91,9 @@ public class ActivityService {
             throw CoreV2Errors.badRequest("The end date is before the start date");
         }
         mapper.update(request, activity);
+        if (request.assignedStaffIds() != null) {
+            activity.setAssignedStaff(users.resolveAll(request.assignedStaffIds(), activity.getAssignedStaff()));
+        }
         activity.setProgress(request.progress() == null ? BigDecimal.ZERO : request.progress());
         activity.setStatus(request.status() != null ? request.status() : defaultStatus(activity.getProgress()));
         if (activity.getStatus() == ActivityStatus.COMPLETED) {
