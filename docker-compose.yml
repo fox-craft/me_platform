@@ -79,17 +79,17 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     depends_on:
-      forest-pipeline:
+      kobo_pipeline:
         condition: service_started
     networks:
       - me-network
 
-  forest-pipeline:
+  kobo_pipeline:
     build:
       context: ./kobo_pipeline
       dockerfile: Dockerfile
     image: kobo_pipeline:latest
-    container_name: forest_pipeline_base
+    container_name: kobo_pipeline_base
     # Ofelia executes inside this container, inheriting its credentials and network.
     command: ["sleep", "infinity"]
     restart: unless-stopped
