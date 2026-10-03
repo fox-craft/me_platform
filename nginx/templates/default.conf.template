@@ -1,0 +1,55 @@
+# Single edge gateway: one server block per app subdomain of ${BASE_DOMAIN}.
+# Rendered by the nginx image (envsubst replaces only defined variables, so nginx's own
+# $host etc. are kept). TLS is added here in production (certbot); dev runs plain HTTP.
+
+# Docker's DNS, resolved per request: the gateway starts even when an app container is
+# down or recreated (its IP changes), instead of failing on "host not found in upstream".
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+# OIDC redirects and session cookies make for large headers
+proxy_buffer_size 128k;
+proxy_buffers 8 256k;
+proxy_busy_buffers_size 256k;
+large_client_header_buffers 4 32k;
+
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Host $host;
+proxy_set_header X-Forwarded-Port $server_port;
+
+# M&E platform (Next.js) and its API
+server {
+    listen 80;
+    server_name app.${BASE_DOMAIN};
+
+    location / {
+        set $frontend http://frontend:3000;
+        proxy_pass $frontend;
+    }
+
+    location /meapi/ {
+        set $meapi http://meapi:5000;
+        proxy_pass $meapi;
+    }
+}
+
+# Identity provider (Keycloak)
+server {
+    listen 80;
+    server_name auth.${BASE_DOMAIN};
+
+    location / {
+        set $keycloak http://keycloak:8080;
+        proxy_pass $keycloak;
+    }
+}
+
+# Anything else (localhost, the bare IP): send people to the app's own hostname, since
+# sign-in redirects and cookies are bound to it.
+server {
+    listen 80 default_server;
+    server_name _;
+    return 302 $scheme://app.${BASE_DOMAIN}$request_uri;
+}

@@ -1,7 +1,7 @@
 import { apiGet, apiMutate, query } from "@/lib/api-client";
 import type {
   CreateUserRequest,
-  EmailStatus,
+  ProvisioningStatus,
   Entity,
   EntityRequest,
   Page,
@@ -36,11 +36,13 @@ export const iamApi = {
   resetPassword: (id: string) => apiMutate<{ message: string }>("POST", "/users/reset-password", id),
   resendInvitation: (id: string) =>
     apiMutate<{ message: string; data: User }>("POST", `/users/${id}/resend-invitation`),
-  /** Latest invitation email per user id (users without one are absent). */
-  invitationStatus: (ids: string[]) =>
+  /** Each user's account set-up in Keycloak (users never provisioned are absent). */
+  provisioningStatus: (ids: string[]) =>
     ids.length
-      ? apiGet<Record<string, EmailStatus>>(`/users/invitation-status?ids=${ids.join(",")}`)
-      : Promise.resolve<Record<string, EmailStatus>>({}),
+      ? apiGet<Record<string, ProvisioningStatus>>(`/users/provisioning-status?ids=${ids.join(",")}`)
+      : Promise.resolve<Record<string, ProvisioningStatus>>({}),
+  retryProvisioning: (id: string) =>
+    apiMutate<{ message: string; data: number }>("POST", `/users/${id}/provisioning/retry`),
   getAccess: (id: string) => apiGet<UserAccess>(`/users/${id}/access`),
   setAccess: (id: string, body: UserAccessRequest) => apiMutate<UserAccess>("PUT", `/users/${id}/access`, body),
 

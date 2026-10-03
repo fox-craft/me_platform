@@ -26,9 +26,8 @@ export interface SessionUser {
   roles: Role[];
   permissions: Permission[];
   authProvider?: string;
-  /** true until the user replaces the temporary password they were invited with */
-  setPassword?: boolean;
-  entity?: { id: string; name: string } | null;
+  /** The user's tenant (entityId); type PARENT is the root tenant (IITA). */
+  entity?: TenantRef | null;
   policy?: AccessPolicy | null;
 }
 
@@ -40,9 +39,15 @@ export interface BackendUserProfile {
   image?: string;
   roles: Role[];
   permissions: Permission[];
-  setPassword?: boolean;
-  entity?: { id: string; name: string } | null;
+  entity?: TenantRef | null;
   policy?: AccessPolicy | null;
+}
+
+/** A user's tenant as carried in the session. */
+export interface TenantRef {
+  id: string;
+  name: string;
+  type?: "PARENT" | "DONOR" | "MEMBER" | "PARTNER";
 }
 
 /** Shape returned by every backend auth endpoint (real or mocked), after backend-client mapping. */

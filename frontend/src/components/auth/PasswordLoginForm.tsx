@@ -23,7 +23,6 @@ export function PasswordLoginForm({ callbackUrl, demo = false }: { callbackUrl: 
       setError(result.code ?? "credentials");
       return;
     }
-    // proxy.ts sends invited users to set their password first
     router.push(callbackUrl);
     router.refresh();
   }
@@ -46,7 +45,6 @@ export function PasswordLoginForm({ callbackUrl, demo = false }: { callbackUrl: 
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         autoComplete="current-password"
-        helperText="Invited by email? Use the temporary password from your invitation."
         required
         fullWidth
       />

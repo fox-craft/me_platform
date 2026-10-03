@@ -32,9 +32,10 @@ spring:
   sql:
     init:
       platform: postgres
-      # moves corev2 tables from the old "me" schema to public before Hibernate updates the schema
+      # before Hibernate updates the schema: moves corev2 tables from the old "me" schema to public,
+      # and adapts the auth tables to Keycloak sign-in
       mode: always
-      schema-locations: classpath:db/me-to-public.sql
+      schema-locations: classpath:db/me-to-public.sql,classpath:db/keycloak-auth.sql
       continue-on-error: true
   mvc:
     pathmatch:
@@ -60,6 +61,16 @@ spring:
           timeout: 10000
           writetimeout: 10000
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Keycloak access tokens: iss must be the public realm URL; signing keys are fetched
+          # from KEYCLOAK_URL (inside Docker, without going through the gateway)
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://auth.me.test/realms/iita}
+          jwk-set-uri: ${app.keycloak.url}/realms/${app.keycloak.realm}/protocol/openid-connect/certs
+          audiences: meapi
+
   jackson:
     date-format: com.fasterxml.jackson.databind.util.ISO8601DateFormat
     time-zone: Africa/Nairobi
@@ -72,30 +83,30 @@ app:
     name: International Institute of Tropical Agriculture
     abbrev: IITA
   security:
+    # the first super admin: created in the database and in Keycloak at startup (DataInitializer);
+    # the password is only set in Keycloak when the account has none yet
     super-admin:
       username: ${APP_DEFAULT_USERNAME}
       password: ${APP_DEFAULT_PASSWORD}
-    jwt:
-      secret: ${APP_JWT_SECRET}
-      expiration: ${APP_JWT_EXPIRATION}
-    refresh:
-      secret: ${APP_REFRESH_SECRET}
-      expiration: ${APP_REFRESH_EXPIRATION}
+  keycloak:
+    # Base URL the API calls Keycloak on (inside Docker: http://keycloak:8080)
+    url: ${KEYCLOAK_URL:http://auth.me.test}
+    realm: ${KEYCLOAK_REALM:iita}
+    # service account for the Admin REST API (realm client meapi-admin)
+    admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:meapi-admin}
+    admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:}
+    # the app's OIDC client: invitation links return to it after the password is set
+    web-client-id: ${KEYCLOAK_WEB_CLIENT_ID:me-web}
+    # how long an invitation (set-password) link stays valid
+    invitation-lifespan: ${KEYCLOAK_INVITATION_LIFESPAN:P3D}
   email-config:
     entity: "IITA M&E Platform"
     origin: ${APP_EMAIL_ORIGIN}
-    # comma separated; emailed when an unknown email signs in with Google/Entra
+    # comma separated; emailed when someone signs in through Keycloak without an account here
     access-request-recipients: ${APP_ACCESS_REQUEST_EMAILS:}
     # how often queued/failed emails (app_email_outbox) are retried; new ones are sent right after commit
     outbox-poll-interval: ${APP_EMAIL_OUTBOX_POLL:PT30S}
   frontend-url: ${APP_FRONTEND_URL:http://localhost:3000}
-  auth:
-    # id_tokens forwarded by NextAuth are verified against these apps; empty disables the provider
-    google:
-      client-id: ${GOOGLE_CLIENT_ID:}
-    entra:
-      tenant-id: ${AZURE_AD_TENANT_ID:}
-      client-id: ${AZURE_AD_CLIENT_ID:}
   urls:
     dev: http:localhost:5000
     prod: http:localhost:5000

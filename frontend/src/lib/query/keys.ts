@@ -65,7 +65,7 @@ export const qk = {
       all: ["iam", "users"] as const,
       list: (params: object) => ["iam", "users", "list", params] as const,
       access: (id: string) => ["iam", "users", "access", id] as const,
-      invitations: (ids: string[]) => ["iam", "users", "invitations", ids] as const,
+      provisioning: (ids: string[]) => ["iam", "users", "provisioning", ids] as const,
       requestCount: () => ["iam", "users", "request-count"] as const,
     },
     roles: ["iam", "roles"] as const,

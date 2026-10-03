@@ -1,6 +1,5 @@
 package com.foxcraft.meapi.auth.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.foxcraft.meapi.auth.access.AccessPolicy;
 import com.foxcraft.meapi.auth.access.EffectiveAccess;
 
@@ -21,10 +20,9 @@ import java.util.UUID;
 /**
  * This is the custom UserDetails class.
  * This is the class whose instances will be returned from our
- * custom UserDetailsService. Spring Security will use the information
- * stored in the UserPrincipal object to perform authentication and authorization.
- * It is rebuilt from the database on every request (JwtAuthenticationFilter), so
- * role and access changes apply immediately.
+ * The signed-in user as the API sees them: the identity comes from the Keycloak token, the
+ * access (roles, permissions, scope, tenant) from the database. Rebuilt on every request
+ * (auth/sso/KeycloakJwtAuthenticationConverter), so role and access changes apply immediately.
  */
 @Getter
 @Builder
@@ -36,8 +34,6 @@ public class UserPrincipal implements UserDetails {
     private String authKey;
     private String firstName;
     private String lastName;
-    @JsonIgnore
-    private String password;
 
     /** The user's tenant (AppEntity id). */
     private UUID entityId;
@@ -51,10 +47,22 @@ public class UserPrincipal implements UserDetails {
     private Collection<? extends GrantedAuthority> authorities;
 
     public static UserPrincipal create(User user) {
-        Set<String> permissions = EffectiveAccess.permissions(user);
+        return create(user, user.getRoles());
+    }
+
+    /**
+     * With roles in place of the user's stored ones: the stored roles plus those the Keycloak
+     * token carries (e.g. harvested from an organisation's identity provider).
+     */
+    public static UserPrincipal create(User user, Set<Role> roles) {
+        User withRoles = User.builder().roles(roles).grantedPermissions(user.getGrantedPermissions())
+                .revokedPermissions(user.getRevokedPermissions()).dataScope(user.getDataScope())
+                .publishedOnly(user.getPublishedOnly()).donorKpisOnly(user.getDonorKpisOnly())
+                .aggregatesOnly(user.getAggregatesOnly()).build();
+        Set<String> permissions = EffectiveAccess.permissions(withRoles);
         Set<String> roleNames = new TreeSet<>();
-        if (user.getRoles() != null) {
-            user.getRoles().forEach(role -> roleNames.add(role.getName()));
+        if (roles != null) {
+            roles.forEach(role -> roleNames.add(role.getName()));
         }
 
         List<GrantedAuthority> authorities = new ArrayList<>();
@@ -67,11 +75,10 @@ public class UserPrincipal implements UserDetails {
                 .lastName(user.getLastName())
                 .enabled(user.isEnabled())
                 .email(user.getEmail())
-                .password(user.getPassword())
                 .entityId(user.getEntity() == null ? null : user.getEntity().getId())
                 .roleNames(roleNames)
                 .permissions(permissions)
-                .policy(EffectiveAccess.policy(user))
+                .policy(EffectiveAccess.policy(withRoles))
                 .programIds(user.getProgramIds() == null ? Set.of() : Set.copyOf(user.getProgramIds()))
                 .projectIds(user.getProjectIds() == null ? Set.of() : Set.copyOf(user.getProjectIds()))
                 .authorities(authorities)
@@ -83,9 +90,10 @@ public class UserPrincipal implements UserDetails {
         return authorities;
     }
 
+    /** Passwords live in Keycloak. */
     @Override
     public String getPassword() {
-        return password;
+        return null;
     }
 
     @Override

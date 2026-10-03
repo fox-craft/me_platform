@@ -8,7 +8,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,8 +22,11 @@ import com.foxcraft.meapi.auth.domain.User;
 import com.foxcraft.meapi.auth.repository.AppEntityRepository;
 import com.foxcraft.meapi.auth.repository.RoleRepository;
 import com.foxcraft.meapi.auth.repository.UserRepository;
+import com.foxcraft.meapi.auth.provisioning.ProvisioningAction;
+import com.foxcraft.meapi.auth.provisioning.ProvisioningService;
 import com.foxcraft.meapi.config.AppConfig;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -32,6 +34,9 @@ import java.util.Set;
 /**
  * Startup: seeds the permission catalog and built-in roles, the root tenant (IITA) and the
  * super admin, then puts records created before tenancy was enforced into the root tenant.
+ * The super admin, and users from before Keycloak, are queued for provisioning in Keycloak
+ * (auth/provisioning): the super admin gets the configured password there, other users set
+ * one through "Forgot password" or a re-sent invitation.
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
@@ -40,12 +45,12 @@ import java.util.Set;
 public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
     private final AppEntityRepository entityRepository;
     private final AppConfig appConfig;
     private final RoleSeeder roleSeeder;
     private final JdbcTemplate jdbcTemplate;
+    private final ProvisioningService provisioning;
 
     @Override
     @Transactional
@@ -53,7 +58,6 @@ public class DataInitializer implements CommandLineRunner {
         roleSeeder.seed();
 
         final String defaultUsername = appConfig.getSecurity().getSuperAdmin().getUsername();
-        final String defaultPassword = appConfig.getSecurity().getSuperAdmin().getPassword();
         AppEntity parentEntity = parentEntity();
 
         int moved = userRepository.assignTenantWhereMissing(parentEntity.getId());
@@ -61,37 +65,42 @@ public class DataInitializer implements CommandLineRunner {
             log.info("Assigned {} users without a tenant to {}", moved, parentEntity.getName());
         }
 
-        int identities = userRepository.addPasswordIdentityWhereMissing();
-        if (identities > 0) {
-            log.info("Recorded password sign-in for {} existing users", identities);
-        }
-
         Set<Role> superAdminRole = roleRepository.findRolesByNames(List.of(RoleDefaults.SUPER_ADMIN));
-        User existing = userRepository.findUserByEmail(defaultUsername).orElse(null);
-        if (existing != null) {
+        User superAdmin = userRepository.findUserByEmail(defaultUsername).orElse(null);
+        if (superAdmin == null) {
+            superAdmin = new User();
+            superAdmin.setEmail(defaultUsername.trim().toLowerCase());
+            superAdmin.setRoles(new HashSet<>(superAdminRole));
+            superAdmin.setStatus(Status.ACTIVE);
+            superAdmin.setDateActivated(LocalDateTime.now());
+            superAdmin.setFirstName("Super");
+            superAdmin.setLastName("Admin");
+            superAdmin.setEntity(parentEntity);
+            superAdmin = userRepository.save(superAdmin);
+            log.info("Initial superadmin created with username: {}", defaultUsername);
+        } else if (superAdmin.getRoles() == null || superAdmin.getRoles().isEmpty()) {
             // earlier versions looked up a "SUPERADMIN" role that was never created
-            if (existing.getRoles() == null || existing.getRoles().isEmpty()) {
-                existing.setRoles(new HashSet<>(superAdminRole));
-                userRepository.save(existing);
-                log.info("Granted {} to the default super admin", RoleDefaults.SUPER_ADMIN);
-            }
-            return;
+            superAdmin.setRoles(new HashSet<>(superAdminRole));
+            userRepository.save(superAdmin);
+            log.info("Granted {} to the default super admin", RoleDefaults.SUPER_ADMIN);
+        }
+        if (!superAdmin.hasProvider(AuthProvider.KEYCLOAK) && !provisioning.hasOpenTasks(superAdmin.getId())) {
+            provisioning.enqueue(superAdmin.getId(), ProvisioningAction.BOOTSTRAP_ADMIN);
+            log.info("Queued the super admin {} for Keycloak", defaultUsername);
         }
 
-        // Create the initial superadmin
-        User superAdmin = new User();
-        superAdmin.setEmail(defaultUsername);
-        superAdmin.setPassword(passwordEncoder.encode(defaultPassword));
-        superAdmin.setRoles(new HashSet<>(superAdminRole));
-        superAdmin.setStatus(Status.ACTIVE);
-        superAdmin.setFirstName("Super");
-        superAdmin.setLastName("Admin");
-        superAdmin.setSetPassword(false);
-        superAdmin.setEntity(parentEntity);
-        superAdmin.addIdentity(AuthProvider.PASSWORD, null, defaultUsername);
-
-        userRepository.save(superAdmin);
-        log.info("Initial superadmin created with username: {}", defaultUsername);
+        // users from before Keycloak: create their Keycloak accounts (no email is sent)
+        int queued = 0;
+        for (User user : userRepository.findByStatusIn(List.of(Status.ACTIVE, Status.PENDING_ACTIVATION))) {
+            if (!user.getId().equals(superAdmin.getId()) && !user.hasProvider(AuthProvider.KEYCLOAK)
+                    && !provisioning.hasOpenTasks(user.getId())) {
+                provisioning.enqueue(user.getId(), ProvisioningAction.SYNC);
+                queued++;
+            }
+        }
+        if (queued > 0) {
+            log.info("Queued {} existing users for Keycloak", queued);
+        }
     }
 
     /**

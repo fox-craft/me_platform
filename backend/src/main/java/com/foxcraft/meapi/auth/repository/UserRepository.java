@@ -6,8 +6,10 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import com.foxcraft.meapi.auth.domain.AuthProvider;
+import com.foxcraft.meapi.auth.domain.Status;
 import com.foxcraft.meapi.auth.domain.User;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -38,12 +40,5 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
     @Query(value = "UPDATE app_user SET entity_id = :entityId WHERE entity_id IS NULL AND status <> 'ACCESS_REQUEST'", nativeQuery = true)
     int assignTenantWhereMissing(UUID entityId);
 
-    /** Users from before sign-in providers were tracked signed in with a password. */
-    @Modifying
-    @Query(value = """
-            INSERT INTO app_user_identity (id, user_id, provider, linked_date, deleted)
-            SELECT uuidv7(), u.id, 'PASSWORD', now(), false FROM app_user u
-            WHERE NOT EXISTS (SELECT 1 FROM app_user_identity i WHERE i.user_id = u.id)
-              AND u.status <> 'ACCESS_REQUEST'""", nativeQuery = true)
-    int addPasswordIdentityWhereMissing();
+    List<User> findByStatusIn(Collection<Status> statuses);
 }

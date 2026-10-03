@@ -1,6 +1,5 @@
 package com.foxcraft.meapi.auth.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.foxcraft.meapi.lib.AbstractEntity;
 
 import jakarta.persistence.CascadeType;
@@ -26,7 +25,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 import org.hibernate.annotations.NaturalId;
@@ -55,12 +53,6 @@ public class User extends AbstractEntity {
     @NotEmpty(message = "Email field cannot be empty")
     private String email;
 
-    @NotBlank
-    @Size(max = 100)
-    @ToString.Exclude
-    @JsonIgnore
-    private String password;
-
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private Status status;
@@ -82,9 +74,6 @@ public class User extends AbstractEntity {
 
     @Column(name = "date_deactivated")
     private LocalDateTime dateDeactivated;
-
-    @Column(name = "set_password")
-    private boolean setPassword = true;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "entity_id")
@@ -131,7 +120,7 @@ public class User extends AbstractEntity {
     @Column(name = "project_id")
     private Set<UUID> projectIds = new HashSet<>();
 
-    // ---- sign-in providers: one email, several ways in (password, Google, Entra, OTP) ----
+    // ---- sign-in identities: KEYCLOAK (subject = Keycloak user id), plus ones recorded before Keycloak ----
 
     @Builder.Default
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
@@ -173,7 +162,6 @@ public class User extends AbstractEntity {
     public void activate() {
         this.setStatus(ACTIVE);
         this.setDateActivated(LocalDateTime.now());
-        this.setSetPassword(false);
     }
 
     public void deactivate() {

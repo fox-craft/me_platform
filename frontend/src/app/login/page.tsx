@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import { LoginView } from "@/components/auth/LoginView";
-import { ENTRA_CLIENT_ID, ENTRA_CLIENT_SECRET } from "@/auth";
 import { USE_MOCKS } from "@/lib/backend/backend-client";
+import { keycloakLogoutUrl } from "@/lib/auth/keycloak";
 
 export const metadata: Metadata = {
   title: "Sign in · IITA M&E Platform",
 };
 
+/**
+ * Sign-in hands over to Keycloak's branded login page (email/password or the organisation's
+ * SSO). This page only shows itself when sign-in was refused (?error=) or in mock mode.
+ */
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; error?: string; idp?: string }>;
 }) {
-  const { callbackUrl, error } = await searchParams;
-  const hasEntra = Boolean(ENTRA_CLIENT_ID && ENTRA_CLIENT_SECRET);
-  const hasGoogle = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
-  const mockAuthEnabled = process.env.NEXT_PUBLIC_ENABLE_MOCK_AUTH === "true";
-
+  const { callbackUrl, error, idp } = await searchParams;
   return (
     <LoginView
-      callbackUrl={callbackUrl || "/dashboard"}
-      hasEntra={hasEntra}
-      hasGoogle={hasGoogle}
-      mockAuthEnabled={mockAuthEnabled}
-      mocksEnabled={USE_MOCKS}
+      callbackUrl={callbackUrl || "/"}
       error={error}
+      identityProvider={idp}
+      mocksEnabled={USE_MOCKS}
+      // after a refusal the Keycloak session is still open: "use a different account" ends it
+      switchAccountUrl={keycloakLogoutUrl(undefined)}
     />
   );
 }

@@ -1,0 +1,104 @@
+import type { Permission } from "@/types/index";
+
+/**
+ * The platform's apps, as the app launcher (waffle menu) and the post-sign-in redirect see
+ * them. Internal apps are routes of this Next.js app; external ones live on their own
+ * subdomain and share the Keycloak sign-in, so opening them needs no second login.
+ */
+export interface LauncherApp {
+  id: string;
+  label: string;
+  description: string;
+  href: string;
+  /** Opens another subdomain (full page load) instead of a client-side route. */
+  external?: boolean;
+  /** Key in components/layout/icon-registry. */
+  icon: string;
+  /** Tile colour (white icon on it), readable on light and dark surfaces, so apps are told apart at a glance. */
+  color: string;
+  /** Needed to see the app; any one of a list. Omit for apps everyone gets. */
+  permission?: Permission | Permission[];
+}
+
+/** Runtime URLs of the apps on other subdomains (server env, read in the root layout). */
+export interface LauncherEnv {
+  /** Keycloak account console (profile, password, two-factor, sessions). */
+  accountUrl?: string | null;
+  /** KoboToolbox (form building and data collection), once it is connected. */
+  koboUrl?: string | null;
+}
+
+export function launcherApps(env: LauncherEnv): LauncherApp[] {
+  const apps: LauncherApp[] = [
+    {
+      id: "dashboards",
+      label: "Dashboards",
+      description: "Institutional, program and project KPIs",
+      href: "/dashboard",
+      icon: "Dashboard",
+      color: "#f26522",
+      permission: "dashboard:view",
+    },
+    {
+      id: "gis",
+      label: "GIS Map",
+      description: "Where the data was collected",
+      href: "/gis",
+      icon: "Map",
+      color: "#1f8a4c",
+      permission: "dashboard:view",
+    },
+    {
+      id: "framework",
+      label: "M&E Framework",
+      description: "KPIs, programs, projects and targets",
+      href: "/admin/framework/kpis",
+      icon: "Hub",
+      color: "#2c5d8f",
+      permission: "admin:framework:view",
+    },
+    {
+      id: "reports",
+      label: "Reports",
+      description: "Reports and exports",
+      href: "/reports",
+      icon: "Summarize",
+      color: "#c77700",
+      permission: "reports:view",
+    },
+    {
+      id: "iam",
+      label: "Identity & Access",
+      description: "Users, roles and organisations",
+      href: "/admin/iam/users",
+      icon: "AdminPanelSettings",
+      color: "#4b5d78",
+      permission: "admin:iam:view",
+    },
+  ];
+  if (env.koboUrl) {
+    apps.push({
+      id: "forms",
+      label: "Data Collection",
+      description: "Design forms and collect data (KoboToolbox)",
+      href: env.koboUrl,
+      external: true,
+      icon: "Assignment",
+      color: "#c94f14",
+      // the forms:* permissions arrive with the KoboToolbox integration
+      permission: "forms:view",
+    });
+  }
+  if (env.accountUrl) {
+    apps.push({
+      id: "account",
+      label: "My Account",
+      description: "Password, two-factor and sessions",
+      href: env.accountUrl,
+      external: true,
+      icon: "ManageAccounts",
+      color: "#5a5f6a",
+    });
+  }
+  return apps;
+}

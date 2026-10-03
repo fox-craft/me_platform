@@ -1,32 +1,26 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
-const PASSWORD_PAGE = "/account/password";
-
+/**
+ * Optimistic route guard: signed-out users (or sessions whose Keycloak refresh failed) go to
+ * /login, which hands over to Keycloak and comes back to callbackUrl.
+ */
 export default auth((req) => {
-  const isLoggedIn = !!req.auth;
-  const { pathname } = req.nextUrl;
-  const isLoginRoute = pathname.startsWith("/login");
+  const isLoggedIn = !!req.auth && !req.auth.error;
+  const { pathname, search } = req.nextUrl;
 
-  if (isLoginRoute) {
-    if (isLoggedIn) {
-      return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
+  if (pathname.startsWith("/login")) {
+    // a refused sign-in (?error=) stays on the login page to show why
+    if (isLoggedIn && !req.nextUrl.searchParams.has("error")) {
+      return NextResponse.redirect(new URL("/", req.nextUrl));
     }
     return NextResponse.next();
   }
 
   if (!isLoggedIn) {
     const loginUrl = new URL("/login", req.nextUrl);
-    loginUrl.searchParams.set("callbackUrl", pathname);
+    if (pathname !== "/") loginUrl.searchParams.set("callbackUrl", pathname + search);
     return NextResponse.redirect(loginUrl);
-  }
-
-  // Invited users must replace their temporary password before using the app. The BFF
-  // (/api/backend) stays reachable so the password page can submit the change.
-  if (req.auth?.user?.setPassword && pathname !== PASSWORD_PAGE && !pathname.startsWith("/api/")) {
-    const passwordUrl = new URL(PASSWORD_PAGE, req.nextUrl);
-    passwordUrl.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(passwordUrl);
   }
 
   return NextResponse.next();

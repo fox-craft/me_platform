@@ -4,10 +4,12 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- * How a user signs in. One user (email) may have several. nextAuthId is the provider
- * id the frontend's NextAuth config uses (frontend/src/auth.ts).
+ * How a user signs in. Sign-in now goes through Keycloak (KEYCLOAK: the identity's subject is
+ * the Keycloak user id), which handles passwords and federates organisation SSO itself. The
+ * other values are kept for identities recorded before Keycloak (and the invitation form).
  */
 public enum AuthProvider {
+    KEYCLOAK("keycloak", "Single sign-on"),
     PASSWORD("password", "Email and password"),
     GOOGLE("google", "Google"),
     MICROSOFT_ENTRA("microsoft-entra-id", "Microsoft (Entra ID)"),

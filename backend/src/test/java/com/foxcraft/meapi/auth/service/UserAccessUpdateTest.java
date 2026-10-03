@@ -15,12 +15,12 @@ import com.foxcraft.meapi.auth.repository.PermissionRepository;
 import com.foxcraft.meapi.auth.repository.RoleRepository;
 import com.foxcraft.meapi.auth.repository.UserRepository;
 import com.foxcraft.meapi.messaging.AccountEmails;
-import com.foxcraft.meapi.messaging.outbox.EmailOutboxService;
+import com.foxcraft.meapi.auth.provisioning.ProvisioningService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,9 +41,9 @@ class UserAccessUpdateTest {
     private final CurrentUserService currentUser = mock(CurrentUserService.class);
     private final ScopeResolver resolver = mock(ScopeResolver.class);
     private final AccessService access = new AccessService(currentUser, resolver);
-    private final UserService users = new UserService(repository, mock(BCryptPasswordEncoder.class),
-            mock(RoleRepository.class), permissions, mock(UserMapper.class), mock(EntityService.class), access,
-            mock(AccountEmails.class), mock(EmailOutboxService.class));
+    private final UserService users = new UserService(repository, mock(RoleRepository.class), permissions,
+            mock(UserMapper.class), mock(EntityService.class), access, mock(AccountEmails.class),
+            mock(ProvisioningService.class), mock(ApplicationEventPublisher.class));
 
     @Test
     void omittingRolesCannotRestoreAPermissionTheCallerDoesNotHold() {

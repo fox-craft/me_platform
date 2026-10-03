@@ -6,6 +6,7 @@ import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
 import MapRoundedIcon from "@mui/icons-material/MapRounded";
 import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
+import ManageAccountsRoundedIcon from "@mui/icons-material/ManageAccountsRounded";
 import type { ComponentType } from "react";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
 
@@ -18,4 +19,5 @@ export const ICONS: Record<string, ComponentType<SvgIconProps>> = {
   AdminPanelSettings: AdminPanelSettingsRoundedIcon,
   Map: MapRoundedIcon,
   Compare: CompareArrowsRoundedIcon,
+  ManageAccounts: ManageAccountsRoundedIcon,
 };

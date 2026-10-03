@@ -3,8 +3,9 @@
 import type { AccessPolicy } from "./index";
 
 export type DataScope = AccessPolicy["scope"];
-export type UserStatus = "ACCESS_REQUEST" | "PENDING" | "ACTIVE" | "DEACTIVATED";
-export type AuthProvider = "PASSWORD" | "GOOGLE" | "MICROSOFT_ENTRA" | "OTP";
+export type UserStatus = "ACCESS_REQUEST" | "PENDING" | "PENDING_ACTIVATION" | "ACTIVE" | "DEACTIVATED";
+/** KEYCLOAK: signs in through Keycloak (all users now); the others are identities recorded before it. */
+export type AuthProvider = "KEYCLOAK" | "PASSWORD" | "GOOGLE" | "MICROSOFT_ENTRA" | "OTP";
 export type EntityType = "PARENT" | "DONOR" | "MEMBER" | "PARTNER";
 
 export interface Audit {
@@ -37,7 +38,6 @@ export interface User {
   dateActivated?: string | null;
   dateDeactivated?: string | null;
   lastLogin?: string | null;
-  setPassword: boolean;
   entity?: MinimalEntity | null;
   audit?: Audit;
 }
@@ -48,7 +48,6 @@ export interface CreateUserRequest {
   lastName: string;
   roleNames: string[];
   entityId?: string | null;
-  authProviders: AuthProvider[];
   grantedPermissions?: string[];
   revokedPermissions?: string[];
   dataScope?: DataScope | null;
@@ -147,15 +146,28 @@ export interface EntityRequest {
   country?: string;
 }
 
-/** Delivery state of a queued platform email (backend app_email_outbox). */
-export interface EmailStatus {
-  kind: "INVITATION" | "ACCESS_REQUEST" | "PASSWORD_CHANGED" | "PASSWORD_RESET";
-  status: "PENDING" | "SENT" | "FAILED";
-  attempts: number;
-  lastError?: string | null;
-  queuedDate?: string | null;
-  nextAttemptAt?: string | null;
-  sentAt?: string | null;
+export type ProvisioningState = "PENDING" | "DONE" | "FAILED";
+export type ProvisioningTarget = "KEYCLOAK";
+
+/**
+ * Where a user's set-up in the connected systems stands (backend auth/provisioning): overall,
+ * and per system from its latest step. PENDING = queued or retrying, FAILED = gave up.
+ */
+export interface ProvisioningStatus {
+  status: ProvisioningState;
+  targets: Partial<
+    Record<
+      ProvisioningTarget,
+      {
+        status: ProvisioningState;
+        action: "INVITE" | "SYNC" | "RESET_PASSWORD" | "BOOTSTRAP_ADMIN";
+        attempts: number;
+        lastError?: string | null;
+        nextAttemptAt?: string | null;
+        completedAt?: string | null;
+      }
+    >
+  >;
 }
 
 /** Spring Data page. */
@@ -184,11 +196,13 @@ export const DATA_SCOPE_LABELS: Record<DataScope, string> = {
 export const USER_STATUS_LABELS: Record<UserStatus, string> = {
   ACCESS_REQUEST: "Access request",
   PENDING: "Pending",
+  PENDING_ACTIVATION: "Invited",
   ACTIVE: "Active",
   DEACTIVATED: "Deactivated",
 };
 
 export const AUTH_PROVIDER_LABELS: Record<AuthProvider, string> = {
+  KEYCLOAK: "Single sign-on",
   PASSWORD: "Email & password",
   GOOGLE: "Google",
   MICROSOFT_ENTRA: "Microsoft",

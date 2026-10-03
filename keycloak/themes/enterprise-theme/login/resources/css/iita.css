@@ -1,0 +1,209 @@
+/* IITA M&E Platform: brand layer over keycloak.v2 (PatternFly 5). Mirrors the app's
+   theme (frontend/src/lib/theme/theme.ts) and its /login page layout. */
+
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --iita-navy: #07162a;
+  --iita-navy-elevated: #0f2338;
+  --iita-orange: #f26522;
+  --iita-orange-dark: #c94f14;
+  --iita-ink: #180a03;
+  --iita-muted: #5a5f6a;
+  --iita-bg: #f5f6f9;
+  --iita-divider: #e3e6ed;
+  --iita-radius: 8px;
+
+  /* PatternFly tokens -> IITA palette */
+  --pf-v5-global--FontFamily--text: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--primary-color--100: var(--iita-orange);
+  --pf-v5-global--primary-color--200: var(--iita-orange-dark);
+  --pf-v5-global--link--Color: var(--iita-orange-dark);
+  --pf-v5-global--link--Color--hover: var(--iita-orange);
+  --pf-v5-global--active-color--100: var(--iita-orange);
+  --pf-v5-global--BorderRadius--sm: var(--iita-radius);
+  --pf-v5-global--Color--100: var(--iita-ink);
+  --pf-v5-global--Color--200: var(--iita-muted);
+  --keycloak-card-top-color: var(--iita-orange);
+}
+
+/* ---- page layout: brand panel | form panel ---- */
+.login-pf body,
+body.iita-body {
+  background: var(--iita-bg);
+  font-family: var(--pf-v5-global--FontFamily--text);
+  color: var(--iita-ink);
+}
+
+.iita-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.iita-brand {
+  display: none;
+  width: 42%;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  background: var(--iita-navy);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .iita-brand { display: flex; }
+}
+.iita-brand__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.iita-brand__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.iita-brand__copy { max-width: 380px; }
+.iita-brand__headline {
+  margin: 0 0 16px;
+  font-size: 2.125rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #fff;
+}
+.iita-brand__lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+.iita-brand__legal {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* the stock PatternFly login grid becomes the right-hand panel */
+.iita-form-panel.pf-v5-c-login {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: transparent;
+}
+.iita-form-panel .pf-v5-c-login__container {
+  width: 100%;
+  max-width: 440px;
+  padding: 0;
+  grid-template-columns: 1fr;
+}
+
+/* IITA logo above the card */
+.iita-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.iita-header__logo {
+  width: 200px;
+  height: auto;
+}
+
+/* ---- card ---- */
+.pf-v5-c-login__main {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--iita-divider);
+  box-shadow: 0 1px 2px rgba(7, 22, 42, 0.04), 0 8px 24px rgba(7, 22, 42, 0.06);
+  overflow: hidden;
+}
+.pf-v5-c-login__main-header {
+  border-top: 4px solid var(--iita-orange);
+  padding-top: 28px;
+}
+.pf-v5-c-login__main-header .pf-v5-c-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--iita-ink);
+}
+
+/* ---- form controls ---- */
+.pf-v5-c-form__label-text { font-weight: 600; }
+.pf-v5-c-form-control {
+  border-radius: var(--iita-radius);
+  --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--iita-orange);
+  --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--iita-orange);
+}
+.pf-v5-c-form-control::after { border-radius: var(--iita-radius); }
+
+/* buttons: orange primary, navy outline secondary (MUI-like, no uppercase) */
+.pf-v5-c-button {
+  border-radius: var(--iita-radius);
+  font-weight: 600;
+  text-transform: none;
+}
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--iita-orange);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--iita-orange-dark);
+}
+.pf-v5-c-button.pf-m-secondary {
+  --pf-v5-c-button--m-secondary--Color: var(--iita-navy);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--iita-divider);
+  --pf-v5-c-button--m-secondary--hover--Color: var(--iita-navy);
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(--iita-navy);
+  --pf-v5-c-button--m-secondary--BackgroundColor: #fff;
+}
+.pf-v5-c-check__input { accent-color: var(--iita-orange); }
+
+/* "Or sign in with your organisation" + identity provider buttons */
+.kc-login-divider,
+#kc-social-providers h2 {
+  color: var(--iita-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+#kc-social-providers .pf-v5-c-button {
+  border: 1px solid var(--iita-divider);
+  background: #fff;
+  color: var(--iita-navy);
+}
+#kc-social-providers .pf-v5-c-button:hover { border-color: var(--iita-navy); }
+
+/* small screens: no brand panel, logo + card fill the width */
+@media (max-width: 899px) {
+  .iita-form-panel.pf-v5-c-login { padding: 16px; align-items: flex-start; }
+  .iita-header__logo { width: 160px; }
+}
+
+/* keyboard focus ring in the brand colour instead of the browser's blue */
+.pf-v5-c-form-control:focus-within,
+.pf-v5-c-form-control input:focus-visible,
+.pf-v5-c-button:focus-visible,
+.pf-v5-c-check__input:focus-visible {
+  outline: 2px solid var(--iita-orange);
+  outline-offset: 1px;
+}
+.pf-v5-c-form-control input:focus,
+.pf-v5-c-form-control input:focus-visible { outline: none; }

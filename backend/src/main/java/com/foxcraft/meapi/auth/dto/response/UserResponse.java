@@ -29,7 +29,6 @@ public record UserResponse(
                 LocalDateTime dateActivated,
                 LocalDateTime dateDeactivated,
                 LocalDateTime lastLogin,
-                boolean setPassword,
                 MinimalEntityResponse entity,
                 AuditResponse audit) {
 }

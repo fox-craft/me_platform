@@ -1,36 +1,46 @@
 "use client";
 
 import * as React from "react";
-import { Alert, Box, Card, Stack, Tab, Tabs, Typography } from "@mui/material";
+import { Alert, Box, Button, Card, CircularProgress, Stack, Typography } from "@mui/material";
 import Image from "next/image";
+import { signIn } from "next-auth/react";
 import { PasswordLoginForm } from "./PasswordLoginForm";
-import { OtpLoginForm } from "./OtpLoginForm";
-import { SSOButtons } from "./SSOButtons";
 import { signInErrorMessage, signInErrorSeverity } from "@/lib/auth-errors";
 
+/**
+ * The sign-in screen. Normally it only shows "Redirecting…" while it hands over to Keycloak;
+ * it stays when sign-in was refused (error), so the user sees why and can try again or switch
+ * account. identityProvider (?idp=) skips Keycloak's chooser and goes straight to that
+ * organisation's SSO (kc_idp_hint). Mock mode signs in with the demo accounts instead.
+ */
 export function LoginView({
   callbackUrl,
-  hasEntra,
-  hasGoogle,
-  mockAuthEnabled,
-  mocksEnabled,
   error,
+  identityProvider,
+  mocksEnabled,
+  switchAccountUrl,
 }: {
   callbackUrl: string;
-  hasEntra: boolean;
-  hasGoogle: boolean;
-  mockAuthEnabled: boolean;
-  /** USE_MOCKS: the in-memory demo backend (demo accounts) instead of the Spring Boot API */
-  mocksEnabled: boolean;
-  /** ?error=<code> after a refused Google/Microsoft sign-in */
   error?: string;
+  identityProvider?: string;
+  /** USE_MOCKS: the in-memory demo backend (demo accounts) instead of Keycloak + the API */
+  mocksEnabled: boolean;
+  switchAccountUrl: string | null;
 }) {
-  // after an SSO refusal, open on the SSO tab so the message sits next to the buttons
-  const [tab, setTab] = React.useState(error ? 2 : 0);
+  const startSignIn = React.useCallback(
+    () =>
+      signIn("keycloak", { redirectTo: callbackUrl }, identityProvider ? { kc_idp_hint: identityProvider } : undefined),
+    [callbackUrl, identityProvider]
+  );
+
+  const redirecting = !mocksEnabled && !error;
+  React.useEffect(() => {
+    if (redirecting) void startSignIn();
+  }, [redirecting, startSignIn]);
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex" }}>
-      {/* Brand panel */}
+      {/* Brand panel (Keycloak's login theme mirrors this layout) */}
       <Stack
         sx={{
           display: { xs: "none", md: "flex" },
@@ -62,14 +72,16 @@ export function LoginView({
       </Stack>
 
       {/* Form panel */}
-      <Box sx={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", p: 3, bgcolor: "background.default" }}>
+      <Box sx={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", p: { xs: 2, sm: 3 }, bgcolor: "background.default" }}>
         <Card sx={{ width: "100%", maxWidth: 440, p: { xs: 3, sm: 4 } }}>
           <Stack spacing={0.5} sx={{ mb: 3 }}>
             <Typography variant="h5" sx={{ fontWeight: 700 }}>
               Sign in
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Use your IITA account, a program participant ID, or single sign-on.
+              {mocksEnabled
+                ? "Demo mode: sign in with a demo account."
+                : "Use your IITA account or your organisation's single sign-on."}
             </Typography>
           </Stack>
 
@@ -79,35 +91,34 @@ export function LoginView({
             </Alert>
           )}
 
-          <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="fullWidth" sx={{ mb: 3 }}>
-            <Tab label="Password" />
-            <Tab label="Unique ID" />
-            <Tab label="SSO" />
-          </Tabs>
-
-          {tab === 0 && <PasswordLoginForm callbackUrl={callbackUrl} demo={mocksEnabled} />}
-          {tab === 1 && <OtpLoginForm callbackUrl={callbackUrl} />}
-          {tab === 2 && (
-            <SSOButtons
-              callbackUrl={callbackUrl}
-              hasEntra={hasEntra}
-              hasGoogle={hasGoogle}
-              mockAuthEnabled={mockAuthEnabled && mocksEnabled}
-            />
-          )}
-
-          {mocksEnabled && (
-            <Box sx={{ mt: 3, p: 1.5, borderRadius: 1.5, bgcolor: "action.hover" }}>
-              <Typography variant="caption" color="text.secondary" component="div" sx={{ fontWeight: 600, mb: 0.5 }}>
-                Demo accounts
-              </Typography>
-              <Typography variant="caption" color="text.secondary" component="div">
-                admin@iita.org · program.admin@iita.org · me.officer@iita.org — password Passw0rd!
-              </Typography>
-              <Typography variant="caption" color="text.secondary" component="div">
-                Unique ID 254712345678 — OTP code shown after &quot;Send code&quot;
-              </Typography>
-            </Box>
+          {mocksEnabled ? (
+            <>
+              <PasswordLoginForm callbackUrl={callbackUrl} demo />
+              <Box sx={{ mt: 3, p: 1.5, borderRadius: 1.5, bgcolor: "action.hover" }}>
+                <Typography variant="caption" color="text.secondary" component="div" sx={{ fontWeight: 600, mb: 0.5 }}>
+                  Demo accounts
+                </Typography>
+                <Typography variant="caption" color="text.secondary" component="div">
+                  admin@iita.org · program.admin@iita.org · me.officer@iita.org — password Passw0rd!
+                </Typography>
+              </Box>
+            </>
+          ) : redirecting ? (
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", color: "text.secondary" }} role="status">
+              <CircularProgress size={20} />
+              <Typography variant="body2">Redirecting to IITA sign-in…</Typography>
+            </Stack>
+          ) : (
+            <Stack spacing={1.5}>
+              <Button variant="contained" size="large" fullWidth onClick={() => void startSignIn()}>
+                Try again
+              </Button>
+              {switchAccountUrl && (
+                <Button variant="outlined" color="secondary" size="large" fullWidth href={switchAccountUrl}>
+                  Use a different account
+                </Button>
+              )}
+            </Stack>
           )}
         </Card>
       </Box>

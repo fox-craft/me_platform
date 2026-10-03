@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Public_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { serverLauncherApps } from "@/lib/launcher/server";
 
 const publicSans = Public_Sans({
   subsets: ["latin"],
@@ -15,11 +17,13 @@ export const metadata: Metadata = {
   description: "Monitoring & Evaluation platform for the International Institute of Tropical Agriculture",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // the launcher's URLs (other subdomains) come from runtime env, not the build
+  await connection();
   return (
     <html lang="en" className={publicSans.variable} suppressHydrationWarning>
       <body>
-        <Providers>{children}</Providers>
+        <Providers apps={serverLauncherApps()}>{children}</Providers>
       </body>
     </html>
   );

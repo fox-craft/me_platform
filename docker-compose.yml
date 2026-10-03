@@ -1,3 +1,7 @@
+# Shared settings (BASE_DOMAIN, Keycloak secrets) come from ./.env (copy .env.example).
+# Each app is served on its own subdomain through the gateway:
+#   app.${BASE_DOMAIN}  -> frontend (and /meapi -> API)
+#   auth.${BASE_DOMAIN} -> Keycloak
 services:
   medb:
     image: postgis/postgis:18-3.6-alpine
@@ -17,6 +21,62 @@ services:
       retries: 5
     networks:
       - me-network
+
+  # One-shot: creates Keycloak's database and login in medb when missing. Runs on every
+  # `up`, so it also works on an existing data volume (Postgres init scripts only run on an empty one).
+  keycloak-db-init:
+    image: postgis/postgis:18-3.6-alpine
+    platform: linux/amd64
+    restart: "no"
+    env_file:
+      - ./backend/.env.local
+    environment:
+      KC_DB_USERNAME: ${KC_DB_USERNAME:-keycloak}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?set KC_DB_PASSWORD in .env}
+    entrypoint: [ "sh", "/init/keycloak-db.sh" ]
+    volumes:
+      - ./keycloak/init/keycloak-db.sh:/init/keycloak-db.sh:ro
+    depends_on:
+      medb:
+        condition: service_healthy
+    networks:
+      - me-network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.0
+    container_name: keycloak
+    restart: unless-stopped
+    # start-dev: no theme caching, HTTP allowed. Production: KC_START_COMMAND=start (TLS ends at the gateway).
+    # --import-realm creates the realm from keycloak/realm/*.json only when it doesn't exist yet.
+    command: ${KC_START_COMMAND:-start-dev} --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://medb:5432/keycloak
+      KC_DB_USERNAME: ${KC_DB_USERNAME:-keycloak}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_HOSTNAME: ${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?set KC_BOOTSTRAP_ADMIN_PASSWORD in .env}
+      # placeholders in keycloak/realm/iita-realm.json
+      APP_PUBLIC_URL: ${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
+      KC_ME_WEB_CLIENT_SECRET: ${KC_ME_WEB_CLIENT_SECRET:?set KC_ME_WEB_CLIENT_SECRET in .env}
+      KC_MEAPI_ADMIN_CLIENT_SECRET: ${KC_MEAPI_ADMIN_CLIENT_SECRET:?set KC_MEAPI_ADMIN_CLIENT_SECRET in .env}
+      KC_SSL_REQUIRED: ${KC_SSL_REQUIRED:-external}
+    env_file:
+      # SMTP (SPRING_SMTP_*, APP_EMAIL_ORIGIN) for the realm's emails: invitations, password resets
+      - ./backend/.env.local
+    volumes:
+      - ./keycloak/themes/enterprise-theme:/opt/keycloak/themes/enterprise-theme:ro
+      - ./keycloak/realm:/opt/keycloak/data/import:ro
+    depends_on:
+      keycloak-db-init:
+        condition: service_completed_successfully
+    networks:
+      - me-network
+
   meapi:
     build:
       context: ./backend
@@ -28,10 +88,17 @@ services:
     env_file:
       - ./backend/.env.local
     environment:
-      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-prod}
+      # tokens carry the public issuer; signing keys are fetched inside the network
+      - KEYCLOAK_ISSUER_URI=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
+      - KEYCLOAK_URL=http://auth.me.test
+      - KEYCLOAK_ADMIN_CLIENT_SECRET=${KC_MEAPI_ADMIN_CLIENT_SECRET}
+      - APP_FRONTEND_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
     depends_on:
       medb:
         condition: service_healthy
+      keycloak:
+        condition: service_started
     networks:
       - me-network
 
@@ -50,25 +117,38 @@ services:
     environment:
       - NODE_ENV=production
       - BACKEND_API_URL=http://meapi:5000/meapi
+      - AUTH_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
+      # reached through the gateway's network alias, so it matches the issuer the browser sees
+      - AUTH_KEYCLOAK_ISSUER=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
+      - AUTH_KEYCLOAK_ID=me-web
+      - AUTH_KEYCLOAK_SECRET=${KC_ME_WEB_CLIENT_SECRET}
+      - APP_BASE_DOMAIN=${BASE_DOMAIN:-me.test}
+      - APP_PUBLIC_SCHEME=${PUBLIC_SCHEME:-http}
     depends_on:
       - meapi
     networks:
       - me-network
 
-  # --- REVERSE PROXY ---
+  # --- GATEWAY (single edge reverse proxy, routes by subdomain) ---
   nginx:
     image: nginx:alpine
     container_name: me-proxy
     restart: unless-stopped
     ports:
       - "80:80"
+    environment:
+      BASE_DOMAIN: ${BASE_DOMAIN:-me.test}
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-    depends_on:
-      # - frontend
-      - meapi
+      # rendered with envsubst into /etc/nginx/conf.d by the nginx image's entrypoint
+      - ./nginx/templates:/etc/nginx/templates:ro
     networks:
-      - me-network
+      me-network:
+        # containers reach the public hostnames through the gateway too, so OIDC issuer
+        # URLs are the same inside and outside Docker
+        aliases:
+          - app.${BASE_DOMAIN:-me.test}
+          - auth.${BASE_DOMAIN:-me.test}
+
   ofelia:
     image: mcuadros/ofelia:latest
     container_name: ofelia_scheduler
@@ -109,7 +189,7 @@ services:
         condition: service_started
     networks:
       - me-network
-      
+
 networks:
   me-network:
     driver: bridge
