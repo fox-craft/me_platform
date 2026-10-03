@@ -35,25 +35,25 @@ services:
     networks:
       - me-network
 
-  # frontend:
-  #   build:
-  #     context: ./frontend
-  #     dockerfile: Dockerfile
-  #     args:
-  #       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
-  #   container_name: me-ui
-  #   restart: unless-stopped
-  #   env_file:
-  #     - ./frontend/.env.local
-  #   ports:
-  #     - 3000:3000
-  #   environment:
-  #     - NODE_ENV=production
-  #     - BACKEND_API_URL=http://meapi:5000/meapi
-  #   depends_on:
-  #     - meapi
-  #   networks:
-  #     - me-network
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+    container_name: me-ui
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env.local
+    ports:
+      - 3000:3000
+    environment:
+      - NODE_ENV=production
+      - BACKEND_API_URL=http://meapi:5000/meapi
+    depends_on:
+      - meapi
+    networks:
+      - me-network
 
   # --- REVERSE PROXY ---
   nginx:
