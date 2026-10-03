@@ -1,0 +1,3 @@
+[submodule "me_data"]
+	path = me_data
+	url = https://github.com/fox-craft/kobo-docker.git
