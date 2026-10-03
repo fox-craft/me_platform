@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:auth": "node --test tests/session-token.test.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
