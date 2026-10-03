@@ -2,7 +2,9 @@
 FROM node:26-alpine AS dependencies
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+# Cache the npm download cache across builds and retry flaky registry fetches
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000
 
 # Stage 2: Build the project
 FROM node:26-alpine AS builder
