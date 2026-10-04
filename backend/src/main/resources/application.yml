@@ -99,6 +99,11 @@ app:
     web-client-id: ${KEYCLOAK_WEB_CLIENT_ID:me-web}
     # how long an invitation (set-password) link stays valid
     invitation-lifespan: ${KEYCLOAK_INVITATION_LIFESPAN:P3D}
+  kobo:
+    # KoboToolbox's KPI (the FormBuilder), e.g. http://formbuilder.me.test, and the service token
+    # of its private API (kobo/iita_kpi). Empty: form linking and data collectors are off.
+    url: ${KOBO_URL:}
+    service-token: ${KOBO_SERVICE_TOKEN:}
   email-config:
     entity: "IITA M&E Platform"
     origin: ${APP_EMAIL_ORIGIN}

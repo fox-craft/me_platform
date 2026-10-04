@@ -55,7 +55,7 @@ import {
 } from "@/lib/iam/queries";
 import { usePermissions } from "@/lib/permissions";
 import { useDebounced } from "@/lib/use-debounced";
-import { AUTH_PROVIDER_LABELS, USER_STATUS_LABELS, type ProvisioningStatus, type User, type UserStatus } from "@/types/iam";
+import { AUTH_PROVIDER_LABELS, USER_STATUS_LABELS, type ProvisioningStatus, type ProvisioningTarget, type User, type UserStatus } from "@/types/iam";
 
 const STATUS_TABS: { value: UserStatus | ""; label: string }[] = [
   { value: "", label: "All" },
@@ -474,19 +474,23 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
   );
 }
 
-/** The user's account set-up in Keycloak while it is pending or failed; nothing once done. */
+/** The user's set-up in the connected systems while it is pending or failed; nothing once done. */
 function ProvisioningChip({ status }: { status?: ProvisioningStatus }) {
   if (!status || status.status === "DONE") return null;
-  const keycloak = status.targets.KEYCLOAK;
+  // the system that isn't done: Keycloak (sign-in) or KoboToolbox (data collector links)
+  const [system, target] =
+    (Object.entries(status.targets) as [ProvisioningTarget, NonNullable<ProvisioningStatus["targets"][ProvisioningTarget]>][])
+      .find(([, t]) => t.status === status.status) ?? [];
+  const systemName = system === "KOBO" ? "KoboToolbox" : "Keycloak";
   const failed = status.status === "FAILED";
-  const retrying = !failed && (keycloak?.attempts ?? 0) > 0;
+  const retrying = !failed && (target?.attempts ?? 0) > 0;
   const title = failed
-    ? `Account set-up failed after ${keycloak?.attempts ?? 0} attempts: ${keycloak?.lastError ?? "unknown error"}. Use "Retry account set-up".`
+    ? `Set-up in ${systemName} failed after ${target?.attempts ?? 0} attempts: ${target?.lastError ?? "unknown error"}. Use "Retry account set-up".`
     : retrying
-      ? `Keycloak didn't respond (${keycloak?.lastError ?? "unknown error"}); retrying${
-          keycloak?.nextAttemptAt ? ` at ${new Date(keycloak.nextAttemptAt).toLocaleTimeString()}` : ""
+      ? `${systemName} didn't respond (${target?.lastError ?? "unknown error"}); retrying${
+          target?.nextAttemptAt ? ` at ${new Date(target.nextAttemptAt).toLocaleTimeString()}` : ""
         }.`
-      : "Setting up the sign-in account.";
+      : `Setting up the account in ${systemName}.`;
   return (
     <Tooltip title={title}>
       <Chip

@@ -17,7 +17,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { KeyValueEditor } from "./KeyValueEditor";
+import { KeyValueEditor, OptionField, type KeyValueOption } from "./KeyValueEditor";
+import { useFormStructure, useProjectForms } from "@/lib/forms/queries";
+import { NUMERIC_TYPES, type FormQuestion } from "@/types/forms";
 import { useKpiOptions, useProgramKpis, useProgramOptions, useSaveProjectKpi } from "@/lib/framework/queries";
 import { errorMessage } from "@/lib/notify";
 import {
@@ -32,10 +34,16 @@ import {
 
 const ADMIN_KEYS = ["admin0_en", "region", "admin1_en"];
 
+const questionOption = (q: FormQuestion): KeyValueOption => ({
+  value: q.path,
+  label: [q.label, q.type].filter(Boolean).join(" · "),
+});
+
 /**
- * A project indicator: a KPI the project reports under one of its programs, with the Kobo
- * survey block its data comes from and how the pipeline extracts values (value question,
- * disaggregations, admin areas, filters).
+ * A project indicator: a KPI the project reports under one of its programs, and where its data
+ * comes from, picked step by step from the project's linked forms (read live from the
+ * FormBuilder): the form → the survey section (block) holding the KPI's questions → the value
+ * question → disaggregations, admin areas and filters, from the form's questions and choices.
  */
 export function ProjectKpiFormDialog({
   projectId,
@@ -96,6 +104,26 @@ export function ProjectKpiFormDialog({
   }
 
   const kpiOptions: Ref[] = programKpis.data ?? [];
+
+  // the data source, from the project's forms and the chosen form's structure
+  const projectForms = useProjectForms(projectId);
+  const linkedForms = projectForms.data ?? [];
+  const formLinked = !!form.assetUid && linkedForms.some((f) => f.assetUid === form.assetUid);
+  const structure = useFormStructure(formLinked ? form.assetUid : null);
+  const groups = structure.data?.groups ?? [];
+  const questions = structure.data?.questions ?? [];
+  const inBlock = questions.filter((q) => !!form.blockKey && q.groups.includes(form.blockKey));
+  const valueOptions = [...inBlock]
+    .sort((a, b) => Number(NUMERIC_TYPES.includes(b.type)) - Number(NUMERIC_TYPES.includes(a.type)))
+    .map(questionOption);
+  const allQuestions = questions.map(questionOption);
+  const selectQuestions = questions.filter((q) => q.type.startsWith("select")).map(questionOption);
+  const choicesOf = (key: string): KeyValueOption[] =>
+    (questions.find((q) => q.path === key || q.name === key)?.choices ?? []).map((c) => ({
+      value: c.name,
+      label: c.label ?? c.name,
+    }));
+  const structured = !!structure.data;
 
   return (
     <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="md" fullWidth scroll="paper">
@@ -167,27 +195,84 @@ export function ProjectKpiFormDialog({
           />
 
           <Divider />
-          <Typography variant="subtitle2">Kobo data source</Typography>
+          <Typography variant="subtitle2">Data source (FormBuilder)</Typography>
+          {projectForms.data && linkedForms.length === 0 && (
+            <Alert severity="info">
+              Link the project&apos;s form under Forms on this page first; then map this indicator to one of its sections.
+            </Alert>
+          )}
+          {structure.error && (
+            <Alert severity="warning">
+              Couldn&apos;t read the form from the FormBuilder ({errorMessage(structure.error)}); the keys below can still
+              be typed.
+            </Alert>
+          )}
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
-              label="Asset UID"
+              select
+              label="Form"
               value={form.assetUid ?? ""}
-              onChange={(e) => set("assetUid", e.target.value)}
-              helperText="The project's Kobo form."
+              onChange={(e) => setForm((f) => ({ ...f, assetUid: e.target.value, blockKey: "", valueQuestion: "" }))}
+              helperText="One of the project's linked forms."
               fullWidth
-            />
-            <TextField
-              label="Block key"
-              value={form.blockKey ?? ""}
-              onChange={(e) => set("blockKey", e.target.value)}
-              helperText="The survey section for this KPI, e.g. kpi_4a."
-              fullWidth
-            />
+            >
+              <MenuItem value="">
+                <em>None</em>
+              </MenuItem>
+              {linkedForms.map((f) => (
+                <MenuItem key={f.id} value={f.assetUid}>
+                  {f.name}
+                </MenuItem>
+              ))}
+              {!!form.assetUid && !formLinked && (
+                <MenuItem value={form.assetUid}>{form.assetUid} (not linked to this project)</MenuItem>
+              )}
+            </TextField>
+            {structured ? (
+              <TextField
+                select
+                label="Section (block)"
+                value={form.blockKey ?? ""}
+                onChange={(e) => setForm((f) => ({ ...f, blockKey: e.target.value, valueQuestion: "" }))}
+                helperText="The survey group holding this KPI's questions; a repeat counts once per entry."
+                fullWidth
+              >
+                <MenuItem value="">
+                  <em>None</em>
+                </MenuItem>
+                {groups.map((g) => (
+                  <MenuItem key={g.path} value={g.name}>
+                    <Stack>
+                      <Typography variant="body2">
+                        {g.label ?? g.name}
+                        {g.repeat ? " · repeat" : ""}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                        {g.path}
+                      </Typography>
+                    </Stack>
+                  </MenuItem>
+                ))}
+                {!!form.blockKey && !groups.some((g) => g.name === form.blockKey) && (
+                  <MenuItem value={form.blockKey}>{form.blockKey} (not in the form)</MenuItem>
+                )}
+              </TextField>
+            ) : (
+              <TextField
+                label="Block key"
+                value={form.blockKey ?? ""}
+                onChange={(e) => set("blockKey", e.target.value)}
+                helperText="The survey section for this KPI, e.g. kpi_4a."
+                disabled={structure.isLoading}
+                fullWidth
+              />
+            )}
           </Stack>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               select
               label="Aggregation"
+              sx={{ flex: 1, minWidth: 0 }}
               value={form.disaggregatorConfig?.aggregateMethod ?? ""}
               onChange={(e) => setCfg({ aggregateMethod: (e.target.value || null) as AggregationMethod | null })}
               helperText={
@@ -206,18 +291,30 @@ export function ProjectKpiFormDialog({
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
-              label="Value question"
-              value={countBased ? "" : (form.valueQuestion ?? "")}
-              onChange={(e) => set("valueQuestion", e.target.value)}
-              disabled={countBased}
-              required={needsValue}
-              error={needsValue && !form.valueQuestion}
-              helperText={
-                countBased ? "Not used: count based methods count submissions." : "The question holding the value."
-              }
-              fullWidth
-            />
+            {countBased ? (
+              <TextField
+                label="Value question"
+                value=""
+                disabled
+                helperText="Not used: count based methods count submissions."
+                fullWidth
+              />
+            ) : (
+              <Stack sx={{ flex: 1, minWidth: 0 }}>
+                <OptionField
+                  fullWidth
+                  label={needsValue ? "Value question *" : "Value question"}
+                  value={form.valueQuestion ?? ""}
+                  options={structured ? valueOptions : undefined}
+                  onChange={(v) => set("valueQuestion", v)}
+                />
+                <Typography variant="caption" color={needsValue && !form.valueQuestion ? "error" : "text.secondary"} sx={{ mt: 0.5, mx: 1.75 }}>
+                  {structured && form.blockKey
+                    ? "The question holding the value, from the section (numbers first)."
+                    : "The question holding the value."}
+                </Typography>
+              </Stack>
+            )}
           </Stack>
           <Box>
             <KeyValueEditor
@@ -226,6 +323,7 @@ export function ProjectKpiFormDialog({
               value={form.disaggregatorConfig?.disaggregatorMappings ?? {}}
               onChange={(v) => setCfg({ disaggregatorMappings: v })}
               keyLabel="Disaggregate"
+              valueOptions={structured ? (selectQuestions.length ? selectQuestions : allQuestions) : undefined}
             />
           </Box>
           <KeyValueEditor
@@ -235,6 +333,7 @@ export function ProjectKpiFormDialog({
             onChange={(v) => setCfg({ adminMappings: v })}
             fixedKeys={ADMIN_KEYS}
             keyLabel="Level"
+            valueOptions={structured ? allQuestions : undefined}
           />
           <KeyValueEditor
             label="Filters"
@@ -243,6 +342,8 @@ export function ProjectKpiFormDialog({
             onChange={(v) => setCfg({ filterMappings: v })}
             keyLabel="Question key"
             valueLabel="Required value"
+            keyOptions={structured ? allQuestions : undefined}
+            valueOptions={structured ? choicesOf : undefined}
           />
         </Stack>
       </DialogContent>

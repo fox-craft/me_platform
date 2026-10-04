@@ -2,6 +2,7 @@
 # Each app is served on its own subdomain through the gateway:
 #   app.${BASE_DOMAIN}  -> frontend (and /meapi -> API)
 #   auth.${BASE_DOMAIN} -> Keycloak
+#   formbuilder./kc./ee.${BASE_DOMAIN} -> KoboToolbox (separate projects, see kobo/kobo.sh)
 services:
   medb:
     image: postgis/postgis:18-3.6-alpine
@@ -64,6 +65,8 @@ services:
       APP_PUBLIC_URL: ${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
       KC_ME_WEB_CLIENT_SECRET: ${KC_ME_WEB_CLIENT_SECRET:?set KC_ME_WEB_CLIENT_SECRET in .env}
       KC_MEAPI_ADMIN_CLIENT_SECRET: ${KC_MEAPI_ADMIN_CLIENT_SECRET:?set KC_MEAPI_ADMIN_CLIENT_SECRET in .env}
+      KOBO_PUBLIC_URL: ${PUBLIC_SCHEME:-http}://formbuilder.${BASE_DOMAIN:-me.test}
+      KC_KOBO_CLIENT_SECRET: ${KC_KOBO_CLIENT_SECRET:-}
       KC_SSL_REQUIRED: ${KC_SSL_REQUIRED:-external}
     env_file:
       # SMTP (SPRING_SMTP_*, APP_EMAIL_ORIGIN) for the realm's emails: invitations, password resets
@@ -93,6 +96,9 @@ services:
       - KEYCLOAK_ISSUER_URI=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
       - KEYCLOAK_URL=http://auth.me.test
       - KEYCLOAK_ADMIN_CLIENT_SECRET=${KC_MEAPI_ADMIN_CLIENT_SECRET}
+      # KoboToolbox (FormBuilder): the private API of kobo/iita_kpi, reached through the gateway
+      - KOBO_URL=${KOBO_URL:-}
+      - KOBO_SERVICE_TOKEN=${KOBO_SERVICE_TOKEN:-}
       - APP_FRONTEND_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
     depends_on:
       medb:
@@ -124,6 +130,8 @@ services:
       - AUTH_KEYCLOAK_SECRET=${KC_ME_WEB_CLIENT_SECRET}
       - APP_BASE_DOMAIN=${BASE_DOMAIN:-me.test}
       - APP_PUBLIC_SCHEME=${PUBLIC_SCHEME:-http}
+      # KoboToolbox in the app launcher (data collection)
+      - KOBO_URL=${KOBO_URL:-}
     depends_on:
       - meapi
     networks:
@@ -148,6 +156,10 @@ services:
         aliases:
           - app.${BASE_DOMAIN:-me.test}
           - auth.${BASE_DOMAIN:-me.test}
+          # KoboToolbox (./kobo/kobo.sh): KPI, its OpenRosa endpoint, Enketo
+          - formbuilder.${BASE_DOMAIN:-me.test}
+          - kc.${BASE_DOMAIN:-me.test}
+          - ee.${BASE_DOMAIN:-me.test}
 
   ofelia:
     image: mcuadros/ofelia:latest

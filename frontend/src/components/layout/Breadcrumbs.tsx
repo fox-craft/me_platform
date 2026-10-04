@@ -13,6 +13,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   projects: "Projects",
   reports: "Reports",
   gis: "GIS Map",
+  forms: "Forms",
   admin: "Admin",
   framework: "M&E Framework",
   kpis: "KPIs",
@@ -61,6 +62,7 @@ function useSegmentLabels(segments: string[]): string[] {
   return segments.map((segment, i) => {
     const kind = kinds[i];
     if (kind) return codes[kind]?.[segment] ?? FALLBACK[kind];
+    if (UUID.test(segment) && segments[i - 1] === "forms") return "Fill in";
     return UUID.test(segment) ? "Details" : humanize(segment);
   });
 }

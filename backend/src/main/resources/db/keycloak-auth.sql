@@ -7,3 +7,6 @@ ALTER TABLE IF EXISTS app_user ALTER COLUMN password DROP NOT NULL;
 -- AuthProvider.KEYCLOAK can be stored (the Java enums still bound the values).
 ALTER TABLE IF EXISTS app_user DROP CONSTRAINT IF EXISTS app_user_status_check;
 ALTER TABLE IF EXISTS app_user_identity DROP CONSTRAINT IF EXISTS app_user_identity_provider_check;
+-- Provisioning targets grow as systems are connected (ProvisioningTarget.KOBO).
+ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provisioning_task_target_check;
+ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provisioning_task_action_check;

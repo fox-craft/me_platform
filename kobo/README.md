@@ -1,0 +1,84 @@
+# KoboToolbox in the IITA M&E platform
+
+KoboToolbox 2.026.37 (KPI for form building, data and sharing; Enketo for web data entry) runs
+next to the platform from the `me_data` submodule (fox-craft/kobo-docker), behind the
+platform's gateway, with sign-in through the platform's Keycloak.
+
+| URL | What |
+|---|---|
+| `formbuilder.<BASE_DOMAIN>` | KPI: form building, data, sharing (the "FormBuilder" app in the launcher) |
+| `kc.<BASE_DOMAIN>` | KPI's OpenRosa endpoint: KoboCollect and Enketo submit here |
+| `ee.<BASE_DOMAIN>` | Enketo web forms |
+
+## Run it
+
+```sh
+git submodule update --init me_data            # kobo-docker, pinned to 2.026.37
+docker compose up -d                           # the platform first (gateway, Keycloak)
+./kobo/kobo.sh up                              # generates kobo-env/ on first run, then starts
+```
+
+Locally, add the hostnames to `/etc/hosts`:
+
+```
+127.0.0.1 app.me.test auth.me.test formbuilder.me.test kc.me.test ee.me.test
+```
+
+Other commands: `./kobo/kobo.sh down | ps | logs [service] | restart [service] | pull | generate`,
+and `./kobo/kobo.sh fe|be <docker compose args>` for anything else on the front-end (`kobofe`)
+or back-end (`kobobe`) project. Kobo needs at least 8 GB of RAM for itself. On Apple silicon,
+Enketo runs emulated (its image is amd64 only).
+
+## How it fits together
+
+- **Configuration** — `kobo/generate-env.py` renders kobo-install's own templates (same
+  version) without its interactive setup: domain and scheme from the root `.env`, SMTP from
+  `backend/.env.local`, behind a reverse proxy, no Let's Encrypt. It writes `kobo-env/`
+  (gitignored: it holds Kobo's database passwords and keys, kept in `kobo-env/.iita-run.json`
+  so re-running keeps them) and kobo-docker's `*.override.yml` (ignored by the submodule).
+- **Containers** — two Compose projects named as kobo-install names them: `kobobe` (Postgres,
+  Mongo, Redis; Kobo's own databases, not `medb`) and `kobofe` (KPI, its Celery workers, Enketo,
+  Kobo's nginx). `kobo/docker-compose.frontend.iita.yml` is applied last: no published ports,
+  and the front end joins the platform network, where the gateway routes the three hostnames to
+  Kobo's nginx (alias `kobo-nginx`) and resolves them, and `auth.`, for the containers.
+- **Sign-in** — `kobo/iita_kpi` is mounted into the stock KPI image and enabled with
+  `DJANGO_SETTINGS_MODULE=iita_kpi.settings` (KPI's production settings plus):
+  - Keycloak as an OpenID Connect app (realm client `kobo-kpi`, secret `KC_KOBO_CLIENT_SECRET`);
+    the gateway sends KPI's `/accounts/login/` to it, so signing in to the platform signs in to KPI;
+  - the first sign-in creates the KPI user (no sign-up form, no KPI password; an existing KPI
+    user with the same email is linked). The username comes from the email (KPI's rules, and
+    never one of KPI's own routes, e.g. `admin@…` becomes `admin_2`);
+  - only platform roles in `KOBO_ALLOWED_ROLES` get in; `KOBO_SUPERUSER_ROLES` (SUPER_ADMIN)
+    make a KPI superuser, re-checked at every sign-in;
+  - self-registration is closed; signing out of KPI ends the Keycloak session (Keycloak asks to confirm).
+  - Break-glass: `formbuilder.<BASE_DOMAIN>/accounts/login/?local=1` with `super_admin` (password:
+    `super_user_password` in `kobo-env/.iita-run.json`).
+
+## Forms in the platform, and data collectors
+
+The platform owns the data-collection experience over KPI's API; KPI stays the form builder.
+
+- **Private API** (`kobo/iita_kpi/api.py`, at `/iita-api/` on KPI, service token
+  `KOBO_SERVICE_TOKEN` shared with the platform API): the survey forms a user (by email) can edit,
+  a form's structure (groups → questions → choices, from its deployed version), and KPI's data
+  collectors (which have no REST API of their own).
+- **Linking** — a form's creator links it to a project from the project's page (M&E Framework →
+  Projects → Forms); a project can have several. The project's indicators are then mapped
+  step by step: form → section (block) → value question → disaggregations / admin areas / filters,
+  picked from the form's real questions and choices.
+- **Data collectors** — KPI accepts only Basic/Digest auth, API tokens and data-collector tokens
+  for submissions (not the SSO session), so each person assigned to collect with a form gets a
+  KPI data collector of their own (one collector group per form). Their personal links
+  (Enketo, embedded in the platform at `/forms/<id>` or opened directly; KoboCollect server URL)
+  carry its token, and KPI's project history records each submission with the collector's name
+  (`Name <email> · <platform user id>`). Assignees need `forms:collect` (the Enumerator role).
+  The platform pushes assignments to KPI through its provisioning queue (KOBO target), revokes
+  links on unassignment or deactivation, and can rotate a link.
+- **Forms page** (`app.<BASE_DOMAIN>/forms`, "Forms" in the launcher): per project, the forms of
+  the projects a user can access (`forms:view`) and the forms they collect with, with their links.
+
+## Upgrading
+
+Bump `KOBO_VERSION` in `generate-env.py` and the `me_data` submodule (your fork synced to the
+upstream tag) together, run `./kobo/kobo.sh generate`, `pull`, `up`; KPI runs its migrations on
+start. Read KoboToolbox's release notes first.

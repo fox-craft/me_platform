@@ -19,7 +19,7 @@ import java.util.UUID;
 
 /**
  * Queues provisioning tasks (in the caller's transaction) and reports their state per user.
- * Every target is provisioned; a target's tasks run in the order they were queued.
+ * Every connected target is provisioned; a target's tasks run in the order they were queued.
  */
 @Slf4j
 @Service
@@ -27,18 +27,32 @@ import java.util.UUID;
 public class ProvisioningService {
     private final ProvisioningTaskRepository repository;
     private final ProvisioningWorker worker;
+    private final List<ProvisioningHandler> handlers;
 
+    /** Queues the action for every connected system. */
     @Transactional
     public void enqueue(UUID userId, ProvisioningAction action) {
-        for (ProvisioningTarget target : ProvisioningTarget.values()) {
-            // a SYNC reads the user when it runs, so one waiting SYNC covers any number of changes
-            if (action == ProvisioningAction.SYNC && repository.existsByUserIdAndTargetAndActionAndStatus(
-                    userId, target, action, ProvisioningStatus.PENDING)) {
-                continue;
-            }
-            repository.save(new ProvisioningTask(userId, target, action));
-        }
+        handlers.stream().filter(ProvisioningHandler::enabled)
+                .forEach(handler -> queue(userId, action, handler.target()));
         runAfterCommit();
+    }
+
+    /** Queues the action for one system (e.g. a user's data collectors changed: KOBO only). */
+    @Transactional
+    public void enqueue(UUID userId, ProvisioningAction action, ProvisioningTarget target) {
+        if (handlers.stream().anyMatch(h -> h.target() == target && h.enabled())) {
+            queue(userId, action, target);
+            runAfterCommit();
+        }
+    }
+
+    private void queue(UUID userId, ProvisioningAction action, ProvisioningTarget target) {
+        // a SYNC reads the user when it runs, so one waiting SYNC covers any number of changes
+        if (action == ProvisioningAction.SYNC && repository.existsByUserIdAndTargetAndActionAndStatus(
+                userId, target, action, ProvisioningStatus.PENDING)) {
+            return;
+        }
+        repository.save(new ProvisioningTask(userId, target, action));
     }
 
     /** Whether the user still has provisioning work that isn't done (waiting, retrying or failed). */

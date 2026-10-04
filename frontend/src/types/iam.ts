@@ -147,7 +147,7 @@ export interface EntityRequest {
 }
 
 export type ProvisioningState = "PENDING" | "DONE" | "FAILED";
-export type ProvisioningTarget = "KEYCLOAK";
+export type ProvisioningTarget = "KEYCLOAK" | "KOBO";
 
 /**
  * Where a user's set-up in the connected systems stands (backend auth/provisioning): overall,

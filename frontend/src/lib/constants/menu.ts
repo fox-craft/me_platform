@@ -47,6 +47,13 @@ export const VIEW_MENU: MenuItem[] = [
     permission: "dashboard:institutional-kpis:view",
   },
   {
+    id: "forms",
+    label: "Forms",
+    icon: "Assignment",
+    href: "/forms",
+    permission: ["forms:view", "forms:collect"],
+  },
+  {
     id: "reports",
     label: "Reports",
     icon: "Summarize",

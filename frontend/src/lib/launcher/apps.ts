@@ -24,7 +24,7 @@ export interface LauncherApp {
 export interface LauncherEnv {
   /** Keycloak account console (profile, password, two-factor, sessions). */
   accountUrl?: string | null;
-  /** KoboToolbox (form building and data collection), once it is connected. */
+  /** KoboToolbox's FormBuilder (KPI), once it is connected. */
   koboUrl?: string | null;
 }
 
@@ -47,6 +47,15 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       icon: "Map",
       color: "#1f8a4c",
       permission: "dashboard:view",
+    },
+    {
+      id: "forms",
+      label: "Forms",
+      description: "Your projects' data collection forms",
+      href: "/forms",
+      icon: "Assignment",
+      color: "#c94f14",
+      permission: ["forms:view", "forms:collect"],
     },
     {
       id: "framework",
@@ -78,15 +87,14 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
   ];
   if (env.koboUrl) {
     apps.push({
-      id: "forms",
-      label: "Data Collection",
-      description: "Design forms and collect data (KoboToolbox)",
+      id: "formbuilder",
+      label: "FormBuilder",
+      description: "Build and deploy data collection forms (KoboToolbox)",
       href: env.koboUrl,
       external: true,
-      icon: "Assignment",
-      color: "#c94f14",
-      // the forms:* permissions arrive with the KoboToolbox integration
-      permission: "forms:view",
+      icon: "DesignServices",
+      color: "#7a4fa0",
+      permission: "forms:link",
     });
   }
   if (env.accountUrl) {

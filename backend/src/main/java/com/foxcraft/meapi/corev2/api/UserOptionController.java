@@ -18,7 +18,7 @@ public class UserOptionController {
 
     @GetMapping("/v2/users/options")
     @Operation(summary = "Active users of the caller's entities, as id and name")
-    @PreAuthorize("@access.hasAny('projects:create', 'projects:edit', 'projects:edit:own', 'programs:create', 'programs:edit')")
+    @PreAuthorize("@access.hasAny('projects:create', 'projects:edit', 'projects:edit:own', 'programs:create', 'programs:edit', 'forms:link')")
     public List<MinimalUser> options() {
         return service.options();
     }

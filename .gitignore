@@ -9,3 +9,7 @@ stack.env
 
 # Compose settings and secrets (copy .env.example)
 .env
+
+# KoboToolbox: generated config (secrets) and the kobo-install copy used to generate it
+kobo-env/
+kobo/.kobo-install/

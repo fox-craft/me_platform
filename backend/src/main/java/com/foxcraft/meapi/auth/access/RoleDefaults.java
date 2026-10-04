@@ -28,8 +28,8 @@ public final class RoleDefaults {
     private static final List<String> VIEW = List.of("dashboard:*", "reports:view", "programs:view",
             "projects:view", "kpis:view", "targets:view", "outcomes:view");
 
-    /** VIEW plus mappings (data source config); not given to external users. */
-    private static final List<String> INTERNAL_VIEW = with(VIEW, "mappings:view");
+    /** VIEW plus mappings (data source config) and the projects' forms; not given to external users. */
+    private static final List<String> INTERNAL_VIEW = with(VIEW, "mappings:view", "forms:view");
 
     public static final List<Definition> ROLES = List.of(
             new Definition(SUPER_ADMIN, "Super Admin", "Full access across all tenants.",
@@ -48,23 +48,27 @@ public final class RoleDefaults {
                     "Views, enters and edits data of their own projects.",
                     DataScope.PROJECT, false, false, false,
                     with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "targets:enter", "targets:edit",
-                            "projects:edit", "export:*")),
+                            "projects:edit", "forms:link", "export:*")),
             new Definition("MEL_STAFF", "MEL/MELIA Staff",
                     "Views all data, enters, edits mappings and targets, validates and approves.",
                     DataScope.TENANT, false, false, false,
                     with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "outcomes:validate", "outcomes:approve",
                             "targets:*", "mappings:*", "kpis:*", "programs:create", "programs:edit",
                             "projects:create", "projects:edit", "data:view", "data:sensitive:view",
-                            "admin:framework:*", "export:*")),
+                            "admin:framework:*", "forms:*", "export:*")),
             new Definition("DATA_MANAGER", "Data Manager",
                     "Views all data, enters, edits staging/mappings, validates and administers the data layer.",
                     DataScope.TENANT, false, false, false,
                     with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit", "outcomes:validate", "mappings:*",
-                            "data:*", "admin:framework:view", "export:*")),
+                            "data:*", "admin:framework:view", "forms:link", "export:*")),
             new Definition("PROJECT_DATA_OFFICER", "Project Data Officer",
                     "Enters data for their own projects and edits only their own entries.",
                     DataScope.PROJECT, false, false, false,
-                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit:own", "projects:edit:own", "export:*")),
+                    with(INTERNAL_VIEW, "outcomes:enter", "outcomes:edit:own", "projects:edit:own", "forms:collect",
+                            "export:*")),
+            new Definition("ENUMERATOR", "Enumerator / data collector",
+                    "Fills in the forms they are assigned to as a data collector, with a personal link.",
+                    DataScope.PROJECT, false, false, false, List.of("forms:view", "forms:collect")),
             new Definition("RESEARCHER", "Researcher", "Views published KPIs; limited export.",
                     DataScope.TENANT, true, false, false, with(VIEW, "export:aggregates")),
             new Definition("PARTNER", "Partner",

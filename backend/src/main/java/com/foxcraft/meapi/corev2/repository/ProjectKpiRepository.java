@@ -19,6 +19,9 @@ import java.util.UUID;
 public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, JpaSpecificationExecutor<ProjectKpi> {
     boolean existsByAssetUidAndBlockKey(String assetUid, String blockKey);
 
+    /** Indicators of the project mapping blocks of this form. */
+    long countByProjectIdAndAssetUid(UUID projectId, String assetUid);
+
     /** [projectId, kpiId, programId] of the project indicators, optionally of one program and/or one project. */
     @Query("""
             select pk.project.id, pk.kpi.id, pk.program.id from V2ProjectKpi pk

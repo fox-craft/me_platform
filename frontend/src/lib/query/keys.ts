@@ -28,6 +28,17 @@ export const qk = {
     all: ["project-kpis"] as const,
     byProject: (projectId: string) => ["project-kpis", projectId] as const,
   },
+  forms: {
+    all: ["forms"] as const,
+    /** The caller's forms per project (the Forms page). */
+    mine: () => ["forms", "mine"] as const,
+    myForm: (formId: string) => ["forms", "mine", formId] as const,
+    byProject: (projectId: string) => ["forms", "project", projectId] as const,
+    collectors: (formId: string) => ["forms", "collectors", formId] as const,
+    /** FormBuilder forms the caller can edit. */
+    editable: () => ["forms", "editable"] as const,
+    structure: (assetUid: string) => ["forms", "structure", assetUid] as const,
+  },
   activities: {
     all: ["activities"] as const,
     byProject: (projectId: string) => ["activities", "list", projectId] as const,

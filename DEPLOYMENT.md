@@ -12,7 +12,7 @@ cp kobo_pipeline/.env.example kobo_pipeline/.env
 In `.env`, set `BASE_DOMAIN` (apps are served on `app.<BASE_DOMAIN>` and `auth.<BASE_DOMAIN>`), `PUBLIC_SCHEME`, and the Keycloak secrets: the master-realm admin password, Keycloak's database password, and the `me-web` and `meapi-admin` client secrets (`openssl rand -hex 32`). Compose passes them to Keycloak, the API and the frontend. In production use `KC_START_COMMAND=start`, `KC_SSL_REQUIRED=all` and `PUBLIC_SCHEME=https`, terminate TLS at the gateway, and restrict `auth.<BASE_DOMAIN>/admin` to administrators' networks. Locally, map the hostnames in `/etc/hosts`:
 
 ```
-127.0.0.1 app.me.test auth.me.test
+127.0.0.1 app.me.test auth.me.test formbuilder.me.test kc.me.test ee.me.test
 ```
 
 Configure `.env.local` for the container network:
@@ -33,7 +33,7 @@ docker compose config --quiet
 docker compose up -d --build
 ```
 
-Keycloak imports the `iita` realm (roles, clients, branded theme) on its first start. The API creates its tables during startup. Wait for the API to be ready before manually running ingestion:
+KoboToolbox runs as two separate Compose projects behind the same gateway; start it after the platform with `./kobo/kobo.sh up` (see `kobo/README.md`), and add `formbuilder.`, `kc.` and `ee.<BASE_DOMAIN>` to DNS. Keycloak imports the `iita` realm (roles, clients, branded theme) on its first start. The API creates its tables during startup. Wait for the API to be ready before manually running ingestion:
 
 ```sh
 docker compose exec forest-pipeline /app/kobo_pipeline/run_pipeline.sh

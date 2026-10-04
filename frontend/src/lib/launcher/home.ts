@@ -23,6 +23,8 @@ const HOME_RULES: { when: (user: HomeUser) => boolean; path: string; permission:
     permission: "dashboard:projects:view",
   },
   { when: () => true, path: "/dashboard", permission: "dashboard:view" },
+  // enumerators: straight to the forms they fill in
+  { when: () => true, path: "/forms", permission: "forms:collect" },
   { when: () => true, path: "/admin/iam/users", permission: "admin:iam:view" },
   { when: () => true, path: "/admin/framework/kpis", permission: "admin:framework:view" },
 ];
@@ -32,6 +34,7 @@ export function homeFor(user: HomeUser, apps: LauncherApp[]): string | null {
   const rule = HOME_RULES.find((r) => r.when(user) && hasPermission(user, r.permission));
   if (rule) return rule.path;
   const external = apps.filter((app) => app.external && app.id !== "account" && hasPermission(user, app.permission));
+  // e.g. someone who only builds forms
   return external.length === 1 ? external[0].href : null;
 }
 
