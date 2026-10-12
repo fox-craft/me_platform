@@ -5,13 +5,11 @@ import type { User as BackendUser } from "@/types/iam";
  * Seam between the Next.js server and the Spring Boot backend's identity endpoint
  * (`BACKEND_API_URL`, e.g. http://localhost:5000/meapi). Sign-in itself happens in Keycloak
  * (src/auth.ts); the backend turns the Keycloak access token into the user's platform profile.
- * With `USE_MOCKS=true` there is no backend: the demo profile comes from lib/mocks.
  *
  * Refusals the user should see (account not set up, deactivated, ...) are thrown as
  * {@link BackendAuthError} with the backend's code and message.
  */
 
-export const USE_MOCKS = process.env.USE_MOCKS === "true";
 export const BACKEND_API_URL = process.env.BACKEND_API_URL ?? "http://localhost:5000/meapi";
 
 /** A refused sign-in: code is the backend's error code (e.g. ACCOUNT_NOT_PROVISIONED). */
@@ -77,7 +75,6 @@ export const backendClient = {
 
   /** Like profile(), but null instead of throwing (to refresh a profile we already have). */
   async me(accessToken: string): Promise<BackendUserProfile | null> {
-    if (USE_MOCKS) return null;
     return this.profile(accessToken).catch(() => null);
   },
 };

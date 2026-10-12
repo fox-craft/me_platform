@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { readSessionToken } from "@/lib/backend/session-token";
-import { getMockApiResponse } from "@/lib/mocks/fixtures";
-import { BACKEND_API_URL, USE_MOCKS } from "@/lib/backend/backend-client";
+import { BACKEND_API_URL } from "@/lib/backend/backend-client";
 
 /**
  * Backend-for-Frontend proxy.
@@ -15,11 +14,6 @@ import { BACKEND_API_URL, USE_MOCKS } from "@/lib/backend/backend-client";
  *      Authorization header, preserving method, query string and JSON body.
  *   3. Streams the backend's response (status + body) straight back, error
  *      bodies ({status, error, message}) included, so the UI can show them.
- *
- * A few legacy dashboard endpoints the backend doesn't serve yet (see
- * `getMockApiResponse`) are always answered from fixtures. With `USE_MOCKS=true`
- * (no backend) the session holds a mock token the backend would reject, so
- * backend calls are refused with 503 instead of being forwarded.
  */
 
 async function handler(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
@@ -36,17 +30,6 @@ async function handler(request: NextRequest, { params }: { params: Promise<{ pat
 
   const path = `/${(await params).path.join("/")}`;
   const search = request.nextUrl.search;
-
-  const fixture = getMockApiResponse(path, request.method);
-  if (fixture !== undefined) {
-    return NextResponse.json(fixture);
-  }
-  if (USE_MOCKS) {
-    return NextResponse.json(
-      { message: `USE_MOCKS=true: ${request.method} ${path} needs the backend (set USE_MOCKS=false)` },
-      { status: 503 }
-    );
-  }
 
   const init: RequestInit = {
     method: request.method,

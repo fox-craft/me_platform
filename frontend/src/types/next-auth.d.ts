@@ -1,5 +1,5 @@
 import type { DefaultSession } from "next-auth";
-import type { Role, Permission, BackendAuthResult, BackendUserProfile, AccessPolicy, TenantRef } from "@/types/index";
+import type { Role, Permission, BackendUserProfile, AccessPolicy, TenantRef } from "@/types/index";
 
 declare module "next-auth" {
   interface Session {
@@ -18,8 +18,6 @@ declare module "next-auth" {
   interface User {
     /** The platform profile, attached in the `signIn` callback and consumed once by `jwt`. */
     profile?: BackendUserProfile;
-    /** USE_MOCKS demo sign-in: tokens and profile from lib/mocks. */
-    backend?: BackendAuthResult;
   }
 }
 

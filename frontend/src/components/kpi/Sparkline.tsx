@@ -1,6 +1,6 @@
 "use client";
 
-import { YearValue } from "@/lib/mocks/kpi-fixtures";
+import type { YearValue } from "@/types/dashboard";
 
 /** Tiny inline trend line for table rows — deliberately dependency-free. */
 export function Sparkline({

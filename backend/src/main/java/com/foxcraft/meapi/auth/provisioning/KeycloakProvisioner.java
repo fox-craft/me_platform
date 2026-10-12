@@ -7,22 +7,27 @@ import com.foxcraft.meapi.auth.domain.User;
 import com.foxcraft.meapi.auth.domain.UserIdentity;
 import com.foxcraft.meapi.auth.repository.RoleRepository;
 import com.foxcraft.meapi.auth.sso.KeycloakAdminClient;
+import com.foxcraft.meapi.auth.sso.KeycloakAdminClient.IdentityProvider;
 import com.foxcraft.meapi.auth.sso.KeycloakAdminClient.KeycloakUser;
 import com.foxcraft.meapi.config.AppConfig;
+import com.foxcraft.meapi.messaging.AccountEmails;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
  * Provisions platform users in Keycloak: the account (username = email), its tenant_id
  * attribute, enabled flag and realm roles (the user's platform roles), and the invitation
- * email. The Keycloak user id is stored as the user's KEYCLOAK identity, which is also how
+ * email: a set-password link, or, for people whose institution signs in through its own SSO
+ * (an identity provider with their email domain), an invitation to sign in with it. The Keycloak user id is stored as the user's KEYCLOAK identity, which is also how
  * sign-ins are matched to the user.
  */
 @Slf4j
@@ -34,6 +39,7 @@ public class KeycloakProvisioner implements ProvisioningHandler {
     private final KeycloakAdminClient keycloak;
     private final RoleRepository roleRepository;
     private final AppConfig appConfig;
+    private final AccountEmails accountEmails;
 
     @Override
     public ProvisioningTarget target() {
@@ -46,7 +52,13 @@ public class KeycloakProvisioner implements ProvisioningHandler {
         switch (action) {
             case INVITE -> {
                 sync(keycloakId, user);
-                keycloak.sendActionsEmail(keycloakId, INVITE_ACTIONS, signInUrl());
+                Optional<IdentityProvider> sso = ssoFor(user);
+                if (sso.isPresent()) {
+                    // their organisation's sign-in: nothing to set up, just where to go
+                    accountEmails.ssoInvitation(user, sso.get().displayName());
+                } else {
+                    keycloak.sendActionsEmail(keycloakId, INVITE_ACTIONS, signInUrl());
+                }
             }
             case SYNC -> {
                 sync(keycloakId, user);
@@ -87,12 +99,31 @@ public class KeycloakProvisioner implements ProvisioningHandler {
         return id;
     }
 
+    /**
+     * Profile, tenant and realm roles. Roles an organisation's sign-in grants the user (mapped
+     * from their institution's claims at each SSO sign-in) belong to the institution: they are
+     * neither added nor removed here, so revoking them there is what revokes them.
+     */
     private void sync(String keycloakId, User user) {
         keycloak.updateUser(desired(keycloakId, user));
-        Set<String> platformRoles = roleRepository.findAll().stream().map(Role::getName).collect(Collectors.toSet());
-        Set<String> roles = user.getRoles() == null ? Set.of()
-                : user.getRoles().stream().map(Role::getName).collect(Collectors.toSet());
+        Set<String> platformRoles = roleRepository.findAll().stream().map(Role::getName)
+                .collect(Collectors.toCollection(HashSet::new));
+        Set<String> roles = user.getRoles() == null ? new HashSet<>()
+                : user.getRoles().stream().map(Role::getName).collect(Collectors.toCollection(HashSet::new));
+        Set<String> linked = keycloak.identityProviders().isEmpty() ? Set.of() : keycloak.linkedProviders(keycloakId);
+        Set<String> institutionRoles = keycloak.identityProviders().stream()
+                .filter(idp -> linked.contains(idp.alias()))
+                .flatMap(idp -> idp.managedRoles().stream()).collect(Collectors.toSet());
+        platformRoles.removeAll(institutionRoles);
+        roles.removeAll(institutionRoles);
         keycloak.syncRealmRoles(keycloakId, roles, platformRoles);
+    }
+
+    /** The organisation sign-in for the user's email domain, if their institution uses one. */
+    private Optional<IdentityProvider> ssoFor(User user) {
+        String email = user.getEmail() == null ? "" : user.getEmail().toLowerCase();
+        String domain = email.contains("@") ? email.substring(email.indexOf('@') + 1) : "";
+        return keycloak.identityProviders().stream().filter(idp -> idp.emailDomains().contains(domain)).findFirst();
     }
 
     private static KeycloakUser desired(String keycloakId, User user) {

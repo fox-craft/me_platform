@@ -50,15 +50,6 @@ export interface TenantRef {
   type?: "PARENT" | "DONOR" | "MEMBER" | "PARTNER";
 }
 
-/** Shape returned by every backend auth endpoint (real or mocked), after backend-client mapping. */
-export interface BackendAuthResult {
-  user: BackendUserProfile;
-  accessToken: string;
-  refreshToken: string;
-  /** seconds until the access token expires */
-  expiresIn: number;
-}
-
 export interface MenuItem {
   id: string;
   label: string;
@@ -69,41 +60,3 @@ export interface MenuItem {
   children?: MenuItem[];
 }
 
-export interface KpiSummary {
-  id: string;
-  label: string;
-  value: string;
-  delta?: string;
-  trend?: "up" | "down" | "flat";
-  target?: string;
-}
-
-export interface ProgramSummary {
-  id: string;
-  name: string;
-  region: string;
-  status: "On track" | "At risk" | "Delayed" | "Completed";
-  progress: number;
-  budgetUtilization: number;
-  lead: string;
-  projectsCount: number;
-}
-
-export interface ProjectSummary {
-  id: string;
-  programId: string;
-  name: string;
-  country: string;
-  status: "On track" | "At risk" | "Delayed" | "Completed";
-  progress: number;
-  startDate: string;
-  endDate: string;
-}
-
-export interface NotificationItem {
-  id: string;
-  title: string;
-  description: string;
-  timestamp: string;
-  read: boolean;
-}

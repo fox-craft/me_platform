@@ -154,7 +154,22 @@ body.iita-body {
   --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--iita-orange);
   --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--iita-orange);
 }
+/* PatternFly draws a field's resting border on ::before and its hover/focus border on ::after:
+   round both (and the field's own background), or square corners show behind the rounded ones */
+.pf-v5-c-form-control,
+.pf-v5-c-form-control::before,
 .pf-v5-c-form-control::after { border-radius: var(--iita-radius); }
+/* the password field and its show/hide button form one control: square where they meet */
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:not(:last-child) .pf-v5-c-form-control,
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:not(:last-child) .pf-v5-c-form-control::before,
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:not(:last-child) .pf-v5-c-form-control::after {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:last-child .pf-v5-c-button,
+.pf-v5-c-input-group > .pf-v5-c-input-group__item:last-child .pf-v5-c-button::after {
+  border-radius: 0 var(--iita-radius) var(--iita-radius) 0;
+}
 
 /* buttons: orange primary, navy outline secondary (MUI-like, no uppercase) */
 .pf-v5-c-button {
@@ -197,13 +212,21 @@ body.iita-body {
   .iita-header__logo { width: 160px; }
 }
 
-/* keyboard focus ring in the brand colour instead of the browser's blue */
+/* Focus: one ring per control. Text fields use PatternFly's own border (the ::after layer),
+   drawn as a full 2px orange border like the app's inputs, and never the browser outline on top
+   of it (that stacked a second ring). Buttons and checkboxes, which have no such border, get the
+   outline in the brand colour instead of the browser's blue. */
+.pf-v5-c-form-control:focus-within::after {
+  border: 2px solid var(--iita-orange);
+}
+.pf-v5-c-form-control,
 .pf-v5-c-form-control:focus-within,
-.pf-v5-c-form-control input:focus-visible,
+.pf-v5-c-form-control input:focus,
+.pf-v5-c-form-control input:focus-visible {
+  outline: none;
+}
 .pf-v5-c-button:focus-visible,
 .pf-v5-c-check__input:focus-visible {
   outline: 2px solid var(--iita-orange);
   outline-offset: 1px;
 }
-.pf-v5-c-form-control input:focus,
-.pf-v5-c-form-control input:focus-visible { outline: none; }

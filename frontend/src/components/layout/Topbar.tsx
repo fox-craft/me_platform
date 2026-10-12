@@ -3,7 +3,6 @@
 import { Box, IconButton, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { PageBreadcrumbs, usePageTitle } from "./Breadcrumbs";
-import { NotificationsMenu } from "./NotificationsMenu";
 import { AppLauncher } from "./AppLauncher";
 import { useSidebar } from "@/lib/layout/sidebar-context";
 
@@ -49,7 +48,6 @@ export function Topbar() {
       </Stack>
 
       <Stack direction="row" spacing={1} sx={{ flexShrink: 0, alignItems:"center" }}>
-        <NotificationsMenu />
         <AppLauncher />
       </Stack>
     </Box>

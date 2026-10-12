@@ -3,15 +3,15 @@ import { auth } from "@/auth";
 
 /**
  * Optimistic route guard: signed-out users (or sessions whose Keycloak refresh failed) go to
- * /login, which hands over to Keycloak and comes back to callbackUrl.
+ * /login, which hands straight over to Keycloak and comes back to callbackUrl.
  */
 export default auth((req) => {
   const isLoggedIn = !!req.auth && !req.auth.error;
   const { pathname, search } = req.nextUrl;
 
-  if (pathname.startsWith("/login")) {
-    // a refused sign-in (?error=) stays on the login page to show why
-    if (isLoggedIn && !req.nextUrl.searchParams.has("error")) {
+  // /login starts the Keycloak sign-in; /auth/error explains a refused one
+  if (pathname === "/login" || pathname.startsWith("/auth/error")) {
+    if (isLoggedIn && pathname === "/login") {
       return NextResponse.redirect(new URL("/", req.nextUrl));
     }
     return NextResponse.next();

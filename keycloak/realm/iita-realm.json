@@ -100,6 +100,12 @@
         "description": "Donor / External User: views published, donor-relevant KPI aggregates.",
         "composite": false,
         "clientRole": false
+      },
+      {
+        "name": "ENUMERATOR",
+        "description": "Enumerator / data collector: fills in the forms they are assigned to.",
+        "composite": false,
+        "clientRole": false
       }
     ]
   },
@@ -276,7 +282,8 @@
           "query-users",
           "query-groups",
           "view-realm",
-          "manage-realm"
+          "manage-realm",
+          "view-identity-providers"
         ]
       }
     }

@@ -13,3 +13,6 @@ stack.env
 # KoboToolbox: generated config (secrets) and the kobo-install copy used to generate it
 kobo-env/
 kobo/.kobo-install/
+
+# Institutional SSO settings (client secrets): keycloak/sso/<institution>.env
+keycloak/sso/*.env

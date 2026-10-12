@@ -39,6 +39,23 @@ public final class EmailTemplates {
         return new Email("Your access to the IITA M&E Platform", layout("Welcome to the platform", body.toString()));
     }
 
+    /** Invitation for someone whose institution signs in through its own SSO (signInName). */
+    public static Email ssoInvitation(String firstName, String email, Collection<String> roles, String entityName,
+            String signInName, String signInUrl) {
+        StringBuilder body = new StringBuilder();
+        body.append(p("Hello " + esc(firstName) + ","));
+        body.append(p("You have been given access to the " + PLATFORM + "."));
+        body.append(table(List.of(
+                row("Account", esc(email)),
+                row("Organisation", esc(entityName == null ? "International Institute of Tropical Agriculture" : entityName)),
+                row("Role", esc(roles.isEmpty() ? "-" : String.join(", ", roles))))));
+        body.append(p("Sign in with your organisation account (<strong>" + esc(signInName) + "</strong>): "
+                + "there is no separate password for the platform."));
+        body.append(button("Go to the platform", signInUrl));
+        body.append(small("If you were not expecting this invitation, you can ignore this email."));
+        return new Email("Your access to the IITA M&E Platform", layout("Welcome to the platform", body.toString()));
+    }
+
     /** To the admin mailbox: someone signed in with an SSO account nobody has set up. */
     public static Email accessRequest(String email, String name, String signedInWith, String adminUrl) {
         StringBuilder body = new StringBuilder();

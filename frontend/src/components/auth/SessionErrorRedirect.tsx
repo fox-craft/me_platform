@@ -1,19 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { signIn, useSession } from "next-auth/react";
 
 /**
  * When the background token refresh fails (the Keycloak session ended or the account was
- * disabled), send the user to sign in again instead of leaving them with failing API calls.
+ * disabled), sign in again through Keycloak instead of leaving the user with failing API calls.
  */
 export function SessionErrorRedirect() {
   const { data: session } = useSession();
-  const router = useRouter();
   const expired = session?.error === "RefreshAccessTokenError";
   React.useEffect(() => {
-    if (expired) router.replace("/login?error=RefreshAccessTokenError");
-  }, [expired, router]);
+    if (expired) void signIn("keycloak", { redirectTo: window.location.pathname + window.location.search });
+  }, [expired]);
   return null;
 }

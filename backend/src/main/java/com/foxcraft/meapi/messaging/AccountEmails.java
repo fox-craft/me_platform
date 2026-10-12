@@ -32,6 +32,15 @@ public class AccountEmails {
                 user.getFirstName(), user.getEmail(), roles, entityName, link("/")));
     }
 
+    /** Invitation for someone whose institution signs in through its own SSO: no password to set. */
+    public void ssoInvitation(User user, String signInName) {
+        List<String> roles = user.getRoles().stream()
+                .map(r -> r.getDisplayName() != null ? r.getDisplayName() : r.getName()).sorted().toList();
+        String entityName = user.getEntity() == null ? null : user.getEntity().getName();
+        outbox.enqueue(EmailKind.INVITATION, user.getId(), List.of(user.getEmail()), EmailTemplates.ssoInvitation(
+                user.getFirstName(), user.getEmail(), roles, entityName, signInName, link("/")));
+    }
+
     /** To the configured admin mailbox (APP_ACCESS_REQUEST_EMAILS). */
     public void accessRequest(String email, String name, String signedInWith) {
         List<String> recipients = appConfig.getEmailConfig().getAccessRequestRecipients();

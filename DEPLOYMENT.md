@@ -22,7 +22,7 @@ Configure `.env.local` for the container network:
 - Set the SMTP and initial administrator configuration to the deployment's values. Keycloak sends invitations and password resets with the same SMTP settings; the initial administrator is created in Keycloak with `APP_DEFAULT_PASSWORD` on first start.
 - Set `APP_SEED_COREV2=false` for production and configure the frontend URL used by email links.
 
-In `frontend/.env.local`, set the session secret (`AUTH_SECRET`). Compose sets `BACKEND_API_URL`, `AUTH_URL` and the Keycloak client settings. Set `USE_MOCKS=false`. Organisation SSO (Microsoft Entra, Google) is added in Keycloak as identity providers of the `iita` realm, not in the app.
+In `frontend/.env.local`, set the session secret (`AUTH_SECRET`). Compose sets `BACKEND_API_URL`, `AUTH_URL` and the Keycloak client settings. Organisation SSO (Microsoft Entra, Google, any OpenID Connect provider) is connected in Keycloak only, with `keycloak/sso/configure_sso.py` and one env file per institution: see `keycloak/sso/README.md`.
 
 In `kobo_pipeline/.env`, set `PG_DSN` with host `medb` and the same database credentials, plus the Kobo server and token. The pipeline image excludes local credentials from its build context.
 

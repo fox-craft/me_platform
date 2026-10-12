@@ -1,5 +1,5 @@
 /**
- * Messages for sign-in failures, shown on /login?error=<code>. Codes come from the backend
+ * Messages for sign-in failures, shown on /auth/error?error=<code>. Codes come from the backend
  * (/auth/me refusing a Keycloak user: AccountAccessException, JwtAuthenticationEntryPoint) or
  * from NextAuth (OAuthCallbackError, Configuration, ...); see src/auth.ts.
  */
@@ -10,8 +10,6 @@ const MESSAGES: Record<string, string> = {
   ACCOUNT_DISABLED: "This account is not active on the IITA M&E platform. Contact your administrator.",
   BACKEND_UNAVAILABLE: "The platform can't be reached right now. Please try again in a moment.",
   HTTP_401: "Your sign-in could not be verified. Please try again.",
-  credentials: "That email and password combination wasn't recognized.",
-  CredentialsSignin: "That email and password combination wasn't recognized.",
   AccessDenied: "Access was denied.",
   OAuthCallbackError: "Sign-in was cancelled or failed. Please try again.",
   OAuthSignin: "Sign-in couldn't be started. Please try again.",

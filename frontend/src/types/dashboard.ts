@@ -3,6 +3,12 @@
 import type { AdminAreas, AggregationMethod, MinimalUser, ProjectStatus } from "./framework";
 
 export type KpiStatus = "ON_TRACK" | "AT_RISK" | "OFF_TRACK" | "NO_TARGET";
+
+/** One value per year, as the trend charts and sparklines draw it. */
+export interface YearValue {
+  year: number;
+  value: number;
+}
 export type TrendGranularity = "YEARS" | "QUARTERS";
 export type Quarter = "Q1" | "Q2" | "Q3" | "Q4";
 

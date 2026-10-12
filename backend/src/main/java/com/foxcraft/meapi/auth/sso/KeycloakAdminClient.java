@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -48,6 +49,67 @@ public class KeycloakAdminClient {
         requestFactory.setConnectTimeout(Duration.ofSeconds(5));
         requestFactory.setReadTimeout(Duration.ofSeconds(20));
         this.http = RestClient.builder().requestFactory(requestFactory).build();
+    }
+
+    /**
+     * An organisation's single sign-on in the realm (keycloak/sso/configure_sso.py): the email
+     * domains whose people sign in with it, and the platform roles it grants (it owns them).
+     */
+    public record IdentityProvider(String alias, String displayName, Set<String> emailDomains,
+            Set<String> managedRoles) {
+    }
+
+    private volatile List<IdentityProvider> identityProviders;
+    private volatile Instant identityProvidersRead = Instant.EPOCH;
+
+    /** The realm's enabled identity providers; re-read at most once a minute. */
+    public List<IdentityProvider> identityProviders() {
+        if (identityProviders == null || Instant.now().isAfter(identityProvidersRead.plusSeconds(60))) {
+            identityProviders = call(() -> {
+                List<?> list = http.get().uri(properties.adminUrl() + "/identity-provider/instances")
+                        .header("Authorization", bearer()).retrieve().body(List.class);
+                List<IdentityProvider> result = new ArrayList<>();
+                if (list != null) {
+                    for (Object o : list) {
+                        Map<?, ?> idp = (Map<?, ?>) o;
+                        if (!Boolean.TRUE.equals(idp.get("enabled")))
+                            continue;
+                        Map<?, ?> config = idp.get("config") instanceof Map<?, ?> c ? c : Map.of();
+                        result.add(new IdentityProvider(str(idp.get("alias")),
+                                Objects.toString(idp.get("displayName"), str(idp.get("alias"))),
+                                csv(config.get("platformEmailDomains"), true), csv(config.get("platformManagedRoles"), false)));
+                    }
+                }
+                return result;
+            }, "list identity providers");
+            identityProvidersRead = Instant.now();
+        }
+        return identityProviders;
+    }
+
+    /** The identity providers the user has signed in with (their federated identities). */
+    public Set<String> linkedProviders(String userId) {
+        return call(() -> {
+            List<?> links = http.get().uri(properties.adminUrl() + "/users/{id}/federated-identity", userId)
+                    .header("Authorization", bearer()).retrieve().body(List.class);
+            Set<String> aliases = new LinkedHashSet<>();
+            if (links != null) {
+                links.forEach(l -> aliases.add(str(((Map<?, ?>) l).get("identityProvider"))));
+            }
+            return aliases;
+        }, "read the sign-in links of " + userId);
+    }
+
+    private static Set<String> csv(Object value, boolean lowerCase) {
+        Set<String> result = new LinkedHashSet<>();
+        if (value != null) {
+            for (String part : String.valueOf(value).split(",")) {
+                String v = part.trim();
+                if (!v.isEmpty())
+                    result.add(lowerCase ? v.toLowerCase() : v);
+            }
+        }
+        return result;
     }
 
     /** A Keycloak user as the platform sets it: identity fields plus the tenant attribute. */
