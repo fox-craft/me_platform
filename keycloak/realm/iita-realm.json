@@ -5,6 +5,8 @@
   "displayNameHtml": "IITA M&amp;E Platform",
   "loginTheme": "enterprise-theme",
   "emailTheme": "enterprise-theme",
+  "accountTheme": "enterprise-theme",
+  "adminTheme": "enterprise-theme",
   "sslRequired": "${KC_SSL_REQUIRED:external}",
   "registrationAllowed": false,
   "registrationEmailAsUsername": true,

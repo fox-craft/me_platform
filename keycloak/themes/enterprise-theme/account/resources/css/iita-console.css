@@ -1,0 +1,254 @@
+/* IITA M&E Platform: brand layer over Keycloak's account and admin consoles (PatternFly 5).
+   Mirrors the app's shell (frontend/src/lib/theme/theme.ts, components/layout/Sidebar):
+   navy header and side menu with the logo on navy, an orange-tinted active item with an orange
+   bar, light grey page, white cards, orange primary, Public Sans, 8px corners. */
+
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --iita-navy: #07162a;
+  --iita-navy-elevated: #0f2338;
+  --iita-orange: #f26522;
+  --iita-orange-dark: #c94f14;
+  --iita-ink: #180a03;
+  --iita-muted: #5a5f6a;
+  --iita-bg: #f5f6f9;
+  --iita-divider: #e3e6ed;
+  --iita-radius: 8px;
+
+  /* PatternFly tokens -> IITA palette */
+  --pf-v5-global--FontFamily--text: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--FontFamily--redhat-updated--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--FontFamily--redhat-updated--text: "Public Sans", "Segoe UI", Arial, sans-serif;
+  --pf-v5-global--primary-color--100: var(--iita-orange);
+  --pf-v5-global--primary-color--200: var(--iita-orange-dark);
+  --pf-v5-global--primary-color--light-100: #f9b48f;
+  --pf-v5-global--link--Color: var(--iita-orange-dark);
+  --pf-v5-global--link--Color--hover: var(--iita-orange);
+  --pf-v5-global--active-color--100: var(--iita-orange);
+  --pf-v5-global--BorderRadius--sm: var(--iita-radius);
+  --pf-v5-global--Color--100: var(--iita-ink);
+  --pf-v5-global--Color--200: var(--iita-muted);
+  --pf-v5-global--BorderColor--100: var(--iita-divider);
+  --pf-v5-global--BackgroundColor--200: var(--iita-bg);
+  --pf-v5-global--BackgroundColor--dark-100: var(--iita-navy);
+  --pf-v5-global--BackgroundColor--dark-200: var(--iita-navy-elevated);
+  --pf-v5-global--BackgroundColor--dark-300: var(--iita-navy);
+}
+
+body {
+  font-family: var(--pf-v5-global--FontFamily--text);
+  color: var(--iita-ink);
+  background: var(--iita-bg);
+}
+
+/* the loading screen before the console's script runs */
+.keycloak__loading-container {
+  background-color: var(--iita-bg) !important;
+  color: var(--iita-navy) !important;
+}
+
+/* ---- header: navy, the logo on navy as in the app's sidebar ---- */
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--BackgroundColor: var(--iita-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.pf-v5-c-masthead .pf-v5-c-masthead__brand img,
+.keycloak__pageheader_brand {
+  height: 40px;
+  max-height: 40px;
+  width: auto;
+}
+
+/* ---- side menu: navy, white text, orange-tinted active item with an orange bar ---- */
+.pf-v5-c-page__sidebar {
+  --pf-v5-c-page__sidebar--BackgroundColor: var(--iita-navy);
+  border-right: 0;
+}
+.pf-v5-c-page__sidebar .pf-v5-c-nav {
+  --pf-v5-c-nav--BackgroundColor: var(--iita-navy);
+  --pf-v5-c-nav__link--Color: rgba(255, 255, 255, 0.82);
+  --pf-v5-c-nav__link--hover--Color: #fff;
+  --pf-v5-c-nav__link--focus--Color: #fff;
+  --pf-v5-c-nav__link--active--Color: #fff;
+  --pf-v5-c-nav__link--m-current--Color: #fff;
+  --pf-v5-c-nav__link--BackgroundColor: transparent;
+  --pf-v5-c-nav__link--hover--BackgroundColor: rgba(255, 255, 255, 0.06);
+  --pf-v5-c-nav__link--focus--BackgroundColor: rgba(255, 255, 255, 0.06);
+  --pf-v5-c-nav__link--active--BackgroundColor: rgba(242, 101, 34, 0.14);
+  --pf-v5-c-nav__link--m-current--BackgroundColor: rgba(242, 101, 34, 0.14);
+  --pf-v5-c-nav__link--before--BorderColor: transparent;
+  --pf-v5-c-nav__link--after--BorderColor: transparent;
+  --pf-v5-c-nav__link--hover--after--BorderColor: transparent;
+  --pf-v5-c-nav__link--m-current--after--BorderColor: var(--iita-orange);
+  --pf-v5-c-nav__link--active--after--BorderColor: var(--iita-orange);
+  --pf-v5-c-nav__link--after--BorderLeftWidth: 3px;
+  --pf-v5-c-nav__section-title--Color: rgba(255, 255, 255, 0.4);
+  --pf-v5-c-nav__section--section--before--BorderColor: rgba(255, 255, 255, 0.09);
+  --pf-v5-c-nav__item--before--BorderColor: transparent;
+  --pf-v5-c-nav__toggle--Color: rgba(255, 255, 255, 0.7);
+  --pf-v5-c-nav__link--BorderRadius: var(--iita-radius);
+  color: rgba(255, 255, 255, 0.82);
+}
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link {
+  margin-inline: 8px;
+  border-radius: var(--iita-radius);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link.pf-m-current,
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link[aria-current="page"] {
+  font-weight: 600;
+}
+/* the bar beside the current item (the admin console draws it in light blue on ::after) */
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link::after {
+  border-color: transparent;
+}
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link.pf-m-current::after,
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link[aria-current="page"]::after {
+  border-color: var(--iita-orange);
+  border-inline-start-width: 3px;
+  border-radius: 4px;
+}
+.pf-v5-c-page__sidebar .pf-v5-c-nav__section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  border-bottom: 0;
+}
+/* the admin console's realm switcher at the top of the menu */
+.pf-v5-c-page__sidebar .pf-v5-c-menu-toggle,
+.pf-v5-c-page__sidebar .keycloak__realm_selector__dropdown {
+  --pf-v5-c-menu-toggle--BackgroundColor: var(--iita-navy-elevated);
+  --pf-v5-c-menu-toggle--Color: #fff;
+  border-radius: var(--iita-radius);
+}
+
+/* the user menu in the header: a soft outline instead of PatternFly's white box */
+.pf-v5-c-masthead .pf-v5-c-menu-toggle::before {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: var(--iita-radius);
+}
+
+/* ---- content: app headings and links ---- */
+.pf-v5-c-page__main a:not([class]),
+.pf-v5-c-table a:not([class]) {
+  color: var(--iita-orange-dark);
+}
+.pf-v5-c-page__main a:not([class]):hover,
+.pf-v5-c-table a:not([class]):hover {
+  color: var(--iita-orange);
+}
+.pf-v5-c-title,
+.pf-v5-c-content h1,
+.pf-v5-c-content h2,
+.pf-v5-c-content h3 {
+  font-family: var(--pf-v5-global--FontFamily--heading);
+  color: var(--iita-navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.pf-v5-c-card {
+  --pf-v5-c-card--BoxShadow: none;
+  border: 1px solid var(--iita-divider);
+  border-radius: 10px;
+}
+
+/* ---- buttons, inputs, tabs, switches ---- */
+.pf-v5-c-button {
+  --pf-v5-c-button--BorderRadius: var(--iita-radius);
+  --pf-v5-c-button--FontWeight: 600;
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--iita-orange);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-secondary--Color: var(--iita-orange-dark);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--iita-orange);
+  --pf-v5-c-button--m-secondary--hover--Color: var(--iita-orange-dark);
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(--iita-orange-dark);
+  --pf-v5-c-button--m-link--Color: var(--iita-orange-dark);
+  --pf-v5-c-button--m-link--hover--Color: var(--iita-orange);
+}
+/* plain buttons in the navy header (help, kebab, user menu) stay light */
+.pf-v5-c-masthead .pf-v5-c-button.pf-m-plain,
+.pf-v5-c-masthead .pf-v5-c-menu-toggle.pf-m-plain,
+.pf-v5-c-masthead .pf-v5-c-menu-toggle {
+  --pf-v5-c-button--m-plain--Color: rgba(255, 255, 255, 0.82);
+  --pf-v5-c-button--m-plain--hover--Color: #fff;
+  --pf-v5-c-menu-toggle--Color: rgba(255, 255, 255, 0.9);
+  --pf-v5-c-menu-toggle--hover--Color: #fff;
+  --pf-v5-c-menu-toggle--expanded--Color: #fff;
+  --pf-v5-c-menu-toggle--m-plain--Color: rgba(255, 255, 255, 0.82);
+  --pf-v5-c-menu-toggle--m-plain--hover--Color: #fff;
+  --pf-v5-c-menu-toggle--BackgroundColor: transparent;
+  --pf-v5-c-menu-toggle--before--BorderColor: transparent;
+  --pf-v5-c-menu-toggle--hover--before--BorderBottomColor: transparent;
+  --pf-v5-c-menu-toggle--expanded--before--BorderBottomColor: transparent;
+}
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BorderRadius: var(--iita-radius);
+  --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--iita-orange);
+  --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--iita-orange);
+  border-radius: var(--iita-radius);
+}
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  border-radius: var(--iita-radius);
+}
+.pf-v5-c-form-control:focus-within::after {
+  border: 2px solid var(--iita-orange);
+}
+.pf-v5-c-form-control:focus-within,
+.pf-v5-c-form-control > :is(input, select, textarea):focus {
+  outline: none;
+}
+.pf-v5-c-menu-toggle {
+  --pf-v5-c-menu-toggle--BorderRadius: var(--iita-radius);
+  --pf-v5-c-menu-toggle--expanded--before--BorderBottomColor: var(--iita-orange);
+  --pf-v5-c-menu-toggle--hover--before--BorderBottomColor: var(--iita-orange);
+}
+
+.pf-v5-c-tabs {
+  --pf-v5-c-tabs__link--after--BorderColor: transparent;
+  --pf-v5-c-tabs__item--m-current__link--after--BorderColor: var(--iita-orange);
+  --pf-v5-c-tabs__item--m-current__link--Color: var(--iita-navy);
+}
+.pf-v5-c-switch {
+  --pf-v5-c-switch__input--checked__toggle--BackgroundColor: var(--iita-orange);
+}
+.pf-v5-c-check__input,
+.pf-v5-c-radio__input {
+  accent-color: var(--iita-orange);
+}
+.pf-v5-c-label.pf-m-blue {
+  --pf-v5-c-label--m-blue--BackgroundColor: #fef1ea;
+  --pf-v5-c-label--m-blue--Color: var(--iita-orange-dark);
+  --pf-v5-c-label--m-blue__icon--Color: var(--iita-orange);
+}
+.pf-v5-c-table {
+  --pf-v5-c-table--cell--FontSize: 14px;
+}
+.pf-v5-c-table thead th {
+  color: var(--iita-muted);
+  font-weight: 700;
+  background-color: #fafbfd;
+}

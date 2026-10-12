@@ -59,6 +59,8 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: xforwarded
       KC_HEALTH_ENABLED: "true"
+      # the IITA theme where a realm sets none, e.g. the master realm's sign-in and admin console
+      KC_SPI_THEME__DEFAULT: enterprise-theme
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?set KC_BOOTSTRAP_ADMIN_PASSWORD in .env}
       # placeholders in keycloak/realm/iita-realm.json
@@ -149,6 +151,8 @@ services:
     volumes:
       # rendered with envsubst into /etc/nginx/conf.d by the nginx image's entrypoint
       - ./nginx/templates:/etc/nginx/templates:ro
+      # Enketo's IITA stylesheet and fonts (served on ee. at /__iita/)
+      - ./kobo/theme:/usr/share/nginx/iita-theme:ro
     networks:
       me-network:
         # containers reach the public hostnames through the gateway too, so OIDC issuer

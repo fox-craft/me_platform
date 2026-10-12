@@ -6,6 +6,8 @@
 # Relative paths resolve from me_data/ (the compose project directory).
 
 x-iita-kpi: &iita-kpi
+  # KPI with the platform's look (kobo/theme/kpi; ./kobo/kobo.sh build-theme)
+  image: ${KPI_IMAGE:-iita-me/kpi:2.026.37-iita}
   environment:
     - DJANGO_SETTINGS_MODULE=iita_kpi.settings
     - KEYCLOAK_ISSUER=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
