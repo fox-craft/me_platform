@@ -64,9 +64,12 @@ export function AppGrid({ apps, onOpen }: { apps: LauncherApp[]; onOpen?: () => 
 
 function AppTile({ app, onOpen }: { app: LauncherApp; onOpen?: () => void }) {
   const Icon = ICONS[app.icon] ?? ICONS.Dashboard;
-  const linkProps = app.external ? { component: "a" as const, href: app.href } : { component: Link, href: app.href };
+  // apps on other subdomains (FormBuilder, account) open in a new tab, keeping the platform open
+  const linkProps = app.external
+    ? { component: "a" as const, href: app.href, target: "_blank", rel: "noopener noreferrer" }
+    : { component: Link, href: app.href };
   return (
-    <Tooltip title={app.description} placement="bottom" enterDelay={600}>
+    <Tooltip title={app.external ? `${app.description} (opens in a new tab)` : app.description} placement="bottom" enterDelay={600}>
       <ButtonBase
         {...linkProps}
         onClick={onOpen}

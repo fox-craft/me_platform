@@ -99,7 +99,7 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
         </Box>
         <Divider />
         {accountUrl && (
-          <MenuItem component="a" href={accountUrl} onClick={() => setAnchorEl(null)}>
+          <MenuItem component="a" href={accountUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAnchorEl(null)}>
             <ListItemIcon>
               <ManageAccountsRoundedIcon fontSize="small" />
             </ListItemIcon>

@@ -47,13 +47,6 @@ export const VIEW_MENU: MenuItem[] = [
     permission: "dashboard:institutional-kpis:view",
   },
   {
-    id: "forms",
-    label: "Forms",
-    icon: "Assignment",
-    href: "/forms",
-    permission: ["forms:view", "forms:collect"],
-  },
-  {
     id: "reports",
     label: "Reports",
     icon: "Summarize",
@@ -69,11 +62,14 @@ export const ADMIN_MENU: MenuItem[] = [
     id: "admin-framework",
     label: "M&E Framework",
     icon: "Hub",
-    permission: "admin:framework:view",
+    // anyone who may open one of its pages; each child keeps its own permission, and the group
+    // hides when none is left (so enumerators see only Forms)
+    permission: ["admin:framework:view", "forms:view", "forms:collect"],
     children: [
       { id: "admin-framework-kpis", label: "KPIs", href: "/admin/framework/kpis", permission: "admin:framework:view" },
       { id: "admin-framework-programs", label: "Programs", href: "/admin/framework/programs", permission: "admin:framework:view" },
       { id: "admin-framework-projects", label: "Projects", href: "/admin/framework/projects", permission: "admin:framework:view" },
+      { id: "admin-framework-forms", label: "Forms", href: "/forms", permission: ["forms:view", "forms:collect"] },
     ],
   },
   {
