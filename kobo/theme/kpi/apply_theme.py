@@ -139,11 +139,11 @@ edit(KPI / "jsapp/js/fonts.ts", fonts_ts)
 
 # 4. The logo in the top bar (wide and, on small screens, the mark) and the favicon
 shutil.copy(ASSETS / "iita_logo.png", KPI / "jsapp/img/iita_logo.png")
-shutil.copy(ASSETS / "iita_mark.svg", KPI / "jsapp/img/iita_mark.svg")
+shutil.copy(ASSETS / "iita_mark.png", KPI / "jsapp/img/iita_mark.png")
 
 
 def navigation(text):
-    for old, new in (("url('../img/kobologo_symbol.svg')", "url('../img/iita_mark.svg')"),
+    for old, new in (("url('../img/kobologo_symbol.svg')", "url('../img/iita_mark.png')"),
                      ("url('../img/kobologo.svg')", "url('../img/iita_logo.png')")):
         must(text, old, "_kobo.navigation.scss")
         text = text.replace(old, new)

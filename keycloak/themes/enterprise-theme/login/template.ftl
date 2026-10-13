@@ -154,7 +154,7 @@
 <div class="iita-layout">
   <aside class="iita-brand" aria-hidden="true">
     <div class="iita-brand__top">
-      <img src="${url.resourcesPath}/img/mark.svg" alt="" width="40" height="40">
+      <img src="${url.resourcesPath}/img/mark.png" alt="" width="40" height="40" style="border-radius:9px">
       <span class="iita-brand__name">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
     </div>
     <div class="iita-brand__copy">

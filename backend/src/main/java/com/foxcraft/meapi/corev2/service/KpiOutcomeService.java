@@ -4,6 +4,7 @@ import com.foxcraft.meapi.auth.access.AccessScope;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.KpiOutcomeRequest;
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
+import com.foxcraft.meapi.corev2.dto.request.OutcomeStatusRequest;
 import com.foxcraft.meapi.corev2.dto.response.KpiOutcomeResponse;
 import com.foxcraft.meapi.corev2.mapper.CoreV2Mapper;
 import com.foxcraft.meapi.corev2.model.KpiOutcome;
@@ -23,8 +24,8 @@ import java.util.UUID;
 
 /**
  * Outcomes are read within the caller's access scope (see CoreV2Specifications#visibleOutcomes)
- * and written only for programs/projects in it. Workflow: UNVERIFIED -> verified (validate)
- * -> approved (approve, which publishes it to publishedOnly roles).
+ * and written only for programs/projects in it. Workflow: UNVERIFIED -> VERIFIED (approved for the
+ * dashboards, and the only outcomes publishedOnly roles see) or FLAGGED; rejecting soft deletes.
  */
 @Service("v2KpiOutcomeService")
 @RequiredArgsConstructor
@@ -74,48 +75,38 @@ public class KpiOutcomeService {
         return save(entity, request);
     }
 
+    /**
+     * Review decision: VERIFIED (approved for use on the dashboards) or FLAGGED, with the matching
+     * audit fields filled in and the other decision's cleared. Outcomes already in the status are
+     * left as they are.
+     */
     @Transactional
-    public List<KpiOutcomeResponse> verify(List<UUID> ids) {
-        String verifier = auditorAware.getCurrentAuditor().orElse("system");
+    public List<KpiOutcomeResponse> verify(OutcomeStatusRequest request) {
+        OutcomeStatus status = request.status();
+        if (status != OutcomeStatus.VERIFIED && status != OutcomeStatus.FLAGGED) {
+            throw CoreV2Errors.badRequest("Outcomes can only be marked VERIFIED or FLAGGED, not " + status);
+        }
+        String reviewer = auditorAware.getCurrentAuditor().orElse("system");
         LocalDateTime now = LocalDateTime.now();
-        List<KpiOutcome> outcomes = findAll(ids);
+        List<KpiOutcome> outcomes = findAll(request.ids());
         outcomes.forEach(this::requireRow);
-        outcomes.stream().filter(o -> o.getStatus() == OutcomeStatus.UNVERIFIED).forEach(o -> {
-            o.setStatus(OutcomeStatus.VERIFIED);
-            o.setVerifiedBy(verifier);
-            o.setVerifiedDate(now);
+        outcomes.stream().filter(o -> o.getStatus() != status).forEach(o -> {
+            o.setStatus(status);
+            boolean verified = status == OutcomeStatus.VERIFIED;
+            o.setVerifiedBy(verified ? reviewer : null);
+            o.setVerifiedDate(verified ? now : null);
+            o.setFlaggedBy(verified ? null : reviewer);
+            o.setFlaggedDate(verified ? null : now);
         });
         return repository.saveAllAndFlush(outcomes).stream().map(mapper::toResponse).toList();
     }
 
-    /** Approves (publishes) verified outcomes; all must be verified. */
-    @Transactional
-    public List<KpiOutcomeResponse> approve(List<UUID> ids) {
-        String approver = auditorAware.getCurrentAuditor().orElse("system");
-        LocalDateTime now = LocalDateTime.now();
-        List<KpiOutcome> outcomes = findAll(ids);
-        outcomes.forEach(this::requireRow);
-        outcomes.stream().filter(o -> o.getStatus() != OutcomeStatus.VERIFIED).findFirst().ifPresent(o -> {
-            throw CoreV2Errors.conflict("Only verified outcomes can be approved: " + o.getId());
-        });
-        outcomes.stream().filter(o -> o.getApprovedDate() == null).forEach(o -> {
-            o.setApprovedBy(approver);
-            o.setApprovedDate(now);
-        });
-        return repository.saveAllAndFlush(outcomes).stream().map(mapper::toResponse).toList();
-    }
-
-    /** Unverified outcomes are deleted outright; verified ones are soft deleted. */
+    /** Rejects outcomes: soft deleted, whatever their status. */
     @Transactional
     public void delete(List<UUID> ids) {
         List<KpiOutcome> outcomes = findAll(ids);
         outcomes.forEach(this::requireRow);
-        repository.deleteAll(outcomes.stream().filter(o -> o.getStatus() == OutcomeStatus.VERIFIED).toList());
-        List<UUID> unverified = outcomes.stream()
-                .filter(o -> o.getStatus() == OutcomeStatus.UNVERIFIED).map(KpiOutcome::getId).toList();
-        if (!unverified.isEmpty()) {
-            repository.hardDeleteUnverified(unverified);
-        }
+        repository.deleteAll(outcomes);
     }
 
     /** Re-derives trend/onTrack after targets or baselines change. Returns the number of outcomes updated. */

@@ -8,10 +8,12 @@ export const VIEW_MENU: MenuItem[] = [
     icon: "Dashboard",
     permission: "dashboard:view",
     children: [
-      { id: "dashboards-overview", 
-        label: "Institutional Overview", 
-        href: "/dashboard", 
-        permission: "dashboard:view" },
+      {
+        id: "dashboards-overview",
+        label: "Institutional Overview",
+        href: "/dashboard",
+        permission: "dashboard:view"
+      },
       {
         id: "dashboards-institutional",
         label: "KPIs Overview",
@@ -36,22 +38,22 @@ export const VIEW_MENU: MenuItem[] = [
     id: "gis",
     label: "GIS Map",
     icon: "Map",
-    href: "/gis",
-    permission: "dashboard:view",
+    href: "/dashboard/map",
+    permission: "dashboard:map:view",
   },
   {
     id: "compare",
     label: "Compare",
     icon: "Compare",
-    href: "/dashboard/institutional-kpis/compare",
-    permission: "dashboard:institutional-kpis:view",
+    href: "/dashboard/compare",
+    permission: "dashboard:compare:view",
   },
   {
-    id: "reports",
-    label: "Reports",
-    icon: "Summarize",
-    href: "/reports",
-    permission: "reports:view",
+    id: "data",
+    label: "Data",
+    icon: "TableChart",
+    href: "/dashboard/data",
+    permission: "dashboard:data:view",
   },
 ];
 
@@ -69,7 +71,17 @@ export const ADMIN_MENU: MenuItem[] = [
       { id: "admin-framework-kpis", label: "KPIs", href: "/admin/framework/kpis", permission: "admin:framework:view" },
       { id: "admin-framework-programs", label: "Programs", href: "/admin/framework/programs", permission: "admin:framework:view" },
       { id: "admin-framework-projects", label: "Projects", href: "/admin/framework/projects", permission: "admin:framework:view" },
-      { id: "admin-framework-forms", label: "Forms", href: "/forms", permission: ["forms:view", "forms:collect"] },
+      { id: "admin-framework-forms", label: "Forms", href: "/admin/framework/forms", permission: ["forms:view", "forms:collect"] },
+    ],
+  },
+  {
+    id: "admin-data",
+    label: "Data",
+    icon: "Storage",
+    permission: ["outcomes:view", "data:view"],
+    children: [
+      { id: "admin-data-outcomes", label: "Outcomes", href: "/admin/data/outcomes", permission: "outcomes:view" },
+      { id: "admin-data-logs", label: "Data logs", href: "/admin/data/logs", permission: "data:view" },
     ],
   },
   {

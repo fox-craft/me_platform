@@ -56,6 +56,19 @@ export const qk = {
     projectSummaries: (params: object, filter: object) => ["dashboard", "project-summaries", params, filter] as const,
     dataLogs: (projectId: string) => ["dashboard", "data-logs", projectId] as const,
   },
+  outcomes: {
+    all: ["outcomes"] as const,
+    list: (filter: object, page: number, size: number, sort: string) =>
+      ["outcomes", "list", filter, page, size, sort] as const,
+    detail: (id: string) => ["outcomes", "detail", id] as const,
+  },
+  dataLogs: {
+    all: ["data-logs"] as const,
+    list: (page: number, size: number, sort: string) => ["data-logs", "list", page, size, sort] as const,
+    /** A dump's submissions, all of them or those behind one outcome. */
+    submissions: (id: string, outcomeId: string | null, page: number, size: number) =>
+      ["data-logs", "submissions", id, outcomeId, page, size] as const,
+  },
   users: {
     /** The users a project manager or activity staff can be picked from. */
     options: () => ["users", "options"] as const,

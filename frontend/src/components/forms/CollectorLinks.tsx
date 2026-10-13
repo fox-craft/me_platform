@@ -39,7 +39,7 @@ export function CollectorLinks({ form, dense = false }: { form: ProjectForm; den
   return (
     <Stack spacing={1.25}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-        <Button component={Link} href={`/forms/${form.id}`} variant="contained" startIcon={<EditNoteRoundedIcon />}>
+        <Button component={Link} href={`/admin/framework/forms/${form.id}`} variant="contained" startIcon={<EditNoteRoundedIcon />}>
           Fill in
         </Button>
         <Button href={mine.enketoUrl} target="_blank" rel="noopener" variant="outlined" color="inherit"

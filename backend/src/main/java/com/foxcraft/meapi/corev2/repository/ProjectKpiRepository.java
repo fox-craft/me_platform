@@ -37,6 +37,9 @@ public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, J
     @Query("select distinct pk.program.id, pk.project.id from V2ProjectKpi pk where pk.program.id in :programIds")
     List<Object[]> findProjectIdsByPrograms(Collection<UUID> programIds);
 
+    /** The indicator of a project and program tracking a KPI (one block of the project's survey). */
+    java.util.List<ProjectKpi> findByProjectIdAndProgramIdAndKpiId(UUID projectId, UUID programId, UUID kpiId);
+
     boolean existsByAssetUidAndBlockKeyAndIdNot(String assetUid, String blockKey, UUID id);
 
     @Nonnull

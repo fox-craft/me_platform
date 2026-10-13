@@ -2,10 +2,37 @@ import type { AdminAreas } from "@/types/framework";
 
 /** Shared by the programs and projects dashboards: money per currency and coverage roll-ups. */
 
-/** "USD 12.4M": a large amount, short enough for a stat card. */
+const symbols = new Map<string, string>();
+
+/** A currency's sign ("USD" → "$", "NGN" → "₦"); the code itself when it has none (or is unknown). */
+export function currencySymbol(currency: string): string {
+  const code = currency.trim().toUpperCase();
+  let symbol = symbols.get(code);
+  if (symbol === undefined) {
+    try {
+      symbol =
+        new Intl.NumberFormat("en", { style: "currency", currency: code, currencyDisplay: "narrowSymbol" })
+          .formatToParts(0)
+          .find((part) => part.type === "currency")?.value ?? code;
+    } catch {
+      symbol = code; // not a valid ISO code
+    }
+    symbols.set(code, symbol);
+  }
+  return symbol;
+}
+
+/** A large amount, short enough for a stat card: "12.4M". */
+export function compactAmount(value: number): string {
+  return new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(value);
+}
+
+/** "$12.4M": the currency's sign before the amount (a bare code gets a space: "CHF 12.4M"). */
 export function compactMoney(value: number, currency?: string | null): string {
-  const amount = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(value);
-  return currency ? `${currency} ${amount}` : amount;
+  const amount = compactAmount(value);
+  if (!currency) return amount;
+  const symbol = currencySymbol(currency);
+  return /^[A-Za-z]+$/.test(symbol) ? `${symbol} ${amount}` : `${symbol}${amount}`;
 }
 
 /** Amounts per currency, largest first. Currencies are never added together. */
@@ -18,11 +45,15 @@ export function byCurrency(amounts: { currency?: string | null; amount?: number 
 }
 
 /** A stat card's value and caption for totals per currency: the largest, the others beneath. */
-export function moneyStat(totals: [string, number][], none: string): { value: string; caption?: string } {
+export function moneyStat(
+  totals: [string, number][],
+  none: string,
+): { value: string; unit?: string; caption?: string } {
   if (totals.length === 0) return { value: "—", caption: none };
   const [[currency, amount], ...others] = totals;
   return {
-    value: compactMoney(amount, currency),
+    value: compactAmount(amount),
+    unit: currency ? currencySymbol(currency) : undefined,
     caption: others.length ? `plus ${others.map(([c, a]) => compactMoney(a, c)).join(", ")}` : undefined,
   };
 }

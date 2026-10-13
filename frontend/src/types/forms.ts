@@ -21,6 +21,8 @@ export interface ProjectForm {
   owner?: string | null;
   /** The form in the FormBuilder (KPI); null when KoboToolbox isn't connected. */
   formbuilderUrl?: string | null;
+  /** The form's Data tab (its submissions) in the FormBuilder. */
+  dataUrl?: string | null;
   indicatorCount: number;
   collectorCount: number;
   myCollector?: MyCollector | null;

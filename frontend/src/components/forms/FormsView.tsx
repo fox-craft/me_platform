@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Alert, Box, Button, Card, Chip, Divider, InputAdornment, Skeleton, Stack, TextField, Typography } from "@mui/material";
 import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { CollectorLinks } from "./CollectorLinks";
@@ -114,9 +115,22 @@ export function FormsView() {
                       )}
                     </Stack>
                   </Stack>
-                  <Box sx={{ flexShrink: 0, width: { xs: "100%", md: 420 } }}>
+                  <Stack spacing={1} sx={{ flexShrink: 0, width: { xs: "100%", md: 420 } }}>
                     <CollectorLinks form={form} />
-                  </Box>
+                    {form.dataUrl && (canManage || has("data:view")) && (
+                      <Button
+                        href={form.dataUrl}
+                        target="_blank"
+                        rel="noopener"
+                        size="small"
+                        color="inherit"
+                        startIcon={<TableRowsRoundedIcon fontSize="small" />}
+                        sx={{ alignSelf: "flex-start" }}
+                      >
+                        View submissions
+                      </Button>
+                    )}
+                  </Stack>
                 </Stack>
               ))}
             </Stack>

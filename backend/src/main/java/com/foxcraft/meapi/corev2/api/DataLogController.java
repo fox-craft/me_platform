@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Duration;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController("v2DataLogController")
@@ -62,7 +63,7 @@ public class DataLogController {
      * of each project asset unless latestOnly=false.
      */
     @GetMapping(value = "/geojson", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("@access.has('dashboard:view')")
+    @PreAuthorize("@access.has('dashboard:map:view')")
     public String geoJson(@RequestParam(required = false) UUID projectId,
             @RequestParam(required = false) UUID programId,
             @RequestParam(required = false) String assetUid,
@@ -72,7 +73,7 @@ public class DataLogController {
     }
 
     @GetMapping(value = "/tiles/{z}/{x}/{y}.mvt", produces = "application/vnd.mapbox-vector-tile")
-    @PreAuthorize("@access.has('dashboard:view')")
+    @PreAuthorize("@access.has('dashboard:map:view')")
     public ResponseEntity<byte[]> tile(@PathVariable int z, @PathVariable int x, @PathVariable int y,
             @RequestParam(required = false) UUID projectId,
             @RequestParam(required = false) UUID programId,
@@ -93,6 +94,17 @@ public class DataLogController {
     @PreAuthorize("@access.has('data:view')")
     public DataLogResponse get(@PathVariable UUID id) {
         return service.get(id);
+    }
+
+    /**
+     * A page of one dump's submissions (page/size). With outcomeId, only the submissions that
+     * outcome was computed from. Needs data:sensitive:view as well.
+     */
+    @GetMapping("/{id}/submissions")
+    @PreAuthorize("@access.has('data:view')")
+    public Page<Map<String, Object>> submissions(@PathVariable UUID id, @RequestParam(required = false) UUID outcomeId,
+            @PageableDefault(size = 25) Pageable pageable) {
+        return service.submissions(id, outcomeId, pageable);
     }
 
     @PostMapping

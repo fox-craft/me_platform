@@ -7,15 +7,25 @@ import com.foxcraft.meapi.corev2.dto.response.DataLogResponse;
 import com.foxcraft.meapi.corev2.dto.response.DataLogSummaryResponse;
 import com.foxcraft.meapi.corev2.mapper.CoreV2Mapper;
 import com.foxcraft.meapi.corev2.model.DataLog;
+import com.foxcraft.meapi.corev2.model.KpiOutcome;
+import com.foxcraft.meapi.corev2.model.ProjectKpi;
+import com.foxcraft.meapi.corev2.repository.CoreV2Specifications;
+import com.foxcraft.meapi.corev2.repository.KpiOutcomeRepository;
+import com.foxcraft.meapi.corev2.repository.ProjectKpiRepository;
 import com.foxcraft.meapi.corev2.repository.DataLogRepository;
 import com.foxcraft.meapi.corev2.repository.DataLogGeoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -30,6 +40,8 @@ public class DataLogService {
     private final DataLogGeoRepository geoRepository;
     private final ProjectService projectService;
     private final ProgramService programService;
+    private final KpiOutcomeRepository outcomeRepository;
+    private final ProjectKpiRepository projectKpiRepository;
     private final CoreV2Mapper mapper;
     private final AccessService access;
 
@@ -106,6 +118,40 @@ public class DataLogService {
         requireRow(entity);
         DataLogResponse response = mapper.toResponse(entity);
         return scope.sensitiveAccess() ? response : response.withoutData();
+    }
+
+    /**
+     * A page of a dump's submissions; with outcomeId only those the outcome was computed from.
+     * Submissions are beneficiary records, so this needs data:sensitive:view like the dump itself.
+     */
+    public Page<Map<String, Object>> submissions(UUID id, UUID outcomeId, Pageable pageable) {
+        AccessScope scope = access.scope();
+        if (scope.policy().aggregatesOnly() || !scope.sensitiveAccess()) {
+            throw new AccessDeniedException("Submissions need data:sensitive:view");
+        }
+        DataLog log = find(id);
+        requireRow(log);
+        List<Map<String, Object>> all = log.getData() == null ? List.of() : log.getData();
+        if (outcomeId != null) {
+            KpiOutcome outcome = outcomeRepository.findOne(CoreV2Specifications.visibleOutcomes(scope)
+                    .and((root, query, cb) -> cb.equal(root.get("id"), outcomeId)))
+                    .orElseThrow(() -> CoreV2Errors.notFound("KpiOutcome", outcomeId));
+            if (outcome.getProject() == null || outcome.getProgram() == null) {
+                all = List.of();
+            } else {
+                List<Map<String, Object>> contributing = new ArrayList<>();
+                for (ProjectKpi pk : projectKpiRepository.findByProjectIdAndProgramIdAndKpiId(
+                        outcome.getProject().getId(), outcome.getProgram().getId(), outcome.getKpi().getId())) {
+                    if (Objects.equals(pk.getAssetUid(), log.getAssetUid())) {
+                        contributing.addAll(OutcomeSubmissions.contributing(all, pk, outcome));
+                    }
+                }
+                all = contributing;
+            }
+        }
+        int from = (int) Math.min(pageable.getOffset(), all.size());
+        int to = Math.min(from + pageable.getPageSize(), all.size());
+        return new PageImpl<>(all.subList(from, to), pageable, all.size());
     }
 
     @Transactional

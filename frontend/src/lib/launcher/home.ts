@@ -24,7 +24,7 @@ const HOME_RULES: { when: (user: HomeUser) => boolean; path: string; permission:
   },
   { when: () => true, path: "/dashboard", permission: "dashboard:view" },
   // enumerators: straight to the forms they fill in
-  { when: () => true, path: "/forms", permission: "forms:collect" },
+  { when: () => true, path: "/admin/framework/forms", permission: "forms:collect" },
   { when: () => true, path: "/admin/iam/users", permission: "admin:iam:view" },
   { when: () => true, path: "/admin/framework/kpis", permission: "admin:framework:view" },
 ];

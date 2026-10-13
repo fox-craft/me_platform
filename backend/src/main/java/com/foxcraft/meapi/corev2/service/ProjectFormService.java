@@ -273,7 +273,7 @@ public class ProjectFormService {
                         c.getCollectUrl()))
                 .orElse(null);
         return new ProjectFormResponse(form.getId(), ref(form.getProject()), form.getAssetUid(), form.getName(),
-                form.getOwner(), formbuilderUrl(form.getAssetUid()),
+                form.getOwner(), formbuilderUrl(form.getAssetUid()), koboLink(form.getAssetUid(), "data"),
                 projectKpis.countByProjectIdAndAssetUid(form.getProject().getId(), form.getAssetUid()),
                 assigned.size(), mine);
     }
@@ -287,7 +287,12 @@ public class ProjectFormService {
     }
 
     private String formbuilderUrl(String assetUid) {
-        return koboProperties.enabled() ? koboProperties.baseUrl() + "/#/forms/" + assetUid + "/summary" : null;
+        return koboLink(assetUid, "summary");
+    }
+
+    /** A tab of the form in the FormBuilder ("summary", "data", …); null when KoboToolbox isn't connected. */
+    private String koboLink(String assetUid, String tab) {
+        return koboProperties.enabled() ? koboProperties.baseUrl() + "/#/forms/" + assetUid + "/" + tab : null;
     }
 
     private static MinimalRef ref(Project p) {

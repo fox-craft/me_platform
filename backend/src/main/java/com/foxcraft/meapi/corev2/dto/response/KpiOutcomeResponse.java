@@ -26,14 +26,17 @@ public record KpiOutcomeResponse(
         OutcomeStatus status,
         String verifiedBy,
         LocalDateTime verifiedDate,
-        String approvedBy,
-        LocalDateTime approvedDate,
+        String flaggedBy,
+        LocalDateTime flaggedDate,
+        @Deprecated String approvedBy,
+        @Deprecated LocalDateTime approvedDate,
         AuditResponse audit) {
 
     /** Aggregate-only view: no sub-national detail and no link to the raw dataset. */
     public KpiOutcomeResponse aggregated() {
         AdminLevelDto country = admin == null ? null : new AdminLevelDto(admin.admin0En(), admin.region(), null);
         return new KpiOutcomeResponse(id, kpi, program, project, period, country, disaggregate, value, trend,
-                onTrack, null, status, verifiedBy, verifiedDate, approvedBy, approvedDate, audit);
+                onTrack, null, status, verifiedBy, verifiedDate, flaggedBy, flaggedDate, approvedBy, approvedDate,
+                audit);
     }
 }
