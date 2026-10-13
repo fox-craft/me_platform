@@ -151,7 +151,8 @@ def navigation(text):
 
 
 edit(KPI / "jsapp/scss/components/_kobo.navigation.scss", navigation)
-for favicon in (KPI / "static/favicon.png", KPI / "jsapp/img/favicon.png"):
-    if favicon.exists():
-        shutil.copy(ASSETS / "favicon.png", favicon)
+# the platform's favicon (frontend/src/app/favicon.ico; favicon.png is its 48px image)
+for favicon in (KPI / "static/favicon.png", KPI / "jsapp/img/favicon.png", KPI / "static/apple-touch-icon.png"):
+    shutil.copy(ASSETS / "favicon.png", favicon)
+shutil.copy(ASSETS / "favicon.ico", KPI / "static/favicon.ico")
 print("IITA theme applied")

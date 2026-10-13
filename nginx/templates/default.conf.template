@@ -40,6 +40,12 @@ server {
     listen 80;
     server_name auth.${BASE_DOMAIN};
 
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
     location / {
         set $keycloak http://keycloak:8080;
         proxy_pass $keycloak;
@@ -57,6 +63,12 @@ server {
 
     # Signing in to KPI is the platform's sign-in: its login page hands over to Keycloak.
     # /accounts/login/?local=1 keeps KPI's password form for the break-glass super_admin.
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
     location = /accounts/login/ {
         if ($arg_local = "") {
             return 302 $scheme://formbuilder.${BASE_DOMAIN}/accounts/oidc/keycloak/login/?process=login&next=$arg_next;
@@ -78,6 +90,12 @@ server {
     # submissions with photos, audio and other attachments
     client_max_body_size 100m;
 
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
     location / {
         set $kobo http://kobo-nginx;
         proxy_pass $kobo;
@@ -91,6 +109,22 @@ server {
     listen 80;
     server_name ee.${BASE_DOMAIN};
     client_max_body_size 100m;
+
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
+    # Enketo's own icons (also under /x/, its offline-capable path)
+    location ~ ^(/x)?/images/favicon\.ico$ {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+    location ~ ^(/x)?/images/icon_180x180\.png$ {
+        alias /usr/share/nginx/iita-theme/assets/favicon.png;
+        expires 7d;
+    }
 
     location /__iita/fonts/ {
         alias /usr/share/nginx/iita-theme/assets/fonts/;
