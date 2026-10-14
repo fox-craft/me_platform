@@ -105,7 +105,7 @@ app:
     url: ${KOBO_URL:}
     service-token: ${KOBO_SERVICE_TOKEN:}
   email-config:
-    entity: "IITA M&E Platform"
+    entity: "IITA Data Collection and M&E Platform"
     origin: ${APP_EMAIL_ORIGIN}
     # comma separated; emailed when someone signs in through Keycloak without an account here
     access-request-recipients: ${APP_ACCESS_REQUEST_EMAILS:}

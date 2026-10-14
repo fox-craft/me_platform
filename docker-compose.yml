@@ -96,7 +96,8 @@ services:
       - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-prod}
       # tokens carry the public issuer; signing keys are fetched inside the network
       - KEYCLOAK_ISSUER_URI=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
-      - KEYCLOAK_URL=http://auth.me.test
+      # where the API reaches Keycloak (signing keys, Admin REST API); production: the public https URL
+      - KEYCLOAK_URL=${KEYCLOAK_URL:-http://auth.${BASE_DOMAIN:-me.test}}
       - KEYCLOAK_ADMIN_CLIENT_SECRET=${KC_MEAPI_ADMIN_CLIENT_SECRET}
       # KoboToolbox (FormBuilder): the private API of kobo/iita_kpi, reached through the gateway
       - KOBO_URL=${KOBO_URL:-}

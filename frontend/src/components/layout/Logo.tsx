@@ -8,11 +8,11 @@ export function Logo({ collapsed = false }: { collapsed?: boolean }) {
     <Stack direction="row" spacing={1.25} sx={{ overflow: "hidden", alignItems: "center" }}>
       {collapsed ?
         <Box sx={{ flexShrink: 0, lineHeight: 0 }}>
-          <Image src="/mark.png" alt="IITA M&E" width={36} height={36} priority style={{ borderRadius: 8 }} />
+          <Image src="/mark.png" alt="IITA Data Collection and M&E Platform" width={36} height={36} priority style={{ borderRadius: 8 }} />
         </Box>
         :
         <Box sx={{ flexShrink: 0, lineHeight: 0 }}>
-          <Image src="/IITA_Logo.png" alt="IITA M&E" width={200} height={63} priority />
+          <Image src="/IITA_Logo.png" alt="IITA Data Collection and M&E Platform" width={200} height={63} priority />
         </Box>
       }
 

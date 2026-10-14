@@ -108,15 +108,13 @@ export function FormsView() {
                       {canManage && (
                         <Chip size="small" variant="outlined" label={`${form.collectorCount} data collector${form.collectorCount === 1 ? "" : "s"}`} />
                       )}
+      
                       {!form.myCollector && (
                         <Typography variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>
                           You are not assigned to collect data with this form.
                         </Typography>
                       )}
                     </Stack>
-                  </Stack>
-                  <Stack spacing={1} sx={{ flexShrink: 0, width: { xs: "100%", md: 420 } }}>
-                    <CollectorLinks form={form} />
                     {form.dataUrl && (canManage || has("data:view")) && (
                       <Button
                         href={form.dataUrl}
@@ -130,6 +128,10 @@ export function FormsView() {
                         View submissions
                       </Button>
                     )}
+                  </Stack>
+                  <Stack spacing={1} sx={{ flexShrink: 0, width: { xs: "100%", md: 420 } }}>
+                    <CollectorLinks form={form} />
+                    
                   </Stack>
                 </Stack>
               ))}

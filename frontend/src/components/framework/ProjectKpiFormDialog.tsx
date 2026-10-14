@@ -112,10 +112,12 @@ export function ProjectKpiFormDialog({
   const structure = useFormStructure(formLinked ? form.assetUid : null);
   const groups = structure.data?.groups ?? [];
   const questions = structure.data?.questions ?? [];
-  const inBlock = questions.filter((q) => !!form.blockKey && q.groups.includes(form.blockKey));
-  const valueOptions = [...inBlock]
-    .sort((a, b) => Number(NUMERIC_TYPES.includes(b.type)) - Number(NUMERIC_TYPES.includes(a.type)))
-    .map(questionOption);
+  // any question of the form can hold the value: the section's first, numbers before the rest
+  const rank = (q: FormQuestion) =>
+    (!!form.blockKey && q.groups.includes(form.blockKey) ? 0 : 2) + (NUMERIC_TYPES.includes(q.type) ? 0 : 1);
+  const valueOptions = [...questions].sort((a, b) => rank(a) - rank(b)).map(questionOption);
+  const formTitle =
+    linkedForms.find((f) => f.assetUid === form.assetUid)?.name ?? structure.data?.name ?? form.assetUid ?? "";
   const allQuestions = questions.map(questionOption);
   const selectQuestions = questions.filter((q) => q.type.startsWith("select")).map(questionOption);
   const choicesOf = (key: string): KeyValueOption[] =>
@@ -259,11 +261,15 @@ export function ProjectKpiFormDialog({
               </TextField>
             ) : (
               <TextField
-                label="Block key"
-                value={form.blockKey ?? ""}
-                onChange={(e) => set("blockKey", e.target.value)}
-                helperText="The survey section for this KPI, e.g. kpi_4a."
-                disabled={structure.isLoading}
+                label="Selected form"
+                value={form.assetUid ? formTitle : ""}
+                placeholder="Pick a form"
+                helperText={
+                  structure.isLoading
+                    ? "Reading the form's sections…"
+                    : "The form's sections load once it is picked."
+                }
+                slotProps={{ input: { readOnly: true } }}
                 fullWidth
               />
             )}
@@ -280,7 +286,6 @@ export function ProjectKpiFormDialog({
                   ? `The KPI's default is ${AGGREGATION_LABELS[kpiMethods.data[form.kpiId]]}.`
                   : "Overrides the KPI's method for this project."
               }
-              fullWidth
             >
               <MenuItem value="">
                 <em>KPI default</em>
@@ -297,7 +302,7 @@ export function ProjectKpiFormDialog({
                 value=""
                 disabled
                 helperText="Not used: count based methods count submissions."
-                fullWidth
+                sx={{ flex: 1, minWidth: 0 }}
               />
             ) : (
               <Stack sx={{ flex: 1, minWidth: 0 }}>
@@ -309,8 +314,8 @@ export function ProjectKpiFormDialog({
                   onChange={(v) => set("valueQuestion", v)}
                 />
                 <Typography variant="caption" color={needsValue && !form.valueQuestion ? "error" : "text.secondary"} sx={{ mt: 0.5, mx: 1.75 }}>
-                  {structured && form.blockKey
-                    ? "The question holding the value, from the section (numbers first)."
+                  {structured
+                    ? "The question holding the value: the section's first, numbers before the rest."
                     : "The question holding the value."}
                 </Typography>
               </Stack>

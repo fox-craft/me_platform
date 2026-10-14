@@ -155,4 +155,35 @@ edit(KPI / "jsapp/scss/components/_kobo.navigation.scss", navigation)
 for favicon in (KPI / "static/favicon.png", KPI / "jsapp/img/favicon.png", KPI / "static/apple-touch-icon.png"):
     shutil.copy(ASSETS / "favicon.png", favicon)
 shutil.copy(ASSETS / "favicon.ico", KPI / "static/favicon.ico")
+# the app's other icons (home screen, manifest): the platform's mark instead of Kobo's
+for icon in ("static/android-chrome-192x192.png", "static/android-chrome-256x256.png"):
+    shutil.copy(ASSETS / "iita_mark.png", KPI / icon)
+
+# 5. The browser tab title: "IITA Data Collection and M&E Platform" instead of "KoboToolbox"
+PLATFORM = "IITA Data Collection and M&E Platform"
+
+
+def page_title(text):
+    must(text, "<title>KoboToolbox {% block title %}", "base_simple.html")
+    text = text.replace("<title>KoboToolbox {% block title %}", f"<title>{PLATFORM} {{% block title %}}")
+    return text.replace("KoboToolbox is a free toolkit", f"{PLATFORM}: a toolkit")
+
+
+edit(KPI / "kpi/templates/base_simple.html", page_title)
+
+# the single-page app sets its own titles (react-document-title): "<page> | KoboToolbox" and "KoboToolbox"
+retitled = 0
+for source in (KPI / "jsapp/js").rglob("*"):
+    if source.suffix not in (".js", ".jsx", ".ts", ".tsx") or source.name.endswith((".tests.tsx", ".stories.tsx")):
+        continue
+    text = source.read_text()
+    if "DocumentTitle" not in text:
+        continue
+    updated = (text.replace("| KoboToolbox", f"| {PLATFORM}").replace("title='KoboToolbox'", f"title='{PLATFORM}'"))
+    if updated != text:
+        source.write_text(updated)
+        retitled += 1
+if not retitled:
+    sys.exit("apply_theme: no DocumentTitle titles found, KPI changed")
+print(f"{retitled} page titles renamed")
 print("IITA theme applied")

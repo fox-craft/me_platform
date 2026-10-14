@@ -20,9 +20,14 @@ be() {
     -f "$KD/docker-compose.backend.yml" -f "$KD/docker-compose.backend.override.yml" "$@"
 }
 fe() {
+  # production (PUBLIC_SCHEME=https): the containers reach the public hostnames through the host's nginx
+  local prod=()
+  if grep -qE '^PUBLIC_SCHEME=https' "$ROOT/.env" 2>/dev/null; then
+    prod=(-f "$ROOT/kobo/docker-compose.frontend.prod.yml")
+  fi
   docker compose -p kobofe --project-directory "$KD" --env-file "$ROOT/.env" \
     -f "$KD/docker-compose.frontend.yml" -f "$KD/docker-compose.frontend.override.yml" \
-    -f "$ROOT/kobo/docker-compose.frontend.iita.yml" "$@"
+    -f "$ROOT/kobo/docker-compose.frontend.iita.yml" ${prod[@]+"${prod[@]}"} "$@"
 }
 
 require_setup() {

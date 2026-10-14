@@ -5,7 +5,7 @@ import { keycloakLogoutUrl } from "@/lib/auth/keycloak";
 export const metadata: Metadata = {
   title: "Sign-in problem",
   description:
-    "Why your sign-in to the IITA M&E Platform was refused, and how to get access.",
+    "Why your sign-in to the IITA Data Collection and M&E Platform was refused, and how to get access.",
 };
 
 /**

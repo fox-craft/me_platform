@@ -13,7 +13,7 @@ const publicSans = Public_Sans({
 });
 
 export const metadata: Metadata = {
-  title: { default: "IITA M&E Platform", template: "%s · IITA M&E Platform" },
+  title: { default: "IITA Data Collection and M&E Platform", template: "%s · IITA Data Collection and M&E Platform" },
   description: "Monitoring & Evaluation platform for the International Institute of Tropical Agriculture",
 };
 

@@ -4,7 +4,7 @@ import { DashboardFiltersProvider } from "@/lib/dashboard/filters";
 
 /** Default for the pages below; each page sets its own title and description. */
 export const metadata: Metadata = {
-  title: { absolute: "IITA M&E Platform" },
+  title: { absolute: "IITA Data Collection and M&E Platform" },
   description: "Dashboards, KPI data and maps for IITA's monitoring & evaluation.",
 };
 

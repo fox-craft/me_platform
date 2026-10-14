@@ -43,7 +43,7 @@ export function AppLauncher() {
         slotProps={{ paper: { sx: { mt: 1, p: 1.5, width: 336, maxWidth: "calc(100vw - 32px)", borderRadius: 3 } } }}
       >
         <Typography variant="overline" color="text.secondary" sx={{ px: 1 }}>
-          IITA M&amp;E apps
+          IITA apps
         </Typography>
         <AppGrid apps={mine} onOpen={() => setAnchorEl(null)} />
       </Popover>

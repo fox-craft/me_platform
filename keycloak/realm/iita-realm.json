@@ -1,8 +1,8 @@
 {
   "realm": "iita",
   "enabled": true,
-  "displayName": "IITA M&E Platform",
-  "displayNameHtml": "IITA M&amp;E Platform",
+  "displayName": "IITA Data Collection and M&E Platform",
+  "displayNameHtml": "IITA Data Collection and M&amp;E Platform",
   "loginTheme": "enterprise-theme",
   "emailTheme": "enterprise-theme",
   "accountTheme": "enterprise-theme",
@@ -28,7 +28,7 @@
     "host": "${SPRING_SMTP_HOST:}",
     "port": "${SPRING_SMTP_PORT:587}",
     "from": "${APP_EMAIL_ORIGIN:}",
-    "fromDisplayName": "IITA M&E Platform",
+    "fromDisplayName": "IITA Data Collection and M&E Platform",
     "auth": "true",
     "user": "${SPRING_SMTP_USER:}",
     "password": "${SPRING_SMTP_PASS:}",
@@ -114,7 +114,7 @@
   "clients": [
     {
       "clientId": "me-web",
-      "name": "IITA M&E Platform",
+      "name": "IITA Data Collection and M&E Platform",
       "description": "The Next.js app (dashboards, framework and IAM admin)",
       "enabled": true,
       "protocol": "openid-connect",
@@ -136,9 +136,10 @@
       "webOrigins": [
         "+"
       ],
-      "frontchannelLogout": false,
+      "frontchannelLogout": true,
       "attributes": {
         "pkce.code.challenge.method": "S256",
+        "frontchannel.logout.url": "${APP_PUBLIC_URL}/api/auth/frontchannel-logout",
         "post.logout.redirect.uris": "${APP_PUBLIC_URL}/*##http://localhost:3000/*"
       },
       "protocolMappers": [
@@ -233,9 +234,10 @@
       "webOrigins": [
         "+"
       ],
-      "frontchannelLogout": false,
+      "frontchannelLogout": true,
       "attributes": {
         "pkce.code.challenge.method": "S256",
+        "frontchannel.logout.url": "${KOBO_PUBLIC_URL}/iita-sso/frontchannel-logout/",
         "post.logout.redirect.uris": "${KOBO_PUBLIC_URL}/*"
       },
       "protocolMappers": [

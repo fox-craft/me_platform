@@ -1,0 +1,25 @@
+# Production overlay for KoboToolbox's front end (kobo.sh adds it when PUBLIC_SCHEME=https in the
+# root .env): its containers reach the platform's public https hostnames (Keycloak for sign-in,
+# KPI/OpenRosa for Enketo) through the server's nginx, as docker-compose.prod.yml does for the platform.
+x-public-hosts: &public-hosts
+  - "app.${BASE_DOMAIN}:host-gateway"
+  - "auth.${BASE_DOMAIN}:host-gateway"
+  - "formbuilder.${BASE_DOMAIN}:host-gateway"
+  - "kc.${BASE_DOMAIN}:host-gateway"
+  - "ee.${BASE_DOMAIN}:host-gateway"
+
+services:
+  kpi:
+    extra_hosts: *public-hosts
+  worker:
+    extra_hosts: *public-hosts
+  worker_low_priority:
+    extra_hosts: *public-hosts
+  worker_long_running_tasks:
+    extra_hosts: *public-hosts
+  worker_kobocat:
+    extra_hosts: *public-hosts
+  beat:
+    extra_hosts: *public-hosts
+  enketo_express:
+    extra_hosts: *public-hosts
