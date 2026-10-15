@@ -64,13 +64,13 @@ Generate the secrets once and keep them in your password manager (each `openssl 
 `AUTH_SECRET`, and the Postgres password.
 
 Create the local configuration files (all four are gitignored):
-
+# start here
 ```sh
 cp .env.example .env
-cp backend/.env.example backend/.env.local
-cp frontend/.env.local.example frontend/.env.local
+cp backend/.env.example backend/.env
+cp frontend/.env.local.example frontend/.env
 cp kobo_pipeline/.env.example kobo_pipeline/.env
-chmod 600 .env backend/.env.local frontend/.env.local kobo_pipeline/.env
+chmod 600 .env backend/.env frontend/.env kobo_pipeline/.env
 ```
 
 ### 3.1 `.env` (repo root)

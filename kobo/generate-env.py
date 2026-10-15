@@ -6,7 +6,7 @@ platform with kobo-install's own templates and renderer, without its interactive
 - domain and scheme from the root .env (BASE_DOMAIN, PUBLIC_SCHEME): KPI at formbuilder.<domain>,
   the OpenRosa endpoint at kc.<domain>, Enketo at ee.<domain>;
 - behind the platform's gateway (no Let's Encrypt, no published ports);
-- SMTP from backend/.env.local.
+- SMTP from backend/.env.
 
 Secrets (database passwords, Django/Enketo keys, the break-glass super_admin password) are
 generated on the first run and kept in kobo-env/.iita-run.json, so re-running keeps them.
@@ -51,7 +51,7 @@ def ensure_kobo_install():
 
 def main():
     platform = read_env(os.path.join(ROOT, '.env'))
-    backend = read_env(os.path.join(ROOT, 'backend', '.env.local'))
+    backend = read_env(os.path.join(ROOT, 'backend', '.env'))
     domain = platform.get('BASE_DOMAIN', 'me.test')
     https = platform.get('PUBLIC_SCHEME', 'http') == 'https'
 

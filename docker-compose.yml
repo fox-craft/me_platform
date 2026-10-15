@@ -12,7 +12,7 @@ services:
     ports:
       - 5432:5432
     env_file:
-      - ./backend/.env.local
+      - ./backend/.env
     volumes:
       - ./volumes/pg_data:/var/lib/postgresql
     healthcheck:
@@ -30,7 +30,7 @@ services:
     platform: linux/amd64
     restart: "no"
     env_file:
-      - ./backend/.env.local
+      - ./backend/.env
     environment:
       KC_DB_USERNAME: ${KC_DB_USERNAME:-keycloak}
       KC_DB_PASSWORD: ${KC_DB_PASSWORD:?set KC_DB_PASSWORD in .env}
@@ -72,7 +72,7 @@ services:
       KC_SSL_REQUIRED: ${KC_SSL_REQUIRED:-external}
     env_file:
       # SMTP (SPRING_SMTP_*, APP_EMAIL_ORIGIN) for the realm's emails: invitations, password resets
-      - ./backend/.env.local
+      - ./backend/.env
     volumes:
       - ./keycloak/themes/enterprise-theme:/opt/keycloak/themes/enterprise-theme:ro
       - ./keycloak/realm:/opt/keycloak/data/import:ro
@@ -91,7 +91,7 @@ services:
     ports:
       - 5000:5000
     env_file:
-      - ./backend/.env.local
+      - ./backend/.env
     environment:
       - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE:-prod}
       # tokens carry the public issuer; signing keys are fetched inside the network
@@ -120,7 +120,7 @@ services:
     container_name: me-ui
     restart: unless-stopped
     env_file:
-      - ./frontend/.env.local
+      - ./frontend/.env
     ports:
       - 3000:3000
     environment:
