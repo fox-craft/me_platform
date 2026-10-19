@@ -447,6 +447,7 @@ once (restore the SQL into a fresh `medb`, start the stack, sign in).
 | Emails not arriving | SMTP settings in `backend/.env.local` (API emails) and, for invitations/password resets, the realm's *Email* settings in Keycloak (set from the same file on first import) |
 | Kobo sign-in: "No access to data collection" | the user's platform roles are not in `KOBO_ALLOWED_ROLES` (default: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER, the roles that may use the FormBuilder) |
 | After changing `docker-compose.prod.yml`/`.env` nothing changes | `docker compose up -d` (it recreates only changed services); `docker compose config` shows the merged result |
+| Keycloak sign-in `500`, log `Failed to find LOGIN theme enterprise-theme` / `theme is null` | the container's theme mount is stale: a `git pull`/merge/branch switch replaced the `keycloak/themes/enterprise-theme` directory while Keycloak was running, so the bind mount points at the deleted copy (`docker exec keycloak ls /opt/keycloak/themes/enterprise-theme` is empty). `docker compose up -d --force-recreate keycloak` |
 
 ## 15. Security checklist
 
