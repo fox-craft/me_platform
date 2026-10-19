@@ -28,6 +28,17 @@ export const qk = {
     all: ["project-kpis"] as const,
     byProject: (projectId: string) => ["project-kpis", projectId] as const,
   },
+  forms: {
+    all: ["forms"] as const,
+    /** The caller's forms per project (the Forms page). */
+    mine: () => ["forms", "mine"] as const,
+    myForm: (formId: string) => ["forms", "mine", formId] as const,
+    byProject: (projectId: string) => ["forms", "project", projectId] as const,
+    collectors: (formId: string) => ["forms", "collectors", formId] as const,
+    /** FormBuilder forms the caller can edit. */
+    editable: () => ["forms", "editable"] as const,
+    structure: (assetUid: string) => ["forms", "structure", assetUid] as const,
+  },
   activities: {
     all: ["activities"] as const,
     byProject: (projectId: string) => ["activities", "list", projectId] as const,
@@ -45,6 +56,19 @@ export const qk = {
     projectSummaries: (params: object, filter: object) => ["dashboard", "project-summaries", params, filter] as const,
     dataLogs: (projectId: string) => ["dashboard", "data-logs", projectId] as const,
   },
+  outcomes: {
+    all: ["outcomes"] as const,
+    list: (filter: object, page: number, size: number, sort: string) =>
+      ["outcomes", "list", filter, page, size, sort] as const,
+    detail: (id: string) => ["outcomes", "detail", id] as const,
+  },
+  dataLogs: {
+    all: ["data-logs"] as const,
+    list: (page: number, size: number, sort: string) => ["data-logs", "list", page, size, sort] as const,
+    /** A dump's submissions, all of them or those behind one outcome. */
+    submissions: (id: string, outcomeId: string | null, page: number, size: number) =>
+      ["data-logs", "submissions", id, outcomeId, page, size] as const,
+  },
   users: {
     /** The users a project manager or activity staff can be picked from. */
     options: () => ["users", "options"] as const,
@@ -57,15 +81,17 @@ export const qk = {
   },
   gis: {
     all: ["gis"] as const,
-    /** Data-log GeoJSON by its filter query string ("" = unfiltered). */
-    dataLogs: (query: string) => ["gis", "data-logs", query] as const,
+    /** Submission GeoJSON by its filter query string ("" = unfiltered). */
+    submissions: (query: string) => ["gis", "submissions", query] as const,
+    /** One submission's detail. */
+    submission: (datasetId: string, submissionId: string) => ["gis", "submission", datasetId, submissionId] as const,
   },
   iam: {
     users: {
       all: ["iam", "users"] as const,
       list: (params: object) => ["iam", "users", "list", params] as const,
       access: (id: string) => ["iam", "users", "access", id] as const,
-      invitations: (ids: string[]) => ["iam", "users", "invitations", ids] as const,
+      provisioning: (ids: string[]) => ["iam", "users", "provisioning", ids] as const,
       requestCount: () => ["iam", "users", "request-count"] as const,
     },
     roles: ["iam", "roles"] as const,

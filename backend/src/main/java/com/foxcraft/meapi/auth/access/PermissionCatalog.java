@@ -16,11 +16,14 @@ public final class PermissionCatalog {
     public static final List<Entry> ENTRIES = List.of(
             new Entry("*", "System", "Full access to everything"),
 
-            new Entry("dashboard:view", "Dashboards", "View dashboards and the GIS map"),
+            new Entry("dashboard:view", "Dashboards", "View dashboards"),
             new Entry("dashboard:institutional-kpis:view", "Dashboards", "View the institutional KPI dashboard"),
             new Entry("dashboard:program-kpis:view", "Dashboards", "View the program KPI dashboard"),
             new Entry("dashboard:programs:view", "Dashboards", "View the programs overview dashboard"),
             new Entry("dashboard:projects:view", "Dashboards", "View the projects overview dashboard"),
+            new Entry("dashboard:compare:view", "Dashboards", "Compare a KPI across programs and projects"),
+            new Entry("dashboard:map:view", "Dashboards", "View the GIS map"),
+            new Entry("dashboard:data:view", "Dashboards", "View the raw outcome data behind the dashboards"),
             new Entry("reports:view", "Reports", "View reports"),
 
             new Entry("programs:view", "Programs", "View programs"),
@@ -52,8 +55,14 @@ public final class PermissionCatalog {
             new Entry("outcomes:edit", "Outcomes", "Edit any unverified outcome in scope"),
             new Entry("outcomes:edit:own", "Outcomes", "Edit unverified outcomes the user entered"),
             new Entry("outcomes:delete", "Outcomes", "Delete outcomes"),
-            new Entry("outcomes:validate", "Outcomes", "Validate (verify) outcomes"),
-            new Entry("outcomes:approve", "Outcomes", "Approve (publish) verified outcomes"),
+            new Entry("outcomes:validate", "Outcomes", "Review outcomes: verify (approve for the dashboards) or flag them"),
+            new Entry("outcomes:approve", "Outcomes", "Approve outcomes for the dashboards (same review action as validating)"),
+
+            new Entry("forms:view", "Data collection", "See the data collection forms of the projects they can access"),
+            new Entry("forms:link", "Data collection",
+                    "Link FormBuilder forms to projects, map them to indicators and assign data collectors"),
+            new Entry("forms:collect", "Data collection",
+                    "Fill in forms they are assigned to, with a personal data collector link (enumerators)"),
 
             new Entry("data:view", "Data layer", "View raw data log summaries"),
             new Entry("data:sensitive:view", "Data layer", "View row-level, personally identifiable beneficiary data"),

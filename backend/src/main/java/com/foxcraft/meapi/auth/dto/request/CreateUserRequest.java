@@ -1,6 +1,5 @@
 package com.foxcraft.meapi.auth.dto.request;
 
-import com.foxcraft.meapi.auth.domain.AuthProvider;
 import com.foxcraft.meapi.auth.domain.DataScope;
 
 import jakarta.validation.constraints.Email;
@@ -15,9 +14,8 @@ import java.util.UUID;
  * grantedPermissions/revokedPermissions adjust the roles' permissions, dataScope and the
  * restriction flags replace the roles' policy, programIds/projectIds are the "own"
  * programs/projects for PROGRAM/PROJECT scoped roles. entityId defaults to the creator's tenant.
- * authProviders (PASSWORD, GOOGLE, MICROSOFT_ENTRA) decide the invitation's sign-in instructions;
- * only PASSWORD users get a temporary password. Any verified SSO sign-in with the same email is
- * linked to the user later anyway.
+ * The user is created in Keycloak and emailed a link to set their password; a later sign-in
+ * through an organisation's SSO with the same (verified) email reaches the same user.
  */
 public record CreateUserRequest(
         @NotBlank @Email String email,
@@ -33,11 +31,5 @@ public record CreateUserRequest(
         Boolean donorKpisOnly,
         Boolean aggregatesOnly,
         Set<UUID> programIds,
-        Set<UUID> projectIds,
-        Set<AuthProvider> authProviders) {
-
-    /** How the user will sign in, for the invitation; PASSWORD when not given. */
-    public Set<AuthProvider> authProvidersOrDefault() {
-        return authProviders == null || authProviders.isEmpty() ? Set.of(AuthProvider.PASSWORD) : authProviders;
-    }
+        Set<UUID> projectIds) {
 }

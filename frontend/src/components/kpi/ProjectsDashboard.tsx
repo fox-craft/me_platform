@@ -19,13 +19,12 @@ import {
 } from "@mui/material";
 import { PageHeader } from "@/components/common/PageHeader";
 import { FilterBar } from "@/components/filters/FilterBar";
-import { ProgressBar } from "@/components/framework/shared";
 import { CoverageAndStatus } from "./CoverageAndStatus";
 import { DrillDownList } from "./DrillDownList";
 import { KpiStatusDots } from "./KpiStatusDots";
 import { StatStrip, type Stat } from "./StatCard";
 import { yearsLabel } from "./kpi-format";
-import { byCurrency, compactMoney, countriesOf, moneyStat } from "./portfolio";
+import { byCurrency, countriesOf, moneyStat } from "./portfolio";
 import { toOutcomeFilter, useDashboardFilters } from "@/lib/dashboard/filters";
 import { meanProgress } from "@/lib/dashboard/progress";
 import { useProjectSummaries } from "@/lib/dashboard/queries";
@@ -39,6 +38,9 @@ const duration = (p: ProjectSummary) =>
 
 const NO_SCOPE = {};
 const ROWS_PER_PAGE = [10, 25, 50];
+
+/** Tighter cells and smaller type, so the project name has room. */
+const COMPACT = { "& th, & td": { px: 1, py: 0.75, fontSize: 13 } };
 
 /**
  * Projects overview: headline figures across the projects, each project's details and
@@ -91,10 +93,12 @@ export function ProjectsDashboard() {
         value: by("ACTIVE"),
         caption: `${by("COMPLETED")} completed · ${by("PLANNED")} planned · ${rows.filter((p) => !p.projectStatus).length} without a status`,
       },
-      { label: "Total grant value", value: grant.value, caption: grant.caption ?? "sum of the projects' budgets" },
+      { label: "Total grant value", value: grant.value,
+        unit: grant.unit, caption: grant.caption ?? "sum of the projects' budgets" },
       {
         label: "Spent",
         value: spend.value,
+        unit: spend.unit,
         caption:
           spent.length && plannedInMain
             ? `${Math.round((spent[0][1] / plannedInMain) * 100)}% of the activity budgets${spend.caption ? `; ${spend.caption}` : ""}`
@@ -157,7 +161,7 @@ export function ProjectsDashboard() {
               ) : (
                 <>
                   <TableContainer>
-                    <Table size="small">
+                    <Table size="small" sx={COMPACT}>
                       <TableHead>
                         <TableRow>
                           <TableCell>Project</TableCell>
@@ -165,13 +169,10 @@ export function ProjectsDashboard() {
                           <TableCell>Duration</TableCell>
                           <TableCell>Status</TableCell>
                           <TableCell>KPIs</TableCell>
-                          <TableCell align="right">Budget</TableCell>
-                          <TableCell sx={{ width: 150 }}>Progress</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         {pageRows.map((project) => {
-                          const a = activities.data?.[project.projectId];
                           return (
                             <TableRow
                               key={project.projectId}
@@ -180,7 +181,7 @@ export function ProjectsDashboard() {
                               onClick={() => setSelectedId(project.projectId)}
                               sx={{ cursor: "pointer" }}
                             >
-                              <TableCell sx={{ maxWidth: 260 }}>
+                              <TableCell>
                                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                   {project.name}
                                 </Typography>
@@ -215,18 +216,6 @@ export function ProjectsDashboard() {
                                     offTrack={project.offTrack}
                                   />
                                 </Stack>
-                              </TableCell>
-                              <TableCell align="right" className="tabular-nums" sx={{ whiteSpace: "nowrap" }}>
-                                {project.budget != null ? compactMoney(project.budget, project.currency) : "—"}
-                              </TableCell>
-                              <TableCell>
-                                {a?.activities ? (
-                                  <ProgressBar value={a.progress} width={120} />
-                                ) : (
-                                  <Typography variant="caption" color="text.secondary">
-                                    no activities
-                                  </Typography>
-                                )}
                               </TableCell>
                             </TableRow>
                           );

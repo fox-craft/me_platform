@@ -6,35 +6,36 @@ import L from "leaflet";
 import { AttributionControl, Circle, CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import { Alert, Box, Snackbar, Stack } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { useDataLogGeoJson } from "@/lib/gis/queries";
+import { FilterBar } from "@/components/filters/FilterBar";
+import { filterQuery } from "@/lib/dashboard/api";
+import { toOutcomeFilter, useDashboardFilters } from "@/lib/dashboard/filters";
+import { useProgramOptions } from "@/lib/framework/queries";
+import { useSubmissionGeoJson } from "@/lib/gis/queries";
 import {
   BASEMAPS,
-  DEFAULT_FILTERS,
   INITIAL_OVERLAYS,
+  MAP_OMITTED_FILTERS,
   OVERLAY_GAP,
   TOOLBAR_WIDTH,
-  filterQuery,
+  glass,
   programColors,
   refLabel,
-  refsFromFeatures,
-  type DataLogFilters,
-  type DataLogPointProps,
   type LayerStyle,
+  type SubmissionPointProps,
   type OverlayLayer,
 } from "./map-config";
-import { DataLogTileLayer } from "./DataLogTileLayer";
-import { DataLogClusterLayer } from "./DataLogClusterLayer";
-import { DataLogPopup } from "./DataLogPopup";
+import { SubmissionTileLayer } from "./SubmissionTileLayer";
+import { SubmissionClusterLayer } from "./SubmissionClusterLayer";
+import { SubmissionPopup } from "./SubmissionPopup";
 import { MapToolbar, type PanelKey } from "./MapToolbar";
 import { LayerList } from "./LayerList";
 import { MapLegend, type LegendSection } from "./MapLegend";
 import { MapHeader } from "./MapHeader";
-import { MapFilterPanel } from "./MapFilterPanel";
 
 const AFRICA_CENTER: L.LatLngExpression = [2, 20];
 
 
-/** The GIS page's map: data logs over a free basemap, with floating glass overlays. */
+/** The GIS page's map: Kobo submissions over a free basemap, with floating glass overlays. */
 export default function GisMap() {
   const [map, setMap] = useState<L.Map | null>(null);
   const [overlays, setOverlays] = useState<OverlayLayer[]>(INITIAL_OVERLAYS);
@@ -45,41 +46,32 @@ export default function GisMap() {
     filters: true,
     header: true,
   });
-  const [filters, setFilters] = useState<DataLogFilters>(DEFAULT_FILTERS);
-  const [selected, setSelected] = useState<{ latlng: L.LatLng; props: DataLogPointProps } | null>(null);
+  // the platform filters (shared with the dashboards), as the query string both map endpoints take
+  const { filters } = useDashboardFilters();
+  const query = useMemo(() => filterQuery(toOutcomeFilter(filters)).replace(/^\?/, ""), [filters]);
+  const [selected, setSelected] = useState<{ latlng: L.LatLng; props: SubmissionPointProps; query: string } | null>(null);
   const [location, setLocation] = useState<{ latlng: L.LatLng; accuracy: number } | null>(null);
   const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [dismissedError, setDismissedError] = useState<string | undefined>();
 
   const basemap = BASEMAPS.find((b) => b.id === basemapId) ?? BASEMAPS[0];
-  const dataLogs = overlays.find((o) => o.id === "data-logs")!;
+  const layer = overlays.find((o) => o.id === "submissions")!;
 
-  // Filter options and program colours: the programs and projects that have points, derived
-  // (select) from the unfiltered collection. The cluster layer reads the same cache entry
-  // while no filter is set, so it is fetched once.
-  const catalog = useDataLogGeoJson(filterQuery(DEFAULT_FILTERS), {
-    select: (data) => refsFromFeatures(data.features),
-  });
-  const programs = useMemo(() => catalog.data?.programs ?? [], [catalog.data]);
-  const projects = catalog.data?.projects ?? [];
+  // program colours and legend: the framework's programs
+  const programOptions = useProgramOptions();
+  const programs = useMemo(() => programOptions.data ?? [], [programOptions.data]);
   const colorFor = useMemo(() => programColors(programs), [programs]);
 
   // GeoJSON is only needed for the cluster style (points come as vector tiles)
-  const clustersShown = dataLogs.visible && dataLogs.style === "clusters";
-  const clusters = useDataLogGeoJson(filterQuery(filters), { enabled: clustersShown });
+  const clustersShown = layer.visible && layer.style === "clusters";
+  const clusters = useSubmissionGeoJson(query, { enabled: clustersShown });
   const clusterData = clustersShown ? (clusters.data ?? null) : null;
   const loadingClusters = clustersShown && clusters.isFetching;
-  const clusterError = clustersShown && clusters.error ? clusters.error.message : undefined;
-  const catalogError = catalog.error ? `Could not load data logs: ${catalog.error.message}` : undefined;
-  const loadError = clusterError ? `Could not load data logs: ${clusterError}` : catalogError;
+  const loadError = clustersShown && clusters.error ? `Could not load submissions: ${clusters.error.message}` : undefined;
 
   const togglePanel = useCallback((panel: PanelKey) => setOpen((o) => ({ ...o, [panel]: !o[panel] })), []);
-  const onSelect = useCallback((latlng: L.LatLng, props: DataLogPointProps) => setSelected({ latlng, props }), []);
-  const onFiltersChange = useCallback((next: DataLogFilters) => {
-    setSelected(null);
-    setFilters(next);
-  }, []);
+  const onSelect = useCallback((latlng: L.LatLng, props: SubmissionPointProps) => setSelected({ latlng, props, query }), [query]);
 
   const locate = useCallback(() => {
     if (!map) return;
@@ -96,9 +88,9 @@ export default function GisMap() {
   }, [map]);
 
   const legendSections = useMemo<LegendSection[]>(() => {
-    if (!dataLogs.visible) return [];
-    const selectedProgram = programs.find((p) => p.id === filters.programId);
-    if (dataLogs.style === "clusters" && clusterData) {
+    if (!layer.visible) return [];
+    const picked = programs.filter((p) => filters.programId.includes(p.id));
+    if (layer.style === "clusters" && clusterData) {
       const counts = new Map<string, number>();
       for (const f of clusterData.features) {
         const code = f.properties.programCode ?? "";
@@ -106,8 +98,8 @@ export default function GisMap() {
       }
       return [
         {
-          id: dataLogs.id,
-          title: dataLogs.label,
+          id: layer.id,
+          title: layer.label,
           subtitle: `Clusters · ${clusterData.features.length.toLocaleString()} submissions`,
           kind: "cluster",
           items: [...counts.entries()]
@@ -120,25 +112,25 @@ export default function GisMap() {
         },
       ];
     }
-    const shown = selectedProgram ? [selectedProgram] : programs;
+    const shown = picked.length ? picked : programs;
     return [
       {
-        id: dataLogs.id,
-        title: dataLogs.label,
+        id: layer.id,
+        title: layer.label,
         subtitle: "Points · vector tiles, by program",
         kind: "point",
         items: [
           ...shown.map((p) => ({ label: refLabel(p), color: colorFor(p.code) })),
-          ...(selectedProgram ? [] : [{ label: "No program", color: colorFor(null) }]),
+          ...(picked.length ? [] : [{ label: "No program", color: colorFor(null) }]),
         ],
       },
     ];
-  }, [dataLogs, clusterData, programs, filters.programId, colorFor]);
+  }, [layer, clusterData, programs, filters.programId, colorFor]);
 
   const subtitle =
-    dataLogs.visible && dataLogs.style === "clusters" && clusterData
-      ? `${clusterData.features.length.toLocaleString()} Project activities log locations, coloured by program`
-      : "Project activities log locations, coloured by program";
+    layer.visible && layer.style === "clusters" && clusterData
+      ? `${clusterData.features.length.toLocaleString()} submissions, coloured by program`
+      : "Kobo submissions, coloured by program";
 
   return (
     <Box
@@ -172,7 +164,7 @@ export default function GisMap() {
           borderTopRightRadius: 6,
           "& a": { color: theme.palette.text.primary },
         },
-        "& .datalog-cluster": { background: "none", border: "none" },
+        "& .submission-cluster": { background: "none", border: "none" },
       })}
     >
       <MapContainer
@@ -193,16 +185,16 @@ export default function GisMap() {
           subdomains={basemap.subdomains ?? "abc"}
         />
 
-        {dataLogs.visible && dataLogs.style === "points" && (
-          <DataLogTileLayer filters={filters} colorFor={colorFor} onSelect={onSelect} />
+        {layer.visible && layer.style === "points" && (
+          <SubmissionTileLayer query={query} colorFor={colorFor} onSelect={onSelect} />
         )}
-        {dataLogs.visible && dataLogs.style === "clusters" && (
-          <DataLogClusterLayer data={clusterData} colorFor={colorFor} onSelect={onSelect} />
+        {layer.visible && layer.style === "clusters" && (
+          <SubmissionClusterLayer data={clusterData} colorFor={colorFor} onSelect={onSelect} />
         )}
 
-        {selected && (
+        {selected && selected.query === query && ( // a filter change closes the popup
           <Popup position={selected.latlng} eventHandlers={{ remove: () => setSelected(null) }}>
-            <DataLogPopup props={selected.props} color={colorFor(selected.props.programCode)} />
+            <SubmissionPopup props={selected.props} color={colorFor(selected.props.programCode)} />
           </Popup>
         )}
 
@@ -242,13 +234,9 @@ export default function GisMap() {
         >
           {open.header && <MapHeader title="Map Visualization" subtitle={subtitle} loading={loadingClusters} />}
           {open.filters && (
-            <MapFilterPanel
-              filters={filters}
-              onChange={onFiltersChange}
-              programs={programs}
-              projects={projects}
-              onClose={() => togglePanel("filters")}
-            />
+            <Box sx={[glass, { p: 1.25 }]}>
+              <FilterBar omit={MAP_OMITTED_FILTERS} />
+            </Box>
           )}
         </Stack>
       )}

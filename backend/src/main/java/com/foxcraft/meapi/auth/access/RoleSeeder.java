@@ -10,14 +10,16 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
  * Seeds the permission catalog and the built-in roles. Existing roles are left as
- * admins configured them; a role row without a display name (created before roles
- * carried a policy) gets its defaults once. Called by DataInitializer on startup.
+ * admins configured them, except that permissions new to the catalog are added to the
+ * built-in roles whose defaults include them; a role row without a display name (created
+ * before roles carried a policy) gets its defaults once. Called by DataInitializer on startup.
  */
 @Slf4j
 @Component
@@ -30,16 +32,15 @@ public class RoleSeeder {
     public void seed() {
         Map<String, Permission> existing = permissionRepository.findAll().stream()
                 .collect(Collectors.toMap(Permission::getCode, Function.identity()));
-        int added = 0;
+        Map<String, Permission> added = new java.util.LinkedHashMap<>();
         for (PermissionCatalog.Entry entry : PermissionCatalog.ENTRIES) {
             if (!existing.containsKey(entry.code())) {
-                permissionRepository.save(Permission.builder().code(entry.code()).category(entry.category())
-                        .description(entry.description()).build());
-                added++;
+                added.put(entry.code(), permissionRepository.save(Permission.builder().code(entry.code())
+                        .category(entry.category()).description(entry.description()).build()));
             }
         }
-        if (added > 0) {
-            log.info("Added {} permissions to the catalog", added);
+        if (!added.isEmpty()) {
+            log.info("Added {} permissions to the catalog", added.size());
         }
 
         for (RoleDefaults.Definition definition : RoleDefaults.ROLES) {
@@ -53,6 +54,17 @@ public class RoleSeeder {
                 applyDefaults(role, definition);
                 roleRepository.save(role);
                 log.info("Applied default access to existing role {}", definition.name());
+            } else if (!added.isEmpty()) {
+                // a permission new to the catalog goes to the built-in roles whose defaults have it;
+                // admins can't have removed what didn't exist yet, so their edits are kept
+                List<Permission> grant = definition.permissions().stream().filter(added::containsKey)
+                        .map(added::get).toList();
+                if (!grant.isEmpty()) {
+                    role.getPermissions().addAll(grant);
+                    roleRepository.save(role);
+                    log.info("Granted new permissions {} to role {}", grant.stream().map(Permission::getCode).toList(),
+                            definition.name());
+                }
             }
         }
     }

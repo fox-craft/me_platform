@@ -10,11 +10,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.SliceImpl;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -23,7 +22,6 @@ import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.auth.access.EffectiveAccess;
 import com.foxcraft.meapi.auth.access.PermissionMatcher;
 import com.foxcraft.meapi.auth.domain.AppEntity;
-import com.foxcraft.meapi.auth.domain.AuthProvider;
 import com.foxcraft.meapi.auth.domain.DataScope;
 import com.foxcraft.meapi.auth.domain.Permission;
 import com.foxcraft.meapi.auth.domain.Role;
@@ -35,6 +33,7 @@ import com.foxcraft.meapi.auth.dto.request.UserAccessRequest;
 import com.foxcraft.meapi.auth.dto.request.UserUpdateRequest;
 import com.foxcraft.meapi.auth.dto.response.BulkRegistrationResponse;
 import com.foxcraft.meapi.auth.dto.response.GenericResponse;
+import com.foxcraft.meapi.auth.dto.response.ProvisioningStatusResponse;
 import com.foxcraft.meapi.auth.dto.response.UserAccessResponse;
 import com.foxcraft.meapi.auth.dto.response.UserResponse;
 import com.foxcraft.meapi.auth.exception.AppException;
@@ -43,12 +42,11 @@ import com.foxcraft.meapi.auth.mapper.UserMapper;
 import com.foxcraft.meapi.auth.repository.PermissionRepository;
 import com.foxcraft.meapi.auth.repository.RoleRepository;
 import com.foxcraft.meapi.auth.repository.UserRepository;
-import com.foxcraft.meapi.auth.sso.VerifiedIdentity;
-import com.foxcraft.meapi.auth.dto.response.EmailStatusResponse;
-import com.foxcraft.meapi.lib.AppUtils;
+import com.foxcraft.meapi.auth.provisioning.PasswordResetRequestedEvent;
+import com.foxcraft.meapi.auth.provisioning.ProvisioningService;
+import com.foxcraft.meapi.auth.provisioning.UserAccountChangedEvent;
+import com.foxcraft.meapi.auth.provisioning.UserInvitedEvent;
 import com.foxcraft.meapi.messaging.AccountEmails;
-import com.foxcraft.meapi.messaging.outbox.EmailKind;
-import com.foxcraft.meapi.messaging.outbox.EmailOutboxService;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -73,21 +71,14 @@ public class UserService {
     public static Locale DEFAULT_LOCALE = Locale.ENGLISH;
     private final UserRepository userRepository;
 
-    private final BCryptPasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
     private final PermissionRepository permissionRepository;
     private final UserMapper userMapper;
     private final EntityService entityService;
     private final AccessService access;
     private final AccountEmails accountEmails;
-    private final EmailOutboxService emailOutbox;
-
-    @Transactional(readOnly = true)
-    public UserDetails getUserDetailsById(final UUID id) {
-        User user = getUserById(id);
-
-        return UserPrincipal.create(user);
-    }
+    private final ProvisioningService provisioning;
+    private final ApplicationEventPublisher events;
 
     public User getUserById(final UUID id) {
         return userRepository.findById(id).orElseThrow(
@@ -102,8 +93,17 @@ public class UserService {
     }
 
     /**
-     * This method is used by JWTAuthenticationFilter
+     * The signed-in user's profile with the access the API enforces for them (the principal's:
+     * stored roles plus those the Keycloak token carries), for /auth/me.
      */
+    @Transactional(readOnly = true)
+    public UserResponse getProfile(UserPrincipal principal) {
+        UserResponse user = userMapper.toResponse(getUserById(principal.getId()));
+        return new UserResponse(user.id(), user.status(), user.email(), user.firstName(), user.lastName(),
+                user.imageUrl(), user.authProviders(), principal.getRoleNames(), principal.getPermissions(),
+                principal.getPolicy(), user.programIds(), user.projectIds(), user.dateActivated(),
+                user.dateDeactivated(), user.lastLogin(), user.entity(), user.audit());
+    }
 
     public User getUserByEmailOrUsername(final String email) {
         return userRepository.findUserByEmail(email)
@@ -132,18 +132,13 @@ public class UserService {
         Set<Permission> revoked = resolvePermissions(createUserRequest.revokedPermissions());
         requireAssignable(roles, granted, createUserRequest.dataScope());
 
-        // Active straight away; password users must replace the temporary password on first sign-in.
-        // SSO-only users get a random password nobody knows (password sign-in stays possible via reset).
-        Set<AuthProvider> providers = createUserRequest.authProvidersOrDefault();
-        boolean passwordUser = providers.contains(AuthProvider.PASSWORD);
-        final String password = passwordUser ? AppUtils.randomStringGenerator(8) : UUID.randomUUID().toString();
+        // Saved locally first; UserInvitedEvent queues the Keycloak account and its set-password
+        // email in this same transaction (auth/provisioning), retried until Keycloak acknowledges.
         User user = User.builder()
                 .email(createUserRequest.email().trim().toLowerCase())
                 .firstName(createUserRequest.firstName())
                 .lastName(createUserRequest.lastName())
-                .status(Status.ACTIVE)
-                .password(doPasswordEncoding(password))
-                .setPassword(passwordUser)
+                .status(Status.PENDING_ACTIVATION)
                 .roles(roles)
                 .grantedPermissions(granted)
                 .revokedPermissions(revoked)
@@ -155,8 +150,6 @@ public class UserService {
                 .projectIds(copy(createUserRequest.projectIds()))
                 .entity(entityId == null ? null : entityService.getEntityById(entityId))
                 .build();
-        // SSO identities start without a subject: it's filled in on the first sign-in with that provider
-        providers.forEach(provider -> user.addIdentity(provider, null, user.getEmail()));
 
         User saved;
         try {
@@ -165,79 +158,48 @@ public class UserService {
             log.error(null, e);
             throw new AppException(e.getMessage());
         }
-        accountEmails.invitation(saved, passwordUser ? password : null);
+        events.publishEvent(new UserInvitedEvent(saved.getId()));
         return GenericResponse.<UserResponse>builder()
-                .message("User created. The invitation email is queued and will be retried if sending fails.")
+                .message("User created. Their sign-in account is being set up; they will get an email to set "
+                        + "their password.")
                 .data(userMapper.toResponse(saved))
                 .build();
     }
 
     /**
-     * Records an SSO sign-in by an email nobody set up: a user with no tenant, roles or
-     * access (status ACCESS_REQUEST) that admins can review and approve, and a notification
-     * to the admin mailbox. Runs in its own transaction so it commits even though the
-     * sign-in itself is refused.
-     */
-    @Transactional
-    public void createAccessRequest(VerifiedIdentity identity) {
-        User user = User.builder()
-                .email(identity.email())
-                .firstName(firstNonBlank(identity.givenName(), identity.name(), identity.email()))
-                .lastName(firstNonBlank(identity.familyName(), "-"))
-                .imageUrl(identity.picture())
-                .status(Status.ACCESS_REQUEST)
-                .password(doPasswordEncoding(UUID.randomUUID().toString()))
-                .setPassword(false)
-                .build();
-        user.addIdentity(identity.provider(), identity.subject(), identity.email());
-        userRepository.save(user);
-        accountEmails.accessRequest(identity.email(), identity.name(), identity.provider());
-    }
-
-    /**
-     * Sends the invitation again (e.g. the first one failed). A user who hasn't replaced the
-     * temporary password yet gets a new one; others are just reminded how to sign in.
+     * Sends the set-password invitation again (e.g. the link expired), and retries any of the
+     * user's provisioning that failed.
      */
     @Transactional
     public GenericResponse<UserResponse> resendInvitation(UUID userId) {
         User user = getUserById(userId);
         requireManageable(user);
-        if (user.getStatus() != Status.ACTIVE) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only active users can be invited");
+        if (user.getStatus() != Status.ACTIVE && user.getStatus() != Status.PENDING_ACTIVATION) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only invited or active users can be invited");
         }
-        String tempPassword = null;
-        if (user.isSetPassword() && user.hasProvider(AuthProvider.PASSWORD)) {
-            tempPassword = AppUtils.randomStringGenerator(8);
-            user.setPassword(doPasswordEncoding(tempPassword));
-            user = userRepository.save(user);
-        }
-        accountEmails.invitation(user, tempPassword);
+        provisioning.retry(userId);
+        events.publishEvent(new UserInvitedEvent(userId));
         return GenericResponse.<UserResponse>builder()
-                .message("Invitation queued for " + user.getEmail()
-                        + (tempPassword != null ? " with a new temporary password." : "."))
+                .message("Invitation queued for " + user.getEmail() + ".")
                 .data(userMapper.toResponse(user))
                 .build();
     }
 
-    /** The latest invitation email per user (queued, sent or failed), for the users list. */
+    /** Where each user's set-up in Keycloak stands (PENDING, DONE or FAILED), for the users list. */
     @Transactional(readOnly = true)
-    public Map<UUID, EmailStatusResponse> invitationStatus(Collection<UUID> userIds) {
+    public Map<UUID, ProvisioningStatusResponse> provisioningStatus(Collection<UUID> userIds) {
         List<UUID> visible = userRepository.findAllById(userIds).stream()
                 .filter(u -> access.scope().tenantIds() == null
                         || (u.getEntity() != null && access.scope().tenantIds().contains(u.getEntity().getId())))
                 .map(User::getId).toList();
-        Map<UUID, EmailStatusResponse> result = new LinkedHashMap<>();
-        emailOutbox.latestByUser(visible, EmailKind.INVITATION)
-                .forEach((id, email) -> result.put(id, EmailStatusResponse.from(email)));
-        return result;
+        return provisioning.statusByUser(visible);
     }
 
-    private static String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (value != null && !value.isBlank())
-                return value;
-        }
-        return null;
+    /** Runs the user's unfinished provisioning again now. */
+    @Transactional
+    public int retryProvisioning(UUID userId) {
+        requireManageable(getUserById(userId));
+        return provisioning.retry(userId);
     }
 
     @Transactional
@@ -247,6 +209,7 @@ public class UserService {
         updateRequest.getFirstName().ifPresent(user::setFirstName);
         updateRequest.getLastName().ifPresent(user::setLastName);
         user = userRepository.save(user);
+        events.publishEvent(new UserAccountChangedEvent(userId));
         return userMapper.toResponse(user);
     }
 
@@ -269,16 +232,13 @@ public class UserService {
         return new SliceImpl<>(dtoList, pageable, userList.hasNext());
     }
 
-    public String doPasswordEncoding(String pwd) {
-        return passwordEncoder.encode(pwd);
-    }
-
     @Transactional
     public void deactivateUser(UUID userId) {
         User user = getUserById(userId);
         requireManageable(user);
         user.deactivate();
         userRepository.save(user);
+        events.publishEvent(new UserAccountChangedEvent(userId)); // disables the account, ends its sessions
     }
 
     /**
@@ -296,8 +256,9 @@ public class UserService {
         }
         user.activate();
         user = userRepository.save(user);
+        events.publishEvent(new UserAccountChangedEvent(userId));
         if (accessRequest) {
-            accountEmails.invitation(user, null);
+            accountEmails.accessGranted(user);
         }
         return userMapper.toResponse(user);
     }
@@ -310,6 +271,7 @@ public class UserService {
         Set<Role> roles = resolveRoles(roleRefs);
         requireAssignable(roles, Set.of(), null);
         user.setRoles(roles);
+        events.publishEvent(new UserAccountChangedEvent(userId));
         return userMapper.toResponse(userRepository.save(user));
     }
 
@@ -347,6 +309,9 @@ public class UserService {
         user.setAggregatesOnly(request.aggregatesOnly());
         user.setProgramIds(copy(request.programIds()));
         user.setProjectIds(copy(request.projectIds()));
+        if (request.roleNames() != null) {
+            events.publishEvent(new UserAccountChangedEvent(userId));
+        }
         return toAccessResponse(userRepository.save(user));
     }
 
@@ -358,6 +323,7 @@ public class UserService {
         access.requireTenant(entityId);
         AppEntity entity = entityService.getEntityById(entityId);
         user.setEntity(entity);
+        events.publishEvent(new UserAccountChangedEvent(userId)); // tenant_id in Keycloak
         return userMapper.toResponse(userRepository.save(user));
     }
 
@@ -366,10 +332,6 @@ public class UserService {
         access.requireTenant(entityId);
         return userRepository.findAll((root, query, cb) -> cb.equal(root.get("entity").get("id"), entityId))
                 .stream().map(userMapper::toResponse).toList();
-    }
-
-    public boolean passwordDoesNotMatch(String rawPassword, String encodedPassword) {
-        return !passwordEncoder.matches(rawPassword, encodedPassword);
     }
 
     @Transactional
@@ -393,19 +355,14 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    /** Emails the user a Keycloak link to choose a new password. */
     @Transactional
     public GenericResponse<String> resetPassword(@Valid UUID userId) {
         User user = this.getUserById(userId);
         requireManageable(user);
-        // a temporary password, to be replaced at the next sign-in; the email is queued with the change
-        final String pwd = AppUtils.randomStringGenerator(8);
-        user.setPassword(this.doPasswordEncoding(pwd));
-        user.setSetPassword(true);
-        user.addIdentity(AuthProvider.PASSWORD, null, user.getEmail());
-        user = this.save(user);
-        accountEmails.passwordReset(user, pwd, null);
+        events.publishEvent(new PasswordResetRequestedEvent(userId));
         return GenericResponse.<String>builder()
-                .message("Password reset. The temporary password email to " + user.getEmail() + " is queued.")
+                .message("A link to choose a new password will be emailed to " + user.getEmail() + ".")
                 .build();
     }
 

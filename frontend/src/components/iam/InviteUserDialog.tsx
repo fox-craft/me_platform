@@ -4,17 +4,11 @@ import * as React from "react";
 import {
   Alert,
   Button,
-  Checkbox,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormHelperText,
-  FormLabel,
   MenuItem,
   Stack,
   TextField,
@@ -24,22 +18,13 @@ import { RoleSelect } from "./RoleSelect";
 import { flattenTree } from "@/lib/iam/api";
 import { useCreateUser } from "@/lib/iam/queries";
 import { errorMessage } from "@/lib/notify";
-import type { AuthProvider, CreateUserRequest, Entity, Role } from "@/types/iam";
-
-const PROVIDERS: { value: AuthProvider; label: string; help: string }[] = [
-  {
-    value: "PASSWORD",
-    label: "Email & password",
-    help: "They get a temporary password and must change it on first sign-in.",
-  },
-  { value: "MICROSOFT_ENTRA", label: "Microsoft", help: "Sign in with their organisation's Microsoft account." },
-  { value: "GOOGLE", label: "Google", help: "Sign in with the Google account of this email." },
-];
+import type { CreateUserRequest, Entity, Role } from "@/types/iam";
 
 /**
- * Invite (create) a user: organisation, roles and how they sign in. They are active at once
- * and receive an IITA invitation email with sign-in instructions; finer access (extra
- * permissions, overrides) is set afterwards from the user's access dialog.
+ * Invite (create) a user: organisation (tenant), roles and program/project assignments. The
+ * platform saves them as "Invited", creates their Keycloak account (with the tenant and roles)
+ * and Keycloak emails them a link to set their password; they become active once that set-up
+ * is done. Finer access (extra permissions, overrides) is set afterwards from the access dialog.
  */
 export function InviteUserDialog({
   open,
@@ -66,10 +51,6 @@ export function InviteUserDialog({
 
   const selectedRoles = roles.filter((r) => form.roleNames.includes(r.name));
 
-  function toggleProvider(p: AuthProvider, checked: boolean) {
-    set("authProviders", checked ? [...form.authProviders, p] : form.authProviders.filter((x) => x !== p));
-  }
-
   function save() {
     createUser.mutate({ ...form, email: form.email.trim().toLowerCase() }, { onSuccess: onCreated });
   }
@@ -78,16 +59,15 @@ export function InviteUserDialog({
     /\S+@\S+\.\S+/.test(form.email) &&
     form.firstName &&
     form.lastName &&
-    form.entityId &&
-    form.authProviders.length > 0;
+    form.entityId;
 
   return (
     <Dialog open={open} onClose={saving ? undefined : onClose} maxWidth="sm" fullWidth scroll="paper">
       <DialogTitle>Invite user</DialogTitle>
       <DialogContent dividers>
         <DialogContentText variant="body2" sx={{ mb: 2 }}>
-          The user is active immediately and receives an email from the platform with their role, organisation and
-          sign-in instructions.
+          The user gets an email with a link to set their password. Staff whose organisation signs in with single
+          sign-on can use that instead with the same email address.
         </DialogContentText>
         <Stack spacing={2}>
           {error && <Alert severity="error">{error}</Alert>}
@@ -138,31 +118,6 @@ export function InviteUserDialog({
             projectIds={form.projectIds ?? []}
             onChange={(programIds, projectIds) => setForm((f) => ({ ...f, programIds, projectIds }))}
           />
-          <FormControl required error={form.authProviders.length === 0}>
-            <FormLabel sx={{ typography: "body2", mb: 0.5 }}>Sign-in methods</FormLabel>
-            <FormGroup>
-              {PROVIDERS.map((p) => (
-                <FormControlLabel
-                  key={p.value}
-                  control={
-                    <Checkbox
-                      size="small"
-                      checked={form.authProviders.includes(p.value)}
-                      onChange={(e) => toggleProvider(p.value, e.target.checked)}
-                    />
-                  }
-                  label={p.label}
-                />
-              ))}
-            </FormGroup>
-            <FormHelperText>
-              {form.authProviders.length === 0
-                ? "Pick at least one."
-                : PROVIDERS.filter((p) => form.authProviders.includes(p.value))
-                    .map((p) => p.help)
-                    .join(" ")}
-            </FormHelperText>
-          </FormControl>
         </Stack>
       </DialogContent>
       <DialogActions>
@@ -184,7 +139,6 @@ function blank(entityId?: string): CreateUserRequest {
     lastName: "",
     roleNames: [],
     entityId: entityId ?? null,
-    authProviders: ["PASSWORD"],
     programIds: [],
     projectIds: [],
   };

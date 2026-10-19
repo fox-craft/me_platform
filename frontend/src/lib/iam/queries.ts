@@ -6,7 +6,7 @@ import { qk } from "@/lib/query/keys";
 import { useApiMutation } from "@/lib/query/mutation";
 import type {
   CreateUserRequest,
-  EmailStatus,
+  ProvisioningStatus,
   Entity,
   EntityRequest,
   Page,
@@ -88,12 +88,15 @@ export function useUserAccess<R = UserAccess>(userId: string, opts: Select<UserA
   });
 }
 
-export function useInvitationStatus(userIds: string[]) {
-  return useQuery<Record<string, EmailStatus>>({
-    queryKey: qk.iam.users.invitations(userIds),
-    queryFn: () => iamApi.invitationStatus(userIds),
+export function useProvisioningStatus(userIds: string[]) {
+  return useQuery<Record<string, ProvisioningStatus>>({
+    queryKey: qk.iam.users.provisioning(userIds),
+    queryFn: () => iamApi.provisioningStatus(userIds),
     enabled: userIds.length > 0,
     placeholderData: keepPreviousData,
+    // the set-up runs in the background: follow it while any is still pending
+    refetchInterval: (query) =>
+      Object.values(query.state.data ?? {}).some((s) => s.status === "PENDING") ? 5000 : false,
   });
 }
 
@@ -130,7 +133,7 @@ export function useSaveUserAccess() {
   });
 }
 
-type UserAction = "activate" | "deactivate" | "resetPassword" | "resendInvitation";
+type UserAction = "activate" | "deactivate" | "resetPassword" | "resendInvitation" | "retryProvisioning";
 
 /** Row actions; the backend's own message is shown when it sends one. */
 export function useUserAction() {
@@ -145,6 +148,8 @@ export function useUserAction() {
           return iamApi.resetPassword(user.id);
         case "resendInvitation":
           return iamApi.resendInvitation(user.id);
+        case "retryProvisioning":
+          return iamApi.retryProvisioning(user.id);
       }
     },
     invalidate: [qk.iam.users.all],
@@ -153,8 +158,9 @@ export function useUserAction() {
       {
         activate: "User activated",
         deactivate: "User deactivated",
-        resetPassword: "Password reset",
+        resetPassword: "Password reset link sent",
         resendInvitation: "Invitation queued",
+        retryProvisioning: "Retrying account set-up",
       }[action],
   });
 }

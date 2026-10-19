@@ -207,12 +207,12 @@ export function KpisView() {
                       </Stack>
                     </TableCell>
                     <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                      {has("dashboard:institutional-kpis:view") && (
+                      {has("dashboard:compare:view") && (
                         <Tooltip title="Compare across programs and projects">
                           <IconButton
                             size="small"
                             component={NextLink}
-                            href={`/dashboard/institutional-kpis/compare?kpiId=${kpi.id}`}
+                            href={`/dashboard/compare?kpiId=${kpi.id}`}
                           >
                             <CompareArrowsRoundedIcon fontSize="small" />
                           </IconButton>

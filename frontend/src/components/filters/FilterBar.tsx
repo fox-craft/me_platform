@@ -6,7 +6,13 @@ import FilterAltRoundedIcon from "@mui/icons-material/FilterAltRounded";
 import { FilterDrawer } from "./FilterDrawer";
 import { CountryFlag } from "@/components/geo/CountryFlag";
 import { optionLabel, useFilterFields } from "@/lib/dashboard/filter-fields";
-import { activeCount, scopeFilter, useDashboardFilters, type FilterScope } from "@/lib/dashboard/filters";
+import {
+  activeCount,
+  scopeFilter,
+  useDashboardFilters,
+  type DashboardFilters,
+  type FilterScope,
+} from "@/lib/dashboard/filters";
 import { useFilterOptions } from "@/lib/dashboard/queries";
 
 /** Picked values shown per filter on the page before the rest collapse into "+N more". */
@@ -20,17 +26,21 @@ const MAX_CHIPS_PER_FILTER = 2;
 export function FilterBar({
   scope = {},
   kpiIds,
+  omit = [],
 }: {
   /** the page's own level: its program/project aren't offered as filters */
   scope?: FilterScope;
   /** the page's KPIs, to offer only those */
   kpiIds?: string[];
+  /** filters that don't apply to the page's data (not offered, not counted) */
+  omit?: readonly (keyof DashboardFilters)[];
 }) {
   const { filters, update } = useDashboardFilters();
   const [open, setOpen] = React.useState(false);
-  const fields = useFilterFields(scope, kpiIds);
+  const allFields = useFilterFields(scope, kpiIds);
+  const fields = React.useMemo(() => allFields.filter((f) => !omit.includes(f.key)), [allFields, omit]);
   const options = useFilterOptions(scopeFilter(scope));
-  const count = activeCount(filters, scope);
+  const count = activeCount(filters, scope, omit);
 
   return (
     <Stack
@@ -68,7 +78,7 @@ export function FilterBar({
           </React.Fragment>
         );
       })}
-      {filters.onTrack != null && (
+      {filters.onTrack != null && !omit.includes("onTrack") && (
         <Chip
           size="small"
           label={filters.onTrack ? "On track" : "Off track"}
@@ -86,6 +96,7 @@ export function FilterBar({
         fields={fields}
         scope={scope}
         knownAreas={options.data?.areas}
+        omit={omit}
       />
     </Stack>
   );

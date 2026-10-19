@@ -97,7 +97,7 @@ def generate(seed: int, y0: int, y1: int, targets: bool = True) -> None:
     sid = 0
     for y in years:
         for p in projects:
-            if not active_in(p, y) or p.program_id in ("GENEBANK", "DRM"):
+            if not active_in(p, y):
                 continue
             for _ in range(rng.choice([0, 0, 1, 1, 2, 3])):
                 sid += 1
@@ -135,7 +135,7 @@ def generate(seed: int, y0: int, y1: int, targets: bool = True) -> None:
     vid = 0
     for y in years:
         for p in projects:
-            if not active_in(p, y) or not p.program_id.startswith("BREED") and p.program_id != "SEED":
+            if not active_in(p, y) or not p.program_id.startswith("BREED"):
                 continue
             for _ in range(rng.choice([0, 0, 1, 1, 2])):
                 vid += 1
@@ -145,7 +145,7 @@ def generate(seed: int, y0: int, y1: int, targets: bool = True) -> None:
                                           "released_on": rand_date(rng, y).isoformat(), "gazette_ref": f"GAZ-{y}-{vid:04d}"})
     # impurity: the same variety reported by a second program in the same year
     dup = w.files["variety_release"][-1].copy()
-    dup.update(source_record_id="VR-DUP1", program_id="SEED", project_id="PROSSIVA")
+    dup.update(source_record_id="VR-DUP1", program_id="BIOTECH", project_id="VIRCA")
     w.add("variety_release", dup)
     impurities.append({"table": "variety_release", "source_record_id": "VR-DUP1", "expected": f"duplicate_of:{dup['variety_id']}"})
 
@@ -161,9 +161,10 @@ def generate(seed: int, y0: int, y1: int, targets: bool = True) -> None:
                                    "gain_pct": round(rng.uniform(0.6, 2.2), 2), "trial_count": rng.randrange(6, 40),
                                    "report_ref": f"TRIAL-{y}-{gid:04d}"})
 
-    # ---- genebank assessment (KPI 10): one validated assessment a year, one earlier at 96%
+    # ---- genebank assessment (KPI 10): one validated assessment a year, one earlier at 96%.
+    # The genebank is an IITA unit, not a program, so the assessments carry no program_id.
     for i, y in enumerate(years):
-        w.add("genebank_assessment", {"source_record_id": f"GB-{y}", "program_id": "GENEBANK", "assessed_on": f"{y}-06-30",
+        w.add("genebank_assessment", {"source_record_id": f"GB-{y}", "program_id": "", "assessed_on": f"{y}-06-30",
                                       "compliance_pct": 96 if i == 0 else 100, "validated": "true", "report_ref": f"CT-{y}"})
 
     # ---- TAAT catalogue (KPI 11) and adoptions (KPI 12)
@@ -348,8 +349,6 @@ def write_expected(files: dict[str, list[dict]], years: list[int]) -> None:
         latest = [r for r in ga if r["assessed_on"] <= f"{y}-12-31" and r["validated"] == "true"]
         if latest:
             v = float(latest[-1]["compliance_pct"])
-            rows.append({"kpi_id": "KPI 10", "level": "program", "program_id": "GENEBANK", "project_id": "", "year": y,
-                         "numerator": v, "denominator": "", "value": v})
             rows.append({"kpi_id": "KPI 10", "level": "institution", "program_id": "", "project_id": "", "year": y,
                          "numerator": v, "denominator": "", "value": v})
 

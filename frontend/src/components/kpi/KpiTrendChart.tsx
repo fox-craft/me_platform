@@ -1,6 +1,6 @@
 "use client";
 
-import { YearValue } from "@/lib/mocks/kpi-fixtures";
+import type { YearValue } from "@/types/dashboard";
 import { Box, useTheme } from "@mui/material";
 
 /**

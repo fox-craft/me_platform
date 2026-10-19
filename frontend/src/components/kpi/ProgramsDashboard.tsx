@@ -24,7 +24,6 @@ import { KpiStatusDots } from "./KpiStatusDots";
 import { StatStrip, type Stat } from "./StatCard";
 import { yearsLabel } from "./kpi-format";
 import {
-  compactMoney,
   countriesOf,
   moneyStat,
   onTrackShare,
@@ -40,10 +39,10 @@ const duration = (p: ProgramSummary) =>
   yearsLabel(p.startYear ?? p.endYear, p.endYear) ??
   yearsLabel(p.firstYear, p.lastYear);
 
-const budgetsOf = (p: ProgramSummary) =>
-  Object.entries(p.budgets).sort((a, b) => b[1] - a[1]);
-
 const ROWS_PER_PAGE = [10, 25, 50];
+
+/** Tighter cells and smaller type, so the program name has room on one line. */
+const COMPACT = { "& th, & td": { px: 1, py: 0.75, fontSize: 13 } };
 
 /**
  * Programs overview: headline figures across the programs, each program's details and KPI
@@ -101,6 +100,7 @@ export function ProgramsDashboard() {
       {
         label: "Total grant value",
         value: grant.value,
+        unit: grant.unit,
         caption: grant.caption ?? "sum of the programs' project budgets",
       },
       {
@@ -186,7 +186,7 @@ export function ProgramsDashboard() {
               ) : (
                 <>
                   <TableContainer>
-                    <Table size="small">
+                    <Table size="small" sx={COMPACT}>
                       <TableHead>
                         <TableRow>
                           <TableCell>Code</TableCell>
@@ -195,12 +195,10 @@ export function ProgramsDashboard() {
                           <TableCell align="right">Projects</TableCell>
                           <TableCell align="right">KPIs</TableCell>
                           <TableCell>KPI status</TableCell>
-                          <TableCell align="right">Grant value</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         {pageRows.map((program) => {
-                          const budgets = budgetsOf(program);
                           return (
                             <TableRow
                               key={program.programId}
@@ -219,7 +217,7 @@ export function ProgramsDashboard() {
                                   {program.code}
                                 </Typography>
                               </TableCell>
-                              <TableCell sx={{ maxWidth: 280 }}>
+                              <TableCell>
                                 <Typography
                                   variant="body2"
                                   sx={{ fontWeight: 600 }}
@@ -242,23 +240,6 @@ export function ProgramsDashboard() {
                                   atRisk={program.atRisk}
                                   offTrack={program.offTrack}
                                 />
-                              </TableCell>
-                              <TableCell
-                                align="right"
-                                className="tabular-nums"
-                                sx={{ whiteSpace: "nowrap" }}
-                              >
-                                {budgets.length
-                                  ? budgets.map(([currency, amount]) => (
-                                      <Typography
-                                        key={currency}
-                                        variant="body2"
-                                        sx={{ display: "block" }}
-                                      >
-                                        {compactMoney(amount, currency)}
-                                      </Typography>
-                                    ))
-                                  : "—"}
                               </TableCell>
                             </TableRow>
                           );

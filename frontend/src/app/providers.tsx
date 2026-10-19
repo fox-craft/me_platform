@@ -9,6 +9,9 @@ import { ColorModeProvider, useColorMode } from "@/lib/theme/theme-context";
 import { SidebarProvider } from "@/lib/layout/sidebar-context";
 import { NotifyProvider } from "@/lib/notify";
 import { QueryProvider } from "@/lib/query/client";
+import { LauncherProvider } from "@/lib/launcher/context";
+import type { LauncherApp } from "@/lib/launcher/apps";
+import { SessionErrorRedirect } from "@/components/auth/SessionErrorRedirect";
 
 function MuiThemeBridge({ children }: { children: React.ReactNode }) {
   const { mode } = useColorMode();
@@ -21,22 +24,25 @@ function MuiThemeBridge({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, apps }: { children: React.ReactNode; apps: LauncherApp[] }) {
   return (
     <SessionProvider
       // Polls GET /api/auth/session every 4 minutes (and on window focus),
       // which re-invokes the `jwt` callback in auth.ts and transparently
-      // refreshes the backend access token before it expires. This is the
-      // "background JWT refresh" mechanism referenced elsewhere in the app.
+      // refreshes the Keycloak access token (and the platform profile) before
+      // it expires.
       refetchInterval={4 * 60}
       refetchOnWindowFocus
     >
+      <SessionErrorRedirect />
       <AppRouterCacheProvider options={{ key: "mui" }}>
         <ColorModeProvider>
           <MuiThemeBridge>
             <NotifyProvider>
               <QueryProvider>
-                <SidebarProvider>{children}</SidebarProvider>
+                <LauncherProvider apps={apps}>
+                  <SidebarProvider>{children}</SidebarProvider>
+                </LauncherProvider>
               </QueryProvider>
             </NotifyProvider>
           </MuiThemeBridge>

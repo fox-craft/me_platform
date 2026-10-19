@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import {
   Avatar,
   Box,
@@ -16,11 +16,11 @@ import {
   ButtonBase,
 } from "@mui/material";
 import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
-import KeyRoundedIcon from "@mui/icons-material/KeyRounded";
-import Link from "next/link";
+import ManageAccountsRoundedIcon from "@mui/icons-material/ManageAccountsRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import { useColorMode } from "@/lib/theme/theme-context";
+import { useLauncherApps } from "@/lib/launcher/context";
 
 function initials(name?: string | null) {
   if (!name) return "U";
@@ -35,6 +35,8 @@ function initials(name?: string | null) {
 export function UserMenu({ collapsed }: { collapsed: boolean }) {
   const { data: session } = useSession();
   const { mode, toggleMode } = useColorMode();
+  // Keycloak's account console: password, two-factor, sessions
+  const accountUrl = useLauncherApps().find((app) => app.id === "account")?.href;
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -96,12 +98,12 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
           )}
         </Box>
         <Divider />
-        {(!user?.authProvider || user.authProvider === "password" || user.authProvider === "credentials") && (
-          <MenuItem component={Link} href="/account/password" onClick={() => setAnchorEl(null)}>
+        {accountUrl && (
+          <MenuItem component="a" href={accountUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAnchorEl(null)}>
             <ListItemIcon>
-              <KeyRoundedIcon fontSize="small" />
+              <ManageAccountsRoundedIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Change password</ListItemText>
+            <ListItemText>Account &amp; security</ListItemText>
           </MenuItem>
         )}
         <MenuItem onClick={toggleMode}>
@@ -112,7 +114,8 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
           <Switch size="small" checked={mode === "dark"} onChange={toggleMode} onClick={(e) => e.stopPropagation()} />
         </MenuItem>
         <Divider />
-        <MenuItem onClick={() => signOut({ callbackUrl: "/login" })}>
+        {/* ends the Keycloak session too, so every app that shares it is signed out */}
+        <MenuItem component="a" href="/api/auth/federated-logout">
           <ListItemIcon>
             <LogoutRoundedIcon fontSize="small" color="error" />
           </ListItemIcon>

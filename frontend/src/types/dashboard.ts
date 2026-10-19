@@ -3,6 +3,12 @@
 import type { AdminAreas, AggregationMethod, MinimalUser, ProjectStatus } from "./framework";
 
 export type KpiStatus = "ON_TRACK" | "AT_RISK" | "OFF_TRACK" | "NO_TARGET";
+
+/** One value per year, as the trend charts and sparklines draw it. */
+export interface YearValue {
+  year: number;
+  value: number;
+}
 export type TrendGranularity = "YEARS" | "QUARTERS";
 export type Quarter = "Q1" | "Q2" | "Q3" | "Q4";
 
@@ -14,7 +20,8 @@ export const KPI_STATUS_LABELS: Record<KpiStatus, string> = {
   NO_TARGET: "No target",
 };
 
-export type OutcomeStatus = "UNVERIFIED" | "VERIFIED";
+/** UNVERIFIED = new (from the pipeline), VERIFIED = approved for the dashboards, FLAGGED = in doubt. */
+export type OutcomeStatus = "UNVERIFIED" | "VERIFIED" | "FLAGGED";
 
 /**
  * The outcome filters shared by /v2/outcomes and the /v2/dashboard endpoints (backend
@@ -192,4 +199,31 @@ export interface ProgramSummary {
   budgets: Record<string, number>;
   /** where its projects work */
   areas?: AdminAreas | null;
+}
+
+/** A reference to a KPI, program or project (backend MinimalRef). */
+export interface OutcomeRef {
+  id: string;
+  code: string;
+  name: string;
+}
+
+/** One raw outcome row of GET /v2/outcomes (backend KpiOutcomeResponse). */
+export interface KpiOutcomeRow {
+  id: string;
+  kpi: OutcomeRef;
+  program: OutcomeRef | null;
+  project: OutcomeRef | null;
+  period: { year: number; quarter: Quarter | null; month: number | null };
+  admin: { admin0En: string | null; region: string | null; admin1En: string | null } | null;
+  disaggregate: Record<string, string>;
+  value: number;
+  trend: { progress: number | null; variance: number | null } | null;
+  onTrack: boolean | null;
+  datasetId: string | null;
+  status: OutcomeStatus;
+  verifiedBy: string | null;
+  verifiedDate: string | null;
+  flaggedBy: string | null;
+  flaggedDate: string | null;
 }

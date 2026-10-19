@@ -257,9 +257,6 @@ export function DashboardOverview() {
       )}
 
       <Stack spacing={1}>
-        <Typography variant="overline" color="text.secondary">
-          Headline outputs
-        </Typography>
         {loadingKpis || outputs.length > 0 ? (
           <StatStrip
             stats={
@@ -387,7 +384,7 @@ export function DashboardOverview() {
                             variant="outlined"
                             clickable
                             component={NextLink}
-                            href={`/dashboard/institutional-kpis/compare?kpiId=${kpi.id}`}
+                            href={`/dashboard/compare?kpiId=${kpi.id}`}
                             label={kpi.code}
                             title={`${kpi.name}: compare across programs and projects`}
                           />

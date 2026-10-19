@@ -136,8 +136,9 @@ export function useFilterFields(
         plural: "Verification status",
         section: "Data quality",
         options: [
-          { value: "VERIFIED", label: "Verified" },
-          { value: "UNVERIFIED", label: "Unverified" },
+          { value: "VERIFIED", label: "Approved" },
+          { value: "UNVERIFIED", label: "New" },
+          { value: "FLAGGED", label: "Flagged" },
         ],
       },
     ];

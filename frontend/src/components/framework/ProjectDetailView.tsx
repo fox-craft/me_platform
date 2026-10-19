@@ -14,6 +14,7 @@ import { ProjectProgressSummary } from "./ProjectProgressSummary";
 import { ProjectIndicatorsSection } from "./ProjectIndicatorsSection";
 import { ProjectActivitiesSection } from "./ProjectActivitiesSection";
 import { ProjectKpiStatusSection } from "./ProjectKpiStatusSection";
+import { ProjectFormsSection } from "@/components/forms/ProjectFormsSection";
 import { useProjectSummaries } from "@/lib/dashboard/queries";
 import { useProgramOptions, useProject } from "@/lib/framework/queries";
 import { entityNames, useEntityTree } from "@/lib/iam/queries";
@@ -129,6 +130,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
       <ProjectProgressSummary projectId={projectId} currency={p?.currency} />
       <ProjectKpiStatusSection projectId={projectId} />
       <ProjectActivitiesSection projectId={projectId} currency={p?.currency} />
+      <ProjectFormsSection projectId={projectId} />
       <ProjectIndicatorsSection projectId={projectId} />
 
       {editing && p && <ProjectFormDialog project={p} onClose={() => setEditing(false)} />}

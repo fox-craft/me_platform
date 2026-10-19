@@ -1,0 +1,59 @@
+# IITA layer over kobo-docker's front end (applied last by kobo/kobo.sh):
+# - joins the platform's network, where the gateway routes forms./kc./ee.<BASE_DOMAIN> to
+#   kobo's nginx and resolves those names (and auth.<BASE_DOMAIN>, Keycloak) for the containers;
+# - publishes no ports (the gateway is the only edge);
+# - single sign-on through Keycloak (kobo/iita_kpi, mounted into the stock KPI image).
+# Relative paths resolve from me_data/ (the compose project directory).
+
+x-iita-kpi: &iita-kpi
+  # KPI with the platform's look (kobo/theme/kpi; ./kobo/kobo.sh build-theme)
+  image: ${KPI_IMAGE:-iita-me/kpi:2.026.37-iita}
+  environment:
+    - DJANGO_SETTINGS_MODULE=iita_kpi.settings
+    - KEYCLOAK_ISSUER=${PUBLIC_SCHEME:-http}://auth.${BASE_DOMAIN:-me.test}/realms/iita
+    - KEYCLOAK_KOBO_CLIENT_ID=kobo-kpi
+    # where KPI sends people who sign out (the app ends the Keycloak session)
+    - IITA_APP_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
+    - KEYCLOAK_KOBO_CLIENT_SECRET=${KC_KOBO_CLIENT_SECRET:?set KC_KOBO_CLIENT_SECRET in .env}
+    # platform roles that may use KoboToolbox, and those that make a KPI superuser
+    - KOBO_ALLOWED_ROLES=${KOBO_ALLOWED_ROLES:-SUPER_ADMIN,ADMIN,MEL_STAFF,DATA_MANAGER}
+    - KOBO_SUPERUSER_ROLES=${KOBO_SUPERUSER_ROLES:-SUPER_ADMIN}
+    # the platform API's key to the private API at /iita-api/ (kobo/iita_kpi/api.py)
+    - KOBO_SERVICE_TOKEN=${KOBO_SERVICE_TOKEN:?set KOBO_SERVICE_TOKEN in .env}
+  volumes:
+    - ../kobo/iita_kpi:/srv/src/kpi/iita_kpi:ro
+  networks:
+    me-network:
+
+services:
+  kpi:
+    <<: *iita-kpi
+  worker:
+    <<: *iita-kpi
+  worker_low_priority:
+    <<: *iita-kpi
+  worker_long_running_tasks:
+    <<: *iita-kpi
+  worker_kobocat:
+    <<: *iita-kpi
+  beat:
+    <<: *iita-kpi
+
+  nginx:
+    ports: !reset []
+    networks:
+      me-network:
+        aliases:
+          - kobo-nginx
+
+  enketo_express:
+    # the image is published for amd64 only (emulated on Apple silicon)
+    platform: linux/amd64
+    # fetches forms from kc.<BASE_DOMAIN>, which resolves through the platform network
+    networks:
+      me-network:
+
+networks:
+  me-network:
+    name: ${ME_DOCKER_NETWORK:-iita-me-platform_me-network}
+    external: true

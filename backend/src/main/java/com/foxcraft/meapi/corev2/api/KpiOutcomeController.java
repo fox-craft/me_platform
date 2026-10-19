@@ -2,6 +2,7 @@ package com.foxcraft.meapi.corev2.api;
 
 import com.foxcraft.meapi.corev2.dto.request.KpiOutcomeRequest;
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
+import com.foxcraft.meapi.corev2.dto.request.OutcomeStatusRequest;
 import com.foxcraft.meapi.corev2.dto.response.KpiOutcomeResponse;
 import com.foxcraft.meapi.corev2.service.KpiOutcomeService;
 import jakarta.validation.Valid;
@@ -32,8 +33,9 @@ import java.util.UUID;
 public class KpiOutcomeController {
     private final KpiOutcomeService service;
 
+    /** outcomes:view (admin side) or dashboard:data:view (the dashboards' Data page). */
     @GetMapping
-    @PreAuthorize("@access.has('outcomes:view')")
+    @PreAuthorize("@access.hasAny('outcomes:view', 'dashboard:data:view')")
     public Page<KpiOutcomeResponse> list(OutcomeFilter filter,
             @PageableDefault(size = 50, sort = "period.year", direction = Sort.Direction.DESC) Pageable pageable) {
         return service.list(filter, pageable);
@@ -61,30 +63,23 @@ public class KpiOutcomeController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("@access.has('outcomes:delete')")
+    @PreAuthorize("@access.hasAny('outcomes:delete', 'outcomes:validate', 'outcomes:approve')")
     public void delete(@PathVariable UUID id) {
         service.delete(List.of(id));
     }
 
     @DeleteMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("@access.has('outcomes:delete')")
+    @PreAuthorize("@access.hasAny('outcomes:delete', 'outcomes:validate', 'outcomes:approve')")
     public void deleteMany(@RequestBody List<UUID> ids) {
         service.delete(ids);
     }
 
-    /** Validate: UNVERIFIED -> VERIFIED. */
+    /** Review: marks the outcomes VERIFIED (approved for the dashboards) or FLAGGED. */
     @PostMapping("/verify")
-    @PreAuthorize("@access.has('outcomes:validate')")
-    public List<KpiOutcomeResponse> verify(@RequestBody List<UUID> ids) {
-        return service.verify(ids);
-    }
-
-    /** Approve (publish) verified outcomes. */
-    @PostMapping("/approve")
-    @PreAuthorize("@access.has('outcomes:approve')")
-    public List<KpiOutcomeResponse> approve(@RequestBody List<UUID> ids) {
-        return service.approve(ids);
+    @PreAuthorize("@access.hasAny('outcomes:validate', 'outcomes:approve')")
+    public List<KpiOutcomeResponse> verify(@Valid @RequestBody OutcomeStatusRequest request) {
+        return service.verify(request);
     }
 
     @PostMapping("/recompute-trends")

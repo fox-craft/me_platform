@@ -27,19 +27,6 @@ PROGRAMS = [
     ("BREED-MZE", "Maize Improvement Program", "BREED", "Biotechnology and Genetic Improvement", "research", 24),
     ("BREED-SOY", "Soybean Breeding Program", "BREED", "Biotechnology and Genetic Improvement", "research", 25),
     ("BREED-YAM", "Yam Improvement Program", "BREED", "Biotechnology and Genetic Improvement", "research", 26),
-    ("GENEBANK", "Genebank (Genetic Resources Centre)", None, "Biotechnology and Genetic Improvement", "research", 30),
-    ("SEED", "Seed Systems", None, "Plant Production, Plant Health, Nutrition and Food Technology", "research", 40),
-    ("FSA", "Farming Systems Agronomy", None, "Natural Resource Management", "research", 50),
-    ("PH", "Plant Health", None, "Plant Production, Plant Health, Nutrition and Food Technology", "research", 60),
-    ("NRM", "Natural Resource Management", None, "Natural Resource Management", "research", 70),
-    ("MECH", "Mechanization", None, "Plant Production, Plant Health, Nutrition and Food Technology", "research", 80),
-    ("FIAS", "Foresight, Impact Assessment and Scaling", None, "Social Science and Agribusiness", "research", 90),
-    ("GYSI", "Gender, Youth and Social Inclusion", None, "Social Science and Agribusiness", "research", 100),
-    ("NH", "Nutrition and Health", None, "Plant Production, Plant Health, Nutrition and Food Technology", "research", 110),
-    ("RCA", "Resilience and Climate Adaptation", None, "Natural Resource Management", "research", 120),
-    ("VCMA", "Value Chains, Markets and Agribusiness", None, "Social Science and Agribusiness", "research", 130),
-    ("CDO", "Capacity Development Office", None, None, "support", 200),
-    ("DRM", "Data and Research Methods", None, None, "support", 210),
 ]
 
 HUBS = [
@@ -106,46 +93,22 @@ ORGANISATIONS = [
 # code, name, acronym, program, inferred, countries, donor, start, end, status, source_url
 P = "https://iita.org/project/"
 PROJECTS = [
-    ("BASICS2", "Building an Economically Sustainable Integrated Cassava Seed System, Phase II", "BASICS-II", "SEED", True, "NGA,TZA", "BMGF", 2020, 2025, "closed", "https://www.iita.org/news-item/project-to-build-sustainable-cassava-seed-system-in-africa-gets-new-phase/"),
-    ("PROSSIVA", "Program for Seed System Innovation for Vegetatively-propagated Crops in Africa", "PROSSIVA", "SEED", True, "GHA,NGA,RWA,TZA,UGA", "BMGF", 2022, 2027, "active", "https://prossiva.iita.org/about-prossiva/"),
     ("NEXTGEN", "NextGen Cassava Breeding, Phase 2", "NextGen Cassava", "BREED-CAS", True, "NGA,UGA,TZA", "BMGF", 2018, 2027, "active", "https://www.nextgencassava.org/our-mission/"),
-    ("AICCRA-GH", "Accelerating Impacts of CGIAR Climate Research for Africa — Ghana", "AICCRA", "RCA", True, "GHA", "WORLDBANK", 2021, 2025, "closed", P + "accelerating-impacts-of-cgiar-climate-research-for-africa-aiccra-ghana-program/"),
-    ("TAAT2", "Technologies for African Agricultural Transformation, Phase II", "TAAT II", "FIAS", True, "BEN,CMR,COD,GMB,KEN,MWI", "AFDB", 2022, 2027, "active", P + "technologies-for-african-agricultural-transformation-phase-ii/"),
-    ("ENABLE-TAAT", "ENABLE-TAAT Youth in Agribusiness Compact", "ENABLE-TAAT", "GYSI", False, "TZA,UGA,KEN,NGA,ZMB,COD", "AFDB", 2018, 2026, "active", "https://youthagripreneurs.org/enable-taat/"),
-    ("YAW-NG", "Young Africa Works — agribusiness training and start-up for Nigeria's young people", "Young Africa Works", "GYSI", False, "NGA", "MCF", 2020, 2025, "closed", P + "an-innovative-approach-to-agribusiness-training-and-start-up-for-nigerias-young-people-within-the-young-africa-works-program/"),
-    ("ACAI", "African Cassava Agronomy Initiative", "ACAI", "FSA", True, "COD,GHA,NGA,TZA,UGA", "BMGF", 2015, 2022, "closed", "https://mel.cgiar.org/projects/acai"),
-    ("AFRISING2", "Africa RISING Phase II", "Africa RISING", "FSA", True, "GHA,MLI,MWI,TZA,ZMB", "USAID", 2017, 2022, "closed", "https://africa-rising.net/tag/phase-ii/"),
     ("DRYCROPS", "AVISA → Dryland Crops (IITA leads cowpea)", "Dryland Crops", "BREED-COW", False, "BFA,ETH,GHA,MLI,NGA,TZA,UGA", "BMGF", 2019, 2024, "closed", P + "accelerated-varietal-improvement-and-seed-delivery-of-legumes-and-cereals-in-africa-avisa/"),
-    ("AFLASAFE-EA", "Aflasafe for aflatoxin management (East Africa)", "Aflasafe EA", "PH", True, "TZA,UGA,KEN,MDG", None, 2025, 2028, "active", P + "aflasafe-for-aflatoxin-management/"),
-    ("AFLASAFE-SD", "Aflatoxin biocontrol in groundnut, sorghum, sesame and cottonseed value chains, Sudan", "Aflasafe Sudan", "PH", True, "SDN", None, 2024, 2027, "active", P + "development-and-promotion-of-aflatoxin-biological-control-in-the-groundnut-sorghum-sesame-and-cottonseed-value-chains-to-improve-public-health-and-enhance-food-security-in-sudan/"),
-    ("1000FARMS", "1000 Farms Trials Platform", "1000FARMS", "DRM", True, "KEN,NGA,RWA,TZA,UGA,ZWE", "ALLIANCE-FUND", 2021, 2025, "closed", P + "1000-farms-trials-platform/"),
     ("AFPBA-CRISPR", "African Plant Breeding Academy CRISPR Course", "AfPBA CRISPR", "BIOTECH", False, "KEN", None, 2023, 2026, "active", P + "african-plant-breeding-academy-afpba-crispr-course-in-kenya/"),
-    ("RTBFOODS", "RTBfoods — breeding RTB products for end-user preferences", "RTBfoods", "NH", True, "BEN,CMR,CIV,NGA,UGA", "BMGF", 2017, 2022, "closed", "https://www.cirad.fr/en/worldwide/cirad-worldwide/projects/rtb-foods-project"),
-    ("CBSD-ECSA", "Mitigating cassava virus epidemics and whitefly vectors in East, Central and Southern Africa", "CBSD ECSA", "PH", True, "COD,TZA,ZMB", None, 2023, 2025, "closed", P + "mitigating-the-impacts-of-cassava-virus-epidemics-and-their-whitefly-vectors-in-east-central-and-southern-africa-through-surveillance-scaling-of-digital-extension-tools-and-ipm/"),
     ("VIRCA", "Virus Resistant Cassava for Africa Deployment", "VIRCA", "BIOTECH", True, "KEN,RWA", None, 2023, 2024, "closed", P + "virca-deployment/"),
-    ("ZAMBEZI", "Data-driven agronomy and climate adaptation in the Zambezi River Basin", "Zambezi agronomy", "FSA", True, "AGO,MOZ,ZMB", None, 2025, 2027, "active", P + "advancing-sustainable-agronomy-and-climate-adaptation-through-data-driven-agricultural-solutions-in-the-zambezi-river-basin/"),
-    ("AGVACS", "AgVACS — climate-smart agronomy vision for adapted crops and soils", "AgVACS", "FSA", True, "GHA,NGA", None, 2025, 2028, "active", P + "agvacs-a-climate-smart-agronomy-vision-for-adapted-crops-and-soils/"),
-    ("ZEROHUNGER", "Agricultural transformation in Nigerian states and Togolese regions towards Zero Hunger", "Zero Hunger", "VCMA", True, "NGA,TGO", "IFAD", 2021, 2026, "active", "https://www.iita.org/iita-project/agricultural-transformation-in-nigerian-federal-states-and-togolese-regions-towards-achieving-zero-hunger/"),
     ("SOYIMPROVE", "Strengthening soybean crop improvement in Africa", "Soybean improvement", "BREED-SOY", False, "BEN,ETH,GHA,KEN,MWI,MLI,NGA,TZA,UGA,ZMB", None, 2023, 2027, "active", P + "strengthening-soybean-crop-improvement-in-africa-to-accelerate-development-of-a-stream-of-climate-smart-varieties-for-small-scale-producers-enabling-their-income-growth-improved-nutrition-and-natio-10/"),
     ("BBB", "Breeding Better Bananas", "BBB", "BREED-BAN", False, "TZA,UGA", None, 2018, 2028, "active", P + "breeding-better-bananas/"),
     ("CASSAVA-EA", "Cassava improvement at the East African Hub", "Cassava EA", "BREED-CAS", True, "KEN,TZA,UGA", None, 2025, 2028, "active", P + "cassava-improvement-at-the-east-african-hub/"),
     ("COWPEA-NG", "Fast-tracking release and commercialization of climate-resilient cowpea varieties in Nigeria", "Cowpea NG", "BREED-COW", True, "NGA", None, 2025, 2027, "active", P + "fast-tracking-release-registration-and-commercialization-of-climate-resilience-cowpea-varieties-to-increase-yield-and-enhance-food-and-nutrition-security-in-nigeria/"),
     ("GI-PPP", "CGIAR Genetic Innovations Public-Private Partnership Platform", "GI PPP", "BREED", True, "NGA", "CGIAR", 2023, 2027, "active", P + "cgiar-genetic-innovations-public-private-partnership-platform/"),
-    ("CTEH", "Crops to End Hunger CtEH-07 / CtEH-16", "CtEH", "GENEBANK", True, "NGA,KEN", "CGIAR", 2023, 2024, "closed", P + "crops-to-end-hunger-cteh-research-project-cteh-07-upgrading-infrastructure-and-facilities-for-accelerated-breeding-and-genetic-gain-in-cassava-cteh-16-regional-germplasm-hub-for-vegetativ/"),
-    ("AID-I-MZ", "Accelerated Innovation Delivery Initiative for Mozambique", "AID-I", "SEED", True, "MOZ", "USAID", 2024, 2028, "active", P + "iita-accelerated-innovation-delivery-initiative-aid-i-for-mozambique/"),
-    ("CANALLS", "Agroecology Living Labs in the humid tropics of Central and Eastern Africa", "CANALLS", "NRM", True, "BDI,COD,RWA,CMR", "EU", 2023, 2026, "active", P + "driving-agroecological-transitions-in-the-humid-tropics-of-central-and-eastern-africa-through-transdisciplinary-agroecology-living-labs-canalls/"),
-    ("SOILVALUES", "Soil Values Project in West Africa", "Soil Values", "NRM", True, "BFA,MLI,NER,NGA", "DGIS", 2024, 2034, "active", P + "soil-values-project-in-west-africa/"),
-    ("MADIPHS", "Malawi Digital Plant Health Service", "MaDiPHS", "PH", True, "MWI", None, 2022, 2027, "active", P + "malawi-digital-plant-health-service-madiphs/"),
-    ("ACRESAL", "ACReSAL — technical assistance for climate-smart agriculture, 19 northern states", "ACReSAL", "RCA", True, "NGA", "WORLDBANK", 2026, 2027, "planned", P + "agro-climatic-resilience-in-semi-arid-landscapes-acresal-technical-assistance-for-climate-smart-agriculture-and-farmer-led-irrigation-development-in-19-northern-states-and-the-federal-capital-terri/"),
-    ("LARACI", "Sustainable land management and climate-resilient agri-food systems, Côte d'Ivoire", "LARACI", "RCA", True, "CIV", "GCF", 2026, 2031, "planned", P + "enhancing-sustainable-land-management-and-climate-resilient-agri-food-systems-in-cote-divoire-laraci/"),
     ("YAMCOWPEA-JP", "Advanced utilization of yam and cowpea genetic resources under unfavourable environments", "Yam-cowpea genetic resources", "BREED-YAM", True, "BFA,MDG,NGA", None, 2021, 2026, "active", P + "advanced-utilization-of-genetic-resources-of-yam-and-cowpea-for-food-security-and-land-sustainability-under-unfavorable-environments/"),
 ]
 
 PROJECT_COMMODITIES = {
-    "BASICS2": "cassava", "PROSSIVA": "cassava,yam,banana", "NEXTGEN": "cassava", "ACAI": "cassava", "DRYCROPS": "cowpea",
-    "AFLASAFE-EA": "maize,groundnut", "AFLASAFE-SD": "groundnut,sorghum", "RTBFOODS": "cassava,yam,banana", "CBSD-ECSA": "cassava",
-    "VIRCA": "cassava", "ZEROHUNGER": "maize,cassava", "SOYIMPROVE": "soybean", "BBB": "banana", "CASSAVA-EA": "cassava",
-    "COWPEA-NG": "cowpea", "CTEH": "cassava", "AID-I-MZ": "maize,soybean", "YAMCOWPEA-JP": "yam,cowpea", "TAAT2": "cassava,maize,fish",
+    "NEXTGEN": "cassava", "DRYCROPS": "cowpea",
+    "VIRCA": "cassava", "SOYIMPROVE": "soybean", "BBB": "banana", "CASSAVA-EA": "cassava",
+    "COWPEA-NG": "cowpea", "YAMCOWPEA-JP": "yam,cowpea",
 }
 
 

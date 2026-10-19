@@ -37,6 +37,7 @@ import LockResetRoundedIcon from "@mui/icons-material/LockResetRounded";
 import ForwardToInboxRoundedIcon from "@mui/icons-material/ForwardToInboxRounded";
 import BlockRoundedIcon from "@mui/icons-material/BlockRounded";
 import HowToRegRoundedIcon from "@mui/icons-material/HowToRegRounded";
+import ReplayRoundedIcon from "@mui/icons-material/ReplayRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
 import { InviteUserDialog } from "./InviteUserDialog";
@@ -46,7 +47,7 @@ import {
   entityRows,
   useAccessRequestCount,
   useEntityTree,
-  useInvitationStatus,
+  useProvisioningStatus,
   usePermissionCatalog,
   useRoles,
   useUserAction,
@@ -54,11 +55,12 @@ import {
 } from "@/lib/iam/queries";
 import { usePermissions } from "@/lib/permissions";
 import { useDebounced } from "@/lib/use-debounced";
-import { AUTH_PROVIDER_LABELS, USER_STATUS_LABELS, type EmailStatus, type User, type UserStatus } from "@/types/iam";
+import { AUTH_PROVIDER_LABELS, USER_STATUS_LABELS, type ProvisioningStatus, type ProvisioningTarget, type User, type UserStatus } from "@/types/iam";
 
 const STATUS_TABS: { value: UserStatus | ""; label: string }[] = [
   { value: "", label: "All" },
   { value: "ACTIVE", label: "Active" },
+  { value: "PENDING_ACTIVATION", label: "Invited" },
   { value: "ACCESS_REQUEST", label: "Access requests" },
   { value: "DEACTIVATED", label: "Deactivated" },
 ];
@@ -67,12 +69,14 @@ const STATUS_COLOR: Record<UserStatus, "success" | "warning" | "default" | "info
   ACTIVE: "success",
   ACCESS_REQUEST: "warning",
   PENDING: "info",
+  PENDING_ACTIVATION: "info",
   DEACTIVATED: "default",
 };
 
 /**
  * Users of the admin's entities: invite, edit profile/roles/access, approve access
- * requests (SSO sign-ins nobody set up), reset passwords, (de)activate.
+ * requests (sign-ins nobody set up), send password resets, (de)activate. Account changes are
+ * pushed to Keycloak in the background; the Sign-in column shows when that is still pending or failed.
  */
 export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?: string; initialStatus?: string }) {
   const { has } = usePermissions();
@@ -100,7 +104,7 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
   const entityOptions = useEntityTree({ select: entityRows }).data ?? [];
   const catalog = usePermissionCatalog();
   const pageIds = (users.data?.content ?? []).map((u) => u.id);
-  const invitations = useInvitationStatus(pageIds);
+  const provisioning = useProvisioningStatus(pageIds);
   const userAction = useUserAction();
 
   const [inviteOpen, setInviteOpen] = React.useState(false);
@@ -111,7 +115,10 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
   const lookupsReady = !!(roles.data && entities.data && catalog.data);
 
   // errors are shown by the mutation; swallow them so the confirm dialog just closes
-  const act = (action: "activate" | "deactivate" | "resetPassword" | "resendInvitation", user: User) =>
+  const act = (
+    action: "activate" | "deactivate" | "resetPassword" | "resendInvitation" | "retryProvisioning",
+    user: User
+  ) =>
     userAction.mutateAsync({ action, user }).catch(() => {});
 
   const target = menu?.user;
@@ -121,7 +128,7 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
     <>
       <PageHeader
         title="Users"
-        description="Users are only created by administrators. SSO sign-ins from unknown emails appear as access requests for you to approve."
+        description="Users are only created by administrators. Sign-ins from people nobody set up appear as access requests for you to approve."
         action={
           canManage && (
             <Button
@@ -280,12 +287,7 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
                     <Typography variant="caption">
                       {(user.authProviders ?? []).map((p) => AUTH_PROVIDER_LABELS[p]).join(", ") || "—"}
                     </Typography>
-                    {user.setPassword && user.status === "ACTIVE" && (
-                      <Tooltip title="Has not replaced the temporary password yet">
-                        <Chip size="small" label="Invited" sx={{ ml: 0.5 }} />
-                      </Tooltip>
-                    )}
-                    <InvitationChip email={invitations.data?.[user.id]} />
+                    <ProvisioningChip status={provisioning.data?.[user.id]} />
                   </TableCell>
                   <TableCell>
                     <Chip size="small" color={STATUS_COLOR[user.status]} label={USER_STATUS_LABELS[user.status]} />
@@ -371,15 +373,26 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
             <ListItemText>{target.status === "ACCESS_REQUEST" ? "Approve access" : "Activate"}</ListItemText>
           </MenuItem>
         )}
-        {target && target.status === "ACTIVE" && (
+        {target && provisioning.data?.[target.id]?.status === "FAILED" && (
+          <MenuItem
+            onClick={() => {
+              closeMenu();
+              void act("retryProvisioning", target);
+            }}
+          >
+            <ListItemIcon>
+              <ReplayRoundedIcon fontSize="small" />
+            </ListItemIcon>
+            <ListItemText>Retry account set-up</ListItemText>
+          </MenuItem>
+        )}
+        {target && (target.status === "ACTIVE" || target.status === "PENDING_ACTIVATION") && (
           <MenuItem
             onClick={() => {
               closeMenu();
               setConfirm({
                 title: `Resend the invitation to ${fullName(target)}?`,
-                message: target.setPassword
-                  ? "A new temporary password is generated and emailed; the previous one stops working."
-                  : "They are emailed their role, organisation and how to sign in. Their password is unchanged.",
+                message: "They are emailed a new link to set their password. Earlier links keep working until they expire.",
                 confirmLabel: "Resend",
                 onConfirm: () => act("resendInvitation", target),
               });
@@ -391,14 +404,15 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
             <ListItemText>Resend invitation</ListItemText>
           </MenuItem>
         )}
-        {target && target.status === "ACTIVE" && (target.authProviders ?? ["PASSWORD"]).includes("PASSWORD") && (
+        {target && target.status === "ACTIVE" && (
           <MenuItem
             onClick={() => {
               closeMenu();
               setConfirm({
-                title: `Reset password for ${fullName(target)}?`,
-                message: "A new temporary password is emailed to them; their current password stops working.",
-                confirmLabel: "Reset password",
+                title: `Send ${fullName(target)} a password reset?`,
+                message:
+                  "They are emailed a link to choose a new password; their current password works until they do. People who sign in with their organisation's SSO don't need this.",
+                confirmLabel: "Send link",
                 onConfirm: () => act("resetPassword", target),
               });
             }}
@@ -406,7 +420,7 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
             <ListItemIcon>
               <LockResetRoundedIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText>Reset password</ListItemText>
+            <ListItemText>Send password reset</ListItemText>
           </MenuItem>
         )}
         {target && target.status !== "DEACTIVATED" && (
@@ -460,25 +474,30 @@ export function UsersView({ initialEntityId, initialStatus }: { initialEntityId?
   );
 }
 
-/** Delivery state of the user's latest invitation email; nothing once it was sent. */
-function InvitationChip({ email }: { email?: EmailStatus }) {
-  if (!email || email.status === "SENT") return null;
-  const failed = email.status === "FAILED";
-  const retrying = !failed && email.attempts > 0;
+/** The user's set-up in the connected systems while it is pending or failed; nothing once done. */
+function ProvisioningChip({ status }: { status?: ProvisioningStatus }) {
+  if (!status || status.status === "DONE") return null;
+  // the system that isn't done: Keycloak (sign-in) or KoboToolbox (data collector links)
+  const [system, target] =
+    (Object.entries(status.targets) as [ProvisioningTarget, NonNullable<ProvisioningStatus["targets"][ProvisioningTarget]>][])
+      .find(([, t]) => t.status === status.status) ?? [];
+  const systemName = system === "KOBO" ? "KoboToolbox" : "Keycloak";
+  const failed = status.status === "FAILED";
+  const retrying = !failed && (target?.attempts ?? 0) > 0;
   const title = failed
-    ? `Invitation email failed after ${email.attempts} attempts: ${email.lastError ?? "unknown error"}. Use "Resend invitation".`
+    ? `Set-up in ${systemName} failed after ${target?.attempts ?? 0} attempts: ${target?.lastError ?? "unknown error"}. Use "Retry account set-up".`
     : retrying
-      ? `Sending failed (${email.lastError ?? "unknown error"}); retrying${
-          email.nextAttemptAt ? ` at ${new Date(email.nextAttemptAt).toLocaleTimeString()}` : ""
+      ? `${systemName} didn't respond (${target?.lastError ?? "unknown error"}); retrying${
+          target?.nextAttemptAt ? ` at ${new Date(target.nextAttemptAt).toLocaleTimeString()}` : ""
         }.`
-      : "Invitation email queued.";
+      : `Setting up the account in ${systemName}.`;
   return (
     <Tooltip title={title}>
       <Chip
         size="small"
         color={failed ? "error" : retrying ? "warning" : "default"}
         variant={failed ? "filled" : "outlined"}
-        label={failed ? "Invite failed" : retrying ? "Invite retrying" : "Invite queued"}
+        label={failed ? "Set-up failed" : retrying ? "Set-up retrying" : "Setting up"}
         sx={{ ml: 0.5 }}
       />
     </Tooltip>

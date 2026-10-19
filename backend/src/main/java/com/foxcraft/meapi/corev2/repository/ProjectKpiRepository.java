@@ -19,6 +19,9 @@ import java.util.UUID;
 public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, JpaSpecificationExecutor<ProjectKpi> {
     boolean existsByAssetUidAndBlockKey(String assetUid, String blockKey);
 
+    /** Indicators of the project mapping blocks of this form. */
+    long countByProjectIdAndAssetUid(UUID projectId, String assetUid);
+
     /** [projectId, kpiId, programId] of the project indicators, optionally of one program and/or one project. */
     @Query("""
             select pk.project.id, pk.kpi.id, pk.program.id from V2ProjectKpi pk
@@ -33,6 +36,9 @@ public interface ProjectKpiRepository extends JpaRepository<ProjectKpi, UUID>, J
     /** Distinct [programId, projectId] pairs: the projects reporting KPIs under each program. */
     @Query("select distinct pk.program.id, pk.project.id from V2ProjectKpi pk where pk.program.id in :programIds")
     List<Object[]> findProjectIdsByPrograms(Collection<UUID> programIds);
+
+    /** The indicator of a project and program tracking a KPI (one block of the project's survey). */
+    java.util.List<ProjectKpi> findByProjectIdAndProgramIdAndKpiId(UUID projectId, UUID programId, UUID kpiId);
 
     boolean existsByAssetUidAndBlockKeyAndIdNot(String assetUid, String blockKey, UUID id);
 

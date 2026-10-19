@@ -30,7 +30,7 @@ import {
 } from "@/types/dashboard";
 import { AGGREGATION_LABELS, type Kpi } from "@/types/framework";
 
-const PATH = "/dashboard/institutional-kpis/compare";
+const PATH = "/dashboard/compare";
 
 const standing = (c: StatusCounts) =>
   `${c.onTrack} on track · ${c.atRisk} at risk · ${c.offTrack} off track`;

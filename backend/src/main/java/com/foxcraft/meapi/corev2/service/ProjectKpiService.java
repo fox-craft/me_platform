@@ -8,6 +8,7 @@ import com.foxcraft.meapi.corev2.mapper.CoreV2Mapper;
 import com.foxcraft.meapi.corev2.model.AggregationMethod;
 import com.foxcraft.meapi.corev2.model.ProjectKpi;
 import com.foxcraft.meapi.corev2.repository.CoreV2Specifications;
+import com.foxcraft.meapi.corev2.repository.ProjectFormRepository;
 import com.foxcraft.meapi.corev2.repository.ProjectKpiRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -28,6 +29,7 @@ public class ProjectKpiService {
     private final ProgramKpiService programKpiService;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final ProjectFormRepository projectForms;
 
     public Page<ProjectKpiResponse> list(ProjectKpiFilter filter, Pageable pageable) {
         return repository.findAll(CoreV2Specifications.projectKpis(filter)
@@ -80,6 +82,11 @@ public class ProjectKpiService {
     private void validateDataSource(ProjectKpi entity) {
         String asset = entity.getAssetUid();
         String block = entity.getBlockKey();
+        // once a project links its forms, its indicators read from those forms only
+        if (asset != null && !projectForms.findByProjectId(entity.getProject().getId()).isEmpty()
+                && !projectForms.existsByProjectIdAndAssetUid(entity.getProject().getId(), asset)) {
+            throw CoreV2Errors.badRequest("Form " + asset + " is not linked to this project; link it under Forms first");
+        }
         if (asset != null && block != null) {
             boolean taken = entity.getId() == null
                     ? repository.existsByAssetUidAndBlockKey(asset, block)

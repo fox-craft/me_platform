@@ -88,7 +88,7 @@ ALTER TABLE org.program ADD COLUMN IF NOT EXISTS source_url        text;
 ALTER TABLE org.program ADD COLUMN IF NOT EXISTS sort_order        int;
 
 CREATE TABLE IF NOT EXISTS org.project (
-  project_id  text PRIMARY KEY,           -- e.g. 'BASICS2' (real) or 'DEX-01' (demo)
+  project_id  text PRIMARY KEY,           -- e.g. 'NEXTGEN' (real) or 'DEX-01' (demo)
   program_id  text NOT NULL REFERENCES org.program(program_id),
   name        text NOT NULL,
   start_year  int  NOT NULL,

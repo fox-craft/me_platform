@@ -3,51 +3,20 @@
 import * as React from "react";
 import { useSession } from "next-auth/react";
 import type { MenuItem, Permission, Role, SessionUser } from "@/types/index";
+import { hasPermission, hasRole, rawDataRestriction } from "@/lib/access";
 
-/**
- * Checks whether `user` satisfies `required`.
- * - "*" in the user's permission list grants everything.
- * - A namespace wildcard like "admin:*" grants every permission that
- *   starts with "admin:".
- * - `required` may be a single permission or a list; a list is satisfied if
- *   the user has ANY one of them.
- */
-export function hasPermission(
-  user: Pick<SessionUser, "permissions"> | undefined | null,
-  required?: Permission | Permission[]
-): boolean {
-  if (!required) return true;
-  if (!user?.permissions?.length) return false;
-  if (user.permissions.includes("*")) return true;
-
-  const requiredList = Array.isArray(required) ? required : [required];
-  return requiredList.some((perm) =>
-    user.permissions.some((granted) => {
-      if (granted === perm) return true;
-      if (granted.endsWith(":*")) {
-        const namespace = granted.slice(0, -1);
-        return perm.startsWith(namespace);
-      }
-      return false;
-    })
-  );
-}
-
-export function hasRole(user: Pick<SessionUser, "roles"> | undefined | null, roles: Role | Role[]): boolean {
-  if (!user?.roles?.length) return false;
-  const roleList = Array.isArray(roles) ? roles : [roles];
-  return roleList.some((role) => user.roles.includes(role));
-}
+export { hasPermission, hasRole, rawDataRestriction };
 
 /** Recursively filters menu items the current user cannot access. */
 export function filterMenuByPermission(
   items: MenuItem[],
-  user: Pick<SessionUser, "permissions"> | undefined | null
+  user: Pick<SessionUser, "permissions" | "policy"> | undefined | null
 ): MenuItem[] {
   return items.reduce<MenuItem[]>((visibleItems, item) => {
     const children = item.children ? filterMenuByPermission(item.children, user) : undefined;
 
     if (!hasPermission(user, item.permission)) return visibleItems;
+    if (item.individualData && user?.policy?.aggregatesOnly) return visibleItems;
     if (item.children && children?.length === 0) return visibleItems;
 
     visibleItems.push(children ? { ...item, children } : item);
@@ -79,5 +48,7 @@ export function usePermissions() {
     user,
     has: (required?: Permission | Permission[]) => hasPermission(user, required),
     hasRole: (roles: Role | Role[]) => hasRole(user, roles),
+    /** Why individual submissions may not be shown to this user, or null when they may. */
+    rawDataRestriction: rawDataRestriction(user),
   };
 }

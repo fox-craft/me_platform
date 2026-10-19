@@ -8,26 +8,27 @@ export interface Ref {
   name: string;
 }
 
-/** Filters over /v2/data-logs/{geojson,tiles}; every one is optional. */
-export interface DataLogFilters {
-  programId?: string;
-  projectId?: string;
-  assetUid?: string;
-  latestOnly: boolean;
-}
-
-export const DEFAULT_FILTERS: DataLogFilters = { latestOnly: true };
-
-export interface DataLogPointProps {
-  dataLogId: string;
-  pointIndex: number;
+/**
+ * A submission point's properties: the GeoJSON ones of GET /v2/submissions/geojson (the vector
+ * tiles carry the same in snake_case, see SubmissionTileLayer). datasetId + submissionId fetch
+ * the submission's detail.
+ */
+export interface SubmissionPointProps {
+  id: string;
+  datasetId: string;
+  submissionId: string;
+  submissionUuid: string | null;
+  submissionTime: string | null;
   projectId: string | null;
   projectCode: string | null;
   programId: string | null;
   programCode: string | null;
-  assetUid: string | null;
-  submissionCount: number | null;
-  createdDate: string | null;
+  kpiId: string | null;
+  kpiCode: string | null;
+  admin0En: string | null;
+  region: string | null;
+  admin1En: string | null;
+  admin2En: string | null;
 }
 
 /** "CODE — Name", or just the code when no separate name is known. */
@@ -35,36 +36,18 @@ export function refLabel(ref: Ref): string {
   return ref.name && ref.name !== ref.code ? `${ref.code} — ${ref.name}` : ref.code;
 }
 
-/** Programs and projects that have points, from a data-log FeatureCollection. */
-export function refsFromFeatures(features: { properties: DataLogPointProps }[]): { programs: Ref[]; projects: Ref[] } {
-  const programs = new Map<string, Ref>();
-  const projects = new Map<string, Ref>();
-  for (const { properties: p } of features) {
-    if (p.programId && p.programCode) programs.set(p.programId, { id: p.programId, code: p.programCode, name: p.programCode });
-    if (p.projectId && p.projectCode) projects.set(p.projectId, { id: p.projectId, code: p.projectCode, name: p.projectCode });
-  }
-  const byCode = (a: Ref, b: Ref) => a.code.localeCompare(b.code);
-  return { programs: [...programs.values()].sort(byCode), projects: [...projects.values()].sort(byCode) };
-}
-
-/** Query string for the data-log map endpoints; unset filters are left out. */
-export function filterQuery(filters: DataLogFilters): string {
-  const params = new URLSearchParams();
-  if (filters.programId) params.set("programId", filters.programId);
-  if (filters.projectId) params.set("projectId", filters.projectId);
-  if (filters.assetUid?.trim()) params.set("assetUid", filters.assetUid.trim());
-  if (!filters.latestOnly) params.set("latestOnly", "false");
-  return params.toString();
-}
-export const DATA_LOG_GEOJSON_PATH = "/v2/data-logs/geojson";
+export const SUBMISSION_GEOJSON_PATH = "/v2/submissions/geojson";
 /**
  * Tiles are fetched by the map itself through the BFF proxy (app/api/backend), which attaches
  * the signed-in user's access token server-side, so the backend scopes the points to what the
  * user may see and the token never reaches browser code. The proxy passes the backend's
  * Cache-Control (private, 5 min) through, so the browser caches tiles.
  */
-export const DATA_LOG_TILE_URL = "/api/backend/v2/data-logs/tiles/{z}/{x}/{y}.mvt";
-export const DATA_LOG_TILE_LAYER = "data_logs";
+export const SUBMISSION_TILE_URL = "/api/backend/v2/submissions/tiles/{z}/{x}/{y}.mvt";
+export const SUBMISSION_TILE_LAYER = "submissions";
+
+/** The filters of the platform filter drawer that describe a submission; the rest don't apply to the map. */
+export const MAP_OMITTED_FILTERS = ["disaggregate", "status", "onTrack"] as const;
 
 // ---- layers ----
 
@@ -82,8 +65,8 @@ export interface OverlayLayer {
 /** Overlays shown in the layer list; add future layers here. */
 export const INITIAL_OVERLAYS: OverlayLayer[] = [
   {
-    id: "data-logs",
-    label: "Data logs",
+    id: "submissions",
+    label: "Submissions",
     description: "Kobo submission locations, coloured by program",
     visible: true,
     style: "points",

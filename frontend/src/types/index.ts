@@ -26,9 +26,8 @@ export interface SessionUser {
   roles: Role[];
   permissions: Permission[];
   authProvider?: string;
-  /** true until the user replaces the temporary password they were invited with */
-  setPassword?: boolean;
-  entity?: { id: string; name: string } | null;
+  /** The user's tenant (entityId); type PARENT is the root tenant (IITA). */
+  entity?: TenantRef | null;
   policy?: AccessPolicy | null;
 }
 
@@ -40,18 +39,15 @@ export interface BackendUserProfile {
   image?: string;
   roles: Role[];
   permissions: Permission[];
-  setPassword?: boolean;
-  entity?: { id: string; name: string } | null;
+  entity?: TenantRef | null;
   policy?: AccessPolicy | null;
 }
 
-/** Shape returned by every backend auth endpoint (real or mocked), after backend-client mapping. */
-export interface BackendAuthResult {
-  user: BackendUserProfile;
-  accessToken: string;
-  refreshToken: string;
-  /** seconds until the access token expires */
-  expiresIn: number;
+/** A user's tenant as carried in the session. */
+export interface TenantRef {
+  id: string;
+  name: string;
+  type?: "PARENT" | "DONOR" | "MEMBER" | "PARTNER";
 }
 
 export interface MenuItem {
@@ -61,44 +57,8 @@ export interface MenuItem {
   icon?: string;
   /** Permission required to see this item. Omit for always-visible items. */
   permission?: Permission | Permission[];
+  /** Shows individual records (e.g. the map): hidden from aggregates-only roles. */
+  individualData?: boolean;
   children?: MenuItem[];
 }
 
-export interface KpiSummary {
-  id: string;
-  label: string;
-  value: string;
-  delta?: string;
-  trend?: "up" | "down" | "flat";
-  target?: string;
-}
-
-export interface ProgramSummary {
-  id: string;
-  name: string;
-  region: string;
-  status: "On track" | "At risk" | "Delayed" | "Completed";
-  progress: number;
-  budgetUtilization: number;
-  lead: string;
-  projectsCount: number;
-}
-
-export interface ProjectSummary {
-  id: string;
-  programId: string;
-  name: string;
-  country: string;
-  status: "On track" | "At risk" | "Delayed" | "Completed";
-  progress: number;
-  startDate: string;
-  endDate: string;
-}
-
-export interface NotificationItem {
-  id: string;
-  title: string;
-  description: string;
-  timestamp: string;
-  read: boolean;
-}

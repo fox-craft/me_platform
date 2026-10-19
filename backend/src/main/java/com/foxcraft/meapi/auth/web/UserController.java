@@ -23,7 +23,7 @@ import com.foxcraft.meapi.auth.dto.request.CreateUserRequest;
 import com.foxcraft.meapi.auth.dto.request.UserAccessRequest;
 import com.foxcraft.meapi.auth.dto.request.UserUpdateRequest;
 import com.foxcraft.meapi.auth.dto.response.BulkRegistrationResponse;
-import com.foxcraft.meapi.auth.dto.response.EmailStatusResponse;
+import com.foxcraft.meapi.auth.dto.response.ProvisioningStatusResponse;
 import com.foxcraft.meapi.auth.dto.response.GenericResponse;
 import com.foxcraft.meapi.auth.dto.response.UserAccessResponse;
 import com.foxcraft.meapi.auth.dto.response.UserResponse;
@@ -127,17 +127,26 @@ public class UserController {
     }
 
     @PostMapping("/{id}/resend-invitation")
-    @Operation(summary = "Queue the invitation email again (a new temporary password if they haven't set one)")
+    @Operation(summary = "Email the set-password invitation again (and retry any failed provisioning)")
     @PreAuthorize("@access.has('users:manage')")
     public GenericResponse<UserResponse> resendInvitation(@PathVariable(name = "id") UUID userId) {
         return userService.resendInvitation(userId);
     }
 
-    @GetMapping("/invitation-status")
-    @Operation(summary = "Latest invitation email per user: PENDING (queued/retrying), SENT or FAILED")
+    @GetMapping("/provisioning-status")
+    @Operation(summary = "Where each user's account set-up in Keycloak stands: PENDING (queued / retrying), DONE or FAILED")
     @PreAuthorize("@access.has('users:view')")
-    public Map<UUID, EmailStatusResponse> invitationStatus(@RequestParam List<UUID> ids) {
-        return userService.invitationStatus(ids);
+    public Map<UUID, ProvisioningStatusResponse> provisioningStatus(@RequestParam List<UUID> ids) {
+        return userService.provisioningStatus(ids);
+    }
+
+    @PostMapping("/{id}/provisioning/retry")
+    @Operation(summary = "Run the user's unfinished account set-up again now")
+    @PreAuthorize("@access.has('users:manage')")
+    public GenericResponse<Integer> retryProvisioning(@PathVariable(name = "id") UUID userId) {
+        int retried = userService.retryProvisioning(userId);
+        return GenericResponse.<Integer>builder().data(retried)
+                .message(retried == 0 ? "Nothing to retry." : "Retrying " + retried + " step(s).").build();
     }
 
     @GetMapping("/{id}")
@@ -147,7 +156,7 @@ public class UserController {
     }
 
     @PostMapping(value = "/reset-password")
-    @Operation(summary = "Reset password for users using the forgot password flow")
+    @Operation(summary = "Email the user a link to choose a new password")
     @PreAuthorize("@access.has('users:manage')")
     public GenericResponse<String> resetPassword(@Valid @RequestBody UUID useId) {
         return userService.resetPassword(useId);

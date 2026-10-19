@@ -59,9 +59,14 @@ Create a version two of the core M&E framework in the backend which entails the 
 - ProgramId (optional)
 - Kobo Asset_uuid
 - Data/submissions/log::jsonb
-- Geom::geometry(MultiPoint,4326) - the submissions' geopoints, set by the pipeline's extract_geom; GIST index created at startup
-- Map: GET /v2/data-logs/tiles/{z}/{x}/{y}.mvt (layer data_logs; optional projectId, programId, assetUid; latestOnly defaults to true)
-- Map: GET /v2/data-logs/geojson (FeatureCollection, one Point per submission; same filters plus bbox=west,south,east,north). Both built in PostGIS by DataLogGeoRepository
+- Detail: GET /v2/data-logs/{id}/submissions/{submissionId} (Kobo _id or _uuid): the submission's row plus its answers (needs data:sensitive:view)
+
+# Submission - one row per submission of a DataLog, filled by the pipeline's extract_geom
+- DatasetId (the data_log), ProjectId, ProgramId, SubmissionId (Kobo _id, else _uuid), SubmissionUuid, SubmissionTime, SubmissionIndex (position in DataLog.data; the detail API reads the answers from there)
+- KpiId - the one KPI the submission reports on, selected in the survey (a submission feeds one KPI)
+- Admin0En, Region, Admin1En, Admin2En
+- Geom::geometry(Point,4326) from the submission's geopoint, null without one; GIST index created at startup. Only the newest dump of an asset keeps rows; deleting a DataLog deletes its rows
+- Map: GET /v2/submissions/tiles/{z}/{x}/{y}.mvt (layer submissions) and GET /v2/submissions/geojson (plus bbox=west,south,east,north). Both take the platform OutcomeFilter as query params (kpiId, programId, projectId, year/quarter/month of the submission time, admin0En, region, admin1En; the outcome-only fields are ignored) and are built in PostGIS by SubmissionGeoRepository. A point's properties carry datasetId + submissionId for the detail API
 
 Apis
 1. GET: Outcomes (with filters: KpiOutcome fields). Returns all KpiOutcome fields and minimal responses of Program, Project, kpi i.e. codes, id

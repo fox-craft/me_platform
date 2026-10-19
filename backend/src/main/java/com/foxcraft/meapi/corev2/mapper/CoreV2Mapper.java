@@ -129,6 +129,8 @@ public interface CoreV2Mapper {
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "verifiedBy", ignore = true)
     @Mapping(target = "verifiedDate", ignore = true)
+    @Mapping(target = "flaggedBy", ignore = true)
+    @Mapping(target = "flaggedDate", ignore = true)
     @Mapping(target = "approvedBy", ignore = true)
     @Mapping(target = "approvedDate", ignore = true)
     void update(KpiOutcomeRequest request, @MappingTarget KpiOutcome entity);
@@ -164,6 +166,5 @@ public interface CoreV2Mapper {
     @Mapping(target = "project", ignore = true)
     @Mapping(target = "program", ignore = true)
     @Mapping(target = "submissionCount", ignore = true)
-    @Mapping(target = "geom", ignore = true)
     DataLog toEntity(DataLogRequest request);
 }

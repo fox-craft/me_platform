@@ -22,6 +22,7 @@ import {
   matchesPreset,
   periodPresets,
   useDashboardFilters,
+  type DashboardFilters,
   type FilterScope,
 } from "@/lib/dashboard/filters";
 
@@ -39,6 +40,7 @@ export function FilterDrawer({
   fields,
   scope,
   knownAreas,
+  omit = [],
 }: {
   open: boolean;
   onClose: () => void;
@@ -46,10 +48,12 @@ export function FilterDrawer({
   scope: FilterScope;
   /** the areas found in the outcome data, for the sub-national choices */
   knownAreas?: KnownArea[];
+  /** filters the page doesn't offer: left out of the choices and the applied count */
+  omit?: readonly (keyof DashboardFilters)[];
 }) {
   const { filters, update, clear } = useDashboardFilters();
   const presets = React.useMemo(() => periodPresets(), []);
-  const count = activeCount(filters, scope);
+  const count = activeCount(filters, scope, omit);
 
   return (
     <Drawer
@@ -118,7 +122,7 @@ export function FilterDrawer({
                     />
                   ))
                 )}
-                {section === "Data quality" && (
+                {section === "Data quality" && !omit.includes("onTrack") && (
                   <Stack spacing={0.75}>
                     <Typography variant="caption" color="text.secondary">
                       Against target

@@ -7,6 +7,8 @@ export interface Stat {
   label: string;
   /** the headline figure, already formatted */
   value: React.ReactNode;
+  /** a smaller prefix on the same line, e.g. a currency sign */
+  unit?: string;
   /** what qualifies it, e.g. "62% on track" */
   caption?: React.ReactNode;
 }
@@ -19,8 +21,19 @@ export function StatCard({ stat, loading = false }: { stat: Stat; loading?: bool
         <Typography variant="body2" color="text.secondary">
           {stat.label}
         </Typography>
-        <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 700, lineHeight: 1.15 }}>
-          {loading ? <Skeleton width={90} /> : stat.value}
+        <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap" }}>
+          {loading ? (
+            <Skeleton width={90} />
+          ) : (
+            <>
+              {stat.unit && (
+                <Typography component="span" sx={{ fontSize: "0.6em", fontWeight: 600, mr: 0.5, color: "text.secondary" }}>
+                  {stat.unit}
+                </Typography>
+              )}
+              {stat.value}
+            </>
+          )}
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ minHeight: 18 }}>
           {loading ? "" : stat.caption}

@@ -4,5 +4,16 @@ client_secret_*.json
 # macOS Finder metadata
 .DS_Store
 volumes/**
+volumes.zip
 .env.local
 stack.env
+
+# Compose settings and secrets (copy .env.example)
+.env
+
+# KoboToolbox: generated config (secrets) and the kobo-install copy used to generate it
+kobo-env/
+kobo/.kobo-install/
+
+# Institutional SSO settings (client secrets): keycloak/sso/<institution>.env
+keycloak/sso/*.env
