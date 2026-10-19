@@ -34,3 +34,20 @@ export function hasRole(user: Pick<SessionUser, "roles"> | undefined | null, rol
   const roleList = Array.isArray(roles) ? roles : [roles];
   return roleList.some((role) => user.roles.includes(role));
 }
+
+/**
+ * Why the user may not see individual submissions, or null when they may. Submissions are raw
+ * survey records that can hold names and identification numbers, so they need the sensitive data
+ * permission and are never shown to aggregates-only roles (the API enforces the same).
+ */
+export function rawDataRestriction(
+  user: Pick<SessionUser, "permissions" | "policy"> | undefined | null,
+): string | null {
+  if (user?.policy?.aggregatesOnly) {
+    return "Your role is limited to aggregated figures, so individual submissions are not shown: they are survey records that can contain personal information such as names and identification numbers.";
+  }
+  if (!hasPermission(user, "data:sensitive:view")) {
+    return "Individual submissions are not shown because your role does not have the sensitive data permission: they are survey records that can contain personal information such as names and identification numbers.";
+  }
+  return null;
+}

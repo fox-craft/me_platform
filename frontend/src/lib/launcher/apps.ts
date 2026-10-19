@@ -1,4 +1,4 @@
-import type { Permission } from "@/types/index";
+import type { Permission, Role } from "@/types/index";
 
 /**
  * The platform's apps, as the app launcher (waffle menu) and the post-sign-in redirect see
@@ -18,7 +18,12 @@ export interface LauncherApp {
   color: string;
   /** Needed to see the app; any one of a list. Omit for apps everyone gets. */
   permission?: Permission | Permission[];
+  /** Also needed: one of these roles (apps that are not about a permission but about who the user is). */
+  roles?: Role[];
 }
+
+/** Roles that may open the FormBuilder: it designs the forms every project collects its data with. */
+export const FORMBUILDER_ROLES: Role[] = ["SUPER_ADMIN", "ADMIN", "DATA_MANAGER", "MEL_STAFF"];
 
 /** Runtime URLs of the apps on other subdomains (server env, read in the root layout). */
 export interface LauncherEnv {
@@ -43,16 +48,16 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       id: "gis",
       label: "GIS Map",
       description: "Where the data was collected",
-      href: "/gis",
+      href: "/dashboard/map",
       icon: "Map",
       color: "#1f8a4c",
-      permission: "dashboard:view",
+      permission: "dashboard:map:view",
     },
     {
       id: "forms",
       label: "Forms",
       description: "Your projects' data collection forms",
-      href: "/forms",
+      href: "/admin/framework/forms",
       icon: "Assignment",
       color: "#c94f14",
       permission: ["forms:view", "forms:collect"],
@@ -67,13 +72,13 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       permission: "admin:framework:view",
     },
     {
-      id: "reports",
-      label: "Reports",
-      description: "Reports and exports",
-      href: "/reports",
-      icon: "Summarize",
+      id: "data",
+      label: "Data",
+      description: "Raw outcome data behind the KPIs",
+      href: "/dashboard/data",
+      icon: "TableChart",
       color: "#c77700",
-      permission: "reports:view",
+      permission: "dashboard:data:view",
     },
     {
       id: "iam",
@@ -95,6 +100,7 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       icon: "DesignServices",
       color: "#7a4fa0",
       permission: "forms:link",
+      roles: FORMBUILDER_ROLES,
     });
   }
   if (env.accountUrl) {

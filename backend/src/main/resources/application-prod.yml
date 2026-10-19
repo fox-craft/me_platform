@@ -15,4 +15,5 @@ spring:
 
 app:
   seed:
-    corev2: false
+    # a new deployment sets APP_SEED_COREV2=true for its first start; it seeds only into an empty framework
+    corev2: ${APP_SEED_COREV2:false}

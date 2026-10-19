@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { SignInError } from "@/components/auth/SignInError";
 import { keycloakLogoutUrl } from "@/lib/auth/keycloak";
 
-export const metadata: Metadata = { title: "Sign-in problem · IITA M&E Platform" };
+export const metadata: Metadata = {
+  title: "Sign-in problem",
+  description:
+    "Why your sign-in to the IITA Data Collection and M&E Platform was refused, and how to get access.",
+};
 
 /**
  * Where a refused sign-in lands (NextAuth's error page): Keycloak signed the user in, but the

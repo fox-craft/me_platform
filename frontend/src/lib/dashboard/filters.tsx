@@ -106,9 +106,14 @@ export function wantedKpis(kpiIds: string[], filters: DashboardFilters): string[
   return filters.kpiId.length ? kpiIds.filter((id) => filters.kpiId.includes(id)) : kpiIds;
 }
 
-/** How many of the filters shown at this level are set. */
-export function activeCount(filters: DashboardFilters, scope: FilterScope = {}): number {
+/** How many of the filters shown at this level are set; `omit` are filters the page doesn't offer. */
+export function activeCount(
+  filters: DashboardFilters,
+  scope: FilterScope = {},
+  omit: readonly (keyof DashboardFilters)[] = [],
+): number {
   return (Object.keys(filters) as (keyof DashboardFilters)[]).filter((key) => {
+    if (omit.includes(key)) return false;
     if ((key === "programId" && (scope.programId || scope.projectId)) || (key === "projectId" && scope.projectId))
       return false;
     const value = filters[key];

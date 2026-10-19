@@ -78,7 +78,7 @@ public class SignInService {
             if (user != null) {
                 if (!claims.emailVerified()) {
                     return refuse(AccountAccessException.NOT_PROVISIONED, "Verify your email address ("
-                            + claims.email() + ") in your account before signing in to the IITA M&E platform.");
+                            + claims.email() + ") in your account before signing in to the IITA Data Collection and M&E Platform.");
                 }
                 link(user, claims);
             }
@@ -100,7 +100,7 @@ public class SignInService {
             }
             case DEACTIVATED -> {
                 return refuse(AccountAccessException.DEACTIVATED, "Your account (" + user.getEmail()
-                        + ") has been deactivated on the IITA M&E platform. Contact your administrator.");
+                        + ") has been deactivated on the IITA Data Collection and M&E Platform. Contact your administrator.");
             }
             // the invitation went through: the token proves the Keycloak account exists
             case PENDING_ACTIVATION, PENDING -> user.activate();
@@ -161,7 +161,7 @@ public class SignInService {
     }
 
     private static String notProvisioned(String email) {
-        return "Your account (" + email + ") has not been set up on the IITA M&E platform under any entity. "
+        return "Your account (" + email + ") has not been set up on the IITA Data Collection and M&E Platform under any entity. "
                 + "An administrator has been notified and will contact you.";
     }
 

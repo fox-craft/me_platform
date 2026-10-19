@@ -77,8 +77,30 @@ The platform owns the data-collection experience over KPI's API; KPI stays the f
 - **Forms page** (`app.<BASE_DOMAIN>/forms`, "Forms" in the launcher): per project, the forms of
   the projects a user can access (`forms:view`) and the forms they collect with, with their links.
 
+## Look and feel
+
+KPI and Enketo wear the platform's theme (`frontend/src/lib/theme/theme.ts`): navy, the orange
+primary, Public Sans, 8px corners, the IITA logo and the platform's favicon (`kobo/theme/assets`;
+the gateway also serves the favicon for Enketo and as `/favicon.ico`).
+
+- **KPI (FormBuilder)**: the image `iita-me/kpi:2.026.37-iita` (`KPI_IMAGE`) is the stock KPI
+  image with `kobo/theme/kpi/apply_theme.py` applied to its sources and its frontend recompiled
+  with KPI's own webpack build. The script re-colours KPI's Sass palette (`jsapp/scss/colors.scss`:
+  grays → the app's navy-tinted neutrals, blue → orange, teal → the app's green) and Mantine theme,
+  swaps Roboto for Public Sans, the header logo and the favicon. Each edit checks its anchor, so a
+  KPI upgrade that moved one fails the build instead of shipping half a theme.
+  `./kobo/kobo.sh build-theme` rebuilds it (`up` builds it when missing); for production, build it
+  once and push it to your registry, then set `KPI_IMAGE` to that tag.
+- **Enketo (web forms)**: the logo (linking to the app) and the hidden "Powered by" footer are
+  Enketo settings, written into `kobo-env/enketo_express/config.json` by `generate-env.py`
+  (`generate`, then `restart enketo_express`). The gateway's `ee.` block swaps Enketo's brand
+  colours and font in its stylesheets (`sub_filter`) and links `kobo/theme/web/enketo.css`
+  (font files, page, header, buttons, focus rings), served at `ee.<domain>/__iita/`.
+
 ## Upgrading
 
 Bump `KOBO_VERSION` in `generate-env.py` and the `me_data` submodule (your fork synced to the
 upstream tag) together, run `./kobo/kobo.sh generate`, `pull`, `up`; KPI runs its migrations on
-start. Read KoboToolbox's release notes first.
+start. Read KoboToolbox's release notes first. Bump the KPI version in `kobo/theme/kpi/Dockerfile`
+and `KPI_IMAGE`, run `build-theme` and fix any anchor `apply_theme.py` reports; check Enketo's
+colours in the gateway still match its `theme-kobo.css`.

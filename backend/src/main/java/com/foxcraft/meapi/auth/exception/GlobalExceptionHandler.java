@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleDisabled(DisabledException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("status", 403,
                 "error", AccountAccessException.DISABLED,
-                "message", "This account is not active on the IITA M&E platform. Contact your administrator."));
+                "message", "This account is not active on the IITA Data Collection and M&E Platform. Contact your administrator."));
     }
 
     @ExceptionHandler(UsernameNotFoundException.class)

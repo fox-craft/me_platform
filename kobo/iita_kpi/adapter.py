@@ -92,7 +92,7 @@ class KeycloakSocialAccountAdapter(SocialAccountAdapter):
                 extra_context={
                     'error_title': t('No access to data collection'),
                     'error_message': t(
-                        'Your IITA M&E platform account does not include KoboToolbox. '
+                        'Your IITA Data Collection and M&E Platform account does not include KoboToolbox. '
                         'Ask your administrator for a role with data collection access.'
                     ),
                 },

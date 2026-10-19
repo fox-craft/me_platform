@@ -12,12 +12,30 @@ proxy_buffers 8 256k;
 proxy_busy_buffers_size 256k;
 large_client_header_buffers 4 32k;
 
+# Behind another reverse proxy that ends TLS (production: the host's nginx, DEPLOYMENT.md), the
+# scheme and port the browser used arrive as X-Forwarded-*; the apps build their URLs and set
+# secure cookies from them. Without such a proxy (development) they are this server's own.
+map $http_x_forwarded_proto $fwd_proto {
+    default $scheme;
+    https   https;
+}
+map $http_x_forwarded_proto $fwd_port {
+    default $server_port;
+    https   443;
+}
+# the client's address, as the host's proxy saw it (only trusted from Docker's private ranges)
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 192.168.0.0/16;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
 proxy_set_header Host $host;
 proxy_set_header X-Real-IP $remote_addr;
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Proto $fwd_proto;
 proxy_set_header X-Forwarded-Host $host;
-proxy_set_header X-Forwarded-Port $server_port;
+proxy_set_header X-Forwarded-Port $fwd_port;
 
 # M&E platform (Next.js) and its API
 server {
@@ -40,6 +58,12 @@ server {
     listen 80;
     server_name auth.${BASE_DOMAIN};
 
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
     location / {
         set $keycloak http://keycloak:8080;
         proxy_pass $keycloak;
@@ -57,9 +81,15 @@ server {
 
     # Signing in to KPI is the platform's sign-in: its login page hands over to Keycloak.
     # /accounts/login/?local=1 keeps KPI's password form for the break-glass super_admin.
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
     location = /accounts/login/ {
         if ($arg_local = "") {
-            return 302 $scheme://formbuilder.${BASE_DOMAIN}/accounts/oidc/keycloak/login/?process=login&next=$arg_next;
+            return 302 $fwd_proto://formbuilder.${BASE_DOMAIN}/accounts/oidc/keycloak/login/?process=login&next=$arg_next;
         }
         set $kobo http://kobo-nginx;
         proxy_pass $kobo;
@@ -71,16 +101,92 @@ server {
     }
 }
 
-# KPI's OpenRosa endpoint (KoboCollect, Enketo submissions) and Enketo web forms
+# KPI's OpenRosa endpoint (KoboCollect, Enketo submissions)
 server {
     listen 80;
-    server_name kc.${BASE_DOMAIN} ee.${BASE_DOMAIN};
+    server_name kc.${BASE_DOMAIN};
     # submissions with photos, audio and other attachments
     client_max_body_size 100m;
+
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
 
     location / {
         set $kobo http://kobo-nginx;
         proxy_pass $kobo;
+    }
+}
+
+# Enketo web forms, in the platform's look (kobo/theme): the brand colours and font of Enketo's
+# stylesheets are swapped on the way through and kobo/theme/web/enketo.css is linked into its
+# pages. The logo and the hidden "Powered by" footer are Enketo settings (kobo/generate-env.py).
+server {
+    listen 80;
+    server_name ee.${BASE_DOMAIN};
+    client_max_body_size 100m;
+
+    # the platform's favicon (frontend/src/app/favicon.ico, copied to kobo/theme/assets)
+    location = /favicon.ico {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+
+    # Enketo's own icons (also under /x/, its offline-capable path)
+    location ~ ^(/x)?/images/favicon\.ico$ {
+        alias /usr/share/nginx/iita-theme/assets/favicon.ico;
+        expires 7d;
+    }
+    location ~ ^(/x)?/images/icon_180x180\.png$ {
+        alias /usr/share/nginx/iita-theme/assets/favicon.png;
+        expires 7d;
+    }
+
+    location /__iita/fonts/ {
+        alias /usr/share/nginx/iita-theme/assets/fonts/;
+        expires 30d;
+    }
+
+    location /__iita/ {
+        alias /usr/share/nginx/iita-theme/web/;
+        expires 1h;
+    }
+
+    location / {
+        set $kobo http://kobo-nginx;
+        proxy_pass $kobo;
+        # sub_filter needs uncompressed bodies. A proxy_set_header here replaces the inherited
+        # ones, so they are repeated (without Host, Kobo's nginx can't tell Enketo apart).
+        proxy_set_header Accept-Encoding "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $fwd_port;
+
+        sub_filter_types text/css;
+        sub_filter_once off;
+        sub_filter '</head>' '<link rel="stylesheet" media="all" type="text/css" href="/__iita/enketo.css"></head>';
+        # theme-kobo's blues → the app's orange scale (theme-grid is already orange)
+        sub_filter '#3e75a6' '#f26522';
+        sub_filter '#578fc0' '#f58a52';
+        sub_filter '#325e85' '#c94f14';
+        sub_filter '#135991' '#a8410f';
+        sub_filter '#66afe9' '#f9b48f';
+        sub_filter '#a1c0dc' '#fbc9ae';
+        sub_filter '#d2e9fc' '#fde0d0';
+        sub_filter '#ebf2f8' '#fef1ea';
+        sub_filter 'rgba(102, 175, 233, 0.6)' 'rgba(242, 101, 34, 0.35)';
+        sub_filter '#ce4f07' '#f26522';
+        sub_filter '%233e75a6' '%23f26522';
+        # text and font
+        sub_filter '#333333' '#180a03';
+        sub_filter '#555555' '#5a5f6a';
+        sub_filter "'OpenSans'" '"Public Sans", "OpenSans"';
+        sub_filter '"OpenSans"' '"Public Sans", "OpenSans"';
     }
 }
 
@@ -89,5 +195,5 @@ server {
 server {
     listen 80 default_server;
     server_name _;
-    return 302 $scheme://app.${BASE_DOMAIN}$request_uri;
+    return 302 $fwd_proto://app.${BASE_DOMAIN}$request_uri;
 }

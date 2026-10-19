@@ -118,12 +118,12 @@ export function KpiDetailView({ kpiId }: { kpiId: string }) {
           KPI framework
         </Button>
         <Stack direction="row" spacing={1}>
-          {has("dashboard:institutional-kpis:view") && (
+          {has("dashboard:compare:view") && (
             <Button
               variant="outlined"
               startIcon={<CompareArrowsRoundedIcon />}
               component={NextLink}
-              href={`/dashboard/institutional-kpis/compare?kpiId=${kpiId}`}
+              href={`/dashboard/compare?kpiId=${kpiId}`}
             >
               Compare
             </Button>

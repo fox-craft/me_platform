@@ -14,10 +14,9 @@ import org.hibernate.annotations.SQLDelete;
 import java.time.LocalDateTime;
 
 /**
- * An achieved KPI value. The Kobo pipeline writes these as UNVERIFIED; an M&E
- * officer verifies (validates) them, then a program leader or MEL staff approves
- * (publishes) verified ones. Verified outcomes are soft deleted, unverified ones
- * are deleted outright (see KpiOutcomeService#delete).
+ * An achieved KPI value. The Kobo pipeline writes these as UNVERIFIED; a reviewer verifies
+ * them (VERIFIED = approved for the dashboards) or flags them (FLAGGED = in doubt), see
+ * KpiOutcomeService#verify. Rejected outcomes are soft deleted (see KpiOutcomeService#delete).
  */
 @Entity(name = "V2KpiOutcome")
 @Table(name = "kpi_outcome", indexes = {
@@ -42,8 +41,16 @@ public class KpiOutcome extends KpiMeasurement {
 
     private LocalDateTime verifiedDate;
 
-    /** Set when a verified outcome is approved; approved outcomes are the published ones. */
+    /** Set while the status is FLAGGED. */
+    private String flaggedBy;
+
+    private LocalDateTime flaggedDate;
+
+    /** @deprecated approving is now part of verifying; no longer written. Kept for rows approved before. */
+    @Deprecated
     private String approvedBy;
 
+    /** @deprecated see {@link #approvedBy}. */
+    @Deprecated
     private LocalDateTime approvedDate;
 }

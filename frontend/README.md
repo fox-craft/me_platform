@@ -1,4 +1,4 @@
-# IITA M&E Platform — Frontend
+# IITA Data Collection and M&E Platform — Frontend
 
 Monitoring & Evaluation web app for the International Institute of Tropical Agriculture (IITA),
 built with Next.js (App Router), MUI and NextAuth v5. It signs in through Keycloak and reads all

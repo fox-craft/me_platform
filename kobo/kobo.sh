@@ -4,6 +4,7 @@
 # Enketo, nginx). The platform's gateway serves it at forms./kc./ee.<BASE_DOMAIN>.
 #
 #   ./kobo/kobo.sh generate         (re)generate kobo-env/ from .env (keeps existing secrets)
+#   ./kobo/kobo.sh build-theme      build the IITA-themed KPI image (kobo/theme/kpi), then `up`
 #   ./kobo/kobo.sh up               start (generates kobo-env/ first if missing)
 #   ./kobo/kobo.sh down | ps | pull | restart
 #   ./kobo/kobo.sh logs [service]   follow the front end's logs (e.g. kpi, enketo_express)
@@ -19,9 +20,14 @@ be() {
     -f "$KD/docker-compose.backend.yml" -f "$KD/docker-compose.backend.override.yml" "$@"
 }
 fe() {
+  # production (PUBLIC_SCHEME=https): the containers reach the public hostnames through the host's nginx
+  local prod=()
+  if grep -qE '^PUBLIC_SCHEME=https' "$ROOT/.env" 2>/dev/null; then
+    prod=(-f "$ROOT/kobo/docker-compose.frontend.prod.yml")
+  fi
   docker compose -p kobofe --project-directory "$KD" --env-file "$ROOT/.env" \
     -f "$KD/docker-compose.frontend.yml" -f "$KD/docker-compose.frontend.override.yml" \
-    -f "$ROOT/kobo/docker-compose.frontend.iita.yml" "$@"
+    -f "$ROOT/kobo/docker-compose.frontend.iita.yml" ${prod[@]+"${prod[@]}"} "$@"
 }
 
 require_setup() {
@@ -32,10 +38,18 @@ require_setup() {
 
 cmd="${1:-help}"
 shift || true
+KPI_IMAGE="${KPI_IMAGE:-iita-me/kpi:2.026.37-iita}"
+build_theme() {
+  docker build -f "$ROOT/kobo/theme/kpi/Dockerfile" -t "$KPI_IMAGE" "$ROOT/kobo/theme"
+}
+
 case "$cmd" in
   generate) python3 "$ROOT/kobo/generate-env.py" ;;
+  build-theme) build_theme ;;
   up)
     require_setup
+    # the themed KPI image is built locally (or pulled from a registry when KPI_IMAGE names one)
+    docker image inspect "$KPI_IMAGE" >/dev/null 2>&1 || docker pull "$KPI_IMAGE" 2>/dev/null || build_theme
     network="${ME_DOCKER_NETWORK:-iita-me-platform_me-network}"
     docker network inspect "$network" >/dev/null 2>&1 || {
       echo "Network $network not found: start the platform first (docker compose up -d)" >&2; exit 1; }

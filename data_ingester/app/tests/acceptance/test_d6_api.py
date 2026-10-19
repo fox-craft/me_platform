@@ -840,18 +840,18 @@ def test_a_window_figure_is_only_offered_where_it_can_be_deduplicated(tokens):
 def test_a_small_group_withholds_the_share_and_keeps_its_size(tokens):
     """The reporting threshold, end to end, on both the figure and its split.
 
-    1000FARMS trained sixteen national scientists in 2024. The share of them who
+    AFPBA-CRISPR trained fifteen national scientists in 2024. The share of them who
     are female is withheld — a share of sixteen people is unstable and, next to
     enough other columns, identifying — and so is the sex split behind it. What
     survives is the group size, because it is the REASON, and a suppression
     notice that cannot say how small the group was teaches the reader to ignore
     every future one.
 
-    The numerator goes with the value. "8 of 16" is exactly the split the policy
+    The numerator goes with the value. "8 of 15" is exactly the split the policy
     exists to withhold, and publishing it beside a withheld percentage would
     hand over the figure twice.
     """
-    status, body = get("/projects/1000FARMS/overview?period=2024", tokens["U-001"])
+    status, body = get("/projects/AFPBA-CRISPR/overview?period=2024", tokens["U-001"])
     assert status == 200
     threshold = body["min_group_size"]
 
@@ -905,7 +905,7 @@ def test_a_count_of_proposals_is_never_withheld(tokens):
     reader to scroll past the suppression notice. org.kpi.counts_people is what
     decides, so a proposal share stays visible however few proposals there were.
     """
-    status, body = get("/kpi?basis=live&program=DRM", tokens["U-001"])
+    status, body = get("/kpi?basis=live&program=BREED-CAS", tokens["U-001"])
     assert status == 200
     proposals = [
         item
@@ -1148,7 +1148,7 @@ def test_a_small_group_on_the_axis_withholds_the_share_and_keeps_its_size(tokens
     """The same policy as screens 1, 2 and 3, on the axis where it is most
     visible: a comparison of fourteen programmes with seven of them withheld.
 
-    The value and the numerator go — "8 of 16" is the split the threshold exists
+    The value and the numerator go — "8 of 15" is the split the threshold exists
     to withhold — and the denominator stays, because the group size is the reason
     and a notice that cannot say how small the group was teaches readers to
     ignore the next one.

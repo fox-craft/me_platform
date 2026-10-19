@@ -1,25 +1,25 @@
-code,name,category,unit,aggregation_method,details
-KPI 1,Papers in Thomson-indexed journals,Research Outputs,papers,SUM,COUNT(DISTINCT paper) from pub.record: Article/Review in SCIE/SSCI/AHCI/ESCI with a matched IITA author; distinct at each level
-KPI 2,Papers per Internationally Recruited Staff,Research Outputs,ratio,RATIO,"KPI 1 numerator / IRS FTE-years from org.staff_assignment, recomputed at each level"
-KPI 3,Papers with impact factor > 10,Research Outputs,papers,SUM,KPI 1 papers whose journal has JIF > 10 in the publication year (pub.journal_metric)
-KPI 4,PhD and MSc students enrolled,Training and Capacity Building,students,DISTINCT_COUNT,COUNT(DISTINCT student) from feed.student enrolled in period
-KPI 4a,% enrolled students who are female,Training and Capacity Building,%,PERCENTAGE,female / total enrolled (KPI 4)
-KPI 5,PhD and MSc theses accepted,Training and Capacity Building,theses,DISTINCT_COUNT,COUNT(DISTINCT student) with thesis_accepted_on in period
-KPI 5a,% theses by female students,Training and Capacity Building,%,PERCENTAGE,female / total theses (KPI 5)
-KPI 6,Delivery partners trained,Training and Capacity Building,people,DISTINCT_COUNT,Distinct respondents with exp_registered = yes or a named project training attended; dedup on rsp_key
-KPI 6a,% delivery partners trained who are female,Training and Capacity Building,%,PERCENTAGE,female distinct / total distinct (KPI 6)
-KPI 7,National scientists trained,Training and Capacity Building,people,DISTINCT_COUNT,Distinct course attendees from feed.training_attendance (switch source to survey when the Kobo course-attendance form is live); dedup on attendee hash
-KPI 7a,% scientists trained who are female,Training and Capacity Building,%,PERCENTAGE,female / total trained (KPI 7)
-KPI 8,Varieties released,Product Development,varieties,SUM,"feed.variety_release, deduplicated by variety_id across programs"
-KPI 9,Average % yield-related genetic gain,Product Development,%,WEIGHTED_AVERAGE,Σ(trial_count × gain_pct) / Σ trial_count across crops (feed.genetic_gain)
-KPI 10,Crop Trust performance compliance rate,Product Development,%,LATEST,Most recent validated feed.genebank_assessment on or before period end; never summed
-KPI 11,Innovations in TAAT e-Catalogue,Product Development,items,DISTINCT_COUNT,COUNT(DISTINCT innovation_id) from feed.taat_catalogue
-KPI 12,Innovations taken on by scaling partners,Product Development,items,DISTINCT_COUNT,COUNT(DISTINCT innovation_id) from feed.innovation_adoption
-KPI 13,Collaborations with ARIs,Recognition and Reputation,partners,DISTINCT_COUNT,"COUNT(DISTINCT partner_org_id) from feed.collaboration where partner_type = ari, active in period"
-KPI 14,Active collaborations with scaling partners,Recognition and Reputation,partners,DISTINCT_COUNT,"COUNT(DISTINCT source_record_id) from feed.collaboration where partner_type = scaling_partner, active in period"
-KPI 15,Awards to staff or project teams,Recognition and Reputation,awards,SUM,feed.engagement where engagement_type = award
-KPI 16,Invitations for presentations or seminars,Recognition and Reputation,invites,SUM,feed.engagement where engagement_type = invitation
-KPI 17,Direct engagements with senior policy makers,Recognition and Reputation,meetings,SUM,"feed.engagement where engagement_type = policy_engagement, deduplicated by event_id"
-KPI 18,% proposals with gender/youth/inclusion,Society Impact and Inclusion,%,PERCENTAGE,has_gysi / approved proposals decided in period (feed.proposal)
-KPI 19,% proposals with adaptation/mitigation,Society Impact and Inclusion,%,PERCENTAGE,has_climate / approved proposals decided in period
-KPI 20,% proposals with nutrition and health,Society Impact and Inclusion,%,PERCENTAGE,has_nutrition / approved proposals decided in period
+code,name,category,unit,aggregation_method,donor_relevant,sensitive,details
+KPI 1,Papers in Thomson-indexed journals,Research Outputs,papers,SUM,true,false,COUNT(DISTINCT paper) from pub.record: Article/Review in SCIE/SSCI/AHCI/ESCI with a matched IITA author; distinct at each level
+KPI 2,Papers per Internationally Recruited Staff,Research Outputs,ratio,RATIO,false,false,"KPI 1 numerator / IRS FTE-years from org.staff_assignment, recomputed at each level"
+KPI 3,Papers with impact factor > 10,Research Outputs,papers,SUM,true,false,KPI 1 papers whose journal has JIF > 10 in the publication year (pub.journal_metric)
+KPI 4,PhD and MSc students enrolled,Training and Capacity Building,students,DISTINCT_COUNT,true,true,COUNT(DISTINCT student) from feed.student enrolled in period
+KPI 4a,% enrolled students who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female / total enrolled (KPI 4)
+KPI 5,PhD and MSc theses accepted,Training and Capacity Building,theses,DISTINCT_COUNT,true,true,COUNT(DISTINCT student) with thesis_accepted_on in period
+KPI 5a,% theses by female students,Training and Capacity Building,%,PERCENTAGE,false,true,female / total theses (KPI 5)
+KPI 6,Delivery partners trained,Training and Capacity Building,people,DISTINCT_COUNT,true,true,Distinct respondents with exp_registered = yes or a named project training attended; dedup on rsp_key
+KPI 6a,% delivery partners trained who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female distinct / total distinct (KPI 6)
+KPI 7,National scientists trained,Training and Capacity Building,people,DISTINCT_COUNT,true,true,Distinct course attendees from feed.training_attendance (switch source to survey when the Kobo course-attendance form is live); dedup on attendee hash
+KPI 7a,% scientists trained who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female / total trained (KPI 7)
+KPI 8,Varieties released,Product Development,varieties,SUM,true,false,"feed.variety_release, deduplicated by variety_id across programs"
+KPI 9,Average % yield-related genetic gain,Product Development,%,WEIGHTED_AVERAGE,true,false,Σ(trial_count × gain_pct) / Σ trial_count across crops (feed.genetic_gain)
+KPI 10,Crop Trust performance compliance rate,Product Development,%,LATEST,false,false,Most recent validated feed.genebank_assessment on or before period end; never summed
+KPI 11,Innovations in TAAT e-Catalogue,Product Development,items,DISTINCT_COUNT,true,false,COUNT(DISTINCT innovation_id) from feed.taat_catalogue
+KPI 12,Innovations taken on by scaling partners,Product Development,items,DISTINCT_COUNT,true,false,COUNT(DISTINCT innovation_id) from feed.innovation_adoption
+KPI 13,Collaborations with ARIs,Recognition and Reputation,partners,DISTINCT_COUNT,false,false,"COUNT(DISTINCT partner_org_id) from feed.collaboration where partner_type = ari, active in period"
+KPI 14,Active collaborations with scaling partners,Recognition and Reputation,partners,DISTINCT_COUNT,false,false,"COUNT(DISTINCT source_record_id) from feed.collaboration where partner_type = scaling_partner, active in period"
+KPI 15,Awards to staff or project teams,Recognition and Reputation,awards,SUM,false,false,feed.engagement where engagement_type = award
+KPI 16,Invitations for presentations or seminars,Recognition and Reputation,invites,SUM,false,false,feed.engagement where engagement_type = invitation
+KPI 17,Direct engagements with senior policy makers,Recognition and Reputation,meetings,SUM,false,false,"feed.engagement where engagement_type = policy_engagement, deduplicated by event_id"
+KPI 18,% proposals with gender/youth/inclusion,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_gysi / approved proposals decided in period (feed.proposal)
+KPI 19,% proposals with adaptation/mitigation,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_climate / approved proposals decided in period
+KPI 20,% proposals with nutrition and health,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_nutrition / approved proposals decided in period

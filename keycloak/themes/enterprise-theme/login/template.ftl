@@ -42,7 +42,7 @@
     <#if themeResources?? && themeResources.favicons?has_content>
         <@themeResourceTags.renderFavicons themeResources.favicons url.resourcesPath />
     <#else>
-        <link rel="icon" type="image/svg+xml" href="${url.resourcesPath}/img/mark.svg" />
+        <link rel="icon" href="${url.resourcesPath}/img/favicon.ico" />
     </#if>
     <#if themeResources?? && themeResources.stylesCommon?has_content>
         <@themeResourceTags.renderStyles themeResources.stylesCommon url.resourcesCommonPath />
@@ -154,7 +154,7 @@
 <div class="iita-layout">
   <aside class="iita-brand" aria-hidden="true">
     <div class="iita-brand__top">
-      <img src="${url.resourcesPath}/img/mark.svg" alt="" width="40" height="40">
+      <img src="${url.resourcesPath}/img/mark.png" alt="" width="40" height="40" style="border-radius:9px">
       <span class="iita-brand__name">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
     </div>
     <div class="iita-brand__copy">

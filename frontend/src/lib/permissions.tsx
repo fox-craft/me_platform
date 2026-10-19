@@ -3,19 +3,20 @@
 import * as React from "react";
 import { useSession } from "next-auth/react";
 import type { MenuItem, Permission, Role, SessionUser } from "@/types/index";
-import { hasPermission, hasRole } from "@/lib/access";
+import { hasPermission, hasRole, rawDataRestriction } from "@/lib/access";
 
-export { hasPermission, hasRole };
+export { hasPermission, hasRole, rawDataRestriction };
 
 /** Recursively filters menu items the current user cannot access. */
 export function filterMenuByPermission(
   items: MenuItem[],
-  user: Pick<SessionUser, "permissions"> | undefined | null
+  user: Pick<SessionUser, "permissions" | "policy"> | undefined | null
 ): MenuItem[] {
   return items.reduce<MenuItem[]>((visibleItems, item) => {
     const children = item.children ? filterMenuByPermission(item.children, user) : undefined;
 
     if (!hasPermission(user, item.permission)) return visibleItems;
+    if (item.individualData && user?.policy?.aggregatesOnly) return visibleItems;
     if (item.children && children?.length === 0) return visibleItems;
 
     visibleItems.push(children ? { ...item, children } : item);
@@ -47,5 +48,7 @@ export function usePermissions() {
     user,
     has: (required?: Permission | Permission[]) => hasPermission(user, required),
     hasRole: (roles: Role | Role[]) => hasRole(user, roles),
+    /** Why individual submissions may not be shown to this user, or null when they may. */
+    rawDataRestriction: rawDataRestriction(user),
   };
 }

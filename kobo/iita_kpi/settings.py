@@ -46,10 +46,16 @@ KOBO_SUPERUSER_ROLES = set(env.list('KOBO_SUPERUSER_ROLES', str, ['SUPER_ADMIN']
 # Accounts are created by the platform (and Keycloak), not by signing up on KPI
 CONSTANCE_CONFIG['REGISTRATION_OPEN'] = (False, *CONSTANCE_CONFIG['REGISTRATION_OPEN'][1:])
 
-# Signing out of KPI ends the Keycloak session too (Keycloak asks to confirm, since KPI has no
-# id_token to hint with), then comes back to KPI, which asks to sign in again.
+# Signing out of KPI signs out of the platform: it hands over to the app's sign-out, which ends
+# Keycloak's session with the id_token it holds (no confirmation page); Keycloak's logout page
+# then ends the other apps' sessions (front-channel logout, iita_kpi/views.py) and returns to the
+# platform's sign-in. Without the app's URL KPI falls back to Keycloak's own logout, which asks
+# to confirm since KPI has no id_token to hint with.
+IITA_APP_URL = os.environ.get('IITA_APP_URL', '').rstrip('/')
 LOGOUT_REDIRECT_URL = (
-    f'{KEYCLOAK_ISSUER}/protocol/openid-connect/logout?'
+    f'{IITA_APP_URL}/api/auth/federated-logout'
+    if IITA_APP_URL
+    else f'{KEYCLOAK_ISSUER}/protocol/openid-connect/logout?'
     + urlencode({
         'client_id': KEYCLOAK_KOBO_CLIENT_ID,
         'post_logout_redirect_uri': os.environ.get('KOBOFORM_URL', '').rstrip('/') + '/',

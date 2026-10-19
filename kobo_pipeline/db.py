@@ -44,7 +44,7 @@ def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None =
 
 
 def insert_data_log(conn: psycopg.Connection, project_id: UUID, program_id: UUID | None, asset_uid: str,
-                    submissions: list[dict[str, Any]]) -> UUID:
+                    submissions: list[dict[str, Any]], auditor: str = AUDITOR) -> UUID:
     row = conn.execute(
         """
         INSERT INTO data_log (id, project_id, program_id, asset_uid, submission_count, data, deleted,
@@ -52,7 +52,7 @@ def insert_data_log(conn: psycopg.Connection, project_id: UUID, program_id: UUID
         VALUES (uuidv7(), %s, %s, %s, %s, %s, false, %s, now(), %s, now())
         RETURNING id
         """,
-        (project_id, program_id, asset_uid, len(submissions), Jsonb(submissions), AUDITOR, AUDITOR),
+        (project_id, program_id, asset_uid, len(submissions), Jsonb(submissions), auditor, auditor),
     ).fetchone()
     return row["id"]
 
@@ -140,3 +140,132 @@ def insert_outcomes(conn: psycopg.Connection, rows: list[dict[str, Any]]) -> int
     with conn.cursor() as cur:
         cur.executemany(INSERT_OUTCOME, params)
     return len(rows)
+
+
+# ---------------------------------------------------------------- submissions (extract_geom)
+
+
+def submission_table_exists(conn: psycopg.Connection) -> bool:
+    return conn.execute("SELECT to_regclass('public.submission') IS NOT NULL AS found").fetchone()["found"]
+
+
+def dumps_to_explode(conn: psycopg.Connection, dataset_ids: list[UUID], project_codes: list[str],
+                     only_missing: bool) -> list[dict[str, Any]]:
+    """The data_logs whose submissions to (re)build. Without dataset ids that is the latest
+    dump of each project asset: older dumps repeat the same submissions. only_missing skips
+    dumps that already have submission rows."""
+    return conn.execute(
+        """
+        SELECT d.id, d.project_id, d.program_id, d.asset_uid, p.code AS project_code
+        FROM data_log d
+        LEFT JOIN project p ON p.id = d.project_id
+        WHERE d.deleted_date IS NULL
+          AND (cardinality(%(ids)s::uuid[]) = 0 OR d.id = ANY(%(ids)s::uuid[]))
+          AND (cardinality(%(ids)s::uuid[]) > 0 OR d.id = (
+                SELECT l.id FROM data_log l
+                WHERE l.project_id IS NOT DISTINCT FROM d.project_id AND l.asset_uid = d.asset_uid
+                  AND l.deleted_date IS NULL
+                ORDER BY l.id DESC LIMIT 1))  -- uuidv7: the greatest id is the newest dump
+          AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
+          AND (NOT %(only_missing)s OR NOT EXISTS (SELECT 1 FROM submission s WHERE s.dataset_id = d.id))
+        ORDER BY d.id
+        """,
+        {"ids": dataset_ids, "codes": project_codes, "only_missing": only_missing},
+    ).fetchall()
+
+
+def data_log_data(conn: psycopg.Connection, dataset_id: UUID) -> list[dict[str, Any]]:
+    return conn.execute("SELECT data FROM data_log WHERE id = %s", (dataset_id,)).fetchone()["data"] or []
+
+
+INSERT_SUBMISSION = """
+INSERT INTO submission (
+    id, dataset_id, project_id, program_id, submission_id, submission_uuid, submission_time, submission_index,
+    kpi_id, admin0_en, region, admin1_en, admin2_en, geom, deleted,
+    created_by, created_date, last_modified_by, last_modified_date)
+VALUES (
+    uuidv7(), %(dataset_id)s, %(project_id)s, %(program_id)s, %(submission_id)s, %(submission_uuid)s,
+    %(submission_time)s, %(submission_index)s,
+    %(kpi_id)s, %(admin0_en)s, %(region)s, %(admin1_en)s, %(admin2_en)s,
+    CASE WHEN %(lon)s::float8 IS NULL THEN NULL
+         ELSE ST_SetSRID(ST_MakePoint(%(lon)s::float8, %(lat)s::float8), 4326) END,
+    false, %(auditor)s, now(), %(auditor)s, now())
+"""
+
+
+def replace_submissions(conn: psycopg.Connection, dataset_id: UUID, project_id: UUID | None, asset_uid: str,
+                        rows: list[dict[str, Any]]) -> int:
+    """Store a dump's submissions in place of the earlier ones: its own rows and those of the
+    older dumps of the same project asset (the same submissions, dumped before), in one transaction."""
+    with conn.transaction():
+        conn.execute(
+            """
+            DELETE FROM submission s USING data_log d
+            WHERE s.dataset_id = d.id AND (d.id = %(id)s OR (
+                  d.project_id IS NOT DISTINCT FROM %(project)s AND d.asset_uid = %(asset)s AND d.id < %(id)s))
+            """,
+            {"id": dataset_id, "project": project_id, "asset": asset_uid},
+        )
+        if rows:
+            params = [{**r, "dataset_id": dataset_id, "project_id": project_id, "auditor": AUDITOR} for r in rows]
+            with conn.cursor() as cur:
+                cur.executemany(INSERT_SUBMISSION, params)
+    return len(rows)
+
+
+# ---------------------------------------------------------------- synthetic data (synth.py)
+
+
+def project_synth_meta(conn: psycopg.Connection, project_ids: list[UUID]) -> dict[UUID, dict[str, Any]]:
+    """Active years and countries (the project's area_admin0) of the projects."""
+    rows = conn.execute(
+        "SELECT id, start_year, end_year, area_admin0 FROM project WHERE id = ANY(%s::uuid[])", (project_ids,)
+    ).fetchall()
+    return {r["id"]: {"start_year": r["start_year"], "end_year": r["end_year"], "countries": r["area_admin0"] or []}
+            for r in rows}
+
+
+def wipe_synthetic(conn: psycopg.Connection, project_id: UUID) -> None:
+    """Remove a project's synthetic data and what was derived from it: outcomes of its synthetic dumps,
+    their submission rows and the dumps, and the synthetic targets and baselines."""
+    ids = [r["id"] for r in conn.execute(
+        "SELECT id FROM data_log WHERE project_id = %s AND created_by = 'synth'", (project_id,)).fetchall()]
+    conn.execute("DELETE FROM kpi_outcome WHERE dataset_id = ANY(%s::uuid[])", (ids,))
+    conn.execute("DELETE FROM submission WHERE dataset_id = ANY(%s::uuid[])", (ids,))
+    conn.execute("DELETE FROM data_log WHERE id = ANY(%s::uuid[])", (ids,))
+    conn.execute("DELETE FROM kpi_target_baseline WHERE project_id = %s AND created_by = 'synth'", (project_id,))
+
+
+INSERT_TARGET_BASELINE = """
+INSERT INTO kpi_target_baseline (
+    id, kpi_id, program_id, project_id, period_year, period_quarter, period_month,
+    admin0_en, region, admin1_en, disaggregate, value, type, deleted,
+    created_by, created_date, last_modified_by, last_modified_date)
+VALUES (
+    uuidv7(), %(kpi_id)s, %(program_id)s, %(project_id)s, %(period_year)s, %(period_quarter)s, %(period_month)s,
+    %(admin0_en)s, %(region)s, %(admin1_en)s, %(disaggregate)s, %(value)s, %(type)s, false,
+    %(auditor)s, now(), %(auditor)s, now())
+"""
+
+
+def insert_targets_baselines(conn: psycopg.Connection, rows: list[dict[str, Any]], auditor: str = AUDITOR) -> int:
+    if not rows:
+        return 0
+    params = [{**r, "disaggregate": Jsonb(r["disaggregate"] or {}), "auditor": auditor} for r in rows]
+    with conn.cursor() as cur:
+        cur.executemany(INSERT_TARGET_BASELINE, params)
+    return len(rows)
+
+
+def verify_outcomes_before(conn: psycopg.Connection, year: int, dataset_auditor: str = "synth") -> int:
+    """Mark the UNVERIFIED outcomes of years before `year` that came from synthetic dumps as VERIFIED."""
+    cur = conn.execute(
+        """
+        UPDATE kpi_outcome o SET status = 'VERIFIED', verified_by = %(by)s, verified_date = now(),
+               last_modified_by = %(by)s, last_modified_date = now()
+        WHERE o.status = 'UNVERIFIED' AND o.period_year < %(year)s AND o.deleted_date IS NULL
+          AND o.dataset_id IN (SELECT id FROM data_log WHERE created_by = %(by)s)
+        """,
+        {"year": year, "by": dataset_auditor},
+    )
+    return cur.rowcount

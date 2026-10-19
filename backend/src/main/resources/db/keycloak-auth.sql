@@ -10,3 +10,5 @@ ALTER TABLE IF EXISTS app_user_identity DROP CONSTRAINT IF EXISTS app_user_ident
 -- Provisioning targets grow as systems are connected (ProvisioningTarget.KOBO).
 ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provisioning_task_target_check;
 ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provisioning_task_action_check;
+-- Outcomes gained the FLAGGED status (OutcomeStatus).
+ALTER TABLE IF EXISTS kpi_outcome DROP CONSTRAINT IF EXISTS kpi_outcome_status_check;

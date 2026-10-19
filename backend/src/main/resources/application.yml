@@ -77,7 +77,7 @@ spring:
 
 app:
   seed:
-    # seeds corev2 (KPIs, programs, projects, links, synthetic outcomes) into empty tables
+    # seeds the KPI framework (KPIs, programs, projects, their KPIs and activities) when there are no KPIs yet
     corev2: ${APP_SEED_COREV2:false}
   parent-entity:
     name: International Institute of Tropical Agriculture
@@ -105,7 +105,7 @@ app:
     url: ${KOBO_URL:}
     service-token: ${KOBO_SERVICE_TOKEN:}
   email-config:
-    entity: "IITA M&E Platform"
+    entity: "IITA Data Collection and M&E Platform"
     origin: ${APP_EMAIL_ORIGIN}
     # comma separated; emailed when someone signs in through Keycloak without an account here
     access-request-recipients: ${APP_ACCESS_REQUEST_EMAILS:}

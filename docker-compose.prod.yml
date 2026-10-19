@@ -1,0 +1,32 @@
+# Production overlay: the platform behind the server's own nginx (see DEPLOYMENT.md).
+# Enabled by COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml in .env, so a plain
+# `docker compose up -d` uses it.
+#
+# - nothing but the gateway is published, and only on the loopback interface: the server's nginx
+#   ends TLS and forwards every platform subdomain to GATEWAY_PORT, keeping the Host header;
+# - containers reach the public https hostnames (OIDC issuer URLs, Kobo's URLs) through the
+#   server's nginx too: the names resolve to the Docker host, where it listens on 443. (Without
+#   this they would resolve to the gateway, which only speaks http.)
+x-public-hosts: &public-hosts
+  - "app.${BASE_DOMAIN}:host-gateway"
+  - "auth.${BASE_DOMAIN}:host-gateway"
+  - "formbuilder.${BASE_DOMAIN}:host-gateway"
+  - "kc.${BASE_DOMAIN}:host-gateway"
+  - "ee.${BASE_DOMAIN}:host-gateway"
+
+services:
+  medb:
+    ports: !reset []
+  meapi:
+    ports: !reset []
+    extra_hosts: *public-hosts
+    environment:
+      - KEYCLOAK_URL=${PUBLIC_SCHEME}://auth.${BASE_DOMAIN}
+  frontend:
+    ports: !reset []
+    extra_hosts: *public-hosts
+  kobo_pipeline:
+    extra_hosts: *public-hosts
+  nginx:
+    ports: !override
+      - "127.0.0.1:${GATEWAY_PORT:-8081}:80"

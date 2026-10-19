@@ -57,6 +57,9 @@ class KpiSource:
     denominator_question: str | None = None
     positive_values: tuple[str, ...] = DEFAULT_POSITIVE
     choice_labels: dict[str, dict[str, str]] = field(default_factory=dict)
+    # the KPI the source belongs to: a submission that answers kpi_question with another KPI's code is skipped
+    kpi_code: str | None = None
+    kpi_question: str = "kpi"
 
     @classmethod
     def from_project_kpi(cls, pk: dict[str, Any]) -> KpiSource:
@@ -82,6 +85,8 @@ class KpiSource:
             denominator_question=dsc.get("denominatorQuestion"),
             positive_values=tuple(str(v).lower() for v in dsc.get("positiveValues", DEFAULT_POSITIVE)),
             choice_labels=dsc.get("choiceLabels") or {},
+            kpi_code=pk.get("kpi_code"),
+            kpi_question=dsc.get("kpiQuestion") or "kpi",
         )
 
 
@@ -92,6 +97,8 @@ def build_frame(submissions: list[dict[str, Any]], src: KpiSource) -> pd.DataFra
     """One row per block row (submission, or repeat instance) that passes the filters."""
     records = []
     for sub in submissions:
+        if not reports_kpi(sub, src):
+            continue
         for row in block_rows(sub, src.block_key):
             r = RowReader(row, src.block_key)
             if not _passes(r, src.filters):
@@ -119,6 +126,22 @@ def build_frame(submissions: list[dict[str, Any]], src: KpiSource) -> pd.DataFra
         log.warning("block %s: %d rows without a usable %s dropped", src.block_key, undated, src.date_question)
         frame = frame[frame["date"].notna()]
     return _add_period(frame, src.period_level)
+
+
+def reports_kpi(submission: dict[str, Any], src: KpiSource) -> bool:
+    """A submission names the KPI it reports on by answering the KPI question (default "kpi") with the KPI's
+    code; one that names another KPI is not this source's. Without an answer (or a known code) it may be any."""
+    if not src.kpi_code:
+        return True
+    answer = RowReader(submission, "").get(src.kpi_question)
+    return answer in (None, "") or str(answer).strip().lower() == src.kpi_code.strip().lower()
+
+
+def selects(submission: dict[str, Any], src: KpiSource) -> bool:
+    """Whether the submission feeds this KPI: it answered the KPI's block and a row of it
+    passes the filters (the rows build_frame turns into outcome values)."""
+    return reports_kpi(submission, src) and any(
+        _passes(RowReader(row, src.block_key), src.filters) for row in block_rows(submission, src.block_key))
 
 
 def _passes(r: RowReader, filters: dict[str, str]) -> bool:

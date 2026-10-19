@@ -6,13 +6,14 @@ platform with kobo-install's own templates and renderer, without its interactive
 - domain and scheme from the root .env (BASE_DOMAIN, PUBLIC_SCHEME): KPI at formbuilder.<domain>,
   the OpenRosa endpoint at kc.<domain>, Enketo at ee.<domain>;
 - behind the platform's gateway (no Let's Encrypt, no published ports);
-- SMTP from backend/.env.local.
+- SMTP from backend/.env.
 
 Secrets (database passwords, Django/Enketo keys, the break-glass super_admin password) are
 generated on the first run and kept in kobo-env/.iita-run.json, so re-running keeps them.
 
 usage (repo root): python3 kobo/generate-env.py   (or ./kobo/kobo.sh generate)
 """
+import base64
 import json
 import os
 import subprocess
@@ -50,7 +51,7 @@ def ensure_kobo_install():
 
 def main():
     platform = read_env(os.path.join(ROOT, '.env'))
-    backend = read_env(os.path.join(ROOT, 'backend', '.env.local'))
+    backend = read_env(os.path.join(ROOT, 'backend', '.env'))
     domain = platform.get('BASE_DOMAIN', 'me.test')
     https = platform.get('PUBLIC_SCHEME', 'http') == 'https'
 
@@ -114,6 +115,13 @@ def main():
     with open(enketo_config) as f:
         enketo = json.load(f)
     enketo['ip filtering']['allowPrivateIPAddress'] = True
+    # The platform's look (kobo/theme): the IITA logo in the form header, linking to the app, and
+    # no "Powered by" footer (Enketo's own setting). Colours and font: the gateway's ee. block.
+    with open(os.path.join(ROOT, 'kobo', 'theme', 'assets', 'iita_logo.png'), 'rb') as f:
+        logo = base64.b64encode(f.read()).decode()
+    scheme = 'https' if https else 'http'
+    enketo['logo'] = {'source': f'data:image/png;base64,{logo}', 'href': f'{scheme}://app.{domain}'}
+    enketo['hide powered by'] = True
     with open(enketo_config, 'w') as f:
         json.dump(enketo, f, indent=4)
 

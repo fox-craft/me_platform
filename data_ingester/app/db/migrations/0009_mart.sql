@@ -191,7 +191,8 @@ agg AS (
     FROM gain GROUP BY GROUPING SETS ((program_id, project_id, year), (program_id, year), (year))
     -- latest status -----------------------------------------------------------
     UNION ALL
-    SELECT 'KPI 10', 'program', program_id, NULL, year, compliance_pct, NULL FROM compliance
+    -- the genebank is an IITA unit, not a program: its assessments carry no program_id and count at institution level only
+    SELECT 'KPI 10', 'program', program_id, NULL, year, compliance_pct, NULL FROM compliance WHERE program_id IS NOT NULL
     UNION ALL
     SELECT 'KPI 10', 'institution', NULL, NULL, year, min(compliance_pct), NULL FROM compliance GROUP BY year
     -- percentages over one denominator ----------------------------------------

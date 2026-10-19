@@ -7,6 +7,7 @@ import com.foxcraft.meapi.corev2.dto.request.ProjectKpiFilter;
 import com.foxcraft.meapi.corev2.dto.request.TargetBaselineFilter;
 import com.foxcraft.meapi.corev2.model.KpiMeasurement;
 import com.foxcraft.meapi.corev2.model.KpiOutcome;
+import com.foxcraft.meapi.corev2.model.OutcomeStatus;
 import com.foxcraft.meapi.corev2.model.KpiTargetBaseline;
 import com.foxcraft.meapi.corev2.model.ProgramKpi;
 import com.foxcraft.meapi.corev2.model.ProjectKpi;
@@ -128,14 +129,14 @@ public final class CoreV2Specifications {
 
     /**
      * Outcome rows the caller may see: by project/program scope, then the role's privacy
-     * restrictions (approved only, donor-relevant KPIs only, total rows only).
+     * restrictions (verified only, donor-relevant KPIs only, total rows only).
      */
     public static Specification<KpiOutcome> visibleOutcomes(AccessScope scope) {
         Specification<KpiOutcome> spec = visibleMeasurements(scope);
         return (root, query, cb) -> {
             Predicate p = spec.toPredicate(root, query, cb);
             if (scope.policy().publishedOnly()) {
-                p = cb.and(p, cb.isNotNull(root.get("approvedDate")));
+                p = cb.and(p, cb.equal(root.get("status"), OutcomeStatus.VERIFIED));
             }
             return p;
         };

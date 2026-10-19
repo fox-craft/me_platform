@@ -36,7 +36,7 @@ public final class EmailTemplates {
         body.append(p("Sign in the same way as before, with <strong>" + esc(email) + "</strong>."));
         body.append(button("Go to the platform", signInUrl));
         body.append(small("If you were not expecting this email, you can ignore it."));
-        return new Email("Your access to the IITA M&E Platform", layout("Welcome to the platform", body.toString()));
+        return new Email("Your access to the IITA Data Collection and M&E Platform", layout("Welcome to the platform", body.toString()));
     }
 
     /** Invitation for someone whose institution signs in through its own SSO (signInName). */
@@ -53,7 +53,7 @@ public final class EmailTemplates {
                 + "there is no separate password for the platform."));
         body.append(button("Go to the platform", signInUrl));
         body.append(small("If you were not expecting this invitation, you can ignore this email."));
-        return new Email("Your access to the IITA M&E Platform", layout("Welcome to the platform", body.toString()));
+        return new Email("Your access to the IITA Data Collection and M&E Platform", layout("Welcome to the platform", body.toString()));
     }
 
     /** To the admin mailbox: someone signed in with an SSO account nobody has set up. */

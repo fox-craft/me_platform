@@ -1,12 +1,12 @@
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
-import { homeFor, visibleApps } from "@/lib/launcher/home";
+import { homeFor } from "@/lib/launcher/home";
 import { serverLauncherApps } from "@/lib/launcher/server";
 import { AppsHome } from "@/components/layout/AppsHome";
 
 export const metadata: Metadata = {
-  title: "IITA M&E Platform",
+  title: "IITA Data Collection and M&E Platform",
 };
 
 /**
@@ -22,5 +22,5 @@ export default async function RootPage() {
   const home = homeFor(session.user, apps);
   if (home) redirect(home);
 
-  return <AppsHome apps={visibleApps(session.user, apps)} name={session.user.name ?? null} />;
+  return <AppsHome apps={apps} name={session.user.name ?? null} />;
 }

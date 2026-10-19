@@ -21,7 +21,7 @@ export function CollectView({ formId }: { formId: string }) {
     <Stack spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center", minWidth: 0 }}>
-          <Button component={Link} href="/forms" size="small" color="inherit" startIcon={<ArrowBackRoundedIcon />}>
+          <Button component={Link} href="/admin/framework/forms" size="small" color="inherit" startIcon={<ArrowBackRoundedIcon />}>
             Forms
           </Button>
           {form.data && (

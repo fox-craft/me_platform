@@ -19,6 +19,7 @@ import {
 } from "@mui/material";
 import AddLinkRoundedIcon from "@mui/icons-material/AddLinkRounded";
 import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
+import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import LinkOffRoundedIcon from "@mui/icons-material/LinkOffRounded";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
@@ -89,6 +90,13 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
                 <TableCell align="right">{form.indicatorCount}</TableCell>
                 <TableCell align="right">{form.collectorCount}</TableCell>
                 <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                  {form.dataUrl && (canLink || has("data:view")) && (
+                    <Tooltip title="View submissions in the FormBuilder">
+                      <IconButton size="small" href={form.dataUrl} target="_blank" rel="noopener">
+                        <TableRowsRoundedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  )}
                   {form.formbuilderUrl && (
                     <Tooltip title="Open in the FormBuilder">
                       <IconButton size="small" href={form.formbuilderUrl} target="_blank" rel="noopener">

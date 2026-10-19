@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { UsersView } from "@/components/iam/UsersView";
+
+export const metadata: Metadata = {
+  title: "Users",
+  description:
+    "Invite users, approve access requests and manage roles and access.",
+};
 
 export default async function AdminUsersPage({
   searchParams,
