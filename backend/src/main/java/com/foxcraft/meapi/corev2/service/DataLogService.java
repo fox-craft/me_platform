@@ -47,6 +47,7 @@ public class DataLogService {
 
     /** Vector tile z/x/y of data_log geometries; filters are optional. */
     public byte[] tile(int z, int x, int y, UUID projectId, UUID programId, String assetUid, boolean latestOnly) {
+        AccessScope scope = requireIndividualLocations();
         if (z < 0 || z > MAX_ZOOM) {
             throw CoreV2Errors.badRequest("Zoom must be between 0 and " + MAX_ZOOM + ": " + z);
         }
@@ -54,7 +55,7 @@ public class DataLogService {
         if (x < 0 || x >= tiles || y < 0 || y >= tiles) {
             throw CoreV2Errors.badRequest(String.format("Tile %d/%d/%d is outside the zoom level's grid", z, x, y));
         }
-        return geoRepository.tile(z, x, y, projectId, programId, assetUid, latestOnly, access.scope().projectIds());
+        return geoRepository.tile(z, x, y, projectId, programId, assetUid, latestOnly, scope.projectIds());
     }
 
     /**
@@ -62,8 +63,18 @@ public class DataLogService {
      * "west,south,east,north" in degrees, as Leaflet's LatLngBounds.toBBoxString() gives it.
      */
     public String geoJson(UUID projectId, UUID programId, String assetUid, boolean latestOnly, String bbox) {
+        AccessScope scope = requireIndividualLocations();
         return geoRepository.geoJson(projectId, programId, assetUid, latestOnly, parseBbox(bbox),
-                access.scope().projectIds());
+                scope.projectIds());
+    }
+
+    private AccessScope requireIndividualLocations() {
+        AccessScope scope = access.scope();
+        if (scope.policy().aggregatesOnly() || !scope.sensitiveAccess()) {
+            throw new AccessDeniedException("Individual survey locations require sensitive-data access "
+                    + "and are not available to aggregate-only roles");
+        }
+        return scope;
     }
 
     static double[] parseBbox(String bbox) {
