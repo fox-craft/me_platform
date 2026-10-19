@@ -164,7 +164,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS admin_metrics_uniq
 -- effective ranges for the same indicator→KPI pair.
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS kpi.project_indicator (
-  indicator_id   text PRIMARY KEY,           -- e.g. 'BASICS2:training_participants'
+  indicator_id   text PRIMARY KEY,           -- e.g. 'NEXTGEN:training_participants'
   project_id     text NOT NULL REFERENCES org.project(project_id),
   name           text NOT NULL,
   source_table   text NOT NULL,              -- 'kobo.submission' | 'feed.student' | 'pub.record' …

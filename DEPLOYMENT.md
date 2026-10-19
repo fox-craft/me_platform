@@ -127,7 +127,8 @@ APP_DEFAULT_PASSWORD=<strong password>
 APP_FRONTEND_URL=https://app.example.org
 APP_ACCESS_REQUEST_EMAILS=<comma separated admin emails>
 ```
-Demo data (`APP_SEED_COREV2`) stays off under the `prod` profile.
+`APP_SEED_COREV2` (default `false`) seeds the KPI framework once, into an empty database: set it to `true` for the
+first start of a new deployment and see §7.1.
 The issuer/Keycloak URLs come from `.env`; ignore the `KEYCLOAK_*` lines in `.env.example`.
 
 ### 3.3 `frontend/.env.local` (app)
@@ -146,7 +147,7 @@ KOBO_SERVER=https://formbuilder.example.org
 KOBO_TOKEN=<set after Kobo is up, §8>
 KOBO_PAGE_SIZE=1000
 ```
-
+### You can start from here
 ## 4. DNS and certificates
 
 1. Create the five A records (`app`, `auth`, `formbuilder`, `kc`, `ee`) → the server's IP. Check
@@ -283,6 +284,32 @@ docker exec me-ui wget -qO- https://auth.example.org/realms/iita/.well-known/ope
 ```
 Then open `https://app.example.org`, sign in with `APP_DEFAULT_USERNAME` / `APP_DEFAULT_PASSWORD`.
 
+### 7.1 Seed the KPI framework and the demo performance data (new databases)
+
+A new deployment starts from clean seed data, in two parts.
+
+**Framework, identity and access: at first start, with `APP_SEED_COREV2=true` in `backend/.env.local`.**
+`meapi` creates the schema and then, only while the database has no KPIs, loads `backend/src/main/resources/seed/corev2/*.csv`:
+the 24 KPIs, 8 programs and the KPIs each reports, 10 projects (budget, status, countries) with each project's KPIs (the
+Kobo block and questions each is read from) and 50 activities, all linked by code. Always, with or without the flag, it
+also creates the root tenant (IITA), the 12 built-in roles with their permissions and the super admin from
+`APP_DEFAULT_USERNAME`. Nothing else is seeded: no users, no IITA service units, partners or donors. Sign in as the super
+admin and create those, and the users, from the platform. Set the flag back to `false` afterwards (it does nothing on a
+database that already has KPIs, so leaving it on is harmless).
+
+**Synthetic performance data: once, after the API is up, with the pipeline container.** It is optional (skip it for a
+production database that will be fed from Kobo).
+```sh
+docker exec kobo_pipeline_base python -m kobo_pipeline demo
+```
+`demo` writes about 27,000 synthetic submissions as one `data_log` per project (each submission answers the question `kpi`
+with the code of the one KPI it reports on), their targets and baselines, then explodes the submissions with their location
+and KPI (`geom`) and computes the outcomes (`extract`), marking the years before the current one VERIFIED. About 10 seconds.
+Re-running it replaces only the synthetic data (`--project CODE` for one project, `--scale 0.3` for a smaller volume).
+The seeded ProjectKpis are marked `dataSourceConfig.type = synthetic`, so the nightly `dump` skips them; to move a project
+to real Kobo data, edit its ProjectKpis (asset uid, block and question keys, `type` `kobo`) and delete its synthetic data
+from the Data admin pages.
+
 ## 8. Start KoboToolbox
 
 KoboToolbox runs as two extra Compose projects (`kobobe`: its databases; `kobofe`: KPI, workers,
@@ -418,7 +445,7 @@ once (restore the SQL into a fresh `medb`, start the stack, sign in).
 | Enketo cannot load a form / "could not fetch" | Enketo reaches `kc.`/`formbuilder.` via the host's nginx: same checks as §6, and `docker exec kobofe-enketo_express-1 getent hosts kc.example.org` must show the Docker host address |
 | Keycloak container restarting with a hostname error | `BASE_DOMAIN` / `PUBLIC_SCHEME` unset in `.env`; run `docker compose config \| grep KC_HOSTNAME` |
 | Emails not arriving | SMTP settings in `backend/.env.local` (API emails) and, for invitations/password resets, the realm's *Email* settings in Keycloak (set from the same file on first import) |
-| Kobo sign-in: "No access to data collection" | the user's platform roles are not in `KOBO_ALLOWED_ROLES` (default: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER, PROJECT_LEADER, PROJECT_DATA_OFFICER) |
+| Kobo sign-in: "No access to data collection" | the user's platform roles are not in `KOBO_ALLOWED_ROLES` (default: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER, the roles that may use the FormBuilder) |
 | After changing `docker-compose.prod.yml`/`.env` nothing changes | `docker compose up -d` (it recreates only changed services); `docker compose config` shows the merged result |
 
 ## 15. Security checklist

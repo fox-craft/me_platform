@@ -5,18 +5,12 @@ import L from "leaflet";
 import { useMap } from "react-leaflet";
 import { VectorTile } from "@mapbox/vector-tile";
 import { PbfReader } from "pbf";
-import {
-  DATA_LOG_TILE_LAYER,
-  DATA_LOG_TILE_URL,
-  filterQuery,
-  type DataLogFilters,
-  type DataLogPointProps,
-} from "./map-config";
+import { SUBMISSION_TILE_LAYER, SUBMISSION_TILE_URL, type SubmissionPointProps } from "./map-config";
 
 interface DrawnPoint {
   x: number; // css px within the tile
   y: number;
-  props: DataLogPointProps;
+  props: SubmissionPointProps;
 }
 
 const TILE_SIZE = 256;
@@ -27,33 +21,40 @@ function pointRadius(zoom: number) {
 }
 
 /** MVT attributes are snake_case strings; map them onto the GeoJSON property names. */
-function toProps(p: Record<string, number | string | boolean>): DataLogPointProps {
-  const s = (k: string) => (p[k] == null ? null : String(p[k]));
+function toProps(p: Record<string, number | string | boolean>): SubmissionPointProps {
+  const s = (k: string) => (p[k] == null || p[k] === "" ? null : String(p[k]));
   return {
-    dataLogId: String(p.id ?? ""),
-    pointIndex: 0,
+    id: String(p.id ?? ""),
+    datasetId: String(p.dataset_id ?? ""),
+    submissionId: String(p.submission_id ?? ""),
+    submissionUuid: s("submission_uuid"),
+    submissionTime: s("submission_time"),
     projectId: s("project_id"),
     projectCode: s("project_code"),
     programId: s("program_id"),
     programCode: s("program_code"),
-    assetUid: s("asset_uid"),
-    submissionCount: p.submission_count == null ? null : Number(p.submission_count),
-    createdDate: s("created_date"),
+    kpiId: s("kpi_id"),
+    kpiCode: s("kpi_code"),
+    admin0En: s("admin0_en"),
+    region: s("region"),
+    admin1En: s("admin1_en"),
+    admin2En: s("admin2_en"),
   };
 }
 
 /**
- * Data logs as vector tiles (GET /v2/data-logs/tiles/{z}/{x}/{y}.mvt), drawn on canvas
- * tiles and coloured by program. Clicking a point calls onSelect with its data log.
+ * Submissions as vector tiles (GET /v2/submissions/tiles/{z}/{x}/{y}.mvt), drawn on canvas
+ * tiles and coloured by program. `query` is the platform filter as a query string. Clicking a
+ * point calls onSelect with its submission.
  */
-export function DataLogTileLayer({
-  filters,
+export function SubmissionTileLayer({
+  query,
   colorFor,
   onSelect,
 }: {
-  filters: DataLogFilters;
+  query: string;
   colorFor: (programCode: string | null | undefined) => string;
-  onSelect: (latlng: L.LatLng, props: DataLogPointProps) => void;
+  onSelect: (latlng: L.LatLng, props: SubmissionPointProps) => void;
 }) {
   const map = useMap();
   const onSelectRef = useRef(onSelect);
@@ -62,7 +63,6 @@ export function DataLogTileLayer({
   }, [onSelect]);
 
   useEffect(() => {
-    const query = filterQuery(filters);
     const drawn = new Map<string, DrawnPoint[]>(); // "z/x/y" -> points
     const aborts = new Map<string, AbortController>();
     const dpr = window.devicePixelRatio || 1;
@@ -76,7 +76,7 @@ export function DataLogTileLayer({
         const abort = new AbortController();
         aborts.set(key, abort);
         const url =
-          DATA_LOG_TILE_URL.replace("{z}", String(coords.z))
+          SUBMISSION_TILE_URL.replace("{z}", String(coords.z))
             .replace("{x}", String(coords.x))
             .replace("{y}", String(coords.y)) + (query ? `?${query}` : "");
 
@@ -84,7 +84,7 @@ export function DataLogTileLayer({
           .then(async (res) => {
             if (res.status !== 200) return; // 204: empty tile; errors: leave it blank
             const tile = new VectorTile(new PbfReader(await res.arrayBuffer()));
-            const layer = tile.layers[DATA_LOG_TILE_LAYER];
+            const layer = tile.layers[SUBMISSION_TILE_LAYER];
             if (!layer) return;
             const ctx = canvas.getContext("2d");
             if (!ctx) return;
@@ -161,7 +161,7 @@ export function DataLogTileLayer({
       aborts.forEach((a) => a.abort());
       layer.remove();
     };
-  }, [map, filters, colorFor]);
+  }, [map, query, colorFor]);
 
   return null;
 }

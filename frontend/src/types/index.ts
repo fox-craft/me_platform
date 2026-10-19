@@ -57,6 +57,8 @@ export interface MenuItem {
   icon?: string;
   /** Permission required to see this item. Omit for always-visible items. */
   permission?: Permission | Permission[];
+  /** Shows individual records (e.g. the map): hidden from aggregates-only roles. */
+  individualData?: boolean;
   children?: MenuItem[];
 }
 

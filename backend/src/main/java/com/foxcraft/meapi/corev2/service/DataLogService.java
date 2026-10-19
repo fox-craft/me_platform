@@ -13,7 +13,7 @@ import com.foxcraft.meapi.corev2.repository.CoreV2Specifications;
 import com.foxcraft.meapi.corev2.repository.KpiOutcomeRepository;
 import com.foxcraft.meapi.corev2.repository.ProjectKpiRepository;
 import com.foxcraft.meapi.corev2.repository.DataLogRepository;
-import com.foxcraft.meapi.corev2.repository.DataLogGeoRepository;
+import com.foxcraft.meapi.corev2.repository.SubmissionGeoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,10 +34,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class DataLogService {
-    static final int MAX_ZOOM = 22;
-
     private final DataLogRepository repository;
-    private final DataLogGeoRepository geoRepository;
+    private final SubmissionGeoRepository submissionRepository;
     private final ProjectService projectService;
     private final ProgramService programService;
     private final KpiOutcomeRepository outcomeRepository;
@@ -55,54 +53,6 @@ public class DataLogService {
         // the JPQL "in" needs a non-empty collection; a random id matches nothing
         Set<UUID> projects = visible == null || visible.isEmpty() ? Set.of(UUID.randomUUID()) : visible;
         return repository.findSummaries(projectId, programId, assetUid, visible == null, projects, pageable);
-    }
-
-    /** Vector tile z/x/y of data_log geometries; filters are optional. */
-    public byte[] tile(int z, int x, int y, UUID projectId, UUID programId, String assetUid, boolean latestOnly) {
-        if (z < 0 || z > MAX_ZOOM) {
-            throw CoreV2Errors.badRequest("Zoom must be between 0 and " + MAX_ZOOM + ": " + z);
-        }
-        long tiles = 1L << z;
-        if (x < 0 || x >= tiles || y < 0 || y >= tiles) {
-            throw CoreV2Errors.badRequest(String.format("Tile %d/%d/%d is outside the zoom level's grid", z, x, y));
-        }
-        return geoRepository.tile(z, x, y, projectId, programId, assetUid, latestOnly, access.scope().projectIds());
-    }
-
-    /**
-     * Submission points as a GeoJSON FeatureCollection; filters are optional. bbox is
-     * "west,south,east,north" in degrees, as Leaflet's LatLngBounds.toBBoxString() gives it.
-     */
-    public String geoJson(UUID projectId, UUID programId, String assetUid, boolean latestOnly, String bbox) {
-        return geoRepository.geoJson(projectId, programId, assetUid, latestOnly, parseBbox(bbox),
-                access.scope().projectIds());
-    }
-
-    static double[] parseBbox(String bbox) {
-        if (bbox == null || bbox.isBlank()) {
-            return null;
-        }
-        String[] parts = bbox.split(",");
-        if (parts.length != 4) {
-            throw CoreV2Errors.badRequest("bbox must be west,south,east,north: " + bbox);
-        }
-        double[] box = new double[4];
-        try {
-            for (int i = 0; i < 4; i++) {
-                box[i] = Double.parseDouble(parts[i].trim());
-            }
-        } catch (NumberFormatException e) {
-            throw CoreV2Errors.badRequest("bbox must be four numbers west,south,east,north: " + bbox);
-        }
-        // Leaflet's bounds run past ±180 when the map is panned around the world
-        box[0] = Math.max(-180, box[0]);
-        box[2] = Math.min(180, box[2]);
-        box[1] = Math.max(-90, box[1]);
-        box[3] = Math.min(90, box[3]);
-        if (box[0] >= box[2] || box[1] >= box[3]) {
-            throw CoreV2Errors.badRequest("bbox must have west < east and south < north: " + bbox);
-        }
-        return box;
     }
 
     /**
@@ -168,6 +118,7 @@ public class DataLogService {
     public void delete(UUID id) {
         DataLog entity = find(id);
         requireRow(entity);
+        submissionRepository.deleteByDataset(id); // the map must not keep points of a deleted dump
         repository.delete(entity);
     }
 

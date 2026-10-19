@@ -16,7 +16,7 @@ x-iita-kpi: &iita-kpi
     - IITA_APP_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}
     - KEYCLOAK_KOBO_CLIENT_SECRET=${KC_KOBO_CLIENT_SECRET:?set KC_KOBO_CLIENT_SECRET in .env}
     # platform roles that may use KoboToolbox, and those that make a KPI superuser
-    - KOBO_ALLOWED_ROLES=${KOBO_ALLOWED_ROLES:-SUPER_ADMIN,ADMIN,MEL_STAFF,DATA_MANAGER,PROJECT_LEADER,PROJECT_DATA_OFFICER}
+    - KOBO_ALLOWED_ROLES=${KOBO_ALLOWED_ROLES:-SUPER_ADMIN,ADMIN,MEL_STAFF,DATA_MANAGER}
     - KOBO_SUPERUSER_ROLES=${KOBO_SUPERUSER_ROLES:-SUPER_ADMIN}
     # the platform API's key to the private API at /iita-api/ (kobo/iita_kpi/api.py)
     - KOBO_SERVICE_TOKEN=${KOBO_SERVICE_TOKEN:?set KOBO_SERVICE_TOKEN in .env}

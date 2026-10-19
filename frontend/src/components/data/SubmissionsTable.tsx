@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 import { useSubmissions } from "@/lib/data/queries";
 import { errorMessage } from "@/lib/notify";
+import { usePermissions } from "@/lib/permissions";
 
 const MAX_COLUMNS = 40;
 /** Kobo's own fields worth showing; the rest of the underscore fields are bookkeeping. */
@@ -32,7 +33,14 @@ function show(value: unknown): string {
  * survey), so the columns are the questions answered on the shown page. With `outcomeId` only
  * the submissions that outcome was computed from are listed.
  */
-export function SubmissionsTable({ logId, outcomeId = null }: { logId: string; outcomeId?: string | null }) {
+export function SubmissionsTable(props: { logId: string; outcomeId?: string | null }) {
+  // raw records can carry personal information: nothing is requested or shown without the right to see it
+  const { rawDataRestriction } = usePermissions();
+  if (rawDataRestriction) return <Alert severity="info">{rawDataRestriction}</Alert>;
+  return <Submissions {...props} />;
+}
+
+function Submissions({ logId, outcomeId = null }: { logId: string; outcomeId?: string | null }) {
   const [page, setPage] = React.useState(0);
   const [size, setSize] = React.useState(10);
   const submissions = useSubmissions(logId, outcomeId, page, size);

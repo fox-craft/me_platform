@@ -1,4 +1,4 @@
-import type { Permission } from "@/types/index";
+import type { Permission, Role } from "@/types/index";
 
 /**
  * The platform's apps, as the app launcher (waffle menu) and the post-sign-in redirect see
@@ -18,7 +18,12 @@ export interface LauncherApp {
   color: string;
   /** Needed to see the app; any one of a list. Omit for apps everyone gets. */
   permission?: Permission | Permission[];
+  /** Also needed: one of these roles (apps that are not about a permission but about who the user is). */
+  roles?: Role[];
 }
+
+/** Roles that may open the FormBuilder: it designs the forms every project collects its data with. */
+export const FORMBUILDER_ROLES: Role[] = ["SUPER_ADMIN", "ADMIN", "DATA_MANAGER", "MEL_STAFF"];
 
 /** Runtime URLs of the apps on other subdomains (server env, read in the root layout). */
 export interface LauncherEnv {
@@ -95,6 +100,7 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       icon: "DesignServices",
       color: "#7a4fa0",
       permission: "forms:link",
+      roles: FORMBUILDER_ROLES,
     });
   }
   if (env.accountUrl) {

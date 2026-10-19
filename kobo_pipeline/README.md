@@ -30,37 +30,69 @@ The backend must have created the corev2 tables (start it once).
 .venv/bin/python -m kobo_pipeline dump                      # all projects
 .venv/bin/python -m kobo_pipeline extract --dry-run         # compute and print, write nothing
 .venv/bin/python -m kobo_pipeline extract --csv out.csv     # also save the outcomes DataFrame
-.venv/bin/python -m kobo_pipeline run --project PROSSIVA    # dump + extract, one project
+.venv/bin/python -m kobo_pipeline run --project NEXTGEN    # dump + extract + geom, one project
 .venv/bin/python -m pytest -q                               # unit tests
 ```
 
 ### Synthetic data (no Kobo needed)
 
-`scripts/synth_data_log.py` is a standalone script (psycopg + `PG_DSN` only). It writes
-synthetic submissions to `data_log`, one row per project asset, using the data ingester's
-survey sample data. About `--total` submissions (default 2000) are written per run, each with a
-geopoint scattered across Africa. Run `extract` afterwards as usual.
+`python -m kobo_pipeline demo` generates a deployment's demo performance data from the framework the backend seeded
+(projects, ProjectKpis, countries), then runs the pipeline on it as on real data:
+
+1. `synth` (`synth.py`): one `data_log` per project asset with synthetic submissions laid out as the ProjectKpis read
+   them. Each submission answers the question **`kpi` with the code of the KPI it reports on** (one KPI per submission), fills
+   only that KPI's block (block key, value question) and the consent, `adm0` / `adm_region` / `adm1` / `adm2`, sex and
+   location (`loc_gps`, `_geolocation`) questions, in a quarter the project is active and one of its countries. Targets
+   and baselines are written for each total (admin 1 area, quarter) the data produces, about 60% of them reachable.
+2. `geom`: explodes the dumps into `submission` rows (the one KPI from the `kpi` answer, admin areas, point).
+3. `extract`: the outcomes; a source skips submissions whose `kpi` answer names another KPI.
+4. The outcomes of years before `--verify-before` (default: the current year) are marked VERIFIED, the rest stay new.
 
 ```bash
-.venv/bin/python scripts/synth_data_log.py --dry-run                 # generate and report only
-.venv/bin/python scripts/synth_data_log.py --project PROSSIVA --from 2022 --to 2025 --total 2000
-.venv/bin/python scripts/synth_data_log.py --wipe                    # soft delete all synthetic dumps
+.venv/bin/python -m kobo_pipeline demo                            # all projects, 2023 to today
+.venv/bin/python -m kobo_pipeline demo --project NEXTGEN --scale 0.3
+.venv/bin/python -m kobo_pipeline synth --dry-run                 # only generate and report
+.venv/bin/python scripts/synth_data_log.py --project NEXTGEN      # the same `synth` from a checkout
 ```
+Options: `--from` / `--to` years (2023 / 2026), `--until` date (today), `--seed`, `--scale` (volume), `--verify-before`
+(0 = leave everything new). Re-running replaces the synthetic data (auditor `synth`) of the selected projects, nothing
+else. `dump` skips ProjectKpis whose `dataSourceConfig.type` is `synthetic`; the seeded ones are, until a real Kobo asset
+replaces them. A submission names its KPI with the question `kpi` (or the ProjectKpi's `dataSourceConfig.kpiQuestion`).
 
-### Geometry
+### Submissions and geometry
 
-`scripts/extract_geom.py` (standalone, psycopg + `PG_DSN`) sets `data_log.geom`. Each dump
-gets a MultiPoint (SRID 4326) with one point per submission. The point comes from the geopoint
-in the `location` group, falling back to `_geolocation`. By default it only fills rows whose
-`geom` is NULL, so it can run after every dump.
+`extract_geom.py` (the `geom` command, also run by `run_pipeline.sh`) explodes the newest dump of
+each project asset into one `submission` row per submission, which the backend serves to the map
+(`/v2/submissions/tiles|geojson`) and which the platform filters apply to. A row holds the dump
+(`dataset_id`), `submission_id` (Kobo `_id`, else `_uuid`) and `submission_uuid`, `submission_time`,
+project and program, `kpi_id`, `admin0_en` / `region` / `admin1_en` / `admin2_en` and a `geom` point.
+
+- **kpi_id**: the one KPI the submission reports on. The survey administrator selects it, like the
+  program and project: the answer of the KPI question (`dataSourceConfig.kpiQuestion` of a ProjectKpi,
+  else a question called `kpi`, `kpi_code`, `selected_kpi`, `reporting_kpi` or ending `_kpi`) is matched
+  to the code or id of the asset's KPIs. With no such answer, the KPI whose block the submission
+  answered is used when that is exactly one; otherwise `kpi_id` is NULL.
+- **admin areas**: the questions named by the ProjectKpis' `adminMappings` (`admin0_en`, `region`,
+  `admin1_en` and, new, `admin2_en`), with `choiceLabels` applied. A level nobody maps falls back to
+  a question called `adm0` / `adm1` / `adm2` (or ending `_adm1`, as in `adm/adm_adm1`).
+- **geom**: the first geopoint answer in the `location` group, else Kobo's `_geolocation`; NULL
+  when there is none (the row is still stored).
+
+Rows of the dump's earlier run and of older dumps of the asset are replaced, in one transaction.
+By default dumps that already have rows are skipped, so it is safe after every dump. The backend must
+have created the `submission` table (start it once).
 
 ```bash
-.venv/bin/python scripts/extract_geom.py --dry-run
-.venv/bin/python scripts/extract_geom.py --dataset <data_log id>     # one dump
-.venv/bin/python scripts/extract_geom.py --project PROSSIVA --all    # recompute
+.venv/bin/python -m kobo_pipeline geom [--project CODE] [--dry-run]
+.venv/bin/python -m kobo_pipeline.extract_geom --dataset <data_log id>   # one dump, e.g. right after a dump
+.venv/bin/python -m kobo_pipeline.extract_geom --project NEXTGEN --all  # rebuild
+.venv/bin/python scripts/extract_geom.py --dry-run                       # same script from a checkout
 ```
 
-Exit code is 1 when any project (dump) or ProjectKpi (extract) failed; the others still run.
+`data_log.geom` is no longer written (the backend dropped the column from its entity; an existing
+column is harmless and can be dropped by hand).
+
+Exit code is 1 when any project (dump), ProjectKpi (extract) or dump (geom) failed; the others still run.
 
 ## What a ProjectKpi must configure
 
@@ -75,6 +107,8 @@ Exit code is 1 when any project (dump) or ProjectKpi (extract) failed; the other
 | `disaggregatorConfig.aggregateMethod` | overrides the KPI's aggregation method |
 
 Question keys match by full path (`adm/adm0`) or bare name (`adm0`), preferring the block.
+
+`disaggregatorConfig.adminMappings` may also map `admin2_en` (used for the submissions' admin 2 only; outcomes stay at the finest of the three levels above).
 
 Optional `dataSourceConfig` keys: `server` (Kobo URL, else `KOBO_SERVER`), `dateQuestion`
 (default `_submission_time`), `periodLevel` (`year` | `quarter` default | `month`),

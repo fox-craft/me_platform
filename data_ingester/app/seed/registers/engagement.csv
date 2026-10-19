@@ -1,270 +1,88 @@
 source_record_id,engagement_type,event_id,program_id,project_id,occurred_on,country_code,counterpart,staff_id,evidence_ref
-ENG-00001,invitation,,SEED,BASICS2,2023-04-27,TZA,Conference host,,EV-00001
-ENG-00002,invitation,,SEED,BASICS2,2023-08-26,NGA,Conference host,,EV-00002
-ENG-00003,invitation,,SEED,BASICS2,2023-07-07,NGA,Conference host,,EV-00003
-ENG-00004,policy_engagement,EVT-00004,SEED,BASICS2,2023-12-20,NGA,Ministry of Agriculture,,EV-00004
-ENG-00005,policy_engagement,EVT-00005,SEED,BASICS2,2023-04-09,NGA,Ministry of Agriculture,,EV-00005
-ENG-00006,award,,SEED,PROSSIVA,2023-02-04,UGA,Awarding body,,EV-00006
-ENG-00007,invitation,,SEED,PROSSIVA,2023-02-09,NGA,Conference host,,EV-00007
-ENG-00008,invitation,,SEED,PROSSIVA,2023-02-12,RWA,Conference host,,EV-00008
-ENG-00009,invitation,,SEED,PROSSIVA,2023-06-10,GHA,Conference host,,EV-00009
-ENG-00010,invitation,,BREED-CAS,NEXTGEN,2023-04-04,TZA,Conference host,,EV-00010
-ENG-00011,invitation,,BREED-CAS,NEXTGEN,2023-12-03,UGA,Conference host,,EV-00011
-ENG-00012,policy_engagement,EVT-00012,BREED-CAS,NEXTGEN,2023-06-30,TZA,Ministry of Agriculture,,EV-00012
-ENG-00013,invitation,,RCA,AICCRA-GH,2023-08-16,GHA,Conference host,,EV-00013
-ENG-00014,invitation,,RCA,AICCRA-GH,2023-06-16,GHA,Conference host,,EV-00014
-ENG-00015,invitation,,FIAS,TAAT2,2023-03-15,BEN,Conference host,,EV-00015
-ENG-00016,invitation,,FIAS,TAAT2,2023-11-04,GMB,Conference host,,EV-00016
-ENG-00017,invitation,,FIAS,TAAT2,2023-09-12,CMR,Conference host,,EV-00017
-ENG-00018,award,,GYSI,ENABLE-TAAT,2023-03-24,UGA,Awarding body,,EV-00018
-ENG-00019,invitation,,GYSI,ENABLE-TAAT,2023-01-17,KEN,Conference host,,EV-00019
-ENG-00020,policy_engagement,EVT-00020,GYSI,ENABLE-TAAT,2023-05-12,TZA,Ministry of Agriculture,,EV-00020
-ENG-00021,policy_engagement,EVT-00021,GYSI,ENABLE-TAAT,2023-04-21,UGA,Ministry of Agriculture,,EV-00021
-ENG-00022,invitation,,GYSI,YAW-NG,2023-04-25,NGA,Conference host,,EV-00022
-ENG-00023,policy_engagement,EVT-00023,GYSI,YAW-NG,2023-02-18,NGA,Ministry of Agriculture,,EV-00023
-ENG-00024,invitation,,BREED-COW,DRYCROPS,2023-08-28,MLI,Conference host,,EV-00024
-ENG-00025,policy_engagement,EVT-00025,BREED-COW,DRYCROPS,2023-07-23,ETH,Ministry of Agriculture,,EV-00025
-ENG-00026,policy_engagement,EVT-00026,BREED-COW,DRYCROPS,2023-10-19,MLI,Ministry of Agriculture,,EV-00026
-ENG-00027,invitation,,DRM,1000FARMS,2023-05-09,RWA,Conference host,,EV-00027
-ENG-00028,invitation,,DRM,1000FARMS,2023-01-19,ZWE,Conference host,,EV-00028
-ENG-00029,invitation,,DRM,1000FARMS,2023-12-18,RWA,Conference host,,EV-00029
-ENG-00030,policy_engagement,EVT-00030,DRM,1000FARMS,2023-12-27,TZA,Ministry of Agriculture,,EV-00030
-ENG-00031,invitation,,BIOTECH,AFPBA-CRISPR,2023-11-29,KEN,Conference host,,EV-00031
-ENG-00032,invitation,,BIOTECH,AFPBA-CRISPR,2023-01-29,KEN,Conference host,,EV-00032
-ENG-00033,invitation,,PH,CBSD-ECSA,2023-01-11,ZMB,Conference host,,EV-00033
-ENG-00034,invitation,,PH,CBSD-ECSA,2023-03-01,ZMB,Conference host,,EV-00034
-ENG-00035,invitation,,PH,CBSD-ECSA,2023-03-13,TZA,Conference host,,EV-00035
-ENG-00036,policy_engagement,EVT-00036,PH,CBSD-ECSA,2023-09-06,TZA,Ministry of Agriculture,,EV-00036
-ENG-00037,policy_engagement,EVT-00037,PH,CBSD-ECSA,2023-01-12,COD,Ministry of Agriculture,,EV-00037
-ENG-00038,invitation,,BIOTECH,VIRCA,2023-09-13,RWA,Conference host,,EV-00038
-ENG-00039,invitation,,BIOTECH,VIRCA,2023-04-03,RWA,Conference host,,EV-00039
-ENG-00040,policy_engagement,EVT-00040,BIOTECH,VIRCA,2023-01-04,KEN,Ministry of Agriculture,,EV-00040
-ENG-00041,invitation,,VCMA,ZEROHUNGER,2023-12-28,TGO,Conference host,,EV-00041
-ENG-00042,invitation,,VCMA,ZEROHUNGER,2023-07-09,NGA,Conference host,,EV-00042
-ENG-00043,policy_engagement,EVT-00043,VCMA,ZEROHUNGER,2023-08-08,NGA,Ministry of Agriculture,,EV-00043
-ENG-00044,award,,BREED-SOY,SOYIMPROVE,2023-06-27,UGA,Awarding body,,EV-00044
-ENG-00045,invitation,,BREED-SOY,SOYIMPROVE,2023-04-14,BEN,Conference host,,EV-00045
-ENG-00046,invitation,,BREED-SOY,SOYIMPROVE,2023-10-22,UGA,Conference host,,EV-00046
-ENG-00047,invitation,,BREED-SOY,SOYIMPROVE,2023-09-24,MLI,Conference host,,EV-00047
-ENG-00048,policy_engagement,EVT-00048,BREED-SOY,SOYIMPROVE,2023-07-15,ZMB,Ministry of Agriculture,,EV-00048
-ENG-00049,invitation,,BREED-BAN,BBB,2023-11-12,UGA,Conference host,,EV-00049
-ENG-00050,award,,BREED,GI-PPP,2023-05-26,NGA,Awarding body,,EV-00050
-ENG-00051,invitation,,BREED,GI-PPP,2023-03-29,NGA,Conference host,,EV-00051
-ENG-00052,invitation,,BREED,GI-PPP,2023-12-12,NGA,Conference host,,EV-00052
-ENG-00053,invitation,,BREED,GI-PPP,2023-03-22,NGA,Conference host,,EV-00053
-ENG-00054,invitation,,GENEBANK,CTEH,2023-06-25,NGA,Conference host,,EV-00054
-ENG-00055,invitation,,NRM,CANALLS,2023-03-02,CMR,Conference host,,EV-00055
-ENG-00056,policy_engagement,EVT-00056,NRM,CANALLS,2023-11-10,COD,Ministry of Agriculture,,EV-00056
-ENG-00057,policy_engagement,EVT-00057,PH,MADIPHS,2023-04-04,MWI,Ministry of Agriculture,,EV-00057
-ENG-00058,award,,SEED,BASICS2,2024-05-17,NGA,Awarding body,,EV-00058
-ENG-00059,invitation,,SEED,BASICS2,2024-01-27,TZA,Conference host,,EV-00059
-ENG-00060,invitation,,SEED,BASICS2,2024-11-18,TZA,Conference host,,EV-00060
-ENG-00061,invitation,,SEED,BASICS2,2024-09-24,TZA,Conference host,,EV-00061
-ENG-00062,policy_engagement,EVT-00062,SEED,BASICS2,2024-06-09,TZA,Ministry of Agriculture,,EV-00062
-ENG-00063,policy_engagement,EVT-00063,SEED,BASICS2,2024-01-26,TZA,Ministry of Agriculture,,EV-00063
-ENG-00064,invitation,,SEED,PROSSIVA,2024-03-29,TZA,Conference host,,EV-00064
-ENG-00065,policy_engagement,EVT-00065,SEED,PROSSIVA,2024-07-15,GHA,Ministry of Agriculture,,EV-00065
-ENG-00066,policy_engagement,EVT-00066,SEED,PROSSIVA,2024-05-25,TZA,Ministry of Agriculture,,EV-00066
-ENG-00067,award,,BREED-CAS,NEXTGEN,2024-03-31,NGA,Awarding body,,EV-00067
-ENG-00068,invitation,,BREED-CAS,NEXTGEN,2024-08-22,TZA,Conference host,,EV-00068
-ENG-00069,policy_engagement,EVT-00069,BREED-CAS,NEXTGEN,2024-02-12,UGA,Ministry of Agriculture,,EV-00069
-ENG-00070,invitation,,RCA,AICCRA-GH,2024-08-21,GHA,Conference host,,EV-00070
-ENG-00071,invitation,,RCA,AICCRA-GH,2024-05-23,GHA,Conference host,,EV-00071
-ENG-00072,policy_engagement,EVT-00072,RCA,AICCRA-GH,2024-06-01,GHA,Ministry of Agriculture,,EV-00072
-ENG-00073,invitation,,FIAS,TAAT2,2024-11-03,COD,Conference host,,EV-00073
-ENG-00074,invitation,,FIAS,TAAT2,2024-05-20,KEN,Conference host,,EV-00074
-ENG-00075,invitation,,FIAS,TAAT2,2024-04-12,COD,Conference host,,EV-00075
-ENG-00076,policy_engagement,EVT-00076,FIAS,TAAT2,2024-07-05,GMB,Ministry of Agriculture,,EV-00076
-ENG-00077,policy_engagement,EVT-00077,GYSI,ENABLE-TAAT,2024-02-26,KEN,Ministry of Agriculture,,EV-00077
-ENG-00078,invitation,,GYSI,YAW-NG,2024-04-05,NGA,Conference host,,EV-00078
-ENG-00079,policy_engagement,EVT-00079,GYSI,YAW-NG,2024-02-09,NGA,Ministry of Agriculture,,EV-00079
-ENG-00080,policy_engagement,EVT-00080,GYSI,YAW-NG,2024-10-08,NGA,Ministry of Agriculture,,EV-00080
-ENG-00081,invitation,,BREED-COW,DRYCROPS,2024-12-23,ETH,Conference host,,EV-00081
-ENG-00082,invitation,,BREED-COW,DRYCROPS,2024-05-28,TZA,Conference host,,EV-00082
-ENG-00083,policy_engagement,EVT-00083,BREED-COW,DRYCROPS,2024-11-23,UGA,Ministry of Agriculture,,EV-00083
-ENG-00084,policy_engagement,EVT-00084,BREED-COW,DRYCROPS,2024-01-25,BFA,Ministry of Agriculture,,EV-00084
-ENG-00085,invitation,,PH,AFLASAFE-SD,2024-07-26,SDN,Conference host,,EV-00085
-ENG-00086,invitation,,PH,AFLASAFE-SD,2024-10-31,SDN,Conference host,,EV-00086
-ENG-00087,invitation,,PH,AFLASAFE-SD,2024-10-26,SDN,Conference host,,EV-00087
-ENG-00088,policy_engagement,EVT-00088,DRM,1000FARMS,2024-05-24,ZWE,Ministry of Agriculture,,EV-00088
-ENG-00089,policy_engagement,EVT-00089,DRM,1000FARMS,2024-03-17,ZWE,Ministry of Agriculture,,EV-00089
-ENG-00090,invitation,,BIOTECH,AFPBA-CRISPR,2024-08-01,KEN,Conference host,,EV-00090
-ENG-00091,invitation,,BIOTECH,AFPBA-CRISPR,2024-10-17,KEN,Conference host,,EV-00091
-ENG-00092,invitation,,BIOTECH,AFPBA-CRISPR,2024-10-19,KEN,Conference host,,EV-00092
-ENG-00093,policy_engagement,EVT-00093,BIOTECH,AFPBA-CRISPR,2024-05-09,KEN,Ministry of Agriculture,,EV-00093
-ENG-00094,policy_engagement,EVT-00094,BIOTECH,AFPBA-CRISPR,2024-04-20,KEN,Ministry of Agriculture,,EV-00094
-ENG-00095,invitation,,PH,CBSD-ECSA,2024-04-29,TZA,Conference host,,EV-00095
-ENG-00096,invitation,,PH,CBSD-ECSA,2024-08-08,TZA,Conference host,,EV-00096
-ENG-00097,invitation,,PH,CBSD-ECSA,2024-07-24,TZA,Conference host,,EV-00097
-ENG-00098,policy_engagement,EVT-00098,PH,CBSD-ECSA,2024-09-15,COD,Ministry of Agriculture,,EV-00098
-ENG-00099,invitation,,BIOTECH,VIRCA,2024-08-11,RWA,Conference host,,EV-00099
-ENG-00100,invitation,,BIOTECH,VIRCA,2024-06-20,RWA,Conference host,,EV-00100
-ENG-00101,invitation,,BIOTECH,VIRCA,2024-02-05,KEN,Conference host,,EV-00101
-ENG-00102,policy_engagement,EVT-00102,BIOTECH,VIRCA,2024-03-29,RWA,Ministry of Agriculture,,EV-00102
-ENG-00103,invitation,,VCMA,ZEROHUNGER,2024-08-15,NGA,Conference host,,EV-00103
-ENG-00104,invitation,,VCMA,ZEROHUNGER,2024-12-17,NGA,Conference host,,EV-00104
-ENG-00105,invitation,,VCMA,ZEROHUNGER,2024-10-16,TGO,Conference host,,EV-00105
-ENG-00106,policy_engagement,EVT-00106,VCMA,ZEROHUNGER,2024-10-20,TGO,Ministry of Agriculture,,EV-00106
-ENG-00107,invitation,,BREED-SOY,SOYIMPROVE,2024-11-01,NGA,Conference host,,EV-00107
-ENG-00108,invitation,,BREED-SOY,SOYIMPROVE,2024-07-08,NGA,Conference host,,EV-00108
-ENG-00109,invitation,,BREED-SOY,SOYIMPROVE,2024-05-20,TZA,Conference host,,EV-00109
-ENG-00110,award,,BREED-BAN,BBB,2024-12-16,UGA,Awarding body,,EV-00110
-ENG-00111,invitation,,BREED-BAN,BBB,2024-09-10,TZA,Conference host,,EV-00111
-ENG-00112,invitation,,BREED-BAN,BBB,2024-04-02,UGA,Conference host,,EV-00112
-ENG-00113,policy_engagement,EVT-00113,BREED-BAN,BBB,2024-07-20,TZA,Ministry of Agriculture,,EV-00113
-ENG-00114,policy_engagement,EVT-00114,BREED-BAN,BBB,2024-03-12,UGA,Ministry of Agriculture,,EV-00114
-ENG-00115,policy_engagement,EVT-00115,BREED,GI-PPP,2024-05-19,NGA,Ministry of Agriculture,,EV-00115
-ENG-00116,invitation,,GENEBANK,CTEH,2024-08-06,NGA,Conference host,,EV-00116
-ENG-00117,policy_engagement,EVT-00117,GENEBANK,CTEH,2024-03-07,NGA,Ministry of Agriculture,,EV-00117
-ENG-00118,policy_engagement,EVT-00118,GENEBANK,CTEH,2024-11-06,NGA,Ministry of Agriculture,,EV-00118
-ENG-00119,invitation,,NRM,CANALLS,2024-01-13,BDI,Conference host,,EV-00119
-ENG-00120,policy_engagement,EVT-00120,NRM,CANALLS,2024-01-01,RWA,Ministry of Agriculture,,EV-00120
-ENG-00121,award,,NRM,SOILVALUES,2024-11-01,NER,Awarding body,,EV-00121
-ENG-00122,policy_engagement,EVT-00122,PH,MADIPHS,2024-06-17,MWI,Ministry of Agriculture,,EV-00122
-ENG-00123,invitation,,BREED-YAM,YAMCOWPEA-JP,2024-12-06,BFA,Conference host,,EV-00123
-ENG-00124,invitation,,BREED-YAM,YAMCOWPEA-JP,2024-03-27,MDG,Conference host,,EV-00124
-ENG-00125,invitation,,BREED-YAM,YAMCOWPEA-JP,2024-11-17,NGA,Conference host,,EV-00125
-ENG-00126,policy_engagement,EVT-00126,BREED-YAM,YAMCOWPEA-JP,2024-11-22,MDG,Ministry of Agriculture,,EV-00126
-ENG-00127,invitation,,SEED,BASICS2,2025-05-13,NGA,Conference host,,EV-00127
-ENG-00128,policy_engagement,EVT-00128,SEED,BASICS2,2025-11-18,TZA,Ministry of Agriculture,,EV-00128
-ENG-00129,policy_engagement,EVT-00129,SEED,BASICS2,2025-08-15,NGA,Ministry of Agriculture,,EV-00129
-ENG-00130,invitation,,SEED,PROSSIVA,2025-11-14,UGA,Conference host,,EV-00130
-ENG-00131,invitation,,SEED,PROSSIVA,2025-03-22,TZA,Conference host,,EV-00131
-ENG-00132,policy_engagement,EVT-00132,SEED,PROSSIVA,2025-12-14,UGA,Ministry of Agriculture,,EV-00132
-ENG-00133,award,,BREED-CAS,NEXTGEN,2025-01-30,UGA,Awarding body,,EV-00133
-ENG-00134,invitation,,BREED-CAS,NEXTGEN,2025-04-08,TZA,Conference host,,EV-00134
-ENG-00135,policy_engagement,EVT-00135,BREED-CAS,NEXTGEN,2025-01-21,UGA,Ministry of Agriculture,,EV-00135
-ENG-00136,invitation,,RCA,AICCRA-GH,2025-07-05,GHA,Conference host,,EV-00136
-ENG-00137,invitation,,RCA,AICCRA-GH,2025-03-25,GHA,Conference host,,EV-00137
-ENG-00138,invitation,,RCA,AICCRA-GH,2025-08-13,GHA,Conference host,,EV-00138
-ENG-00139,invitation,,FIAS,TAAT2,2025-08-27,CMR,Conference host,,EV-00139
-ENG-00140,invitation,,FIAS,TAAT2,2025-10-12,CMR,Conference host,,EV-00140
-ENG-00141,policy_engagement,EVT-00141,FIAS,TAAT2,2025-04-28,CMR,Ministry of Agriculture,,EV-00141
-ENG-00142,invitation,,GYSI,ENABLE-TAAT,2025-12-01,KEN,Conference host,,EV-00142
-ENG-00143,policy_engagement,EVT-00143,GYSI,ENABLE-TAAT,2025-06-17,TZA,Ministry of Agriculture,,EV-00143
-ENG-00144,invitation,,GYSI,YAW-NG,2025-07-01,NGA,Conference host,,EV-00144
-ENG-00145,policy_engagement,EVT-00145,GYSI,YAW-NG,2025-06-20,NGA,Ministry of Agriculture,,EV-00145
-ENG-00146,policy_engagement,EVT-00146,GYSI,YAW-NG,2025-06-21,NGA,Ministry of Agriculture,,EV-00146
-ENG-00147,invitation,,PH,AFLASAFE-EA,2025-04-24,MDG,Conference host,,EV-00147
-ENG-00148,invitation,,PH,AFLASAFE-EA,2025-01-19,KEN,Conference host,,EV-00148
-ENG-00149,policy_engagement,EVT-00149,PH,AFLASAFE-EA,2025-01-07,MDG,Ministry of Agriculture,,EV-00149
-ENG-00150,policy_engagement,EVT-00150,PH,AFLASAFE-EA,2025-05-26,UGA,Ministry of Agriculture,,EV-00150
-ENG-00151,invitation,,PH,AFLASAFE-SD,2025-04-29,SDN,Conference host,,EV-00151
-ENG-00152,policy_engagement,EVT-00152,PH,AFLASAFE-SD,2025-10-18,SDN,Ministry of Agriculture,,EV-00152
-ENG-00153,invitation,,DRM,1000FARMS,2025-06-21,TZA,Conference host,,EV-00153
-ENG-00154,invitation,,DRM,1000FARMS,2025-12-17,NGA,Conference host,,EV-00154
-ENG-00155,policy_engagement,EVT-00155,BIOTECH,AFPBA-CRISPR,2025-05-30,KEN,Ministry of Agriculture,,EV-00155
-ENG-00156,policy_engagement,EVT-00156,BIOTECH,AFPBA-CRISPR,2025-08-17,KEN,Ministry of Agriculture,,EV-00156
-ENG-00157,award,,PH,CBSD-ECSA,2025-04-07,TZA,Awarding body,,EV-00157
-ENG-00158,invitation,,PH,CBSD-ECSA,2025-06-05,COD,Conference host,,EV-00158
-ENG-00159,invitation,,PH,CBSD-ECSA,2025-11-08,COD,Conference host,,EV-00159
-ENG-00160,invitation,,FSA,ZAMBEZI,2025-04-08,ZMB,Conference host,,EV-00160
-ENG-00161,policy_engagement,EVT-00161,FSA,ZAMBEZI,2025-01-23,AGO,Ministry of Agriculture,,EV-00161
-ENG-00162,award,,FSA,AGVACS,2025-09-13,GHA,Awarding body,,EV-00162
-ENG-00163,invitation,,FSA,AGVACS,2025-09-06,GHA,Conference host,,EV-00163
-ENG-00164,policy_engagement,EVT-00164,FSA,AGVACS,2025-01-07,GHA,Ministry of Agriculture,,EV-00164
-ENG-00165,invitation,,VCMA,ZEROHUNGER,2025-01-27,TGO,Conference host,,EV-00165
-ENG-00166,policy_engagement,EVT-00166,VCMA,ZEROHUNGER,2025-09-27,NGA,Ministry of Agriculture,,EV-00166
-ENG-00167,award,,BREED-SOY,SOYIMPROVE,2025-02-19,GHA,Awarding body,,EV-00167
-ENG-00168,policy_engagement,EVT-00168,BREED-SOY,SOYIMPROVE,2025-10-31,ZMB,Ministry of Agriculture,,EV-00168
-ENG-00169,award,,BREED-BAN,BBB,2025-09-07,TZA,Awarding body,,EV-00169
-ENG-00170,invitation,,BREED-BAN,BBB,2025-02-11,TZA,Conference host,,EV-00170
-ENG-00171,policy_engagement,EVT-00171,BREED-BAN,BBB,2025-10-09,TZA,Ministry of Agriculture,,EV-00171
-ENG-00172,policy_engagement,EVT-00172,BREED-CAS,CASSAVA-EA,2025-09-09,UGA,Ministry of Agriculture,,EV-00172
-ENG-00173,policy_engagement,EVT-00173,BREED-CAS,CASSAVA-EA,2025-12-22,KEN,Ministry of Agriculture,,EV-00173
-ENG-00174,invitation,,BREED-COW,COWPEA-NG,2025-03-12,NGA,Conference host,,EV-00174
-ENG-00175,invitation,,BREED-COW,COWPEA-NG,2025-02-01,NGA,Conference host,,EV-00175
-ENG-00176,policy_engagement,EVT-00176,BREED-COW,COWPEA-NG,2025-10-06,NGA,Ministry of Agriculture,,EV-00176
-ENG-00177,policy_engagement,EVT-00177,BREED-COW,COWPEA-NG,2025-03-23,NGA,Ministry of Agriculture,,EV-00177
-ENG-00178,invitation,,BREED,GI-PPP,2025-04-28,NGA,Conference host,,EV-00178
-ENG-00179,invitation,,BREED,GI-PPP,2025-11-12,NGA,Conference host,,EV-00179
-ENG-00180,invitation,,BREED,GI-PPP,2025-05-30,NGA,Conference host,,EV-00180
-ENG-00181,policy_engagement,EVT-00181,BREED,GI-PPP,2025-10-31,NGA,Ministry of Agriculture,,EV-00181
-ENG-00182,policy_engagement,EVT-00182,BREED,GI-PPP,2025-01-21,NGA,Ministry of Agriculture,,EV-00182
-ENG-00183,invitation,,SEED,AID-I-MZ,2025-07-30,MOZ,Conference host,,EV-00183
-ENG-00184,invitation,,SEED,AID-I-MZ,2025-12-26,MOZ,Conference host,,EV-00184
-ENG-00185,invitation,,SEED,AID-I-MZ,2025-06-04,MOZ,Conference host,,EV-00185
-ENG-00186,policy_engagement,EVT-00186,SEED,AID-I-MZ,2025-10-12,MOZ,Ministry of Agriculture,,EV-00186
-ENG-00187,policy_engagement,EVT-00187,SEED,AID-I-MZ,2025-08-14,MOZ,Ministry of Agriculture,,EV-00187
-ENG-00188,invitation,,NRM,CANALLS,2025-08-30,BDI,Conference host,,EV-00188
-ENG-00189,invitation,,NRM,CANALLS,2025-10-18,BDI,Conference host,,EV-00189
-ENG-00190,policy_engagement,EVT-00190,NRM,CANALLS,2025-02-01,RWA,Ministry of Agriculture,,EV-00190
-ENG-00191,policy_engagement,EVT-00191,NRM,CANALLS,2025-05-31,COD,Ministry of Agriculture,,EV-00191
-ENG-00192,invitation,,NRM,SOILVALUES,2025-06-09,NER,Conference host,,EV-00192
-ENG-00193,invitation,,NRM,SOILVALUES,2025-09-16,BFA,Conference host,,EV-00193
-ENG-00194,policy_engagement,EVT-00194,NRM,SOILVALUES,2025-05-25,NGA,Ministry of Agriculture,,EV-00194
-ENG-00195,invitation,,PH,MADIPHS,2025-06-21,MWI,Conference host,,EV-00195
-ENG-00196,invitation,,PH,MADIPHS,2025-01-21,MWI,Conference host,,EV-00196
-ENG-00197,invitation,,PH,MADIPHS,2025-03-05,MWI,Conference host,,EV-00197
-ENG-00198,policy_engagement,EVT-00198,PH,MADIPHS,2025-07-01,MWI,Ministry of Agriculture,,EV-00198
-ENG-00199,award,,BREED-YAM,YAMCOWPEA-JP,2025-07-19,NGA,Awarding body,,EV-00199
-ENG-00200,invitation,,BREED-YAM,YAMCOWPEA-JP,2025-08-18,MDG,Conference host,,EV-00200
-ENG-00201,invitation,,BREED-YAM,YAMCOWPEA-JP,2025-01-13,BFA,Conference host,,EV-00201
-ENG-00202,policy_engagement,EVT-00202,BREED-YAM,YAMCOWPEA-JP,2025-04-15,MDG,Ministry of Agriculture,,EV-00202
-ENG-00203,policy_engagement,EVT-00203,SEED,PROSSIVA,2026-01-14,UGA,Ministry of Agriculture,,EV-00203
-ENG-00204,policy_engagement,EVT-00204,SEED,PROSSIVA,2026-04-03,GHA,Ministry of Agriculture,,EV-00204
-ENG-00205,invitation,,BREED-CAS,NEXTGEN,2026-07-25,NGA,Conference host,,EV-00205
-ENG-00206,policy_engagement,EVT-00206,BREED-CAS,NEXTGEN,2026-09-07,TZA,Ministry of Agriculture,,EV-00206
-ENG-00207,invitation,,FIAS,TAAT2,2026-07-06,KEN,Conference host,,EV-00207
-ENG-00208,invitation,,FIAS,TAAT2,2026-07-26,MWI,Conference host,,EV-00208
-ENG-00209,invitation,,FIAS,TAAT2,2026-10-18,BEN,Conference host,,EV-00209
-ENG-00210,policy_engagement,EVT-00210,FIAS,TAAT2,2026-05-21,BEN,Ministry of Agriculture,,EV-00210
-ENG-00211,award,,GYSI,ENABLE-TAAT,2026-12-28,KEN,Awarding body,,EV-00211
-ENG-00212,invitation,,GYSI,ENABLE-TAAT,2026-08-18,TZA,Conference host,,EV-00212
-ENG-00213,invitation,,PH,AFLASAFE-EA,2026-04-10,KEN,Conference host,,EV-00213
-ENG-00214,award,,PH,AFLASAFE-SD,2026-09-15,SDN,Awarding body,,EV-00214
-ENG-00215,policy_engagement,EVT-00215,PH,AFLASAFE-SD,2026-07-12,SDN,Ministry of Agriculture,,EV-00215
-ENG-00216,invitation,,BIOTECH,AFPBA-CRISPR,2026-07-06,KEN,Conference host,,EV-00216
-ENG-00217,invitation,,BIOTECH,AFPBA-CRISPR,2026-01-31,KEN,Conference host,,EV-00217
-ENG-00218,invitation,,BIOTECH,AFPBA-CRISPR,2026-06-12,KEN,Conference host,,EV-00218
-ENG-00219,policy_engagement,EVT-00219,BIOTECH,AFPBA-CRISPR,2026-08-08,KEN,Ministry of Agriculture,,EV-00219
-ENG-00220,policy_engagement,EVT-00220,BIOTECH,AFPBA-CRISPR,2026-10-22,KEN,Ministry of Agriculture,,EV-00220
-ENG-00221,invitation,,FSA,ZAMBEZI,2026-02-18,ZMB,Conference host,,EV-00221
-ENG-00222,invitation,,FSA,ZAMBEZI,2026-04-08,AGO,Conference host,,EV-00222
-ENG-00223,invitation,,FSA,ZAMBEZI,2026-04-21,ZMB,Conference host,,EV-00223
-ENG-00224,policy_engagement,EVT-00224,FSA,ZAMBEZI,2026-01-17,MOZ,Ministry of Agriculture,,EV-00224
-ENG-00225,invitation,,FSA,AGVACS,2026-12-12,GHA,Conference host,,EV-00225
-ENG-00226,policy_engagement,EVT-00226,FSA,AGVACS,2026-09-13,GHA,Ministry of Agriculture,,EV-00226
-ENG-00227,invitation,,VCMA,ZEROHUNGER,2026-02-04,NGA,Conference host,,EV-00227
-ENG-00228,invitation,,VCMA,ZEROHUNGER,2026-04-03,TGO,Conference host,,EV-00228
-ENG-00229,invitation,,VCMA,ZEROHUNGER,2026-08-31,NGA,Conference host,,EV-00229
-ENG-00230,policy_engagement,EVT-00230,VCMA,ZEROHUNGER,2026-10-04,TGO,Ministry of Agriculture,,EV-00230
-ENG-00231,award,,BREED-SOY,SOYIMPROVE,2026-05-19,BEN,Awarding body,,EV-00231
-ENG-00232,invitation,,BREED-SOY,SOYIMPROVE,2026-06-01,UGA,Conference host,,EV-00232
-ENG-00233,invitation,,BREED-SOY,SOYIMPROVE,2026-09-16,MWI,Conference host,,EV-00233
-ENG-00234,policy_engagement,EVT-00234,BREED-SOY,SOYIMPROVE,2026-02-28,BEN,Ministry of Agriculture,,EV-00234
-ENG-00235,policy_engagement,EVT-00235,BREED-BAN,BBB,2026-07-21,TZA,Ministry of Agriculture,,EV-00235
-ENG-00236,invitation,,BREED-CAS,CASSAVA-EA,2026-11-06,UGA,Conference host,,EV-00236
-ENG-00237,invitation,,BREED-CAS,CASSAVA-EA,2026-12-26,TZA,Conference host,,EV-00237
-ENG-00238,invitation,,BREED-CAS,CASSAVA-EA,2026-04-14,UGA,Conference host,,EV-00238
-ENG-00239,policy_engagement,EVT-00239,BREED-CAS,CASSAVA-EA,2026-06-14,TZA,Ministry of Agriculture,,EV-00239
-ENG-00240,award,,BREED-COW,COWPEA-NG,2026-09-19,NGA,Awarding body,,EV-00240
-ENG-00241,invitation,,BREED-COW,COWPEA-NG,2026-05-18,NGA,Conference host,,EV-00241
-ENG-00242,policy_engagement,EVT-00242,BREED-COW,COWPEA-NG,2026-09-15,NGA,Ministry of Agriculture,,EV-00242
-ENG-00243,invitation,,BREED,GI-PPP,2026-11-20,NGA,Conference host,,EV-00243
-ENG-00244,invitation,,BREED,GI-PPP,2026-05-01,NGA,Conference host,,EV-00244
-ENG-00245,invitation,,BREED,GI-PPP,2026-01-24,NGA,Conference host,,EV-00245
-ENG-00246,policy_engagement,EVT-00246,BREED,GI-PPP,2026-05-06,NGA,Ministry of Agriculture,,EV-00246
-ENG-00247,policy_engagement,EVT-00247,BREED,GI-PPP,2026-06-13,NGA,Ministry of Agriculture,,EV-00247
-ENG-00248,award,,SEED,AID-I-MZ,2026-08-15,MOZ,Awarding body,,EV-00248
-ENG-00249,invitation,,SEED,AID-I-MZ,2026-09-18,MOZ,Conference host,,EV-00249
-ENG-00250,invitation,,SEED,AID-I-MZ,2026-01-23,MOZ,Conference host,,EV-00250
-ENG-00251,policy_engagement,EVT-00251,SEED,AID-I-MZ,2026-07-03,MOZ,Ministry of Agriculture,,EV-00251
-ENG-00252,invitation,,NRM,CANALLS,2026-11-23,BDI,Conference host,,EV-00252
-ENG-00253,invitation,,NRM,CANALLS,2026-10-25,COD,Conference host,,EV-00253
-ENG-00254,invitation,,NRM,CANALLS,2026-12-25,BDI,Conference host,,EV-00254
-ENG-00255,policy_engagement,EVT-00255,NRM,CANALLS,2026-05-21,RWA,Ministry of Agriculture,,EV-00255
-ENG-00256,policy_engagement,EVT-00256,NRM,CANALLS,2026-05-23,BDI,Ministry of Agriculture,,EV-00256
-ENG-00257,invitation,,NRM,SOILVALUES,2026-09-16,BFA,Conference host,,EV-00257
-ENG-00258,invitation,,PH,MADIPHS,2026-10-07,MWI,Conference host,,EV-00258
-ENG-00259,invitation,,RCA,ACRESAL,2026-08-05,NGA,Conference host,,EV-00259
-ENG-00260,invitation,,RCA,ACRESAL,2026-07-23,NGA,Conference host,,EV-00260
-ENG-00261,policy_engagement,EVT-00261,RCA,ACRESAL,2026-02-16,NGA,Ministry of Agriculture,,EV-00261
-ENG-00262,policy_engagement,EVT-00262,RCA,ACRESAL,2026-10-26,NGA,Ministry of Agriculture,,EV-00262
-ENG-00263,award,,RCA,LARACI,2026-12-24,CIV,Awarding body,,EV-00263
-ENG-00264,invitation,,RCA,LARACI,2026-12-20,CIV,Conference host,,EV-00264
-ENG-00265,invitation,,RCA,LARACI,2026-08-26,CIV,Conference host,,EV-00265
-ENG-00266,invitation,,RCA,LARACI,2026-02-18,CIV,Conference host,,EV-00266
-ENG-00267,policy_engagement,EVT-00267,RCA,LARACI,2026-02-04,CIV,Ministry of Agriculture,,EV-00267
-ENG-00268,policy_engagement,EVT-00268,BREED-YAM,YAMCOWPEA-JP,2026-01-14,NGA,Ministry of Agriculture,,EV-00268
-ENG-DUP1,policy_engagement,EVT-00268,BREED-YAM,YAMCOWPEA-JP,2026-01-14,NGA,Ministry of Agriculture,,EV-00268
+ENG-00001,award,,BREED-CAS,NEXTGEN,2023-10-09,NGA,Awarding body,,EV-00001
+ENG-00002,policy_engagement,EVT-00002,BREED-CAS,NEXTGEN,2023-11-05,NGA,Ministry of Agriculture,,EV-00002
+ENG-00003,award,,BREED-COW,DRYCROPS,2023-06-19,MLI,Awarding body,,EV-00003
+ENG-00004,invitation,,BREED-COW,DRYCROPS,2023-11-27,NGA,Conference host,,EV-00004
+ENG-00005,invitation,,BREED-COW,DRYCROPS,2023-11-18,MLI,Conference host,,EV-00005
+ENG-00006,policy_engagement,EVT-00006,BREED-COW,DRYCROPS,2023-08-14,ETH,Ministry of Agriculture,,EV-00006
+ENG-00007,award,,BIOTECH,AFPBA-CRISPR,2023-04-16,KEN,Awarding body,,EV-00007
+ENG-00008,invitation,,BIOTECH,AFPBA-CRISPR,2023-09-20,KEN,Conference host,,EV-00008
+ENG-00009,policy_engagement,EVT-00009,BIOTECH,AFPBA-CRISPR,2023-06-03,KEN,Ministry of Agriculture,,EV-00009
+ENG-00010,award,,BIOTECH,VIRCA,2023-08-20,RWA,Awarding body,,EV-00010
+ENG-00011,invitation,,BIOTECH,VIRCA,2023-03-23,RWA,Conference host,,EV-00011
+ENG-00012,invitation,,BIOTECH,VIRCA,2023-10-02,KEN,Conference host,,EV-00012
+ENG-00013,invitation,,BIOTECH,VIRCA,2023-01-01,KEN,Conference host,,EV-00013
+ENG-00014,policy_engagement,EVT-00014,BIOTECH,VIRCA,2023-09-08,RWA,Ministry of Agriculture,,EV-00014
+ENG-00015,invitation,,BREED-BAN,BBB,2023-02-22,UGA,Conference host,,EV-00015
+ENG-00016,invitation,,BREED-BAN,BBB,2023-07-11,TZA,Conference host,,EV-00016
+ENG-00017,invitation,,BREED-BAN,BBB,2023-08-18,UGA,Conference host,,EV-00017
+ENG-00018,invitation,,BREED,GI-PPP,2023-11-08,NGA,Conference host,,EV-00018
+ENG-00019,invitation,,BREED,GI-PPP,2023-03-31,NGA,Conference host,,EV-00019
+ENG-00020,invitation,,BREED,GI-PPP,2023-06-13,NGA,Conference host,,EV-00020
+ENG-00021,invitation,,BREED-YAM,YAMCOWPEA-JP,2023-10-31,BFA,Conference host,,EV-00021
+ENG-00022,policy_engagement,EVT-00022,BREED-YAM,YAMCOWPEA-JP,2023-11-03,BFA,Ministry of Agriculture,,EV-00022
+ENG-00023,invitation,,BREED-CAS,NEXTGEN,2024-12-20,UGA,Conference host,,EV-00023
+ENG-00024,invitation,,BREED-CAS,NEXTGEN,2024-03-09,UGA,Conference host,,EV-00024
+ENG-00025,invitation,,BREED-CAS,NEXTGEN,2024-12-15,NGA,Conference host,,EV-00025
+ENG-00026,policy_engagement,EVT-00026,BREED-CAS,NEXTGEN,2024-01-02,TZA,Ministry of Agriculture,,EV-00026
+ENG-00027,invitation,,BREED-COW,DRYCROPS,2024-07-24,UGA,Conference host,,EV-00027
+ENG-00028,invitation,,BREED-COW,DRYCROPS,2024-11-29,MLI,Conference host,,EV-00028
+ENG-00029,policy_engagement,EVT-00029,BREED-COW,DRYCROPS,2024-09-09,MLI,Ministry of Agriculture,,EV-00029
+ENG-00030,policy_engagement,EVT-00030,BREED-COW,DRYCROPS,2024-04-06,MLI,Ministry of Agriculture,,EV-00030
+ENG-00031,invitation,,BIOTECH,AFPBA-CRISPR,2024-09-26,KEN,Conference host,,EV-00031
+ENG-00032,invitation,,BIOTECH,AFPBA-CRISPR,2024-01-17,KEN,Conference host,,EV-00032
+ENG-00033,policy_engagement,EVT-00033,BIOTECH,AFPBA-CRISPR,2024-09-19,KEN,Ministry of Agriculture,,EV-00033
+ENG-00034,invitation,,BIOTECH,VIRCA,2024-01-29,KEN,Conference host,,EV-00034
+ENG-00035,invitation,,BIOTECH,VIRCA,2024-05-19,KEN,Conference host,,EV-00035
+ENG-00036,invitation,,BIOTECH,VIRCA,2024-09-01,KEN,Conference host,,EV-00036
+ENG-00037,award,,BREED-SOY,SOYIMPROVE,2024-11-25,UGA,Awarding body,,EV-00037
+ENG-00038,invitation,,BREED-SOY,SOYIMPROVE,2024-01-15,ETH,Conference host,,EV-00038
+ENG-00039,invitation,,BREED-SOY,SOYIMPROVE,2024-08-04,ETH,Conference host,,EV-00039
+ENG-00040,award,,BREED-BAN,BBB,2024-08-01,UGA,Awarding body,,EV-00040
+ENG-00041,award,,BREED,GI-PPP,2024-10-06,NGA,Awarding body,,EV-00041
+ENG-00042,invitation,,BREED,GI-PPP,2024-03-18,NGA,Conference host,,EV-00042
+ENG-00043,invitation,,BREED,GI-PPP,2024-11-21,NGA,Conference host,,EV-00043
+ENG-00044,invitation,,BREED,GI-PPP,2024-11-12,NGA,Conference host,,EV-00044
+ENG-00045,policy_engagement,EVT-00045,BREED,GI-PPP,2024-05-15,NGA,Ministry of Agriculture,,EV-00045
+ENG-00046,policy_engagement,EVT-00046,BREED,GI-PPP,2024-02-01,NGA,Ministry of Agriculture,,EV-00046
+ENG-00047,award,,BREED-YAM,YAMCOWPEA-JP,2024-04-13,MDG,Awarding body,,EV-00047
+ENG-00048,policy_engagement,EVT-00048,BREED-YAM,YAMCOWPEA-JP,2024-09-02,NGA,Ministry of Agriculture,,EV-00048
+ENG-00049,policy_engagement,EVT-00049,BREED-YAM,YAMCOWPEA-JP,2024-09-12,NGA,Ministry of Agriculture,,EV-00049
+ENG-00050,invitation,,BREED-CAS,NEXTGEN,2025-08-22,TZA,Conference host,,EV-00050
+ENG-00051,invitation,,BREED-CAS,NEXTGEN,2025-01-01,NGA,Conference host,,EV-00051
+ENG-00052,policy_engagement,EVT-00052,BREED-CAS,NEXTGEN,2025-07-21,NGA,Ministry of Agriculture,,EV-00052
+ENG-00053,award,,BIOTECH,AFPBA-CRISPR,2025-02-23,KEN,Awarding body,,EV-00053
+ENG-00054,invitation,,BIOTECH,AFPBA-CRISPR,2025-09-25,KEN,Conference host,,EV-00054
+ENG-00055,invitation,,BIOTECH,AFPBA-CRISPR,2025-05-19,KEN,Conference host,,EV-00055
+ENG-00056,policy_engagement,EVT-00056,BIOTECH,AFPBA-CRISPR,2025-02-12,KEN,Ministry of Agriculture,,EV-00056
+ENG-00057,award,,BREED-SOY,SOYIMPROVE,2025-10-24,ZMB,Awarding body,,EV-00057
+ENG-00058,invitation,,BREED-SOY,SOYIMPROVE,2025-03-19,GHA,Conference host,,EV-00058
+ENG-00059,policy_engagement,EVT-00059,BREED-SOY,SOYIMPROVE,2025-04-26,NGA,Ministry of Agriculture,,EV-00059
+ENG-00060,policy_engagement,EVT-00060,BREED-SOY,SOYIMPROVE,2025-03-28,BEN,Ministry of Agriculture,,EV-00060
+ENG-00061,invitation,,BREED-BAN,BBB,2025-10-18,TZA,Conference host,,EV-00061
+ENG-00062,invitation,,BREED-BAN,BBB,2025-03-19,UGA,Conference host,,EV-00062
+ENG-00063,invitation,,BREED-BAN,BBB,2025-07-07,TZA,Conference host,,EV-00063
+ENG-00064,policy_engagement,EVT-00064,BREED-BAN,BBB,2025-03-02,UGA,Ministry of Agriculture,,EV-00064
+ENG-00065,invitation,,BREED-CAS,CASSAVA-EA,2025-03-05,KEN,Conference host,,EV-00065
+ENG-00066,invitation,,BREED-COW,COWPEA-NG,2025-12-07,NGA,Conference host,,EV-00066
+ENG-00067,invitation,,BREED-COW,COWPEA-NG,2025-12-02,NGA,Conference host,,EV-00067
+ENG-00068,invitation,,BREED-COW,COWPEA-NG,2025-11-25,NGA,Conference host,,EV-00068
+ENG-00069,policy_engagement,EVT-00069,BREED-COW,COWPEA-NG,2025-04-19,NGA,Ministry of Agriculture,,EV-00069
+ENG-00070,award,,BREED,GI-PPP,2025-09-03,NGA,Awarding body,,EV-00070
+ENG-00071,invitation,,BREED,GI-PPP,2025-06-17,NGA,Conference host,,EV-00071
+ENG-00072,invitation,,BREED,GI-PPP,2025-11-28,NGA,Conference host,,EV-00072
+ENG-00073,policy_engagement,EVT-00073,BREED-YAM,YAMCOWPEA-JP,2025-04-06,MDG,Ministry of Agriculture,,EV-00073
+ENG-00074,invitation,,BREED-CAS,NEXTGEN,2026-09-17,NGA,Conference host,,EV-00074
+ENG-00075,policy_engagement,EVT-00075,BREED-CAS,NEXTGEN,2026-02-26,TZA,Ministry of Agriculture,,EV-00075
+ENG-00076,invitation,,BIOTECH,AFPBA-CRISPR,2026-11-26,KEN,Conference host,,EV-00076
+ENG-00077,invitation,,BIOTECH,AFPBA-CRISPR,2026-12-22,KEN,Conference host,,EV-00077
+ENG-00078,policy_engagement,EVT-00078,BIOTECH,AFPBA-CRISPR,2026-03-24,KEN,Ministry of Agriculture,,EV-00078
+ENG-00079,policy_engagement,EVT-00079,BIOTECH,AFPBA-CRISPR,2026-02-18,KEN,Ministry of Agriculture,,EV-00079
+ENG-00080,policy_engagement,EVT-00080,BREED-CAS,CASSAVA-EA,2026-04-05,UGA,Ministry of Agriculture,,EV-00080
+ENG-00081,policy_engagement,EVT-00081,BREED-COW,COWPEA-NG,2026-12-17,NGA,Ministry of Agriculture,,EV-00081
+ENG-00082,invitation,,BREED,GI-PPP,2026-03-23,NGA,Conference host,,EV-00082
+ENG-00083,invitation,,BREED-YAM,YAMCOWPEA-JP,2026-06-29,MDG,Conference host,,EV-00083
+ENG-00084,invitation,,BREED-YAM,YAMCOWPEA-JP,2026-05-20,BFA,Conference host,,EV-00084
+ENG-00085,policy_engagement,EVT-00085,BREED-YAM,YAMCOWPEA-JP,2026-11-12,BFA,Ministry of Agriculture,,EV-00085
+ENG-00086,policy_engagement,EVT-00086,BREED-YAM,YAMCOWPEA-JP,2026-08-22,BFA,Ministry of Agriculture,,EV-00086
+ENG-DUP1,policy_engagement,EVT-00086,BREED-YAM,YAMCOWPEA-JP,2026-08-22,BFA,Ministry of Agriculture,,EV-00086

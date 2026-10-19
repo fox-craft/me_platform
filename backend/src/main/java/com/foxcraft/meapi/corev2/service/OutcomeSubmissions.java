@@ -42,7 +42,16 @@ final class OutcomeSubmissions {
         String block = pk.getBlockKey();
 
         List<Map<String, Object>> result = new ArrayList<>();
+        String kpiQuestion = String.valueOf(source.getOrDefault("kpiQuestion", "kpi"));
+        String kpiCode = pk.getKpi().getCode();
         for (Map<String, Object> submission : submissions) {
+            // a submission names the KPI it reports on (question "kpi" answered with the KPI code, as the
+            // pipeline reads it): one that names another KPI is not this ProjectKpi's
+            Object reported = new Row(submission, "").get(kpiQuestion);
+            if (reported != null && !String.valueOf(reported).isBlank()
+                    && !String.valueOf(reported).trim().equalsIgnoreCase(kpiCode.trim())) {
+                continue;
+            }
             for (Map<String, Object> row : blockRows(submission, block)) {
                 Row reader = new Row(row, block);
                 if (!passes(reader, filters) || !inPeriod(reader.get(dateQuestion), outcome)) {

@@ -166,6 +166,5 @@ public interface CoreV2Mapper {
     @Mapping(target = "project", ignore = true)
     @Mapping(target = "program", ignore = true)
     @Mapping(target = "submissionCount", ignore = true)
-    @Mapping(target = "geom", ignore = true)
     DataLog toEntity(DataLogRequest request);
 }

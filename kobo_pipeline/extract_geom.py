@@ -1,62 +1,102 @@
-#!/usr/bin/env python3
-"""Submission geopoints -> data_log.geom (PostGIS MultiPoint, SRID 4326).
+"""Operation 3: explode each dump's submissions into `submission` rows (PostGIS points).
 
-A data_log row is one dump of an asset, so its geom collects one point per submission
-that has a usable geopoint. A submission's point is, in order of preference:
+A data_log row is one dump of an asset. This turns its submissions into one `submission` row
+each, which the backend serves as GeoJSON / vector tiles (GET /v2/submissions/...) and the map
+filters like the dashboards. A row holds:
 
-  1. --question (full path "location/loc_gps" or bare name "loc_gps"), when given
-  2. the first answer in the --block group (default "location") that parses as a geopoint
-  3. Kobo's _geolocation [lat, lon]
+  dataset_id, submission_id (Kobo _id, else _uuid), submission_uuid, submission_time
+  project_id, program_id   those of the dump
+  kpi_id                   the one KPI the submission reports on, as the survey administrator selected
+                           it: the answer of the KPI question (dataSourceConfig.kpiQuestion of a
+                           ProjectKpi, else a question called kpi / kpi_code / selected_kpi /
+                           reporting_kpi, or ending _kpi / _kpi_code) matched to the code or id of
+                           the asset's KPIs. Without such an answer, the KPI whose block the
+                           submission answered, when that is exactly one; otherwise NULL
+  admin0_en, region, admin1_en, admin2_en
+                           from the questions the ProjectKpis' adminMappings name (admin0_en /
+                           region / admin1_en / admin2_en, choiceLabels applied); admin levels
+                           nobody maps fall back to a question called adm0 / adm1 / adm2
+  geom                     Point (SRID 4326), NULL when there is no usable geopoint. In order of
+                           preference: --question, the first geopoint answer in the --block group
+                           (default "location"), Kobo's _geolocation [lat, lon]
 
-A Kobo geopoint answer is "lat lon [alt [accuracy]]". Points outside lat/lon range and
-0,0 (a device without a fix) are skipped. Repeat groups are not searched.
+A geopoint answer is "lat lon [alt [accuracy]]". Points outside lat/lon range and 0,0 (a
+device without a fix) are not used. Repeat groups are not searched.
 
-By default only live rows whose geom is still NULL are processed, so it is safe to run
-after every dump; --all recomputes every row. Rows with no usable point stay NULL.
+Only the newest dump of each project asset is exploded (older dumps repeat its submissions); its
+rows replace those of the dump's own earlier run and of older dumps of the asset. By default
+dumps that already have rows are skipped, so it is safe to run after every dump; --all rebuilds.
 
-Standalone: needs only psycopg and PG_DSN (environment or ./.env). The geom column must
-exist (the backend's DataLog entity creates it), e.g.
-  ALTER TABLE data_log ADD COLUMN geom geometry(MultiPoint, 4326);
-
-  python scripts/extract_geom.py                         # every data_log without geom
-  python scripts/extract_geom.py --project PROSSIVA --all
-  python scripts/extract_geom.py --dataset <data_log id>  # e.g. right after a dump
-  python scripts/extract_geom.py --dry-run               # parse and report, write nothing
+  python -m kobo_pipeline geom                         # newest dumps without submission rows
+  python -m kobo_pipeline.extract_geom --project NEXTGEN --all
+  python -m kobo_pipeline.extract_geom --dataset <data_log id>
+  python -m kobo_pipeline.extract_geom --dry-run       # parse and report, write nothing
+Needs the backend to have created the `submission` table (start it once) and PG_DSN.
 """
 from __future__ import annotations
 
 import argparse
-import os
+import logging
 import sys
 from dataclasses import dataclass, field
-from pathlib import Path
+from datetime import datetime, timezone
 from typing import Any
 from uuid import UUID
 
 import psycopg
-from psycopg.rows import dict_row
 
-AUDITOR = "extract-geom"
-SRID = 4326
+from kobo_pipeline import config, db
+from kobo_pipeline.extract import KpiSource, selects
+from kobo_pipeline.submissions import RowReader
+
+log = logging.getLogger(__name__)
+
+ADMIN_LEVELS = ("admin0_en", "region", "admin1_en", "admin2_en")
+# fallback question names per level, matched against the bare question name ("adm/adm_adm1" -> "adm_adm1")
+ADMIN_FALLBACKS = {"admin0_en": ("adm0",), "admin1_en": ("adm1",), "admin2_en": ("adm2",)}
 
 
 @dataclass
 class GeomReport:
-    updated: dict[str, int] = field(default_factory=dict)  # data_log id -> points
-    empty: list[str] = field(default_factory=list)          # rows with no usable point
-    skipped_points: int = 0                                  # submissions without a usable point
+    stored: dict[str, int] = field(default_factory=dict)  # data_log id -> submissions stored
+    with_point: int = 0                                     # submissions with a usable geopoint
+    without_id: int = 0                                     # submissions skipped: no _id and no _uuid
+    failed: dict[str, str] = field(default_factory=dict)   # data_log id -> error
 
 
-def load_dotenv(path: Path = Path(".env")) -> None:
-    """Load KEY=VALUE lines from .env without overriding variables already set."""
-    if not path.exists():
-        return
-    for line in path.read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+@dataclass(frozen=True)
+class AssetConfig:
+    """What the ProjectKpis of one project asset say about its submissions."""
+    kpis: tuple[tuple[UUID, str, KpiSource], ...] = ()  # (kpi id, kpi code, extraction settings)
+    kpi_question: str | None = None
+    admin: dict[str, str] = field(default_factory=dict)  # level -> question
+    labels: dict[str, dict[str, str]] = field(default_factory=dict)  # question -> {code: label}
+
+    @classmethod
+    def from_project_kpis(cls, pks: list[dict[str, Any]]) -> AssetConfig:
+        kpis: list[tuple[UUID, str, KpiSource]] = []
+        kpi_question: str | None = None
+        admin: dict[str, str] = {}
+        labels: dict[str, dict[str, str]] = {}
+        for pk in pks:
+            mappings = (pk.get("disaggregator_config") or {}).get("adminMappings") or {}
+            for level in ADMIN_LEVELS:
+                if mappings.get(level):
+                    admin.setdefault(level, mappings[level])
+            kpi_question = kpi_question or (pk.get("data_source_config") or {}).get("kpiQuestion")
+            for question, mapping in ((pk.get("data_source_config") or {}).get("choiceLabels") or {}).items():
+                labels.setdefault(question, mapping)
+            try:
+                src = KpiSource.from_project_kpi(pk)
+            except ValueError as e:  # a misconfigured KPI must not stop the points
+                log.warning("%s/%s: KPI not linked to its submissions: %s", pk["project_code"], pk["kpi_code"], e)
+                continue
+            if all(kpi_id != pk["kpi_id"] for kpi_id, _, _ in kpis):
+                kpis.append((pk["kpi_id"], pk["kpi_code"], src))
+        return cls(tuple(kpis), kpi_question, admin, labels)
+
+
+# ---------------------------------------------------------------- one submission
 
 
 def _valid(lat: float, lon: float) -> bool:
@@ -92,73 +132,130 @@ def submission_point(sub: dict[str, Any], block: str, question: str | None) -> t
     return parse_geopoint(sub.get("_geolocation"))
 
 
-def geom_column_exists(conn: psycopg.Connection) -> bool:
-    return conn.execute(
-        """
-        SELECT 1 FROM information_schema.columns
-        WHERE table_schema = 'public' AND table_name = 'data_log' AND column_name = 'geom'
-        """
-    ).fetchone() is not None
+def parse_time(value: Any) -> datetime | None:
+    """Kobo's _submission_time ("2025-03-04T10:00:00", with or without offset) as UTC."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-def select_rows(conn: psycopg.Connection, dataset_ids: list[UUID], projects: list[str],
-                recompute: bool, has_geom: bool) -> list[dict[str, Any]]:
-    """Ids of the data_log rows to process (data is fetched one row at a time)."""
-    return conn.execute(
-        f"""
-        SELECT d.id, d.asset_uid, p.code AS project_code
-        FROM data_log d
-        LEFT JOIN project p ON p.id = d.project_id
-        WHERE d.deleted_date IS NULL
-          AND (cardinality(%(ids)s::uuid[]) = 0 OR d.id = ANY(%(ids)s::uuid[]))
-          AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
-          {"" if recompute or not has_geom else "AND d.geom IS NULL"}
-        ORDER BY d.id
-        """,
-        {"ids": dataset_ids, "codes": projects},
-    ).fetchall()
+def _answer(reader: RowReader, question: str | None, labels: dict[str, dict[str, str]]) -> str | None:
+    value = reader.get(question)
+    if value is None or value == "":
+        return None
+    return labels.get(question or "", {}).get(str(value), str(value))
 
 
-def update_geom(conn: psycopg.Connection, dataset_id: UUID, points: list[tuple[float, float]]) -> None:
-    conn.execute(
-        """
-        UPDATE data_log
-        SET geom = CASE WHEN cardinality(%(lons)s::float8[]) = 0 THEN NULL ELSE
-                ST_SetSRID(ST_Multi(ST_Collect(ARRAY(
-                    SELECT ST_MakePoint(lon, lat)
-                    FROM unnest(%(lons)s::float8[], %(lats)s::float8[]) AS t(lon, lat)))), %(srid)s)
-                END,
-            last_modified_by = %(auditor)s, last_modified_date = now()
-        WHERE id = %(id)s
-        """,
-        {"id": dataset_id, "lons": [p[1] for p in points], "lats": [p[0] for p in points],
-         "srid": SRID, "auditor": AUDITOR},
-    )
+def _fallback_question(sub: dict[str, Any], names: tuple[str, ...]) -> str | None:
+    for path in sub:
+        bare = path.rsplit("/", 1)[-1]
+        if bare in names or any(bare.endswith(f"_{n}") for n in names):
+            return path
+    return None
+
+
+def admin_areas(sub: dict[str, Any], cfg: AssetConfig) -> dict[str, str | None]:
+    reader = RowReader(sub, "")
+    areas: dict[str, str | None] = {}
+    for level in ADMIN_LEVELS:
+        question = cfg.admin.get(level) or _fallback_question(sub, ADMIN_FALLBACKS.get(level, ()))
+        areas[level] = _answer(reader, question, cfg.labels)
+    return areas
+
+
+KPI_QUESTIONS = ("kpi", "kpi_code", "selected_kpi", "reporting_kpi")
+
+
+def selected_kpi(sub: dict[str, Any], cfg: AssetConfig) -> UUID | None:
+    """The one KPI the submission reports on (see the module docstring)."""
+    answer = RowReader(sub, "").get(cfg.kpi_question)
+    if answer in (None, ""):
+        for path in sub:
+            bare = path.rsplit("/", 1)[-1]
+            if bare in KPI_QUESTIONS or bare.endswith(("_kpi", "_kpi_code")):
+                answer = sub[path]
+                break
+    if answer not in (None, ""):
+        wanted = str(answer).strip().lower()
+        for kpi_id, code, _ in cfg.kpis:
+            if wanted in (str(kpi_id).lower(), code.lower()):
+                return kpi_id
+    candidates = [kpi_id for kpi_id, _, src in cfg.kpis if selects(sub, src)]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def submission_row(index: int, sub: dict[str, Any], cfg: AssetConfig, block: str,
+                   question: str | None) -> dict[str, Any] | None:
+    """The `submission` columns for one submission; None when it has no id to refer to it by."""
+    kobo_id, uuid = sub.get("_id"), sub.get("_uuid")
+    submission_id = str(kobo_id) if kobo_id not in (None, "") else (str(uuid) if uuid else None)
+    if submission_id is None:
+        return None
+    point = submission_point(sub, block, question)
+    return {
+        "submission_id": submission_id,
+        "submission_uuid": str(uuid) if uuid else None,
+        "submission_time": parse_time(sub.get("_submission_time")),
+        "submission_index": index,
+        "kpi_id": selected_kpi(sub, cfg),
+        "lat": point[0] if point else None,
+        "lon": point[1] if point else None,
+        **admin_areas(sub, cfg),
+    }
+
+
+def explode(data: list[dict[str, Any]], cfg: AssetConfig, block: str = "location",
+            question: str | None = None) -> tuple[list[dict[str, Any]], int]:
+    """(rows, submissions skipped for lack of an id); a repeated id keeps its first submission."""
+    rows, seen, skipped = [], set(), 0
+    for index, sub in enumerate(data):
+        row = submission_row(index, sub, cfg, block, question)
+        if row is None:
+            skipped += 1
+        elif row["submission_id"] not in seen:
+            seen.add(row["submission_id"])
+            rows.append(row)
+    return rows, skipped
+
+
+# ---------------------------------------------------------------- the run
 
 
 def extract_geom(conn: psycopg.Connection, dataset_ids: list[UUID] | None = None,
                  projects: list[str] | None = None, recompute: bool = False,
                  block: str = "location", question: str | None = None,
                  dry_run: bool = False) -> GeomReport:
-    """Build and store each selected data_log's MultiPoint. Callable from the pipeline
-    after a dump with the new dataset ids."""
-    has_geom = geom_column_exists(conn)
-    if not has_geom and not dry_run:
-        raise SystemExit("data_log.geom does not exist yet: add it to the backend's DataLog entity "
-                         "(or ALTER TABLE data_log ADD COLUMN geom geometry(MultiPoint, 4326))")
+    """Explode the selected dumps into submission rows. Callable from the pipeline after a dump."""
+    if not db.submission_table_exists(conn):
+        raise SystemExit("the submission table does not exist yet: start the backend once so Hibernate creates it")
     report = GeomReport()
-    for row in select_rows(conn, dataset_ids or [], projects or [], recompute, has_geom):
-        data = conn.execute("SELECT data FROM data_log WHERE id = %s", (row["id"],)).fetchone()["data"] or []
-        points = [p for sub in data if (p := submission_point(sub, block, question)) is not None]
-        report.skipped_points += len(data) - len(points)
-        if not dry_run:
-            update_geom(conn, row["id"], points)
-        if points:
-            report.updated[str(row["id"])] = len(points)
-        else:
-            report.empty.append(str(row["id"]))
-        print(f"{row['project_code']}: data_log {row['id']} (asset {row['asset_uid']}): "
-              f"{len(points)} of {len(data)} submissions with a point{' (dry run)' if dry_run else ''}")
+    ids = dataset_ids or []
+    pks_by_asset: dict[tuple, list[dict[str, Any]]] = {}
+    for pk in db.project_kpis(conn, projects):
+        pks_by_asset.setdefault((pk["project_id"], pk["asset_uid"]), []).append(pk)
+
+    for dump in db.dumps_to_explode(conn, ids, projects or [], only_missing=not recompute and not ids):
+        label = f"{dump['project_code']}: data_log {dump['id']} (asset {dump['asset_uid']})"
+        try:
+            cfg = AssetConfig.from_project_kpis(pks_by_asset.get((dump["project_id"], dump["asset_uid"]), []))
+            rows, skipped = explode(db.data_log_data(conn, dump["id"]), cfg, block, question)
+            rows = [{**r, "program_id": dump["program_id"]} for r in rows]
+            if not dry_run:
+                db.replace_submissions(conn, dump["id"], dump["project_id"], dump["asset_uid"], rows)
+        except Exception as e:  # one dump's failure must not stop the others
+            log.error("%s: failed: %s", label, e)
+            report.failed[str(dump["id"])] = str(e)
+            continue
+        located = sum(r["lat"] is not None for r in rows)
+        report.stored[str(dump["id"])] = len(rows)
+        report.with_point += located
+        report.without_id += skipped
+        print(f"{label}: {len(rows)} submissions, {located} with a point, "
+              f"{sum(r['kpi_id'] is not None for r in rows)} with a KPI{' (dry run)' if dry_run else ''}")
     return report
 
 
@@ -167,26 +264,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--project", action="append", dest="projects", default=[], metavar="CODE",
                     help="limit to this project's dumps (repeatable)")
     ap.add_argument("--dataset", action="append", dest="datasets", default=[], type=UUID, metavar="ID",
-                    help="limit to this data_log id (repeatable)")
-    ap.add_argument("--all", action="store_true", help="recompute rows that already have a geom")
+                    help="this data_log id, whether or not it is the newest dump (repeatable)")
+    ap.add_argument("--all", action="store_true", help="rebuild dumps that already have submission rows")
     ap.add_argument("--block", default="location", help="group holding the geopoint (default location)")
     ap.add_argument("--question", help="geopoint question, full path or bare name (default: first in --block)")
     ap.add_argument("--dry-run", action="store_true", help="parse and report, write nothing")
     args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
-    load_dotenv()
-    dsn = os.environ.get("PG_DSN")
-    if not dsn:
-        sys.exit("PG_DSN is not set (environment or .env)")
-
-    with psycopg.connect(dsn, autocommit=True, row_factory=dict_row) as conn:
-        report = extract_geom(conn, args.datasets, args.projects, args.all, args.block,
-                              args.question, args.dry_run)
-    points = sum(report.updated.values())
-    verb = "would get" if args.dry_run else "updated with"
-    print(f"{len(report.updated)} data_log rows {verb} a geom ({points} points); "
-          f"{len(report.empty)} without any usable point; {report.skipped_points} submissions skipped")
-    return 0
+    with db.connect(config.load().pg_dsn) as conn:
+        report = extract_geom(conn, args.datasets, args.projects, args.all, args.block, args.question, args.dry_run)
+    total = sum(report.stored.values())
+    verb = "would be stored" if args.dry_run else "stored"
+    print(f"{total} submissions {verb} for {len(report.stored)} dumps ({report.with_point} with a point); "
+          f"{report.without_id} skipped without an id; {len(report.failed)} dumps failed")
+    return 1 if report.failed else 0
 
 
 if __name__ == "__main__":

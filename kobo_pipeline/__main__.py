@@ -2,10 +2,16 @@
 
   dump      Kobo submissions -> data_log, one atomic dump per project
   extract   latest dumps -> KPI outcomes (with trends) -> kpi_outcome as UNVERIFIED
-  run       dump, then extract
+  geom      latest dumps -> one submission row each (point, KPIs, admin areas) for the map
+  run       dump, extract, then geom
+  synth     synthetic submissions (data_log, one KPI per submission) and targets/baselines, no Kobo needed
+  demo      synth, geom, extract and verify the earlier years: a deployment's synthetic performance data
 
 Options: --project CODE (repeatable) limits to those projects; extract/run take
 --dry-run (compute and print, write nothing) and --csv FILE (save the outcomes DataFrame).
+synth/demo options: --from YEAR (default 2023) --to YEAR (2026) --until YYYY-MM-DD (today) --seed N --scale X
+(volume, default 1) and, for demo, --verify-before YEAR (default: the current year; 0 leaves everything UNVERIFIED).
+Re-running replaces the synthetic data of the selected projects only.
 Exit code 1 when any project or ProjectKpi failed.
 """
 from __future__ import annotations
@@ -13,19 +19,28 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from datetime import date
 
 from kobo_pipeline import config, db
 from kobo_pipeline.dump import dump
+from kobo_pipeline.extract_geom import extract_geom
 from kobo_pipeline.outcomes import extract, write
+from kobo_pipeline.synth import synthesize
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kobo_pipeline", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("dump", "extract", "run"))
+    parser.add_argument("command", choices=("dump", "extract", "geom", "run", "synth", "demo"))
     parser.add_argument("--project", action="append", dest="projects", metavar="CODE")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--csv", metavar="FILE")
+    parser.add_argument("--from", dest="year_from", type=int, default=2023)
+    parser.add_argument("--to", dest="year_to", type=int, default=2026)
+    parser.add_argument("--until", type=date.fromisoformat, default=None)
+    parser.add_argument("--seed", type=int, default=20261019)
+    parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--verify-before", type=int, default=None)
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -35,13 +50,22 @@ def main(argv: list[str] | None = None) -> int:
     failed = False
 
     with db.connect(settings.pg_dsn) as conn:
+        if args.command in ("synth", "demo"):
+            report = synthesize(conn, args.projects, (args.year_from, args.year_to), args.until, args.seed,
+                                args.scale, args.dry_run)
+            print(f"synth: {report.submissions} submissions for {len(report.projects)} projects, "
+                  f"{report.targets} targets/baselines{' (dry run)' if args.dry_run else ''}")
+            for code, why in report.skipped.items():
+                print(f"synth: {code} skipped: {why}")
+            failed |= bool(report.skipped) and not report.projects
+
         if args.command in ("dump", "run"):
             report = dump(conn, settings, args.projects)
             total = sum(n for assets in report.dumped.values() for n in assets.values())
             print(f"dump: {len(report.dumped)} projects, {total} submissions stored; {len(report.failed)} failed")
             failed |= bool(report.failed)
 
-        if args.command in ("extract", "run"):
+        if args.command in ("extract", "run", "demo"):
             report = extract(conn, args.projects)
             if args.csv:
                 report.outcomes.to_csv(args.csv, index=False)
@@ -55,6 +79,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"extract: {report.written} outcomes written, {report.replaced} earlier unverified "
                       f"replaced, {report.skipped_existing} skipped (cell already verified or entered manually)")
             print(f"extract: {len(report.failed)} ProjectKpis failed")
+            failed |= bool(report.failed)
+            if args.command == "demo" and not args.dry_run:
+                cutoff = (args.until or date.today()).year if args.verify_before is None else args.verify_before
+                if cutoff:
+                    print(f"demo: {db.verify_outcomes_before(conn, cutoff)} synthetic outcomes before {cutoff} marked VERIFIED")
+
+        if args.command in ("geom", "run", "demo"):
+            report = extract_geom(conn, projects=args.projects, dry_run=args.dry_run)
+            print(f"geom: {sum(report.stored.values())} submissions stored for {len(report.stored)} dumps "
+                  f"({report.with_point} with a point); {len(report.failed)} dumps failed")
             failed |= bool(report.failed)
 
     return 1 if failed else 0

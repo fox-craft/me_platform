@@ -1,0 +1,51 @@
+project,code,name,description,lead,start_date,end_date,budget,spent,progress,status
+NEXTGEN,NEXTGEN-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2018-01-01,2019-03-15,920000,960700,100,COMPLETED
+NEXTGEN,NEXTGEN-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2019-03-15,2022-05-26,4370000,4363600,100,COMPLETED
+NEXTGEN,NEXTGEN-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2022-04-26,2025-07-07,2300000,2400500,100,COMPLETED
+NEXTGEN,NEXTGEN-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2025-06-07,2027-08-19,1610000,956900,60,IN_PROGRESS
+NEXTGEN,NEXTGEN-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2027-07-20,2027-12-31,2300000,0,0,PLANNED
+CASSAVA-EA,CASSAVA-EA-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2025-01-01,2025-06-25,336000,352400,100,COMPLETED
+CASSAVA-EA,CASSAVA-EA-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2025-06-25,2026-10-05,1596000,1706400,99,IN_PROGRESS
+CASSAVA-EA,CASSAVA-EA-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2026-09-05,2027-12-16,840000,50500,6,IN_PROGRESS
+CASSAVA-EA,CASSAVA-EA-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2027-11-16,2028-10-02,588000,0,0,PLANNED
+CASSAVA-EA,CASSAVA-EA-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2028-09-02,2028-12-31,840000,0,0,PLANNED
+BBB,BBB-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2018-01-01,2019-04-27,712000,707600,100,COMPLETED
+BBB,BBB-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2019-04-27,2022-11-01,3382000,3160500,100,COMPLETED
+BBB,BBB-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2022-10-02,2026-04-08,1780000,1891300,100,COMPLETED
+BBB,BBB-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2026-03-09,2028-08-08,1246000,289100,23,IN_PROGRESS
+BBB,BBB-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2028-07-09,2028-12-31,1780000,0,0,PLANNED
+COWPEA-NG,COWPEA-NG-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2025-01-01,2025-05-12,248000,260100,100,COMPLETED
+COWPEA-NG,COWPEA-NG-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2025-05-12,2026-04-27,1178000,1192200,100,COMPLETED
+COWPEA-NG,COWPEA-NG-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2026-03-28,2027-03-13,620000,342600,53,IN_PROGRESS
+COWPEA-NG,COWPEA-NG-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2027-02-11,2027-10-09,434000,0,0,PLANNED
+COWPEA-NG,COWPEA-NG-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2027-09-09,2027-12-31,620000,0,0,PLANNED
+DRYCROPS,DRYCROPS-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2019-01-01,2019-09-20,512000,508500,100,COMPLETED
+DRYCROPS,DRYCROPS-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2019-09-20,2021-08-20,2432000,2420100,100,COMPLETED
+DRYCROPS,DRYCROPS-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2021-07-21,2023-06-21,1280000,1368000,100,COMPLETED
+DRYCROPS,DRYCROPS-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2023-05-22,2024-09-14,896000,965800,100,COMPLETED
+DRYCROPS,DRYCROPS-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2024-08-15,2024-12-31,1280000,1289300,100,COMPLETED
+SOYIMPROVE,SOYIMPROVE-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2023-01-01,2023-08-08,424000,434600,100,COMPLETED
+SOYIMPROVE,SOYIMPROVE-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2023-08-08,2025-03-14,2014000,2045300,100,COMPLETED
+SOYIMPROVE,SOYIMPROVE-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2025-02-12,2026-09-19,1060000,1052900,100,COMPLETED
+SOYIMPROVE,SOYIMPROVE-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2026-08-20,2027-09-25,742000,74500,10,IN_PROGRESS
+SOYIMPROVE,SOYIMPROVE-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2027-08-26,2027-12-31,1060000,0,0,PLANNED
+YAMCOWPEA-JP,YAMCOWPEA-JP-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2021-01-01,2021-09-20,216000,214500,100,COMPLETED
+YAMCOWPEA-JP,YAMCOWPEA-JP-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2021-09-20,2023-08-21,1026000,1077200,100,COMPLETED
+YAMCOWPEA-JP,YAMCOWPEA-JP-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2023-07-22,2025-06-21,540000,534700,100,COMPLETED
+YAMCOWPEA-JP,YAMCOWPEA-JP-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2025-05-22,2026-09-15,378000,391100,100,COMPLETED
+YAMCOWPEA-JP,YAMCOWPEA-JP-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2026-08-16,2026-12-31,540000,197200,34,IN_PROGRESS
+GI-PPP,GI-PPP-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2023-01-01,2023-08-08,160000,157700,100,COMPLETED
+GI-PPP,GI-PPP-A2,Multi-location variety trials,Evaluation of advanced lines across target environments.,Project manager,2023-08-08,2025-03-14,760000,753800,100,COMPLETED
+GI-PPP,GI-PPP-A3,Training and capacity building,Courses and degree training for national scientists and students.,Project manager,2025-02-12,2026-09-19,400000,368900,100,COMPLETED
+GI-PPP,GI-PPP-A4,Data collection and M&E,"Survey data collection, quality assurance and reporting.",Project manager,2026-08-20,2027-09-25,280000,25800,10,IN_PROGRESS
+GI-PPP,GI-PPP-A5,Dissemination and policy engagement,"Variety release, seed delivery and engagement with decision makers.",Project manager,2027-08-26,2027-12-31,400000,0,0,PLANNED
+AFPBA-CRISPR,AFPBA-CRISPR-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2023-01-01,2023-06-25,96000,88400,100,COMPLETED
+AFPBA-CRISPR,AFPBA-CRISPR-A2,Laboratory and screenhouse evaluation,"Transformation, editing and screening of lines.",Project manager,2023-06-25,2024-10-04,456000,468000,100,COMPLETED
+AFPBA-CRISPR,AFPBA-CRISPR-A3,Training and capacity building,Courses and degree training for scientists and students.,Project manager,2024-09-04,2025-12-15,240000,242900,100,COMPLETED
+AFPBA-CRISPR,AFPBA-CRISPR-A4,Data collection and M&E,"Data collection, quality assurance and reporting.",Project manager,2025-11-15,2026-10-02,168000,179500,100,IN_PROGRESS
+AFPBA-CRISPR,AFPBA-CRISPR-A5,Dissemination and policy engagement,"Publication, regulatory engagement and outreach.",Project manager,2026-09-02,2026-12-31,240000,60900,24,IN_PROGRESS
+VIRCA,VIRCA-A1,Project inception and planning,"Work plans, partner agreements and the M&E plan.",Project manager,2023-01-01,2023-03-29,144000,150500,100,COMPLETED
+VIRCA,VIRCA-A2,Laboratory and screenhouse evaluation,"Transformation, editing and screening of lines.",Project manager,2023-03-29,2023-11-17,684000,729400,100,COMPLETED
+VIRCA,VIRCA-A3,Training and capacity building,Courses and degree training for scientists and students.,Project manager,2023-10-18,2024-06-07,360000,348800,100,COMPLETED
+VIRCA,VIRCA-A4,Data collection and M&E,"Data collection, quality assurance and reporting.",Project manager,2024-05-08,2024-10-15,252000,248500,100,COMPLETED
+VIRCA,VIRCA-A5,Dissemination and policy engagement,"Publication, regulatory engagement and outreach.",Project manager,2024-09-15,2024-12-31,360000,377700,100,COMPLETED

@@ -14,16 +14,20 @@ class Settings:
     timeout: int = 120
 
 
-def load_dotenv(path: Path = Path(".env")) -> None:
-    """Load KEY=VALUE lines from .env without overriding variables already set."""
-    if not path.exists():
-        return
-    for line in path.read_text().splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+def load_dotenv(path: Path | None = None) -> None:
+    """Load KEY=VALUE lines from .env without overriding variables already set. Without a path, ./.env
+    (the working directory) and then the pipeline's own .env (next to this package) are read, so
+    `python -m kobo_pipeline` finds its settings from the repository root too."""
+    paths = [path] if path else [Path(".env"), Path(__file__).resolve().parent / ".env"]
+    for candidate in paths:
+        if not candidate.exists():
             continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        for line in candidate.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def load() -> Settings:

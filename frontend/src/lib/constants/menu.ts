@@ -40,6 +40,7 @@ export const VIEW_MENU: MenuItem[] = [
     icon: "Map",
     href: "/dashboard/map",
     permission: "dashboard:map:view",
+    individualData: true,
   },
   {
     id: "compare",

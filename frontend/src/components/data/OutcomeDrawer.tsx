@@ -49,7 +49,7 @@ function review(o: KpiOutcomeRow): string | null {
  */
 export function OutcomeDrawer({ outcomeId, onClose }: { outcomeId: string | null; onClose: () => void }) {
   const outcome = useOutcome(outcomeId);
-  const { has } = usePermissions();
+  const { has, rawDataRestriction } = usePermissions();
   const o = outcome.data;
 
   return (
@@ -118,14 +118,15 @@ export function OutcomeDrawer({ outcomeId, onClose }: { outcomeId: string | null
             <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Contributing submissions
             </Typography>
-            {o.datasetId ? (
-              has("data:view") ? (
-                <SubmissionsTable key={o.id} logId={o.datasetId} outcomeId={o.id} />
-              ) : (
-                <Alert severity="info">You don&apos;t have access to the raw submissions.</Alert>
-              )
-            ) : (
+            {/* first the access check: aggregates-only roles get no datasetId from the API, which must not read as "entered manually" */}
+            {rawDataRestriction ? (
+              <Alert severity="info">{rawDataRestriction}</Alert>
+            ) : !o.datasetId ? (
               <Alert severity="info">This outcome was entered manually, so it has no source data log.</Alert>
+            ) : has("data:view") ? (
+              <SubmissionsTable key={o.id} logId={o.datasetId} outcomeId={o.id} />
+            ) : (
+              <Alert severity="info">You don&apos;t have access to the raw submissions.</Alert>
             )}
           </>
         )}

@@ -4,6 +4,11 @@ import type { LauncherApp } from "./apps";
 
 type HomeUser = Pick<SessionUser, "roles" | "permissions" | "entity">;
 
+/** Whether the user may open the app: its permission, and one of its roles when it names some. */
+export function canOpen(user: Pick<SessionUser, "roles" | "permissions"> | null | undefined, app: LauncherApp): boolean {
+  return hasPermission(user, app.permission) && (!app.roles?.length || hasRole(user, app.roles));
+}
+
 /**
  * Where a user lands after signing in (the app launcher's "home"), from their roles and tenant
  * (entityId). Rules are tried in order; the first whose role/tenant condition holds and whose
@@ -33,12 +38,7 @@ const HOME_RULES: { when: (user: HomeUser) => boolean; path: string; permission:
 export function homeFor(user: HomeUser, apps: LauncherApp[]): string | null {
   const rule = HOME_RULES.find((r) => r.when(user) && hasPermission(user, r.permission));
   if (rule) return rule.path;
-  const external = apps.filter((app) => app.external && app.id !== "account" && hasPermission(user, app.permission));
+  const external = apps.filter((app) => app.external && app.id !== "account" && canOpen(user, app));
   // e.g. someone who only builds forms
   return external.length === 1 ? external[0].href : null;
-}
-
-/** The apps a user may open, for the launcher. */
-export function visibleApps(user: Pick<SessionUser, "permissions"> | null | undefined, apps: LauncherApp[]) {
-  return apps.filter((app) => hasPermission(user, app.permission));
 }

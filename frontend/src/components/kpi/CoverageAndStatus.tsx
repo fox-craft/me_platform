@@ -15,7 +15,7 @@ export function CoverageAndStatus({
   areas,
   counts,
 }: {
-  /** the selected program or project, e.g. "SEED · Seed Systems" */
+  /** the selected program or project, e.g. "BREED · Breeding" */
   title: string;
   areas: AdminAreas | null | undefined;
   counts: KpiStatusSplit;

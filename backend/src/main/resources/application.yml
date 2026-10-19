@@ -77,7 +77,7 @@ spring:
 
 app:
   seed:
-    # seeds corev2 (KPIs, programs, projects, links, synthetic outcomes) into empty tables
+    # seeds the KPI framework (KPIs, programs, projects, their KPIs and activities) when there are no KPIs yet
     corev2: ${APP_SEED_COREV2:false}
   parent-entity:
     name: International Institute of Tropical Agriculture

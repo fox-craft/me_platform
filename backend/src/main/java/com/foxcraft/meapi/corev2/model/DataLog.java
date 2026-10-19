@@ -12,16 +12,14 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.type.SqlTypes;
-import org.locationtech.jts.geom.MultiPoint;
 
 import java.util.List;
 import java.util.Map;
 
 /**
  * One raw data dump (e.g. all submissions of a Kobo asset for a project). The
- * id is the dataset id KpiOutcome.datasetId points back to. geom collects the
- * submissions' geopoints (WGS 84); the Kobo pipeline's extract_geom fills it after
- * each dump, and GET /v2/data-logs/tiles/{z}/{x}/{y}.mvt serves it as vector tiles.
+ * id is the dataset id KpiOutcome.datasetId points back to. The pipeline's extract_geom
+ * explodes each dump into {@link Submission} rows, which the map endpoints serve.
  */
 @Entity(name = "V2DataLog")
 @Table(name = "data_log")
@@ -44,7 +42,4 @@ public class DataLog extends AbstractEntity {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb", nullable = false)
     private List<Map<String, Object>> data;
-
-    @Column(columnDefinition = "geometry(MultiPoint,4326)")
-    private MultiPoint geom;
 }

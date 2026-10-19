@@ -5,7 +5,7 @@ import L from "leaflet";
 import { CircleMarker, Marker, useMap, useMapEvents } from "react-leaflet";
 import Supercluster, { type ClusterProperties } from "supercluster";
 import type { FeatureCollection, Point } from "geojson";
-import type { DataLogPointProps } from "./map-config";
+import type { SubmissionPointProps } from "./map-config";
 
 type ClusterProps = { programs: Record<string, number> };
 
@@ -24,7 +24,7 @@ function clusterIcon(count: number, programs: Record<string, number>, colorFor: 
     .join(", ");
   const label = count >= 1000 ? `${(count / 1000).toFixed(count >= 10000 ? 0 : 1)}k` : String(count);
   return L.divIcon({
-    className: "datalog-cluster",
+    className: "submission-cluster",
     iconSize: [size, size],
     html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:conic-gradient(${stops});
       display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35)">
@@ -35,21 +35,21 @@ function clusterIcon(count: number, programs: Record<string, number>, colorFor: 
 }
 
 /**
- * Data logs as clusters: the GeoJSON FeatureCollection (one point per submission),
+ * Submissions as clusters: the GeoJSON FeatureCollection (one point per submission),
  * clustered in the browser with supercluster. Unclustered points are coloured by program.
  */
-export function DataLogClusterLayer({
+export function SubmissionClusterLayer({
   data,
   colorFor,
   onSelect,
 }: {
-  data: FeatureCollection<Point, DataLogPointProps> | null;
+  data: FeatureCollection<Point, SubmissionPointProps> | null;
   colorFor: (programCode: string | null | undefined) => string;
-  onSelect: (latlng: L.LatLng, props: DataLogPointProps) => void;
+  onSelect: (latlng: L.LatLng, props: SubmissionPointProps) => void;
 }) {
   const map = useMap();
   const index = useMemo(() => {
-    const sc = new Supercluster<DataLogPointProps, ClusterProps>({
+    const sc = new Supercluster<SubmissionPointProps, ClusterProps>({
       radius: 60,
       maxZoom: 16,
       map: (p) => ({ programs: { [p.programCode ?? ""]: 1 } }),
@@ -82,7 +82,7 @@ export function DataLogClusterLayer({
     <>
       {clusters.map((f) => {
         const [lon, lat] = f.geometry.coordinates;
-        const props = f.properties as (DataLogPointProps | (ClusterProps & ClusterProperties));
+        const props = f.properties as (SubmissionPointProps | (ClusterProps & ClusterProperties));
         if ("cluster" in props && props.cluster) {
           return (
             <Marker
@@ -98,10 +98,10 @@ export function DataLogClusterLayer({
             />
           );
         }
-        const point = props as DataLogPointProps;
+        const point = props as SubmissionPointProps;
         return (
           <CircleMarker
-            key={`p-${point.dataLogId}-${point.pointIndex}`}
+            key={`p-${point.id}`}
             center={[lat, lon]}
             radius={6}
             pathOptions={{ color: "#ffffff", weight: 1.5, fillColor: colorFor(point.programCode), fillOpacity: 0.95 }}

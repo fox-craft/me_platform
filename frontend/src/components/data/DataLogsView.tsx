@@ -26,7 +26,6 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { SubmissionsTable } from "./SubmissionsTable";
 import { useDataLogs, type SortState } from "@/lib/data/queries";
 import { errorMessage } from "@/lib/notify";
-import { usePermissions } from "@/lib/permissions";
 import type { DataLogSummary } from "@/types/dashboard";
 
 const when = (date?: string | null) => (date ? new Date(date).toLocaleString() : "—");
@@ -67,7 +66,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 /** One data log in a side drawer: its details and all of its submissions (server paged). */
 function DataLogDrawer({ log, onClose }: { log: DataLogSummary | null; onClose: () => void }) {
-  const { has } = usePermissions();
   return (
     <Drawer anchor="right" open={!!log} onClose={onClose} slotProps={{ paper: { sx: { width: { xs: "100%", md: 920 } } } }}>
       {log && (
@@ -97,11 +95,7 @@ function DataLogDrawer({ log, onClose }: { log: DataLogSummary | null; onClose: 
           <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
             Submissions
           </Typography>
-          {has("data:sensitive:view") ? (
-            <SubmissionsTable key={log.id} logId={log.id} />
-          ) : (
-            <Alert severity="info">Submissions are beneficiary records: viewing them needs the sensitive data permission.</Alert>
-          )}
+          <SubmissionsTable key={log.id} logId={log.id} />
         </Box>
       )}
     </Drawer>

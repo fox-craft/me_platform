@@ -1,4 +1,4 @@
 table,source_record_id,expected
-variety_release,VR-DUP1,duplicate_of:VAR-0041
-engagement,ENG-DUP1,duplicate_of:EVT-00268
+variety_release,VR-DUP1,duplicate_of:VAR-0022
+engagement,ENG-DUP1,duplicate_of:EVT-00086
 proposal,PROP-BAD1,flagged:decided_before_submitted

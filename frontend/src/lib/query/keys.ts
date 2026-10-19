@@ -81,8 +81,10 @@ export const qk = {
   },
   gis: {
     all: ["gis"] as const,
-    /** Data-log GeoJSON by its filter query string ("" = unfiltered). */
-    dataLogs: (query: string) => ["gis", "data-logs", query] as const,
+    /** Submission GeoJSON by its filter query string ("" = unfiltered). */
+    submissions: (query: string) => ["gis", "submissions", query] as const,
+    /** One submission's detail. */
+    submission: (datasetId: string, submissionId: string) => ["gis", "submission", datasetId, submissionId] as const,
   },
   iam: {
     users: {
