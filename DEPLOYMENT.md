@@ -5,7 +5,7 @@ reverse proxy for other Docker services. The server's nginx ends TLS and forward
 subdomains to the platform's own gateway container; nothing else about the platform is exposed.
 
 > Commands marked **(server)** run on the Linux server, from the repository root
-> (`/opt/iita-me-platform` below). Replace `example.org` with your domain throughout.
+> (`/opt/iita-me-platform` below). The examples use `amilenafrica.com`; `deploy/amilenafrica.com/` has the same settings as ready-to-copy files, including the host nginx config for IT.
 
 ## 1. What gets deployed
 
@@ -24,11 +24,11 @@ Internet ──443──▶ server nginx (existing; TLS, one server block per su
 
 | Subdomain | Serves | Behind the gateway |
 |---|---|---|
-| `app.example.org` | the M&E app (`/`) and its API (`/meapi/`) | `frontend:3000`, `meapi:5000` |
-| `auth.example.org` | Keycloak: sign-in for the app and Kobo, account console, admin console (`/admin`) | `keycloak:8080` |
-| `formbuilder.example.org` | KoboToolbox KPI: form builder, data, sharing | `kobo-nginx` |
-| `kc.example.org` | KPI's OpenRosa endpoint (KoboCollect and Enketo submit here) | `kobo-nginx` |
-| `ee.example.org` | Enketo web forms (themed by the gateway) | `kobo-nginx` |
+| `app.amilenafrica.com` | the M&E app (`/`) and its API (`/meapi/`) | `frontend:3000`, `meapi:5000` |
+| `auth.amilenafrica.com` | Keycloak: sign-in for the app and Kobo, account console, admin console (`/admin`) | `keycloak:8080` |
+| `formbuilder.amilenafrica.com` | KoboToolbox KPI: form builder, data, sharing | `kobo-nginx` |
+| `kc.amilenafrica.com` | KPI's OpenRosa endpoint (KoboCollect and Enketo submit here) | `kobo-nginx` |
+| `ee.amilenafrica.com` | Enketo web forms (themed by the gateway) | `kobo-nginx` |
 
 All five names must exist, use https and be the **same** names everywhere: sign-in redirects,
 OIDC issuer URLs and cookies are bound to them.
@@ -81,7 +81,7 @@ COMPOSE_PROJECT_NAME=iita-me-platform          # pins the Docker network name Ko
 COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml
 GATEWAY_PORT=8081                              # loopback port of the gateway; any free one
 
-BASE_DOMAIN=example.org
+BASE_DOMAIN=amilenafrica.com
 PUBLIC_SCHEME=https
 KC_START_COMMAND=start                         # production Keycloak (theme caching, no dev mode)
 KC_SSL_REQUIRED=all
@@ -94,7 +94,7 @@ KC_ME_WEB_CLIENT_SECRET=<secret>
 KC_MEAPI_ADMIN_CLIENT_SECRET=<secret>
 KC_KOBO_CLIENT_SECRET=<secret>
 
-KOBO_URL=https://formbuilder.example.org
+KOBO_URL=https://formbuilder.amilenafrica.com
 KOBO_SERVICE_TOKEN=<secret>
 ```
 
@@ -118,13 +118,13 @@ SPRING_SMTP_PORT=587
 SPRING_SMTP_USER=<user>
 SPRING_SMTP_PASS=<password>
 SPRING_SMTP_DEBUG=false
-APP_EMAIL_ORIGIN=<from address, e.g. no-reply@example.org>
+APP_EMAIL_ORIGIN=<from address, e.g. no-reply@amilenafrica.com>
 
 # the first super admin: created in the database and in Keycloak on first start. Change the password afterwards (§9).
 APP_DEFAULT_USERNAME=<admin email>
 APP_DEFAULT_PASSWORD=<strong password>
 
-APP_FRONTEND_URL=https://app.example.org
+APP_FRONTEND_URL=https://app.amilenafrica.com
 APP_ACCESS_REQUEST_EMAILS=<comma separated admin emails>
 ```
 `APP_SEED_COREV2` (default `false`) seeds the KPI framework once, into an empty database: set it to `true` for the
@@ -143,7 +143,7 @@ GEONAMES_USERNAME=<optional>
 
 ```ini
 PG_DSN=postgresql://monitoring:<POSTGRES_PASSWORD>@medb:5432/monitoring
-KOBO_SERVER=https://formbuilder.example.org
+KOBO_SERVER=https://formbuilder.amilenafrica.com
 KOBO_TOKEN=<set after Kobo is up, §8>
 KOBO_PAGE_SIZE=1000
 ```
@@ -151,12 +151,12 @@ KOBO_PAGE_SIZE=1000
 ## 4. DNS and certificates
 
 1. Create the five A records (`app`, `auth`, `formbuilder`, `kc`, `ee`) → the server's IP. Check
-   with `dig +short app.example.org`.
+   with `dig +short app.amilenafrica.com`.
 2. Add the plain-HTTP server block from §5 (the `:80` one) so certbot can validate, reload nginx.
 3. Issue one certificate covering all five names:
    ```sh
-   sudo certbot certonly --nginx --cert-name iita-me \
-     -d app.example.org -d auth.example.org -d formbuilder.example.org -d kc.example.org -d ee.example.org
+   sudo certbot certonly --nginx --cert-name amilenafrica.com \
+     -d app.amilenafrica.com -d auth.amilenafrica.com -d formbuilder.amilenafrica.com -d kc.amilenafrica.com -d ee.amilenafrica.com
    ```
    (or `--webroot -w <your acme webroot>`, or a wildcard through your DNS provider's plugin;
    adapt the two `ssl_certificate` lines in §5.) Renewal is certbot's timer; make sure it reloads
@@ -173,7 +173,7 @@ preserved, and the gateway decides.
 server {
     listen 80;
     listen [::]:80;
-    server_name app.example.org auth.example.org formbuilder.example.org kc.example.org ee.example.org;
+    server_name app.amilenafrica.com auth.amilenafrica.com formbuilder.amilenafrica.com kc.amilenafrica.com ee.amilenafrica.com;
     location /.well-known/acme-challenge/ { root /var/www/certbot; }   # your ACME webroot, if you use one
     location / { return 301 https://$host$request_uri; }
 }
@@ -183,10 +183,10 @@ server {
     listen 443 ssl;
     listen [::]:443 ssl;
     http2 on;
-    server_name app.example.org auth.example.org formbuilder.example.org kc.example.org ee.example.org;
+    server_name app.amilenafrica.com auth.amilenafrica.com formbuilder.amilenafrica.com kc.amilenafrica.com ee.amilenafrica.com;
 
-    ssl_certificate     /etc/letsencrypt/live/iita-me/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/iita-me/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/amilenafrica.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/amilenafrica.com/privkey.pem;
     # your server's usual TLS settings (protocols, ciphers, session cache) go here / are included
     add_header Strict-Transport-Security "max-age=31536000" always;
 
@@ -273,16 +273,16 @@ Startup order is handled by Compose: `medb` → `keycloak-db-init` (creates Keyc
 
 Smoke test (from anywhere):
 ```sh
-curl -sI  https://auth.example.org/realms/iita/.well-known/openid-configuration | head -1   # 200
-curl -s   https://auth.example.org/realms/iita/.well-known/openid-configuration | grep -o '"issuer":"[^"]*"'
-                                                                      # "https://auth.example.org/realms/iita"
-curl -sI  https://app.example.org/ | head -3                          # 307 → /login
+curl -sI  https://auth.amilenafrica.com/realms/iita/.well-known/openid-configuration | head -1   # 200
+curl -s   https://auth.amilenafrica.com/realms/iita/.well-known/openid-configuration | grep -o '"issuer":"[^"]*"'
+                                                                      # "https://auth.amilenafrica.com/realms/iita"
+curl -sI  https://app.amilenafrica.com/ | head -3                          # 307 → /login
 ```
 And that containers can reach the public names (the hairpin of §6):
 ```sh
-docker exec me-ui wget -qO- https://auth.example.org/realms/iita/.well-known/openid-configuration | head -c 80
+docker exec me-ui wget -qO- https://auth.amilenafrica.com/realms/iita/.well-known/openid-configuration | head -c 80
 ```
-Then open `https://app.example.org`, sign in with `APP_DEFAULT_USERNAME` / `APP_DEFAULT_PASSWORD`.
+Then open `https://app.amilenafrica.com`, sign in with `APP_DEFAULT_USERNAME` / `APP_DEFAULT_PASSWORD`.
 
 ### 7.1 Seed the KPI framework and the demo performance data (new databases)
 
@@ -317,7 +317,7 @@ Enketo, its nginx) on the platform's network. Start it **after** the platform.
 
 **(server)**
 ```sh
-./kobo/kobo.sh generate        # renders kobo-env/ for https://formbuilder.example.org (secrets kept in kobo-env/.iita-run.json)
+./kobo/kobo.sh generate        # renders kobo-env/ for https://formbuilder.amilenafrica.com (secrets kept in kobo-env/.iita-run.json)
 chmod -R go-rwx kobo-env
 ./kobo/kobo.sh build-theme     # IITA-themed KPI image iita-me/kpi:2.026.37-iita (webpack; ~10-20 min the first time)
 ./kobo/kobo.sh up
@@ -328,9 +328,9 @@ To build the theme image once and reuse it, push it to your registry and set `KP
 (`kobo.sh up` pulls it when the image is not local).
 
 Check:
-1. `https://formbuilder.example.org` sends you to Keycloak; sign in with the platform admin: KPI
+1. `https://formbuilder.amilenafrica.com` sends you to Keycloak; sign in with the platform admin: KPI
    creates your user on first sign-in (the platform role must be in `KOBO_ALLOWED_ROLES`).
-2. Break-glass login if SSO is down: `https://formbuilder.example.org/accounts/login/?local=1`,
+2. Break-glass login if SSO is down: `https://formbuilder.amilenafrica.com/accounts/login/?local=1`,
    user `super_admin`, password under `super_user_password` in `kobo-env/.iita-run.json`.
 3. In KPI: Account settings → Security → copy the API key into `kobo_pipeline/.env` as `KOBO_TOKEN`
    (use a dedicated service user), then `docker compose up -d kobo_pipeline`.
@@ -338,7 +338,7 @@ Check:
 
 ## 9. First-day hardening in Keycloak
 
-Admin console: `https://auth.example.org/admin` (master realm, `KC_BOOTSTRAP_ADMIN_*`).
+Admin console: `https://auth.amilenafrica.com/admin` (master realm, `KC_BOOTSTRAP_ADMIN_*`).
 
 1. **Permanent admin**: create a named admin user in the master realm with the `admin` role and
    2FA, sign in as them, then delete the temporary bootstrap admin.
@@ -355,13 +355,13 @@ Admin console: `https://auth.example.org/admin` (master realm, `KC_BOOTSTRAP_ADM
    ```nginx
    location ~ ^/(admin|realms/master) { allow <office ip/cidr>; deny all; proxy_pass http://127.0.0.1:8081; proxy_set_header Host $host; proxy_set_header X-Forwarded-Proto https; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Port 443; }
    ```
-   (only for `auth.`: give it its own `server` block, or an `if ($host = auth.example.org)` guard).
+   (only for `auth.`: give it its own `server` block, or an `if ($host = auth.amilenafrica.com)` guard).
 
 ## 10. Acceptance checklist
 
 | Check | Expect |
 |---|---|
-| `https://app.example.org` | Keycloak sign-in page (IITA theme), then the app |
+| `https://app.amilenafrica.com` | Keycloak sign-in page (IITA theme), then the app |
 | Dashboards, Data, GIS Map | load without 401/403 (admin) |
 | App launcher → FormBuilder | opens `formbuilder.` already signed in (no second login) |
 | Link a form, assign a data collector | collector gets Enketo/KoboCollect links (`ee.`/`kc.`) |
@@ -369,7 +369,7 @@ Admin console: `https://auth.example.org/admin` (master realm, `KC_BOOTSTRAP_ADM
 | `docker exec kobo_pipeline_base /app/kobo_pipeline/run_pipeline.sh` | dump + extract finish; outcomes appear under Admin → Data → Outcomes |
 | Sign out of the app | Keycloak **and** FormBuilder are signed out too (and the reverse) |
 | Invitation email | arrives, link opens `auth.` over https |
-| `curl -sI http://app.example.org` | 301 → https |
+| `curl -sI http://app.amilenafrica.com` | 301 → https |
 
 ## 11. Operations
 
@@ -434,7 +434,7 @@ once (restore the SQL into a fresh `medb`, start the stack, sign in).
 
 | Symptom | Cause / fix |
 |---|---|
-| Redirect loop on `app.` / `auth.` after sign-in; or links/cookies use `http://` | The proxy headers are missing: your nginx must send `X-Forwarded-Proto https` (§5). Confirm: `curl -sI -H 'X-Forwarded-Proto: https' http://127.0.0.1:8081/ -H 'Host: app.example.org'` |
+| Redirect loop on `app.` / `auth.` after sign-in; or links/cookies use `http://` | The proxy headers are missing: your nginx must send `X-Forwarded-Proto https` (§5). Confirm: `curl -sI -H 'X-Forwarded-Proto: https' http://127.0.0.1:8081/ -H 'Host: app.amilenafrica.com'` |
 | Keycloak: "HTTPS required" | `KC_SSL_REQUIRED=all` with a request that arrived without `X-Forwarded-Proto https`; same fix as above |
 | Next.js/Auth.js `OIDC issuer mismatch`, `ECONNREFUSED …:443`, `fetch failed` in `docker logs me-ui` | Containers cannot reach the public hostname: re-check §6 (overlay active? `docker inspect me-ui \| grep -A6 ExtraHosts`; firewall rule; nginx on all interfaces) |
 | API 401 for every call; `Invalid issuer` | `KEYCLOAK_ISSUER_URI` must equal the realm URL exactly (`https://auth.<BASE_DOMAIN>/realms/iita`); it comes from `PUBLIC_SCHEME` and `BASE_DOMAIN` in `.env` |
@@ -442,7 +442,7 @@ once (restore the SQL into a fresh `medb`, start the stack, sign in).
 | `502 Bad Gateway` on a subdomain | gateway or the app is down/starting: `docker compose ps`; nothing listens on `GATEWAY_PORT`: `curl -sI http://127.0.0.1:8081` |
 | `host not found in upstream kobo-nginx` or Kobo hosts give 502 | Kobo is not up (`./kobo/kobo.sh up`) or the network name differs: `docker network ls`; keep `COMPOSE_PROJECT_NAME` pinned |
 | Kobo pages redirect-loop between http/https, or CSRF "Origin checking failed" | Kobo's own nginx/Django must see `X-Forwarded-Proto https`; check `./kobo/kobo.sh generate` ran **after** `PUBLIC_SCHEME=https` was set, then `./kobo/kobo.sh up` |
-| Enketo cannot load a form / "could not fetch" | Enketo reaches `kc.`/`formbuilder.` via the host's nginx: same checks as §6, and `docker exec kobofe-enketo_express-1 getent hosts kc.example.org` must show the Docker host address |
+| Enketo cannot load a form / "could not fetch" | Enketo reaches `kc.`/`formbuilder.` via the host's nginx: same checks as §6, and `docker exec kobofe-enketo_express-1 getent hosts kc.amilenafrica.com` must show the Docker host address |
 | Keycloak container restarting with a hostname error | `BASE_DOMAIN` / `PUBLIC_SCHEME` unset in `.env`; run `docker compose config \| grep KC_HOSTNAME` |
 | Emails not arriving | SMTP settings in `backend/.env.local` (API emails) and, for invitations/password resets, the realm's *Email* settings in Keycloak (set from the same file on first import) |
 | Kobo sign-in: "No access to data collection" | the user's platform roles are not in `KOBO_ALLOWED_ROLES` (default: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER, the roles that may use the FormBuilder) |
