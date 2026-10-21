@@ -158,7 +158,7 @@ chmod -R go-rwx kobo-env
 ./kobo/kobo.sh ps && ./kobo/kobo.sh logs kpi     # the first start runs KPI's migrations; wait for it to settle
 ```
 Check: `https://formbuilder.amilenafrica.com` sends you to Keycloak and signs you in (only the roles in
-`KOBO_ALLOWED_ROLES` get in: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER). Break-glass if SSO is down:
+the `formbuilder:access` permission get in: by default SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER; set per user in the platform). Break-glass if SSO is down:
 `/accounts/login/?local=1`, user `super_admin`, password under `super_user_password` in
 `kobo-env/.iita-run.json`. Then in KPI: Account settings → Security → copy the API key into
 `kobo_pipeline/.env` as `KOBO_TOKEN` (a dedicated service user), and `docker compose up -d kobo_pipeline`.
@@ -224,5 +224,5 @@ sudo tail -f /var/log/nginx/error.log                                   # the se
 | API 401 on every call, `Invalid issuer` | `KEYCLOAK_ISSUER_URI` must equal `https://auth.amilenafrica.com/realms/iita`; it comes from `PUBLIC_SCHEME` and `BASE_DOMAIN` in `.env` |
 | `502` right after login | response header size: the config already raises the proxy buffers; keep them if you merge it into another file |
 | Keycloak 500, `Failed to find LOGIN theme` | stale theme mount, see §9 |
-| Kobo sign-in: "No access to data collection" | the user's roles are not in `KOBO_ALLOWED_ROLES` |
+| Kobo sign-in: "No access to data collection" | the user lacks the `formbuilder:access` permission (or the API has not synced them yet: up to 2 minutes) |
 | Emails do not arrive | SMTP in `backend/.env`; for invitations and password resets also the realm's Email settings in Keycloak |

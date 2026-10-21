@@ -57,7 +57,7 @@ The backend must have created the corev2 tables (start it once).
 Options: `--from` / `--to` years (2023 / 2026), `--until` date (today), `--seed`, `--scale` (volume), `--verify-before`
 (0 = leave everything new). Re-running replaces the synthetic data (auditor `synth`) of the selected projects, nothing
 else. `dump` skips ProjectKpis whose `dataSourceConfig.type` is `synthetic`; the seeded ones are, until a real Kobo asset
-replaces them. A submission names its KPI with the question `kpi` (or the ProjectKpi's `dataSourceConfig.kpiQuestion`).
+replaces them. A submission names its KPI with the question `kpi` (or the ProjectKpi's `dataSourceConfig.kpiQuestion`); its answer is the KPI's code unless `dataSourceConfig.kpiValue` says otherwise.
 
 ### Submissions and geometry
 

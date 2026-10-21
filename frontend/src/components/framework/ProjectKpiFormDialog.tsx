@@ -17,10 +17,17 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { IndicatorTargets } from "./IndicatorTargets";
 import { KeyValueEditor, OptionField, type KeyValueOption } from "./KeyValueEditor";
 import { useFormStructure, useProjectForms } from "@/lib/forms/queries";
 import { NUMERIC_TYPES, type FormQuestion } from "@/types/forms";
-import { useKpiOptions, useProgramKpis, useProgramOptions, useSaveProjectKpi } from "@/lib/framework/queries";
+import {
+  useKpiOptions,
+  useProgramKpis,
+  useProgramOptions,
+  useProjectKpis,
+  useSaveProjectKpi,
+} from "@/lib/framework/queries";
 import { errorMessage } from "@/lib/notify";
 import {
   AGGREGATION_LABELS,
@@ -48,14 +55,26 @@ const questionOption = (q: FormQuestion): KeyValueOption => ({
 export function ProjectKpiFormDialog({
   projectId,
   indicator,
+  canMap = true,
   onClose,
 }: {
   projectId: string;
   indicator: ProjectKpi | null;
+  /** Whether the caller may change the data source mapping; without it only the targets are managed. */
+  canMap?: boolean;
   onClose: () => void;
 }) {
   const save = useSaveProjectKpi();
-  const programs = useProgramOptions();
+  const allPrograms = useProgramOptions();
+  // a project sits under the programs its indicators report to; a new indicator joins them, so with
+  // a single program it is filled in and fixed, with several the choice is limited to them
+  const existing = useProjectKpis(projectId);
+  const projectProgramIds = [...new Set((existing.data ?? []).map((k) => k.program.id))];
+  const linkedKpiIds = new Set((existing.data ?? []).map((k) => k.kpi.id));
+  const programOptions = (allPrograms.data ?? []).filter(
+    (p) => !!indicator || projectProgramIds.length === 0 || projectProgramIds.includes(p.id),
+  );
+  const lockedProgram = !indicator && programOptions.length === 1 && projectProgramIds.length === 1;
   const cfg = indicator?.disaggregatorConfig;
   const [form, setForm] = React.useState<ProjectKpiRequest>(() => ({
     projectId,
@@ -74,13 +93,27 @@ export function ProjectKpiFormDialog({
       filterMappings: cfg?.filterMappings ?? {},
     },
   }));
+  const programId = lockedProgram ? programOptions[0].id : form.programId;
   const set = <K extends keyof ProjectKpiRequest>(key: K, value: ProjectKpiRequest[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
   const setCfg = (patch: Partial<NonNullable<ProjectKpiRequest["disaggregatorConfig"]>>) =>
-    setForm((f) => ({ ...f, disaggregatorConfig: { ...f.disaggregatorConfig, ...patch } }));
+    setForm((f) => ({
+      ...f,
+      disaggregatorConfig: { ...f.disaggregatorConfig, ...patch },
+    }));
+
+  // the question naming the KPI a submission reports on, and its answer for this KPI (default: the KPI's code)
+  const dsc = form.dataSourceConfig ?? {};
+  const setDsc = (key: string, value: string) =>
+    setForm((f) => {
+      const next = { ...(f.dataSourceConfig ?? {}) };
+      if (value) next[key] = value;
+      else delete next[key];
+      return { ...f, dataSourceConfig: Object.keys(next).length ? next : null };
+    });
 
   // only KPIs linked to the chosen program can be reported under it
-  const programKpis = useProgramKpis(form.programId || undefined, {
+  const programKpis = useProgramKpis(programId || undefined, {
     select: (links) => links.map((l) => l.kpi),
   });
   // the KPI's own aggregation method, from the cached KPI list
@@ -96,6 +129,7 @@ export function ProjectKpiFormDialog({
   function submit() {
     const body: ProjectKpiRequest = {
       ...form,
+      programId,
       assetUid: form.assetUid || null,
       blockKey: form.blockKey || null,
       valueQuestion: countBased ? null : form.valueQuestion || null,
@@ -103,7 +137,11 @@ export function ProjectKpiFormDialog({
     save.mutate({ id: indicator?.id, body }, { onSuccess: onClose });
   }
 
-  const kpiOptions: Ref[] = programKpis.data ?? [];
+  // only KPIs the project doesn't report yet (the edited indicator keeps its own)
+  const kpiOptions: Ref[] = (programKpis.data ?? []).filter(
+    (k) => !linkedKpiIds.has(k.id) || k.id === indicator?.kpi.id,
+  );
+  const kpiCode = indicator?.kpi.code ?? kpiOptions.find((k) => k.id === form.kpiId)?.code ?? "";
 
   // the data source, from the project's forms and the chosen form's structure
   const projectForms = useProjectForms(projectId);
@@ -129,240 +167,302 @@ export function ProjectKpiFormDialog({
 
   return (
     <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="md" fullWidth scroll="paper">
-      <DialogTitle>{indicator ? `Edit indicator ${indicator.kpi.code}` : "Add indicator"}</DialogTitle>
+      <DialogTitle>
+        {indicator ? `${canMap ? "Edit" : "View"} indicator ${indicator.kpi.code}` : "Add indicator"}
+      </DialogTitle>
       <DialogContent dividers>
         <Stack spacing={2.5}>
-          {save.error && <Alert severity="error">{errorMessage(save.error)}</Alert>}
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <TextField
-              select
-              label="Program"
-              value={form.programId}
-              onChange={(e) => setForm((f) => ({ ...f, programId: e.target.value, kpiId: "" }))}
-              required
-              fullWidth
-            >
-              {(programs.data ?? []).map((p) => (
-                <MenuItem key={p.id} value={p.id}>
-                  {p.code} · {p.name}
-                </MenuItem>
-              ))}
-            </TextField>
-            <Autocomplete
-              options={kpiOptions}
-              value={kpiOptions.find((k) => k.id === form.kpiId) ?? null}
-              onChange={(_, k) => set("kpiId", k?.id ?? "")}
-              getOptionLabel={(k) => `${k.code} · ${k.name}`}
-              isOptionEqualToValue={(a, b) => a.id === b.id}
-              disabled={!form.programId}
-              loading={programKpis.isLoading}
-              noOptionsText="No KPIs linked to this program (link them under Programs)"
-              renderInput={(params) => <TextField {...params} label="KPI" required />}
-              fullWidth
-            />
-          </Stack>
-          <Autocomplete
-            multiple
-            freeSolo
-            options={[]}
-            value={form.localIndicators}
-            onChange={(_, v) => set("localIndicators", v as string[])}
-            renderValue={(items, getItemProps) =>
-              items.map((item, index) => {
-                const { key, ...rest } = getItemProps({ index });
-                return <Chip key={key} size="small" label={item} {...rest} />;
-              })
-            }
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Local indicators"
-                helperText="The project's own wording; press Enter to add."
-              />
-            )}
-          />
-          <Autocomplete
-            multiple
-            freeSolo
-            options={[]}
-            value={form.localOutcomes}
-            onChange={(_, v) => set("localOutcomes", v as string[])}
-            renderValue={(items, getItemProps) =>
-              items.map((item, index) => {
-                const { key, ...rest } = getItemProps({ index });
-                return <Chip key={key} size="small" label={item} {...rest} />;
-              })
-            }
-            renderInput={(params) => <TextField {...params} label="Local outcomes" helperText="Press Enter to add." />}
-          />
-
-          <Divider />
-          <Typography variant="subtitle2">Data source (FormBuilder)</Typography>
-          {projectForms.data && linkedForms.length === 0 && (
-            <Alert severity="info">
-              Link the project&apos;s form under Forms on this page first; then map this indicator to one of its sections.
-            </Alert>
-          )}
-          {structure.error && (
-            <Alert severity="warning">
-              Couldn&apos;t read the form from the FormBuilder ({errorMessage(structure.error)}); the keys below can still
-              be typed.
-            </Alert>
-          )}
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <TextField
-              select
-              label="Form"
-              value={form.assetUid ?? ""}
-              onChange={(e) => setForm((f) => ({ ...f, assetUid: e.target.value, blockKey: "", valueQuestion: "" }))}
-              helperText="One of the project's linked forms."
-              fullWidth
-            >
-              <MenuItem value="">
-                <em>None</em>
-              </MenuItem>
-              {linkedForms.map((f) => (
-                <MenuItem key={f.id} value={f.assetUid}>
-                  {f.name}
-                </MenuItem>
-              ))}
-              {!!form.assetUid && !formLinked && (
-                <MenuItem value={form.assetUid}>{form.assetUid} (not linked to this project)</MenuItem>
+          <Box component="fieldset" disabled={!canMap} sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
+            <Stack spacing={2.5}>
+              {!canMap && (
+                <Alert severity="info">
+                  You can view this indicator&apos;s data source; only its targets and baselines can be changed by you.
+                </Alert>
               )}
-            </TextField>
-            {structured ? (
-              <TextField
-                select
-                label="Section (block)"
-                value={form.blockKey ?? ""}
-                onChange={(e) => setForm((f) => ({ ...f, blockKey: e.target.value, valueQuestion: "" }))}
-                helperText="The survey group holding this KPI's questions; a repeat counts once per entry."
-                fullWidth
-              >
-                <MenuItem value="">
-                  <em>None</em>
-                </MenuItem>
-                {groups.map((g) => (
-                  <MenuItem key={g.path} value={g.name}>
-                    <Stack>
-                      <Typography variant="body2">
-                        {g.label ?? g.name}
-                        {g.repeat ? " · repeat" : ""}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
-                        {g.path}
-                      </Typography>
-                    </Stack>
-                  </MenuItem>
-                ))}
-                {!!form.blockKey && !groups.some((g) => g.name === form.blockKey) && (
-                  <MenuItem value={form.blockKey}>{form.blockKey} (not in the form)</MenuItem>
-                )}
-              </TextField>
-            ) : (
-              <TextField
-                label="Selected form"
-                value={form.assetUid ? formTitle : ""}
-                placeholder="Pick a form"
-                helperText={
-                  structure.isLoading
-                    ? "Reading the form's sections…"
-                    : "The form's sections load once it is picked."
-                }
-                slotProps={{ input: { readOnly: true } }}
-                fullWidth
-              />
-            )}
-          </Stack>
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <TextField
-              select
-              label="Aggregation"
-              sx={{ flex: 1, minWidth: 0 }}
-              value={form.disaggregatorConfig?.aggregateMethod ?? ""}
-              onChange={(e) => setCfg({ aggregateMethod: (e.target.value || null) as AggregationMethod | null })}
-              helperText={
-                kpiMethods.data?.[form.kpiId]
-                  ? `The KPI's default is ${AGGREGATION_LABELS[kpiMethods.data[form.kpiId]]}.`
-                  : "Overrides the KPI's method for this project."
-              }
-            >
-              <MenuItem value="">
-                <em>KPI default</em>
-              </MenuItem>
-              {Object.entries(AGGREGATION_LABELS).map(([v, l]) => (
-                <MenuItem key={v} value={v}>
-                  {l}
-                </MenuItem>
-              ))}
-            </TextField>
-            {countBased ? (
-              <TextField
-                label="Value question"
-                value=""
-                disabled
-                helperText="Not used: count based methods count submissions."
-                sx={{ flex: 1, minWidth: 0 }}
-              />
-            ) : (
-              <Stack sx={{ flex: 1, minWidth: 0 }}>
-                <OptionField
+              {save.error && <Alert severity="error">{errorMessage(save.error)}</Alert>}
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <TextField
+                  select
+                  label="Program"
+                  value={programId}
+                  disabled={lockedProgram}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      programId: e.target.value,
+                      kpiId: "",
+                    }))
+                  }
+                  required
                   fullWidth
-                  label={needsValue ? "Value question *" : "Value question"}
-                  value={form.valueQuestion ?? ""}
-                  options={structured ? valueOptions : undefined}
-                  onChange={(v) => set("valueQuestion", v)}
+                >
+                  {programOptions.map((p) => (
+                    <MenuItem key={p.id} value={p.id}>
+                      {p.code} · {p.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
+                <Autocomplete
+                  options={kpiOptions}
+                  value={kpiOptions.find((k) => k.id === form.kpiId) ?? null}
+                  onChange={(_, k) => set("kpiId", k?.id ?? "")}
+                  getOptionLabel={(k) => `${k.code} · ${k.name}`}
+                  isOptionEqualToValue={(a, b) => a.id === b.id}
+                  disabled={!programId}
+                  loading={programKpis.isLoading}
+                  noOptionsText={
+                    programKpis.data?.length
+                      ? "All of this program's KPIs are already linked to the project"
+                      : "No KPIs linked to this program (link them under Programs)"
+                  }
+                  renderInput={(params) => <TextField {...params} label="KPI" required />}
+                  fullWidth
                 />
-                <Typography variant="caption" color={needsValue && !form.valueQuestion ? "error" : "text.secondary"} sx={{ mt: 0.5, mx: 1.75 }}>
-                  {structured
-                    ? "The question holding the value: the section's first, numbers before the rest."
-                    : "The question holding the value."}
-                </Typography>
               </Stack>
-            )}
-          </Stack>
-          <Box>
-            <KeyValueEditor
-              label="Disaggregations"
-              help="Breakdown name → question key, e.g. sex → rsp_sex."
-              value={form.disaggregatorConfig?.disaggregatorMappings ?? {}}
-              onChange={(v) => setCfg({ disaggregatorMappings: v })}
-              keyLabel="Disaggregate"
-              valueOptions={structured ? (selectQuestions.length ? selectQuestions : allQuestions) : undefined}
-            />
+              <Autocomplete
+                multiple
+                freeSolo
+                options={[]}
+                value={form.localIndicators}
+                onChange={(_, v) => set("localIndicators", v as string[])}
+                renderValue={(items, getItemProps) =>
+                  items.map((item, index) => {
+                    const { key, ...rest } = getItemProps({ index });
+                    return <Chip key={key} size="small" label={item} {...rest} />;
+                  })
+                }
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Local indicators"
+                    helperText="The project's own wording; press Enter to add."
+                  />
+                )}
+              />
+
+              <Divider />
+              <Typography variant="subtitle2">Data source (FormBuilder)</Typography>
+              {projectForms.data && linkedForms.length === 0 && (
+                <Alert severity="info">
+                  Link the project&apos;s form under Forms on this page first; then map this indicator to one of its
+                  sections.
+                </Alert>
+              )}
+              {structure.error && (
+                <Alert severity="warning">
+                  Couldn&apos;t read the form from the FormBuilder ({errorMessage(structure.error)}); the keys below can
+                  still be typed.
+                </Alert>
+              )}
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <TextField
+                  select
+                  label="Form"
+                  value={form.assetUid ?? ""}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      assetUid: e.target.value,
+                      blockKey: "",
+                      valueQuestion: "",
+                    }))
+                  }
+                  helperText="One of the project's linked forms."
+                  fullWidth
+                >
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {linkedForms.map((f) => (
+                    <MenuItem key={f.id} value={f.assetUid}>
+                      {f.name}
+                    </MenuItem>
+                  ))}
+                  {!!form.assetUid && !formLinked && (
+                    <MenuItem value={form.assetUid}>{form.assetUid} (not linked to this project)</MenuItem>
+                  )}
+                </TextField>
+                {structured ? (
+                  <TextField
+                    select
+                    label="Section (block)"
+                    value={form.blockKey ?? ""}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        blockKey: e.target.value,
+                        valueQuestion: "",
+                      }))
+                    }
+                    helperText="The survey group holding this KPI's questions; a repeat counts once per entry."
+                    fullWidth
+                  >
+                    <MenuItem value="">
+                      <em>None</em>
+                    </MenuItem>
+                    {groups.map((g) => (
+                      <MenuItem key={g.path} value={g.name}>
+                        <Stack>
+                          <Typography variant="body2">
+                            {g.label ?? g.name}
+                            {g.repeat ? " · repeat" : ""}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                            {g.path}
+                          </Typography>
+                        </Stack>
+                      </MenuItem>
+                    ))}
+                    {!!form.blockKey && !groups.some((g) => g.name === form.blockKey) && (
+                      <MenuItem value={form.blockKey}>{form.blockKey} (not in the form)</MenuItem>
+                    )}
+                  </TextField>
+                ) : (
+                  <TextField
+                    label="Selected form"
+                    value={form.assetUid ? formTitle : ""}
+                    placeholder="Pick a form"
+                    helperText={
+                      structure.isLoading
+                        ? "Reading the form's sections…"
+                        : "The form's sections load once it is picked."
+                    }
+                    slotProps={{ input: { readOnly: true } }}
+                    fullWidth
+                  />
+                )}
+              </Stack>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <Stack sx={{ flex: 1, minWidth: 0 }}>
+                  <OptionField
+                    fullWidth
+                    label="KPI question key"
+                    value={(dsc.kpiQuestion as string | undefined) ?? "kpi"}
+                    options={structured ? allQuestions : undefined}
+                    onChange={(v) => setDsc("kpiQuestion", v === "kpi" ? "" : v)}
+                  />
+                  <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, mx: 1.75 }}>
+                    The question whose answer says which KPI a submission reports on (default kpi).
+                  </Typography>
+                </Stack>
+                <TextField
+                  size="small"
+                  label="KPI question value"
+                  sx={{ flex: 1, minWidth: 0 }}
+                  value={(dsc.kpiValue as string | undefined) ?? kpiCode}
+                  onChange={(e) => setDsc("kpiValue", e.target.value === kpiCode ? "" : e.target.value)}
+                  helperText="Defaults to the KPI code; type to override."
+                />
+              </Stack>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                <TextField
+                  select
+                  label="Aggregation"
+                  sx={{ flex: 1, minWidth: 0 }}
+                  value={form.disaggregatorConfig?.aggregateMethod ?? ""}
+                  onChange={(e) =>
+                    setCfg({
+                      aggregateMethod: (e.target.value || null) as AggregationMethod | null,
+                    })
+                  }
+                  helperText={
+                    kpiMethods.data?.[form.kpiId]
+                      ? `The KPI's default is ${AGGREGATION_LABELS[kpiMethods.data[form.kpiId]]}.`
+                      : "Overrides the KPI's method for this project."
+                  }
+                >
+                  <MenuItem value="">
+                    <em>KPI default</em>
+                  </MenuItem>
+                  {Object.entries(AGGREGATION_LABELS).map(([v, l]) => (
+                    <MenuItem key={v} value={v}>
+                      {l}
+                    </MenuItem>
+                  ))}
+                </TextField>
+                {countBased ? (
+                  <TextField
+                    label="Value question"
+                    value=""
+                    disabled
+                    helperText="Not used: count based methods count submissions."
+                    sx={{ flex: 1, minWidth: 0 }}
+                  />
+                ) : (
+                  <Stack sx={{ flex: 1, minWidth: 0 }}>
+                    <OptionField
+                      fullWidth
+                      label={needsValue ? "Value question *" : "Value question"}
+                      value={form.valueQuestion ?? ""}
+                      options={structured ? valueOptions : undefined}
+                      onChange={(v) => set("valueQuestion", v)}
+                    />
+                    <Typography
+                      variant="caption"
+                      color={needsValue && !form.valueQuestion ? "error" : "text.secondary"}
+                      sx={{ mt: 0.5, mx: 1.75 }}
+                    >
+                      {structured
+                        ? "The question holding the value: the section's first, numbers before the rest."
+                        : "The question holding the value."}
+                    </Typography>
+                  </Stack>
+                )}
+              </Stack>
+              <Box>
+                <KeyValueEditor
+                  label="Disaggregations"
+                  help="Breakdown name → question key, e.g. sex → rsp_sex."
+                  value={form.disaggregatorConfig?.disaggregatorMappings ?? {}}
+                  onChange={(v) => setCfg({ disaggregatorMappings: v })}
+                  keyLabel="Disaggregate"
+                  valueOptions={structured ? (selectQuestions.length ? selectQuestions : allQuestions) : undefined}
+                />
+              </Box>
+              <KeyValueEditor
+                label="Admin areas"
+                help="Admin level → question key."
+                value={form.disaggregatorConfig?.adminMappings ?? {}}
+                onChange={(v) => setCfg({ adminMappings: v })}
+                fixedKeys={ADMIN_KEYS}
+                keyLabel="Level"
+                valueOptions={structured ? allQuestions : undefined}
+              />
+              <KeyValueEditor
+                label="Filters"
+                help="Only submissions where the question has this value count, e.g. consent → yes."
+                value={form.disaggregatorConfig?.filterMappings ?? {}}
+                onChange={(v) => setCfg({ filterMappings: v })}
+                keyLabel="Question key"
+                valueLabel="Required value"
+                keyOptions={structured ? allQuestions : undefined}
+                valueOptions={structured ? choicesOf : undefined}
+              />
+            </Stack>
           </Box>
-          <KeyValueEditor
-            label="Admin areas"
-            help="Admin level → question key."
-            value={form.disaggregatorConfig?.adminMappings ?? {}}
-            onChange={(v) => setCfg({ adminMappings: v })}
-            fixedKeys={ADMIN_KEYS}
-            keyLabel="Level"
-            valueOptions={structured ? allQuestions : undefined}
-          />
-          <KeyValueEditor
-            label="Filters"
-            help="Only submissions where the question has this value count, e.g. consent → yes."
-            value={form.disaggregatorConfig?.filterMappings ?? {}}
-            onChange={(v) => setCfg({ filterMappings: v })}
-            keyLabel="Question key"
-            valueLabel="Required value"
-            keyOptions={structured ? allQuestions : undefined}
-            valueOptions={structured ? choicesOf : undefined}
-          />
+          {indicator ? (
+            <>
+              <Divider />
+              <IndicatorTargets indicator={indicator} />
+            </>
+          ) : (
+            <Alert severity="info">Save the indicator first; then add its targets and baselines here.</Alert>
+          )}
         </Stack>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} disabled={save.isPending}>
-          Cancel
+          {canMap ? "Cancel" : "Close"}
         </Button>
-        <Button
-          variant="contained"
-          onClick={submit}
-          disabled={save.isPending || !form.programId || !form.kpiId || (needsValue && !form.valueQuestion)}
-        >
-          {save.isPending ? "Saving…" : indicator ? "Save changes" : "Add indicator"}
-        </Button>
+        {canMap && (
+          <Button
+            variant="contained"
+            onClick={submit}
+            disabled={save.isPending || !programId || !form.kpiId || (needsValue && !form.valueQuestion)}
+          >
+            {save.isPending ? "Saving…" : indicator ? "Save changes" : "Add indicator"}
+          </Button>
+        )}
       </DialogActions>
     </Dialog>
   );

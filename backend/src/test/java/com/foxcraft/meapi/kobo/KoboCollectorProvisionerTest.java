@@ -24,7 +24,8 @@ import static org.mockito.Mockito.when;
 class KoboCollectorProvisionerTest {
     private final KoboClient kobo = mock(KoboClient.class);
     private final FormCollectorRepository repository = mock(FormCollectorRepository.class);
-    private final KoboCollectorProvisioner provisioner = new KoboCollectorProvisioner(kobo, repository);
+    private final KoboAccessSync accessSync = mock(KoboAccessSync.class);
+    private final KoboCollectorProvisioner provisioner = new KoboCollectorProvisioner(kobo, repository, accessSync);
 
     @Test
     void userWithoutCollectorsCostsNoCallToKpi() {
@@ -34,6 +35,16 @@ class KoboCollectorProvisionerTest {
         provisioner.handle(ProvisioningAction.INVITE, user);
 
         verifyNoInteractions(kobo);
+    }
+
+    @Test
+    void usersFormBuilderAccessIsSyncedEvenWithoutCollectors() {
+        User user = user(Status.ACTIVE);
+        when(repository.findByUserId(user.getId())).thenReturn(List.of());
+
+        provisioner.handle(ProvisioningAction.SYNC, user);
+
+        verify(accessSync).sync(user);
     }
 
     @Test

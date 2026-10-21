@@ -16,7 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Makes a user's data collectors in KPI match their FormCollector assignments: creates the
+ * Makes the user's FormBuilder access ({@link KoboAccessSync}) match the platform, and their data
+ * collectors in KPI match their FormCollector assignments: creates the
  * missing ones (and stores their links), removes revoked ones, and takes them all out of KPI
  * while the user is deactivated (the assignments stay, and come back on reactivation). Every
  * run reconciles all of the user's assignments, so retries are safe; a user without any costs
@@ -28,6 +29,7 @@ import java.util.List;
 public class KoboCollectorProvisioner implements ProvisioningHandler {
     private final KoboClient kobo;
     private final FormCollectorRepository collectors;
+    private final KoboAccessSync accessSync;
 
     @Override
     public ProvisioningTarget target() {
@@ -41,6 +43,8 @@ public class KoboCollectorProvisioner implements ProvisioningHandler {
 
     @Override
     public void handle(ProvisioningAction action, User user) {
+        // their FormBuilder account and the forms they reach follow their platform access
+        accessSync.sync(user);
         List<FormCollector> assigned = collectors.findByUserId(user.getId());
         if (assigned.isEmpty()) {
             return;

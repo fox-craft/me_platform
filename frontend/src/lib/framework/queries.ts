@@ -20,6 +20,8 @@ import type {
   ProjectKpiRequest,
   ProjectRequest,
   Ref,
+  TargetBaseline,
+  TargetBaselineRequest,
 } from "@/types/framework";
 
 /**
@@ -208,6 +210,35 @@ export function useDeleteProjectKpi() {
     mutationFn: (pk: ProjectKpi) => frameworkApi.deleteProjectKpi(pk.id),
     invalidate: [qk.projectKpis.all],
     success: (_, pk) => `Indicator ${pk.kpi.code} removed`,
+  });
+}
+
+// ---------------------------------------------------------------- targets & baselines
+
+export function useTargetsBaselines(projectId: string, kpiId: string, enabled = true) {
+  return useQuery({
+    queryKey: qk.targetsBaselines.byIndicator(projectId, kpiId),
+    queryFn: () => frameworkApi.targetsBaselines(projectId, kpiId),
+    enabled: enabled && !!projectId && !!kpiId,
+  });
+}
+
+export function useSaveTargetBaseline() {
+  return useApiMutation({
+    mutationFn: ({ id, body }: { id?: string; body: TargetBaselineRequest }) =>
+      id ? frameworkApi.updateTargetBaseline(id, body) : frameworkApi.createTargetBaseline(body),
+    invalidate: [qk.targetsBaselines.all, qk.dashboard.all],
+    success: (t: TargetBaseline, { id }) =>
+      `${t.type === "TARGET" ? "Target" : "Baseline"} ${id ? "updated" : "added"}`,
+    silentError: true,
+  });
+}
+
+export function useDeleteTargetBaseline() {
+  return useApiMutation({
+    mutationFn: (t: TargetBaseline) => frameworkApi.deleteTargetBaseline(t.id),
+    invalidate: [qk.targetsBaselines.all, qk.dashboard.all],
+    success: (_, t) => `${t.type === "TARGET" ? "Target" : "Baseline"} removed`,
   });
 }
 

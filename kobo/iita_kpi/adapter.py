@@ -22,11 +22,6 @@ def _claims(sociallogin) -> dict:
     return merged
 
 
-def _roles(sociallogin) -> set:
-    roles = _claims(sociallogin).get('roles') or []
-    return set(roles if isinstance(roles, list) else [roles])
-
-
 def _usable_in_urls(username: str) -> bool:
     """
     Data collection URLs start with the username (/<username>/formList, …); a name that is also
@@ -62,18 +57,21 @@ def kpi_username(*candidates: str) -> str:
 
 class KeycloakSocialAccountAdapter(SocialAccountAdapter):
     """
-    KPI's adapter for platform sign-ins through Keycloak: only users with a platform role
-    allowed to use KoboToolbox get in (and are created on their first sign-in); platform super
-    admins are KPI superusers, re-checked on every sign-in. Other providers keep KPI's rules.
+    KPI's adapter for platform sign-ins through Keycloak. Who may use KPI, and what they see, is
+    the platform's decision, pushed by its API (iita_kpi/api.py user_access: the
+    `formbuilder:access` and `formbuilder:all-forms` permissions and the user's data scope), so
+    only a user the platform has made an active KPI account for gets in; the first sign-in links
+    to that account by email. Other providers keep KPI's rules.
     """
 
     @staticmethod
     def _is_keycloak(sociallogin) -> bool:
         return sociallogin.account.provider == settings.KEYCLOAK_PROVIDER_ID
 
-    def _allowed(self, sociallogin) -> bool:
-        allowed = settings.KOBO_ALLOWED_ROLES
-        return not allowed or bool(_roles(sociallogin) & allowed)
+    @staticmethod
+    def _allowed(sociallogin) -> bool:
+        email = (_claims(sociallogin).get('email') or sociallogin.user.email or '').strip()
+        return bool(email) and get_user_model().objects.filter(email__iexact=email, is_active=True).exists()
 
     def is_open_for_signup(self, request, sociallogin):
         if self._is_keycloak(sociallogin):
@@ -92,13 +90,11 @@ class KeycloakSocialAccountAdapter(SocialAccountAdapter):
                 extra_context={
                     'error_title': t('No access to data collection'),
                     'error_message': t(
-                        'Your IITA Data Collection and M&E Platform account does not include KoboToolbox. '
-                        'Ask your administrator for a role with data collection access.'
+                        'Your IITA Data Collection and M&E Platform account does not include the FormBuilder. '
+                        'Ask your administrator to give you the FormBuilder access permission.'
                     ),
                 },
             ))
-        if sociallogin.is_existing:
-            self._sync_superuser(sociallogin.user, sociallogin)
 
     def populate_user(self, request, sociallogin, data):
         user = super().populate_user(request, sociallogin, data)
@@ -112,18 +108,8 @@ class KeycloakSocialAccountAdapter(SocialAccountAdapter):
 
     def save_user(self, request, sociallogin, form=None):
         user = super().save_user(request, sociallogin, form)
-        if self._is_keycloak(sociallogin):
+        if self._is_keycloak(sociallogin) and user.has_usable_password():
             # no KPI password: they always come through Keycloak
-            if user.has_usable_password():
-                user.set_unusable_password()
-                user.save(update_fields=['password'])
-            self._sync_superuser(user, sociallogin)
+            user.set_unusable_password()
+            user.save(update_fields=['password'])
         return user
-
-    @staticmethod
-    def _sync_superuser(user, sociallogin):
-        superuser = bool(_roles(sociallogin) & settings.KOBO_SUPERUSER_ROLES)
-        if user.pk and (user.is_superuser != superuser or user.is_staff != superuser):
-            user.is_superuser = superuser
-            user.is_staff = superuser
-            user.save(update_fields=['is_superuser', 'is_staff'])

@@ -22,9 +22,6 @@ export interface LauncherApp {
   roles?: Role[];
 }
 
-/** Roles that may open the FormBuilder: it designs the forms every project collects its data with. */
-export const FORMBUILDER_ROLES: Role[] = ["SUPER_ADMIN", "ADMIN", "DATA_MANAGER", "MEL_STAFF"];
-
 /** Runtime URLs of the apps on other subdomains (server env, read in the root layout). */
 export interface LauncherEnv {
   /** Keycloak account console (profile, password, two-factor, sessions). */
@@ -99,8 +96,8 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       external: true,
       icon: "DesignServices",
       color: "#7a4fa0",
-      permission: "forms:link",
-      roles: FORMBUILDER_ROLES,
+      // granted to SUPER_ADMIN, ADMIN, DATA_MANAGER and MEL_STAFF by default, and per user
+      permission: "formbuilder:access",
     });
   }
   if (env.accountUrl) {

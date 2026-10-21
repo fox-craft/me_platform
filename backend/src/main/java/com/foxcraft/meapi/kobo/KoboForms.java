@@ -65,4 +65,21 @@ public final class KoboForms {
             @JsonProperty("collect_url") String collectUrl,
             @JsonProperty("enketo_url") String enketoUrl) {
     }
+
+    /**
+     * What a platform user may do in KPI (PUT /iita-api/users/): sign in (active), see every form
+     * (allForms: a KPI superuser) or only formUids, the forms of the projects in their data
+     * scope. managedUids are all the forms linked to projects: those not in formUids are
+     * taken away from the user, other forms are left to KPI's own sharing.
+     */
+    public record UserAccess(
+            String email,
+            @JsonProperty("first_name") String firstName,
+            @JsonProperty("last_name") String lastName,
+            boolean active,
+            @JsonProperty("all_forms") boolean allForms,
+            boolean staff,
+            @JsonProperty("form_uids") java.util.List<String> formUids,
+            @JsonProperty("managed_uids") java.util.List<String> managedUids) {
+    }
 }

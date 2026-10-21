@@ -14,6 +14,8 @@ import type {
   ProjectKpi,
   ProjectKpiRequest,
   ProjectRequest,
+  TargetBaseline,
+  TargetBaselineRequest,
 } from "@/types/framework";
 
 export interface ListParams {
@@ -58,6 +60,17 @@ export const frameworkApi = {
   updateProjectKpi: (id: string, body: ProjectKpiRequest) =>
     apiMutate<ProjectKpi>("PUT", `/v2/project-kpis/${id}`, body),
   deleteProjectKpi: (id: string) => apiMutate<void>("DELETE", `/v2/project-kpis/${id}`),
+
+  // ---- targets & baselines ----
+  targetsBaselines: (projectId: string, kpiId: string) =>
+    apiGet<Page<TargetBaseline>>(`/v2/targets-baselines${query({ projectId, kpiId, size: 200 })}`).then(
+      (p) => p.content,
+    ),
+  createTargetBaseline: (body: TargetBaselineRequest) =>
+    apiMutate<TargetBaseline>("POST", "/v2/targets-baselines", body),
+  updateTargetBaseline: (id: string, body: TargetBaselineRequest) =>
+    apiMutate<TargetBaseline>("PUT", `/v2/targets-baselines/${id}`, body),
+  deleteTargetBaseline: (id: string) => apiMutate<void>("DELETE", `/v2/targets-baselines/${id}`),
 
   /** The users a project manager or activity staff can be picked from (needs a projects edit permission). */
   userOptions: () => apiGet<MinimalUser[]>("/v2/users/options"),

@@ -2,6 +2,7 @@
 Private API for the M&E platform's API (Spring Boot), at /iita-api/ on KPI. Not for browsers:
 every call must carry the shared service token (KOBO_SERVICE_TOKEN) as a Bearer token.
 
+- PUT    /iita-api/users/                      the platform's FormBuilder access of a user (see user_access)
 - GET    /iita-api/forms/?email=…              survey forms the KPI user with that email can edit
 - GET    /iita-api/forms/<uid>/                one form with its structure (groups, questions, choices)
 - POST   /iita-api/collectors/                 {asset_uid, name} → a data collector for that form
@@ -18,6 +19,7 @@ import hmac
 import json
 import os
 
+from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.http import JsonResponse
@@ -28,11 +30,21 @@ from django_redis import get_redis_connection
 from kobo.apps.data_collectors.constants import DC_ENKETO_URL_TEMPLATE
 from kobo.apps.data_collectors.models import DataCollector, DataCollectorGroup
 from kobo.apps.data_collectors.utils import get_redis_key_for_token_and_xform
-from kpi.constants import ASSET_TYPE_SURVEY, PERM_CHANGE_ASSET
+from kpi.constants import (
+    ASSET_TYPE_SURVEY,
+    PERM_ADD_SUBMISSIONS,
+    PERM_CHANGE_ASSET,
+    PERM_CHANGE_SUBMISSIONS,
+    PERM_VALIDATE_SUBMISSIONS,
+    PERM_VIEW_ASSET,
+    PERM_VIEW_SUBMISSIONS,
+)
 from kpi.models import Asset
 from kpi.utils.object_permission import get_objects_for_user
 
 from django.conf import settings
+
+from .adapter import kpi_username
 
 
 def _authorized(request) -> bool:
@@ -57,6 +69,97 @@ def service_api(view):
 
 def _body(request) -> dict:
     return json.loads(request.body or b'{}')
+
+
+# ---------------------------------------------------------------- users
+
+# KPI users whose library items (questions, blocks, templates, collections) are the organisation's
+# shared library: every FormBuilder user can see and reuse them, not change them
+LIBRARY_OWNERS = [u.strip() for u in os.environ.get('KOBO_LIBRARY_OWNERS', 'super_admin').split(',') if u.strip()]
+
+# what a platform user gets on a form of their projects: build and edit it, and work with its data
+# (not delete data or manage who else has access)
+FORM_PERMS = [
+    PERM_VIEW_ASSET,
+    PERM_CHANGE_ASSET,
+    PERM_ADD_SUBMISSIONS,
+    PERM_VIEW_SUBMISSIONS,
+    PERM_CHANGE_SUBMISSIONS,
+    PERM_VALIDATE_SUBMISSIONS,
+]
+
+
+@service_api
+@require_http_methods(['PUT'])
+def user_access(request):
+    """
+    The platform's decision on what a user may do in the FormBuilder, from their platform
+    permissions and data scope (backend kobo/KoboAccessSync):
+      {email, first_name, last_name, active, all_forms, staff, form_uids, managed_uids}
+    - active: may use the FormBuilder. Their KPI account is created (no KPI password; the first
+      single sign-on with that email links to it) or activated, else deactivated.
+    - all_forms: sees every form (a KPI superuser; `staff` also opens KPI's admin site).
+    - every active user can view (and so reuse) the shared library, see LIBRARY_OWNERS: viewing lets
+      them add an item to their own form, where it is copied and can be edited, while the library
+      item itself stays as it is.
+    - otherwise they get form_uids, and lose the forms in managed_uids that aren't in it (the
+      forms linked to projects); forms outside managed_uids keep KPI's own sharing.
+    """
+    body = _body(request)
+    email = body['email'].strip()
+    active = bool(body.get('active'))
+    all_forms = active and bool(body.get('all_forms'))
+    staff = all_forms and bool(body.get('staff'))
+    User = get_user_model()
+    users = list(User.objects.filter(email__iexact=email))
+    if not users:
+        if not active:
+            return JsonResponse({'kpi_user': False})
+        user = User(
+            username=kpi_username(email),
+            email=email,
+            first_name=(body.get('first_name') or '')[:150],
+            last_name=(body.get('last_name') or '')[:150],
+        )
+        user.set_unusable_password()
+        user.save()
+        EmailAddress.objects.update_or_create(
+            user=user, email=email, defaults={'verified': True, 'primary': True}
+        )
+        users = [user]
+    for user in users:
+        changes = {'is_active': active, 'is_superuser': all_forms, 'is_staff': staff}
+        changed = [f for f, v in changes.items() if getattr(user, f) != v]
+        if changed:
+            for field in changed:
+                setattr(user, field, changes[field])
+            user.save(update_fields=changed)
+        if active:
+            _share_library(user)
+        if active and not all_forms:
+            _sync_form_perms(user, set(body.get('form_uids') or []), set(body.get('managed_uids') or []))
+    return JsonResponse({'kpi_user': True, 'usernames': [u.username for u in users]})
+
+
+def _share_library(user):
+    """View access to the library items of LIBRARY_OWNERS (everything of theirs that isn't a survey)."""
+    items = Asset.objects.filter(owner__username__in=LIBRARY_OWNERS).exclude(asset_type=ASSET_TYPE_SURVEY)
+    for asset in items.exclude(owner_id=user.pk):
+        if not user.has_perm(PERM_VIEW_ASSET, asset):
+            asset.assign_perm(user, PERM_VIEW_ASSET)
+
+
+def _sync_form_perms(user, allowed: set, managed: set):
+    for asset in Asset.objects.filter(uid__in=managed, asset_type=ASSET_TYPE_SURVEY):
+        if asset.owner_id == user.pk:
+            continue
+        if asset.uid in allowed:
+            for perm in FORM_PERMS:
+                asset.assign_perm(user, perm)
+        else:
+            # removing view access takes the permissions that depend on it along
+            for perm in reversed(FORM_PERMS):
+                asset.remove_perm(user, perm)
 
 
 # ---------------------------------------------------------------- forms

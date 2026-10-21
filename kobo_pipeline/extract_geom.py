@@ -181,8 +181,8 @@ def selected_kpi(sub: dict[str, Any], cfg: AssetConfig) -> UUID | None:
                 break
     if answer not in (None, ""):
         wanted = str(answer).strip().lower()
-        for kpi_id, code, _ in cfg.kpis:
-            if wanted in (str(kpi_id).lower(), code.lower()):
+        for kpi_id, code, src in cfg.kpis:
+            if wanted in (str(kpi_id).lower(), code.lower(), (src.kpi_value or "").strip().lower() or code.lower()):
                 return kpi_id
     candidates = [kpi_id for kpi_id, _, src in cfg.kpis if selects(sub, src)]
     return candidates[0] if len(candidates) == 1 else None

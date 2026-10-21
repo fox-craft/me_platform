@@ -132,7 +132,9 @@ public class AccessService {
     public void requireGrantableAccess(Collection<String> permissions, AccessPolicy policy, String what) {
         requireGrantable(permissions, policy.scope(), what);
         AccessScope caller = scope();
-        if (caller.isSystem())
+        // a super admin (holds every permission) can always restore access, even their own: otherwise
+        // restricting a super admin could never be undone from the app
+        if (caller.isSystem() || caller.permissions().contains(PermissionMatcher.ALL))
             return;
         AccessPolicy held = caller.policy();
         if (policy.scope().widerThan(held.scope())
@@ -141,6 +143,11 @@ public class AccessService {
                 || held.aggregatesOnly() && !policy.aggregatesOnly()) {
             throw new AccessDeniedException("You cannot grant " + what + ": it exceeds your data policy");
         }
+    }
+
+    /** Another user's scope (what they would see), e.g. to mirror it in a connected system. */
+    public AccessScope scopeOf(com.foxcraft.meapi.auth.domain.User user) {
+        return resolve(UserPrincipal.create(user));
     }
 
     AccessScope resolve(UserPrincipal principal) {

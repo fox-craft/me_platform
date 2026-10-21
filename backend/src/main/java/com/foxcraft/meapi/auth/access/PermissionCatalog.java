@@ -64,6 +64,11 @@ public final class PermissionCatalog {
             new Entry("forms:collect", "Data collection",
                     "Fill in forms they are assigned to, with a personal data collector link (enumerators)"),
 
+            new Entry("formbuilder:access", "FormBuilder",
+                    "Sign in to the FormBuilder (KoboToolbox) with the platform account and use the forms they can reach"),
+            new Entry("formbuilder:all-forms", "FormBuilder",
+                    "See every form in the FormBuilder; without it, only the forms of the projects in their data scope"),
+
             new Entry("data:view", "Data layer", "View raw data log summaries"),
             new Entry("data:sensitive:view", "Data layer", "View row-level, personally identifiable beneficiary data"),
             new Entry("data:ingest", "Data layer", "Upload raw data logs"),

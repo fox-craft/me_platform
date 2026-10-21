@@ -329,7 +329,7 @@ To build the theme image once and reuse it, push it to your registry and set `KP
 
 Check:
 1. `https://formbuilder.amilenafrica.com` sends you to Keycloak; sign in with the platform admin: KPI
-   creates your user on first sign-in (the platform role must be in `KOBO_ALLOWED_ROLES`).
+   creates your user on first sign-in (the user needs the `formbuilder:access` permission, which SUPER_ADMIN has).
 2. Break-glass login if SSO is down: `https://formbuilder.amilenafrica.com/accounts/login/?local=1`,
    user `super_admin`, password under `super_user_password` in `kobo-env/.iita-run.json`.
 3. In KPI: Account settings → Security → copy the API key into `kobo_pipeline/.env` as `KOBO_TOKEN`
@@ -445,7 +445,7 @@ once (restore the SQL into a fresh `medb`, start the stack, sign in).
 | Enketo cannot load a form / "could not fetch" | Enketo reaches `kc.`/`formbuilder.` via the host's nginx: same checks as §6, and `docker exec kobofe-enketo_express-1 getent hosts kc.amilenafrica.com` must show the Docker host address |
 | Keycloak container restarting with a hostname error | `BASE_DOMAIN` / `PUBLIC_SCHEME` unset in `.env`; run `docker compose config \| grep KC_HOSTNAME` |
 | Emails not arriving | SMTP settings in `backend/.env.local` (API emails) and, for invitations/password resets, the realm's *Email* settings in Keycloak (set from the same file on first import) |
-| Kobo sign-in: "No access to data collection" | the user's platform roles are not in `KOBO_ALLOWED_ROLES` (default: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER, the roles that may use the FormBuilder) |
+| Kobo sign-in: "No access to data collection" | the user lacks the `formbuilder:access` permission (default roles: SUPER_ADMIN, ADMIN, MEL_STAFF, DATA_MANAGER; per-user override in the platform) or the API has not synced them yet (up to 2 minutes) |
 | After changing `docker-compose.prod.yml`/`.env` nothing changes | `docker compose up -d` (it recreates only changed services); `docker compose config` shows the merged result |
 | Keycloak sign-in `500`, log `Failed to find LOGIN theme enterprise-theme` / `theme is null` | the container's theme mount is stale: a `git pull`/merge/branch switch replaced the `keycloak/themes/enterprise-theme` directory while Keycloak was running, so the bind mount points at the deleted copy (`docker exec keycloak ls /opt/keycloak/themes/enterprise-theme` is empty). `docker compose up -d --force-recreate keycloak` |
 

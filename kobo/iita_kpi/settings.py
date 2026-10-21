@@ -4,8 +4,8 @@ KPI's production settings plus single sign-on through the platform's Keycloak.
 Users sign in to KPI with their platform account: /accounts/login/ hands over to Keycloak (the
 gateway redirects it; /accounts/login/?local=1 keeps the password form for the break-glass
 super_admin). The first Keycloak sign-in creates the KPI user (or links an existing one with the
-same verified email); KeycloakSocialAccountAdapter decides who may use KPI from the token's
-platform roles. Self-registration with a KPI password is closed.
+same verified email); the platform's API decides who may use KPI and which forms they see (iita_kpi/api.py user_access),
+KeycloakSocialAccountAdapter only lets those users in. Self-registration with a KPI password is closed.
 """
 import os
 from urllib.parse import urlencode
@@ -39,9 +39,6 @@ SOCIALACCOUNT_LOGIN_ON_GET = True
 # Keycloak verifies emails, so a sign-in reaches the KPI user who has that email
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
-
-KOBO_ALLOWED_ROLES = set(env.list('KOBO_ALLOWED_ROLES', str, []))
-KOBO_SUPERUSER_ROLES = set(env.list('KOBO_SUPERUSER_ROLES', str, ['SUPER_ADMIN']))
 
 # Accounts are created by the platform (and Keycloak), not by signing up on KPI
 CONSTANCE_CONFIG['REGISTRATION_OPEN'] = (False, *CONSTANCE_CONFIG['REGISTRATION_OPEN'][1:])

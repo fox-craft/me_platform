@@ -48,8 +48,17 @@ Enketo runs emulated (its image is amd64 only).
   - the first sign-in creates the KPI user (no sign-up form, no KPI password; an existing KPI
     user with the same email is linked). The username comes from the email (KPI's rules, and
     never one of KPI's own routes, e.g. `admin@…` becomes `admin_2`);
-  - only platform roles in `KOBO_ALLOWED_ROLES` get in; `KOBO_SUPERUSER_ROLES` (SUPER_ADMIN)
-    make a KPI superuser, re-checked at every sign-in;
+  - the platform decides who gets in and what they see (`PUT /iita-api/users/`, pushed by the API's
+    `KoboAccessSync` when a user's account changes and every `app.kobo.access-sync-interval`, 2 minutes):
+    permission `formbuilder:access` (default: SUPER_ADMIN, ADMIN, DATA_MANAGER, MEL_STAFF; grant or
+    revoke it per user) creates/activates the user's KPI account, else deactivates it; with
+    `formbuilder:all-forms` (same defaults and per-user switch) they are a KPI superuser and see every
+    form, otherwise they get exactly the forms linked to the projects in their platform data scope
+    (program / project / tenant) and lose the other linked ones. Forms not linked to any project keep KPI's
+    own sharing. The shared library: every active user gets view access to the library items (blocks,
+    questions, templates, collections) owned by the KPI users in `KOBO_LIBRARY_OWNERS` (default
+    `super_admin`; curators create or move shared items under those accounts), so they can reuse
+    them in their forms, where the copy is editable, without being able to change the original;
   - self-registration is closed; signing out of KPI ends the Keycloak session (Keycloak asks to confirm).
   - Break-glass: `formbuilder.<BASE_DOMAIN>/accounts/login/?local=1` with `super_admin` (password:
     `super_user_password` in `kobo-env/.iita-run.json`).

@@ -245,3 +245,31 @@ export interface ActivitySummary {
   /** spent / budget, % (null without budgets) */
   budgetUsed?: number | null;
 }
+
+export type TargetBaselineType = "TARGET" | "BASELINE";
+export type Quarter = "Q1" | "Q2" | "Q3" | "Q4";
+
+export interface TargetBaseline {
+  id: string;
+  type: TargetBaselineType;
+  kpi: Ref;
+  program?: Ref | null;
+  project?: Ref | null;
+  period: { year: number; quarter?: Quarter | null; month?: number | null };
+  admin?: { admin0En?: string | null; region?: string | null; admin1En?: string | null } | null;
+  disaggregate?: Record<string, string> | null;
+  value: number | null;
+  datasetId?: string | null;
+}
+
+export interface TargetBaselineRequest {
+  type: TargetBaselineType;
+  kpiId: string;
+  programId?: string | null;
+  projectId?: string | null;
+  period: { year: number; quarter?: Quarter | null; month?: number | null };
+  admin?: TargetBaseline["admin"];
+  disaggregate?: Record<string, string> | null;
+  value: number;
+  datasetId?: string | null;
+}

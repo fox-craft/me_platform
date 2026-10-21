@@ -41,9 +41,16 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
   const { has } = usePermissions();
   const canEdit = has("mappings:edit");
   const canView = has("mappings:view") || canEdit;
-  const indicators = useProjectKpis(projectId, { select: byProgramAndCode, enabled: canView });
+  // leaders without mapping rights still open the indicator, to manage (or see) its targets
+  const canOpen = canEdit || has("targets:view") || has("targets:enter") || has("targets:edit");
+  const indicators = useProjectKpis(projectId, {
+    select: byProgramAndCode,
+    enabled: canView,
+  });
   const remove = useDeleteProjectKpi();
-  const [form, setForm] = React.useState<{ indicator: ProjectKpi | null } | null>(null);
+  const [form, setForm] = React.useState<{
+    indicator: ProjectKpi | null;
+  } | null>(null);
   const [confirm, setConfirm] = React.useState<ConfirmOptions | null>(null);
 
   if (!canView) return null;
@@ -77,7 +84,7 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
               <TableCell>Local indicators</TableCell>
               <TableCell>Data source</TableCell>
               <TableCell>Aggregation</TableCell>
-              {canEdit && <TableCell align="right" />}
+              {canOpen && <TableCell align="right" />}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -123,29 +130,31 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
                       ? AGGREGATION_LABELS[pk.disaggregatorConfig.aggregateMethod]
                       : "KPI default"}
                   </TableCell>
-                  {canEdit && (
+                  {canOpen && (
                     <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                      <Tooltip title="Edit">
+                      <Tooltip title={canEdit ? "Edit" : "Targets and baselines"}>
                         <IconButton size="small" onClick={() => setForm({ indicator: pk })}>
                           <EditRoundedIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
-                      <Tooltip title="Remove">
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            setConfirm({
-                              title: `Remove ${pk.kpi.code} from this project?`,
-                              message: "The pipeline stops extracting it; recorded outcomes are kept.",
-                              confirmLabel: "Remove",
-                              destructive: true,
-                              onConfirm: () => remove.mutateAsync(pk).catch(() => {}),
-                            })
-                          }
-                        >
-                          <DeleteOutlineRoundedIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
+                      {canEdit && (
+                        <Tooltip title="Remove">
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              setConfirm({
+                                title: `Remove ${pk.kpi.code} from this project?`,
+                                message: "The pipeline stops extracting it; recorded outcomes are kept.",
+                                confirmLabel: "Remove",
+                                destructive: true,
+                                onConfirm: () => remove.mutateAsync(pk).catch(() => {}),
+                              })
+                            }
+                          >
+                            <DeleteOutlineRoundedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
                     </TableCell>
                   )}
                 </TableRow>
@@ -168,6 +177,7 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
           key={form.indicator?.id ?? "new"}
           projectId={projectId}
           indicator={form.indicator}
+          canMap={canEdit}
           onClose={() => setForm(null)}
         />
       )}

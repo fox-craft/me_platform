@@ -14,6 +14,8 @@ A ProjectKpi carries (see the backend's corev2 ProjectKpi):
                         weightQuestion      weights for WEIGHTED_AVERAGE (default: plain mean)
                         denominatorQuestion denominator for RATIO (default: plain mean)
                         positiveValues      answers counted as "yes" by PERCENTAGE (default yes/true/1)
+                        kpiQuestion         question naming the KPI a submission reports on (default "kpi")
+                        kpiValue            its answer for this KPI (default: the KPI's code)
                         choiceLabels        {question: {code: label}} applied to admin and
                                             disaggregate answers, e.g. {"adm0": {"NGA": "Nigeria"}}
 
@@ -60,6 +62,7 @@ class KpiSource:
     # the KPI the source belongs to: a submission that answers kpi_question with another KPI's code is skipped
     kpi_code: str | None = None
     kpi_question: str = "kpi"
+    kpi_value: str | None = None  # the answer naming this KPI when it is not the KPI's code
 
     @classmethod
     def from_project_kpi(cls, pk: dict[str, Any]) -> KpiSource:
@@ -87,6 +90,7 @@ class KpiSource:
             choice_labels=dsc.get("choiceLabels") or {},
             kpi_code=pk.get("kpi_code"),
             kpi_question=dsc.get("kpiQuestion") or "kpi",
+            kpi_value=dsc.get("kpiValue") or None,
         )
 
 
@@ -131,10 +135,11 @@ def build_frame(submissions: list[dict[str, Any]], src: KpiSource) -> pd.DataFra
 def reports_kpi(submission: dict[str, Any], src: KpiSource) -> bool:
     """A submission names the KPI it reports on by answering the KPI question (default "kpi") with the KPI's
     code; one that names another KPI is not this source's. Without an answer (or a known code) it may be any."""
-    if not src.kpi_code:
+    expected = src.kpi_value or src.kpi_code
+    if not expected:
         return True
     answer = RowReader(submission, "").get(src.kpi_question)
-    return answer in (None, "") or str(answer).strip().lower() == src.kpi_code.strip().lower()
+    return answer in (None, "") or str(answer).strip().lower() == expected.strip().lower()
 
 
 def selects(submission: dict[str, Any], src: KpiSource) -> bool:

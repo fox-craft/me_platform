@@ -5,6 +5,7 @@ from . import api, views
 
 urlpatterns = [
     path('iita-sso/frontchannel-logout/', views.frontchannel_logout),
+    path('iita-api/users/', api.user_access),
     path('iita-api/forms/', api.forms),
     path('iita-api/forms/<str:uid>/', api.form),
     path('iita-api/collectors/', api.collectors),

@@ -28,6 +28,10 @@ export const qk = {
     all: ["project-kpis"] as const,
     byProject: (projectId: string) => ["project-kpis", projectId] as const,
   },
+  targetsBaselines: {
+    all: ["targets-baselines"] as const,
+    byIndicator: (projectId: string, kpiId: string) => ["targets-baselines", projectId, kpiId] as const,
+  },
   forms: {
     all: ["forms"] as const,
     /** The caller's forms per project (the Forms page). */

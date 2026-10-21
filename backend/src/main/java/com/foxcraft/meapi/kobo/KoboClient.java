@@ -74,6 +74,15 @@ public class KoboClient {
         }, "delete data collector " + collectorUid);
     }
 
+    /** Makes the user's KPI account match their platform access (see {@link KoboForms.UserAccess}). */
+    public void syncUser(KoboForms.UserAccess access) {
+        call(() -> {
+            http.put().uri(api("/users/")).header("Authorization", bearer()).contentType(MediaType.APPLICATION_JSON)
+                    .body(access).retrieve().toBodilessEntity();
+            return null;
+        }, "sync the FormBuilder access of " + access.email());
+    }
+
     private String api(String path) {
         if (!enabled()) {
             throw new KoboException(0, "KoboToolbox is not connected (KOBO_URL / KOBO_SERVICE_TOKEN)", null);
