@@ -5,6 +5,7 @@ import { Chip, Stack, Typography } from "@mui/material";
 import { StatusChip } from "@/components/common/StatusChip";
 import { yearsLabel } from "@/components/kpi/kpi-format";
 import { AdminAreasText } from "@/components/geo/AdminAreasField";
+import { DetailFacts } from "./DetailFacts";
 import { money } from "./shared";
 import { useProjectSummaries } from "@/lib/dashboard/queries";
 import { useProgramOptions } from "@/lib/framework/queries";
@@ -21,47 +22,31 @@ export function ProjectDetails({ project: p }: { project: Project }) {
     select: (all) => Object.fromEntries(all.map((x) => [x.id, x])) as Record<string, { code: string; name: string }>,
   });
   const s = summary.data;
+  const owner = p.ownerEntityId ? owners.data?.[p.ownerEntityId] : null;
+  const partners = p.linkedEntityIds.map((id) => owners.data?.[id] ?? "partner").join(", ");
 
   return (
-    <Stack spacing={0.75} sx={{ mt: -2, mb: 3, minWidth: 0 }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-        <Chip size="small" label={p.code} />
-        {p.status && <Chip size="small" color="primary" variant="outlined" label={PROJECT_STATUS_LABELS[p.status]} />}
-        {s && <StatusChip status={KPI_STATUS_LABELS[s.status]} />}
-        {p.ownerEntityId && owners.data?.[p.ownerEntityId] && (
-          <Typography variant="caption" color="text.secondary">
-            {owners.data[p.ownerEntityId]}
-          </Typography>
-        )}
-        {p.linkedEntityIds.length > 0 && (
-          <Typography variant="caption" color="text.secondary">
-            · with {p.linkedEntityIds.map((id) => owners.data?.[id] ?? "partner").join(", ")}
-          </Typography>
-        )}
-      </Stack>
-      <Stack direction="row" sx={{ flexWrap: "wrap", columnGap: 3, rowGap: 0.5 }}>
-        {(
-          [
-            ["Duration", yearsLabel(p.startYear ?? p.endYear, p.endYear)],
-            ["Project manager", p.manager?.name],
-            ["Total budget", p.budget != null ? money(p.budget, p.currency) : null],
-          ] as const
-        )
-          .filter(([, value]) => value)
-          .map(([label, value]) => (
-            <Typography key={label} variant="body2">
-              <Typography component="span" variant="body2" color="text.secondary">
-                {label}:
-              </Typography>{" "}
-              {value}
-            </Typography>
-          ))}
-      </Stack>
+    <DetailFacts
+      chips={
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Chip size="small" label={p.code} />
+          {p.status && <Chip size="small" color="primary" variant="outlined" label={PROJECT_STATUS_LABELS[p.status]} />}
+          {s && <StatusChip status={KPI_STATUS_LABELS[s.status]} />}
+        </Stack>
+      }
+      facts={[
+        ["Owner", owner],
+        ["Partners", partners],
+        ["Duration", yearsLabel(p.startYear ?? p.endYear, p.endYear)],
+        ["Project manager", p.manager?.name],
+        ["Total budget", p.budget != null ? money(p.budget, p.currency) : null],
+      ]}
+    >
       <AdminAreasText areas={p.areas} max={8} />
       {s && s.programIds.length > 0 && (
-        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+        <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.75 }}>
           <Typography variant="body2" color="text.secondary">
-            Reports under
+            Reports under:
           </Typography>
           {s.programIds.map((id) => (
             <Chip
@@ -76,6 +61,6 @@ export function ProjectDetails({ project: p }: { project: Project }) {
           ))}
         </Stack>
       )}
-    </Stack>
+    </DetailFacts>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Alert, Button, Skeleton, Stack } from "@mui/material";
+import { Alert, Box, Button, Skeleton, Stack } from "@mui/material";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ProjectFormDialog } from "./ProjectFormDialog";
@@ -15,8 +15,8 @@ import { useProject } from "@/lib/framework/queries";
 import { usePermissions } from "@/lib/permissions";
 
 /**
- * One project: its programs, progress, where its KPIs stand, the activities it carries out and
- * the indicators it reports.
+ * One project: header, details, progress cards, then where its KPIs stand, the activities it
+ * carries out, its data collection forms and the indicators it reports.
  */
 export function ProjectDetailView({ projectId }: { projectId: string }) {
   const { has } = usePermissions();
@@ -29,7 +29,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
       {project.error ? (
         <Alert severity="error">{project.error.message}</Alert>
       ) : p ? (
-        <>
+        <Box>
           <PageHeader
             title={p.name}
             description={p.summary}
@@ -42,7 +42,7 @@ export function ProjectDetailView({ projectId }: { projectId: string }) {
             }
           />
           <ProjectDetails project={p} />
-        </>
+        </Box>
       ) : (
         <>
           <Skeleton width={120} />

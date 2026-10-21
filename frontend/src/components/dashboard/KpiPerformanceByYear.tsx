@@ -20,19 +20,21 @@ import {
 import GridOnRoundedIcon from "@mui/icons-material/GridOnRounded";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import { formatNumber, isPercentUnit, yearsWithData } from "@/components/kpi/kpi-format";
-import type { KpiTrend, TrendPoint } from "@/types/dashboard";
+import { KPI_STATUS_LABELS, type KpiStatus, type KpiTrend, type TrendPoint } from "@/types/dashboard";
 import type { Kpi } from "@/types/framework";
 
 type View = "heatmap" | "numbers";
 
 const LABEL_WIDTH = 260;
 const CELL_WIDTH = 64;
-/** Heatmap bands by share of target reached: green from 99%, yellow from 80%, red below. */
-const BANDS = [
-  { min: 0.99, color: "#1f8a4c", label: "99%+ of target" },
-  { min: 0.8, color: "#d9a400", label: "80–98%" },
-  { min: 0, color: "#c0392b", label: "0–79%" },
-];
+/** The platform's traffic-light statuses (the same rule and colours as every other dashboard). */
+const STATUS_COLOR: Record<KpiStatus, string> = {
+  ON_TRACK: "statusOnTrack.main",
+  AT_RISK: "statusAtRisk.main",
+  OFF_TRACK: "statusDelayed.main",
+  NO_TARGET: "action.hover",
+};
+const LEGEND: KpiStatus[] = ["ON_TRACK", "AT_RISK", "OFF_TRACK", "NO_TARGET"];
 
 const byCode = (a: Kpi, b: Kpi) => a.code.localeCompare(b.code, undefined, { numeric: true });
 const OTHER = "Other";
@@ -51,13 +53,6 @@ function byCategory(kpis: Kpi[]): { category: string; kpis: Kpi[] }[] {
 
 const hasValue = (p: TrendPoint | undefined): p is TrendPoint & { value: number } =>
   !!p && p.outcomeCount > 0 && p.value != null;
-
-/** The band colour for the share of target reached; null without a target. */
-function bandColor(point: TrendPoint & { value: number }): string | null {
-  if (point.target == null || point.target <= 0) return null;
-  const ratio = point.value / point.target;
-  return (BANDS.find((band) => ratio >= band.min) ?? BANDS[BANDS.length - 1]).color;
-}
 
 const compact = (value: number, unit?: string | null) =>
   isPercentUnit(unit)
@@ -153,7 +148,8 @@ function Heatmap({
                   {years.map((year) => {
                     const point = points.get(year);
                     const title = detail(kpi, year, point);
-                    const color = hasValue(point) ? bandColor(point) : null;
+                    const status = hasValue(point) ? point.status : null;
+                    const color = status && status !== "NO_TARGET" ? STATUS_COLOR[status] : null;
                     return (
                       <Tooltip key={year} title={title} arrow>
                         <Box
@@ -171,7 +167,7 @@ function Heatmap({
                             fontWeight: 600,
                             textDecoration: "none",
                             color: color ? "#fff" : "text.secondary",
-                            bgcolor: color ?? "action.hover",
+                            bgcolor: color ?? STATUS_COLOR.NO_TARGET,
                             "&:hover": { outline: "2px solid", outlineColor: "text.primary", outlineOffset: "-2px" },
                           }}
                         >
@@ -267,7 +263,7 @@ function Numbers({
 
 /**
  * Every KPI against every year with data, as achievement / target numbers or as a heatmap of the
- * achievement coloured by the share of target reached (green, yellow, red bands). A KPI's name
+ * achievement coloured by the share of target reached (on track, at risk, off track). A KPI's name
  * opens it in the compare tool.
  */
 export function KpiPerformanceByYear({
@@ -313,22 +309,21 @@ export function KpiPerformanceByYear({
         </ToggleButtonGroup>
         {view === "heatmap" ? (
           <Stack direction="row" sx={{ gap: 2, flexWrap: "wrap", alignItems: "center" }}>
-            {BANDS.map((band) => (
-              <Stack key={band.label} direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                <Box sx={{ width: 12, height: 12, bgcolor: band.color }} />
+            {LEGEND.map((status) => (
+              <Stack key={status} direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                <Box
+                  sx={{
+                    width: 12,
+                    height: 12,
+                    bgcolor: STATUS_COLOR[status],
+                    ...(status === "NO_TARGET" && { border: "1px solid", borderColor: "divider" }),
+                  }}
+                />
                 <Typography variant="caption" color="text.secondary">
-                  {band.label}
+                  {KPI_STATUS_LABELS[status]}
                 </Typography>
               </Stack>
             ))}
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-              <Box
-                sx={{ width: 12, height: 12, bgcolor: "action.hover", border: "1px solid", borderColor: "divider" }}
-              />
-              <Typography variant="caption" color="text.secondary">
-                no target or data
-              </Typography>
-            </Stack>
           </Stack>
         ) : (
           <Typography variant="caption" color="text.secondary">

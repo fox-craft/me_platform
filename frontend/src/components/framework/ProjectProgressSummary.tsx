@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, CardContent, Grid, Skeleton, Stack, Tooltip, Typography } from "@mui/material";
 import { ProgressBar, money, pct } from "./shared";
+import { SummaryCards, type SummaryCard } from "./SummaryCards";
 import { useActivitySummary } from "@/lib/framework/queries";
 
 /**
@@ -12,7 +12,7 @@ export function ProjectProgressSummary({ projectId, currency }: { projectId: str
   const summary = useActivitySummary(projectId);
   const s = summary.data;
 
-  const tiles: { label: string; value: React.ReactNode; hint: string; tone?: "warning" | "success" }[] = s
+  const cards: SummaryCard[] = s
     ? [
         {
           label: "Progress",
@@ -46,47 +46,5 @@ export function ProjectProgressSummary({ projectId, currency }: { projectId: str
       ]
     : [];
 
-  return (
-    <Grid container spacing={2}>
-      {(s ? tiles : Array.from({ length: 6 }, () => null)).map((tile, i) => (
-        <Grid key={i} size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
-          <Card sx={{ height: "100%" }}>
-            <CardContent>
-              {tile ? (
-                <Tooltip title={tile.hint} placement="top-start">
-                  <Stack spacing={0.75}>
-                    <Typography variant="caption" color="text.secondary">
-                      {tile.label}
-                    </Typography>
-                    <Typography
-                      variant="subtitle1"
-                      className="tabular-nums"
-                      sx={{
-                        fontWeight: 700,
-                        color:
-                          tile.tone === "warning"
-                            ? "warning.main"
-                            : tile.tone === "success"
-                              ? "success.main"
-                              : undefined,
-                      }}
-                      component="div"
-                    >
-                      {tile.value}
-                    </Typography>
-                  </Stack>
-                </Tooltip>
-              ) : summary.isError ? (
-                <Typography variant="caption" color="text.secondary">
-                  —
-                </Typography>
-              ) : (
-                <Skeleton height={48} />
-              )}
-            </CardContent>
-          </Card>
-        </Grid>
-      ))}
-    </Grid>
-  );
+  return <SummaryCards cards={cards} loading={summary.isLoading} />;
 }
