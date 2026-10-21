@@ -49,7 +49,7 @@ Enketo runs emulated (its image is amd64 only).
     user with the same email is linked). The username comes from the email (KPI's rules, and
     never one of KPI's own routes, e.g. `admin@…` becomes `admin_2`);
   - the platform decides who gets in and what they see (`PUT /iita-api/users/`, pushed by the API's
-    `KoboAccessSync` when a user's account changes and every `app.kobo.access-sync-interval`, 2 minutes):
+    `KoboAccessSync` when a user's account changes and every `app.kobo.access-sync-interval`, 2 minutes; changed access only, plus everyone again every `app.kobo.access-resync-interval`, 10 minutes, so new library items and forms reach users):
     permission `formbuilder:access` (default: SUPER_ADMIN, ADMIN, DATA_MANAGER, MEL_STAFF; grant or
     revoke it per user) creates/activates the user's KPI account, else deactivates it; with
     `formbuilder:all-forms` (same defaults and per-user switch) they are a KPI superuser and see every

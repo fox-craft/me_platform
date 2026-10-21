@@ -13,10 +13,13 @@ import com.foxcraft.meapi.corev2.model.ProjectForm;
 import com.foxcraft.meapi.corev2.repository.ProjectFormRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -53,6 +56,15 @@ public class KoboAccessSync {
     /** What was last pushed per user, to skip unchanged access. */
     private final Map<UUID, KoboForms.UserAccess> pushed = new ConcurrentHashMap<>();
 
+    /**
+     * Everyone is pushed again this often even if their access is unchanged: what KPI shares with
+     * a user also depends on KPI's own content (a new library item, a form), not only on the
+     * platform's decision.
+     */
+    @Value("${app.kobo.access-resync-interval:PT10M}")
+    private Duration resyncInterval;
+    private Instant lastFullPush = Instant.EPOCH;
+
     /** Pushes the user's access now; failures are thrown (the provisioning task retries). */
     public void sync(User user) {
         KoboForms.UserAccess access = accessOf(user, projectForms.findAllWithProject());
@@ -65,6 +77,10 @@ public class KoboAccessSync {
     public void reconcile() {
         if (!kobo.enabled()) {
             return;
+        }
+        if (Instant.now().isAfter(lastFullPush.plus(resyncInterval))) {
+            pushed.clear();
+            lastFullPush = Instant.now();
         }
         List<UUID> ids = transactionTemplate.execute(status -> users.findAll().stream()
                 .filter(u -> u.getStatus() != Status.ACCESS_REQUEST).map(User::getId).toList());
