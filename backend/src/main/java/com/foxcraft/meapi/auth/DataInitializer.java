@@ -2,6 +2,7 @@ package com.foxcraft.meapi.auth;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -24,16 +25,21 @@ import com.foxcraft.meapi.auth.repository.RoleRepository;
 import com.foxcraft.meapi.auth.repository.UserRepository;
 import com.foxcraft.meapi.auth.provisioning.ProvisioningAction;
 import com.foxcraft.meapi.auth.provisioning.ProvisioningService;
+import com.foxcraft.meapi.auth.seed.SeedMarkers;
 import com.foxcraft.meapi.config.AppConfig;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 /**
- * Startup: seeds the permission catalog and built-in roles, the root tenant (IITA) and the
- * super admin, then puts records created before tenancy was enforced into the root tenant.
+ * Startup: the one-off bootstrap creates the built-in roles, the root tenant (IITA) and the super admin
+ * and records it (SeedMarkers.BOOTSTRAP); afterwards deleting or renaming them sticks. Setting
+ * APP_BOOTSTRAP_FORCE=true for one start repeats the bootstrap, which is the way back in if the
+ * super admin was lost. Every start still syncs the permission catalog (new permissions reach the
+ * built-in roles) and queues users from before Keycloak.
  * The super admin, and users from before Keycloak, are queued for provisioning in Keycloak
  * (auth/provisioning): the super admin gets the configured password there, other users set
  * one through "Forgot password" or a re-sent invitation.
@@ -51,12 +57,31 @@ public class DataInitializer implements CommandLineRunner {
     private final RoleSeeder roleSeeder;
     private final JdbcTemplate jdbcTemplate;
     private final ProvisioningService provisioning;
+    private final SeedMarkers markers;
+
+    @Value("${app.seed.force-bootstrap:false}")
+    private boolean forceBootstrap;
 
     @Override
     @Transactional
     public void run(String... args) {
-        roleSeeder.seed();
+        boolean bootstrap = forceBootstrap || !markers.isDone(SeedMarkers.BOOTSTRAP);
+        if (forceBootstrap) {
+            log.warn("APP_BOOTSTRAP_FORCE is set: repeating the root tenant / roles / super admin bootstrap. "
+                    + "Unset it after this start.");
+        }
+        roleSeeder.seed(bootstrap);
 
+        UUID superAdminId = null;
+        if (bootstrap) {
+            superAdminId = bootstrap();
+            markers.markDone(SeedMarkers.BOOTSTRAP);
+        }
+        queueUsersBeforeKeycloak(superAdminId);
+    }
+
+    /** Creates what is missing of the root tenant and the super admin; returns the super admin's id. */
+    private UUID bootstrap() {
         final String defaultUsername = appConfig.getSecurity().getSuperAdmin().getUsername();
         AppEntity parentEntity = parentEntity();
 
@@ -88,11 +113,14 @@ public class DataInitializer implements CommandLineRunner {
             provisioning.enqueue(superAdmin.getId(), ProvisioningAction.BOOTSTRAP_ADMIN);
             log.info("Queued the super admin {} for Keycloak", defaultUsername);
         }
+        return superAdmin.getId();
+    }
 
+    private void queueUsersBeforeKeycloak(UUID superAdminId) {
         // users from before Keycloak: create their Keycloak accounts (no email is sent)
         int queued = 0;
         for (User user : userRepository.findByStatusIn(List.of(Status.ACTIVE, Status.PENDING_ACTIVATION))) {
-            if (!user.getId().equals(superAdmin.getId()) && !user.hasProvider(AuthProvider.KEYCLOAK)
+            if (!user.getId().equals(superAdminId) && !user.hasProvider(AuthProvider.KEYCLOAK)
                     && !provisioning.hasOpenTasks(user.getId())) {
                 provisioning.enqueue(user.getId(), ProvisioningAction.SYNC);
                 queued++;

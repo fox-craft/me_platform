@@ -77,8 +77,12 @@ spring:
 
 app:
   seed:
-    # seeds the KPI framework (KPIs, programs, projects, their KPIs and activities) when there are no KPIs yet
+    # seeds the KPI framework (KPIs, programs, projects, their KPIs and activities) once, on the first start
+    # that has this on (recorded in app_seed_marker; never repeated)
     corev2: ${APP_SEED_COREV2:false}
+    # repeats the one-off bootstrap (root tenant, built-in roles, super admin) for one start: the way back
+    # in after the super admin was deleted. Unset it afterwards.
+    force-bootstrap: ${APP_BOOTSTRAP_FORCE:false}
   parent-entity:
     name: International Institute of Tropical Agriculture
     abbrev: IITA

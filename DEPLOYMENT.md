@@ -127,8 +127,9 @@ APP_DEFAULT_PASSWORD=<strong password>
 APP_FRONTEND_URL=https://app.amilenafrica.com
 APP_ACCESS_REQUEST_EMAILS=<comma separated admin emails>
 ```
-`APP_SEED_COREV2` (default `false`) seeds the KPI framework once, into an empty database: set it to `true` for the
-first start of a new deployment and see §7.1.
+`APP_SEED_COREV2` (default `false`) seeds the KPI framework once per database: set it to `true` for the
+first start of a new deployment and see §7.1. `APP_BOOTSTRAP_FORCE=true` (one start only) repeats the root tenant /
+roles / super admin bootstrap, the way back in if the super admin was deleted.
 The issuer/Keycloak URLs come from `.env`; ignore the `KEYCLOAK_*` lines in `.env.example`.
 
 ### 3.3 `frontend/.env.local` (app)
@@ -291,11 +292,14 @@ A new deployment starts from clean seed data, in two parts.
 **Framework, identity and access: at first start, with `APP_SEED_COREV2=true` in `backend/.env.local`.**
 `meapi` creates the schema and then, only while the database has no KPIs, loads `backend/src/main/resources/seed/corev2/*.csv`:
 the 24 KPIs, 8 programs and the KPIs each reports, 10 projects (budget, status, countries) with each project's KPIs (the
-Kobo block and questions each is read from) and 50 activities, all linked by code. Always, with or without the flag, it
+Kobo block and questions each is read from) and 50 activities, all linked by code. Once per database (`app_seed_marker`
+row `COREV2_FRAMEWORK`; a database that already has KPIs is only marked, not touched). With or without the flag, the first start
 also creates the root tenant (IITA), the 12 built-in roles with their permissions and the super admin from
-`APP_DEFAULT_USERNAME`. Nothing else is seeded: no users, no IITA service units, partners or donors. Sign in as the super
-admin and create those, and the users, from the platform. Set the flag back to `false` afterwards (it does nothing on a
-database that already has KPIs, so leaving it on is harmless).
+`APP_DEFAULT_USERNAME` (marker `BOOTSTRAP`), and never again: deleting or renaming them later sticks. Every start still
+syncs the permission catalog. If the super admin is lost, start once with `APP_BOOTSTRAP_FORCE=true` and unset it.
+Nothing else is seeded: no users, no IITA service units, partners or donors. Sign in as the super admin and create
+those, and the users, from the platform. Leaving the flag on is harmless (the marker stops a second seed), but set it
+back to `false`.
 
 **Synthetic performance data: once, after the API is up, with the pipeline container.** It is optional (skip it for a
 production database that will be fed from Kobo).

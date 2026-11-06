@@ -19,7 +19,8 @@ import java.util.stream.Collectors;
  * Seeds the permission catalog and the built-in roles. Existing roles are left as
  * admins configured them, except that permissions new to the catalog are added to the
  * built-in roles whose defaults include them; a role row without a display name (created
- * before roles carried a policy) gets its defaults once. Called by DataInitializer on startup.
+ * before roles carried a policy) gets its defaults once. Called by DataInitializer on startup; built-in
+ * roles that are missing are only created during the one-off bootstrap, so a role an admin deleted stays gone.
  */
 @Slf4j
 @Component
@@ -28,8 +29,12 @@ public class RoleSeeder {
     private final PermissionRepository permissionRepository;
     private final RoleRepository roleRepository;
 
+    /**
+     * @param createMissingRoles create built-in roles that don't exist (the one-off bootstrap); otherwise only
+     *                           the catalog and the existing roles are brought up to date
+     */
     @Transactional
-    public void seed() {
+    public void seed(boolean createMissingRoles) {
         Map<String, Permission> existing = permissionRepository.findAll().stream()
                 .collect(Collectors.toMap(Permission::getCode, Function.identity()));
         Map<String, Permission> added = new java.util.LinkedHashMap<>();
@@ -46,6 +51,9 @@ public class RoleSeeder {
         for (RoleDefaults.Definition definition : RoleDefaults.ROLES) {
             Role role = roleRepository.findRoleByName(definition.name()).orElse(null);
             if (role == null) {
+                if (!createMissingRoles) {
+                    continue;
+                }
                 role = Role.builder().name(definition.name()).build();
                 applyDefaults(role, definition);
                 roleRepository.save(role);

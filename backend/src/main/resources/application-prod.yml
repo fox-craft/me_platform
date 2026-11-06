@@ -15,5 +15,6 @@ spring:
 
 app:
   seed:
-    # a new deployment sets APP_SEED_COREV2=true for its first start; it seeds only into an empty framework
+    # a new deployment may set APP_SEED_COREV2=true for its first start; the framework is seeded once only
     corev2: ${APP_SEED_COREV2:false}
+    force-bootstrap: ${APP_BOOTSTRAP_FORCE:false}

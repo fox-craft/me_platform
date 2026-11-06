@@ -17,6 +17,7 @@ import com.foxcraft.meapi.corev2.repository.ProgramKpiRepository;
 import com.foxcraft.meapi.corev2.repository.ProgramRepository;
 import com.foxcraft.meapi.corev2.repository.ProjectKpiRepository;
 import com.foxcraft.meapi.corev2.repository.ProjectRepository;
+import com.foxcraft.meapi.auth.seed.SeedMarkers;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
@@ -36,8 +37,9 @@ import java.util.Map;
  * Seeds the KPI framework from resources/seed/corev2 (written by backend/scripts/build_corev2_seed.py):
  * KPIs, programs and their KPIs, projects (with budget, status and the areas they work in), each project's
  * KPIs with the Kobo asset, block and questions they are read from, and the projects' activities. Everything
- * is linked by code. It runs only when there are no KPIs yet, and only with app.seed.corev2=true
- * (APP_SEED_COREV2), which a new deployment sets for its first start.
+ * is linked by code. It runs once per database, and only with app.seed.corev2=true (APP_SEED_COREV2):
+ * the COREV2_FRAMEWORK marker is written with the seed (or when KPIs already exist, which are left untouched),
+ * so deleting the seeded data later doesn't bring it back.
  * <p>
  * It seeds no performance data (targets, baselines, outcomes: the Kobo pipeline writes those, see
  * `python -m kobo_pipeline demo`), and no tenants or users: the root tenant, the built-in roles and the super
@@ -58,13 +60,19 @@ public class CoreV2Seeder implements CommandLineRunner {
     private final ProjectKpiRepository projectKpiRepository;
     private final ActivityRepository activityRepository;
     private final TransactionTemplate transactionTemplate;
+    private final SeedMarkers markers;
 
     @Override
     public void run(String... args) {
-        if (kpiRepository.count() > 0) {
+        if (markers.isDone(SeedMarkers.COREV2_FRAMEWORK)) {
             return;
         }
-        transactionTemplate.executeWithoutResult(status -> seedFramework());
+        transactionTemplate.executeWithoutResult(status -> {
+            if (kpiRepository.count() == 0) {
+                seedFramework();
+            }
+            markers.markDone(SeedMarkers.COREV2_FRAMEWORK);
+        });
     }
 
     private void seedFramework() {
