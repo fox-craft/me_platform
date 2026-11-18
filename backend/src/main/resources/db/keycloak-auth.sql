@@ -12,3 +12,5 @@ ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provis
 ALTER TABLE IF EXISTS app_provisioning_task DROP CONSTRAINT IF EXISTS app_provisioning_task_action_check;
 -- Outcomes gained the FLAGGED status (OutcomeStatus).
 ALTER TABLE IF EXISTS kpi_outcome DROP CONSTRAINT IF EXISTS kpi_outcome_status_check;
+-- Outbox emails gained kinds (EmailKind.COLLECTOR_LINK).
+ALTER TABLE IF EXISTS app_email_outbox DROP CONSTRAINT IF EXISTS app_email_outbox_kind_check;

@@ -8,6 +8,7 @@ import com.foxcraft.meapi.auth.provisioning.ProvisioningTarget;
 import com.foxcraft.meapi.corev2.model.CollectorStatus;
 import com.foxcraft.meapi.corev2.model.FormCollector;
 import com.foxcraft.meapi.corev2.repository.FormCollectorRepository;
+import com.foxcraft.meapi.messaging.AccountEmails;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -30,6 +31,7 @@ public class KoboCollectorProvisioner implements ProvisioningHandler {
     private final KoboClient kobo;
     private final FormCollectorRepository collectors;
     private final KoboAccessSync accessSync;
+    private final AccountEmails emails;
 
     @Override
     public ProvisioningTarget target() {
@@ -61,7 +63,12 @@ public class KoboCollectorProvisioner implements ProvisioningHandler {
                     collector.setStatus(CollectorStatus.PENDING);
                     collectors.save(collector);
                 } else {
+                    // collectors active before emails existed were given their link in the app: don't mail them all now
+                    boolean legacy = collector.getStatus() == CollectorStatus.ACTIVE && collector.getEmailedEnketoUrl() == null;
                     ensure(collector, user);
+                    if (!legacy && !collector.getEnketoUrl().equals(collector.getEmailedEnketoUrl())) {
+                        emails.collectorLink(collector);   // new or changed link: tell the collector
+                    }
                     collectors.save(collector);
                 }
             } catch (KoboException e) {

@@ -56,6 +56,33 @@ public final class EmailTemplates {
         return new Email("Your access to the IITA Data Collection and M&E Platform", layout("Welcome to the platform", body.toString()));
     }
 
+    /**
+     * To a data collector: their personal link to fill in a project form. The link carries their
+     * own token (no sign-in needed), so it is for them alone.
+     */
+    public static Email collectorLink(String firstName, String projectName, String formName, String enketoUrl,
+            String collectUrl, String formsUrl) {
+        StringBuilder body = new StringBuilder();
+        body.append(p("Hello " + esc(firstName) + ","));
+        body.append(p("You have been assigned to collect data for <strong>" + esc(projectName) + "</strong> with the form <strong>"
+                + esc(formName) + "</strong>. This is your personal link to submit responses:"));
+        body.append(button("Open the form", enketoUrl));
+        body.append(p("Or copy this address into your browser:<br><span style=\"word-break:break-all;font-size:13px\">"
+                + esc(enketoUrl) + "</span>"));
+        body.append(p("Once it has opened with a connection, the form keeps working offline on that device; "
+                + "submit your responses when you are back online."));
+        if (collectUrl != null && !collectUrl.isBlank()) {
+            body.append(p("<strong>KoboCollect (Android):</strong> in Settings, Project management, add a project by "
+                    + "<em>manual entry</em> with this server URL, no username or password:<br>"
+                    + "<span style=\"word-break:break-all;font-size:13px\">" + esc(collectUrl) + "</span>"));
+        }
+        body.append(p("You can also see your forms and this link any time after signing in to the platform."));
+        body.append(button("My forms", formsUrl));
+        body.append(small("This link is personal: do not share it, because responses sent through it are recorded under your name. "
+                + "If it was shared by mistake, ask your project manager for a new one."));
+        return new Email("Your link to submit data: " + formName, layout("Your data collection link", body.toString()));
+    }
+
     /** To the admin mailbox: someone signed in with an SSO account nobody has set up. */
     public static Email accessRequest(String email, String name, String signedInWith, String adminUrl) {
         StringBuilder body = new StringBuilder();

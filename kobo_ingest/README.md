@@ -66,19 +66,26 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Store the two API tokens (each account: Account settings → Security → API key) outside this folder, and set the
-server addresses:
+Three accounts, three API tokens (each account: Account settings → Security → API key). Put them in
+`kobo_ingest/.env` (gitignored) and run every script through `./run.sh`, which loads that file:
 
 ```
-mkdir -p ~/.kobo && chmod 700 ~/.kobo
-echo 'OWNER_TOKEN'  > ~/.kobo/owner_token  && chmod 600 ~/.kobo/owner_token
-echo 'LOADER_TOKEN' > ~/.kobo/loader_token && chmod 600 ~/.kobo/loader_token
-
-export KOBO_URL=https://kf.example.org          # your server's main address (required: the default is the public server)
-export KC_URL=https://kc.example.org            # submission address; only if it is not KOBO_URL with kf. -> kc.
-export KOBO_TOKEN=$(cat ~/.kobo/owner_token)
-export KOBO_SUBMIT_TOKEN=$(cat ~/.kobo/loader_token)
+KOBO_URL=https://kf.example.org     # main address (required: the default is the public server)
+KC_URL=https://kc.example.org       # submission address; only if it is not KOBO_URL with kf. -> kc.
+KOBO_TOKEN=...                      # super_admin: loads and shares the Library (step 1) only
+KOBO_MANAGER_TOKEN=...              # a Data Manager: creates and deploys the forms (step 2)
+KOBO_SUBMIT_TOKEN=...               # an Enumerator: submits the data (step 3)
 ```
+
+```
+./run.sh check_server.py
+./run.sh 1-vocabulary-v1.3/library/load_library_version.py status
+```
+
+**The submitting account must not be a Kobo superuser.** On this platform every Data Manager is one, because the
+role carries `formbuilder:all-forms`. The Data Manager's token therefore creates forms, and an enumerator's sends
+the data. A Data Manager can submit only after that permission is removed from the user (Identity & Access → the
+user → removed permissions).
 
 **Certificates.** The scripts check the server's HTTPS certificate. If it comes from a private or internal
 certificate authority, point Python at that authority's certificate instead of turning the check off:
@@ -93,11 +100,11 @@ the `Authorization` header through unchanged.
 ### Check the server
 
 ```
-python3 check_server.py
+./run.sh check_server.py
 ```
 
 It only reads from the server. It checks that the main address answers, that the owner token is accepted, that the
-submission address answers (and suggests the right `KC_URL` if it does not), and that the loader account is not a
+submission address answers (and suggests the right `KC_URL` if it does not), and that the enumerator account is not a
 superuser. Fix anything marked FAIL before going on.
 
 ## 1. Load the Library (SSV v1.3)
@@ -113,39 +120,53 @@ The blocks are named `SSV v1.3 · 01 ADM` … `SSV v1.3 · 25 PRG`, tagged `ssv,
 the collection `SSV v1.3` on the owner's account. On an empty server there is nothing else to do; the
 `supersede` command in `LIBRARY_VERSIONING.md` is only for servers that already hold an older version.
 
-**Give the form designers access.** The collection belongs to the owner account. Open it in the Library and share it
-(the person icon on the collection's page) with each designer's account, or make it public on the server. Designers
-who cannot see it in **Add from Library** have not been given access yet.
+**Give everyone access.** The collection belongs to `super_admin`. Share it with every account (Kobo gives the
+blocks inside the collection's access), so it shows under **Add from Library**:
+
+```
+python3 load_library_version.py share 1.3 --all              # every active account
+python3 load_library_version.py share 1.3 --users anne bob   # or named accounts
+```
+
+Run `share 1.3 --all` again after new accounts are created (it skips those that already have access). Add
+`--dry-run` to see who would be shared with.
 
 **Without the script:** Library → New → Upload, one `.xlsx` from `library-blocks-v1.3/` at a time. Kobo then names
 each block after its file, with no tags or collection.
 
-## 2. Deploy the cassava form and load its data
+## 2. Deploy the cassava form (Data Manager)
 
-Run from `2-cassava-trial-CAS/library/examples/`. `ibadan "IITA Ibadan"` is the trial site's code and label; it
-becomes the form's single trial-site option and is stamped on every record. Replace `LOADER_USERNAME` with the
-loader account's user name.
+Run from `kobo_ingest/`. `ibadan "IITA Ibadan"` is the trial site's code and label; it becomes the form's single
+trial-site option and is stamped on every record. `ENUMERATOR_USERNAME` is the enumerator who will submit; without
+`--collector` the owner of `KOBO_SUBMIT_TOKEN` gets "Add submissions". This uses `KOBO_MANAGER_TOKEN` only.
 
 ```
-cd 2-cassava-trial-CAS/library/examples
-D=../../data
+E=2-cassava-trial-CAS/library/examples
+D=2-cassava-trial-CAS/data
 
-# 0. dry run: writes the 1,820 submission XMLs to ./deploy_out/CAS without touching the server
-python3 deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" --dry-run
+# create and deploy the project "BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.3)" and let the enumerator submit
+./run.sh $E/deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" \
+        --only deploy --collector ENUMERATOR_USERNAME
 
-# 1. create and deploy the project "BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.3)",
-#    and give the loader account "Add submissions"
-python3 deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" \
-        --only deploy --collector LOADER_USERNAME
-
-# 2. attach the plot register (plots.csv) and redeploy
-python3 deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" --only media
-
-# 3. submit the data (uses KOBO_SUBMIT_TOKEN and KC_URL)
-python3 deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" --only submit
+# attach the plot register (plots.csv) and redeploy
+./run.sh $E/deploy_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" --only media
 ```
 
-Each submission's ID is derived from the project and the legacy record, so re-running `submit` after a timeout or a
+`--update` redeploys a changed form into the existing project and keeps its submissions.
+
+## 3. Load the data (enumerator)
+
+A separate script and account, so forms and data can be done apart. It uses `KOBO_SUBMIT_TOKEN` and `KC_URL`
+and refuses a superuser's token with the reason.
+
+```
+# dry run: writes the 1,820 submission XMLs to ./deploy_out/CAS without touching the server
+./run.sh $E/submit_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan" --dry-run
+
+./run.sh $E/submit_cas_pvam.py --v13 --form CAS --data $D --plots $D/plots.csv --site ibadan "IITA Ibadan"
+```
+
+Each submission's ID is derived from the project and the legacy record, so re-running after a timeout or a
 502 does not create duplicates (resent records are reported as duplicates and skipped). `--start N` resumes from
 record N. When it finishes, the project holds **1,820 submissions**.
 

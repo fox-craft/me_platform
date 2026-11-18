@@ -102,4 +102,12 @@ public class ProjectFormController {
             @PathVariable UUID collectorId) {
         return service.rotate(projectId, formId, collectorId);
     }
+
+    @PostMapping("/v2/projects/{projectId}/forms/{formId}/collectors/{collectorId}/send-link")
+    @Operation(summary = "Email the data collector their personal link again")
+    @PreAuthorize("@access.has('forms:link')")
+    public FormCollectorResponse sendLink(@PathVariable UUID projectId, @PathVariable UUID formId,
+            @PathVariable UUID collectorId) {
+        return service.sendLink(projectId, formId, collectorId);
+    }
 }

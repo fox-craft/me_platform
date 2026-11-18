@@ -51,4 +51,10 @@ public class FormCollector extends AbstractEntity {
 
     @Column(columnDefinition = "text")
     private String lastError;
+
+    /** The Enketo link last emailed to the collector; a different current link means they need a new email. */
+    @Column(columnDefinition = "text")
+    private String emailedEnketoUrl;
+
+    private java.time.LocalDateTime linkEmailedAt;
 }

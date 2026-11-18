@@ -6,17 +6,18 @@ Reuses deploy_projects.py (import + deploy) and synth_submissions.py (form
 version lookup, OpenRosa submission) from this folder. Run from
 library/examples/:
 
-    export KOBO_URL=https://kf.kobotoolbox.org      # KC_URL is derived (kc.)
-    KOBO_TOKEN=$(cat ~/.kobo/owner_token) \\
-    KOBO_SUBMIT_TOKEN=$(cat ~/.kobo/synth_token) \\
-    python3 deploy_cas_pvam.py --data revised_questionnaires_cas_pvam/legacy_migration/out --site ibadan "IITA Ibadan"
+    # from kobo_ingest/, with KOBO_URL and KOBO_MANAGER_TOKEN in kobo_ingest/.env:
+    ./run.sh 2-cassava-trial-CAS/library/examples/deploy_cas_pvam.py --v13 --form CAS --site ibadan "IITA Ibadan" --collector ENUMERATOR_USERNAME
+
+Two scripts, two accounts: this one deploys the FORMS with the Data Manager's token (KOBO_MANAGER_TOKEN);
+submit_cas_pvam.py loads the SUBMISSIONS with an enumerator's token (KOBO_SUBMIT_TOKEN).
 
 --form CAS (or PVM) limits every step to one form. --v13 uses the forms rebuilt from the
 SSV v1.3 blocks (cas_from_blocks_v13.xlsx, pvam_from_blocks_v13.xlsx; projects named '... (SSV v1.3)')
 and maps the migrated CAS columns from plt/... to trl/.... --plots FILE attaches that plots.csv in
 the media step instead of building it from the migrated data.
 
-Steps (each can be run alone with --only deploy|media|submit):
+Steps (each can be run alone with --only deploy|media; the submit step lives in submit_cas_pvam.py):
   deploy   create and deploy the two projects (skipped if they exist; --update
            re-imports into the existing project). --site CODE "Label" replaces
            the placeholder trial-site list of the cassava form with one site
@@ -24,7 +25,7 @@ Steps (each can be run alone with --only deploy|media|submit):
            the codes found in the data (C1, C2, CF, S1-S7).
   media    attach plots.csv, built from the migrated records, to the cassava
            project (the register lookup in the form reads it).
-  submit   send one submission per plot visit (1,820) and per interview (19,
+  submit   (submit_cas_pvam.py) send one submission per plot visit (1,820) and per interview (19,
            or 14 with --skip-tests), repeats included. --with-audio downloads
            each interview's recordings from the legacy project with the owner
            token and attaches them (set --legacy-token if a different account
@@ -34,7 +35,8 @@ Steps (each can be run alone with --only deploy|media|submit):
 
 Needs: requests, openpyxl. Kobo refuses submissions from a superuser, so the
 submit token must belong to a regular account with "Add submissions" on both
-projects (deploy grants it to --collector USERNAME when given).
+projects. Deploy grants it to --collector USER[,USER...]; without --collector it
+grants it to the owner of KOBO_SUBMIT_TOKEN when that is set (--no-collector: grant nobody).
 """
 import csv
 import os
@@ -190,9 +192,34 @@ def plots_csv(data, out_path):
     return len(seen)
 
 
+# ------------------------------------------------------------------ Kobo accounts
+
+def whoami(token):
+    import requests
+    import deploy_projects as dp
+    r = requests.get(f"{dp.KOBO_URL}/me/", headers={"Authorization": f"Token {token}", "Accept": "application/json"}, timeout=60)
+    if r.status_code != 200 or not r.json().get("username"):
+        raise SystemExit(f"KOBO_SUBMIT_TOKEN was not accepted by {dp.KOBO_URL}/me/ (HTTP {r.status_code})")
+    return r.json()["username"]
+
+
+def grant_submit(session, dp, uid, user):
+    """'Add submissions' on the project for `user`; already having it is fine."""
+    url = f"{dp.KOBO_URL}/api/v2/assets/{uid}/permission-assignments/"
+    perm = f"{dp.KOBO_URL}/api/v2/permissions/add_submissions/"
+    have = session.get(url, timeout=60).json()
+    if any(a["user"].rstrip("/").endswith("/" + user) and a["permission"] == perm for a in have):
+        print(f"       {user} already has 'Add submissions' on {uid}")
+        return
+    dp.api(session, "POST", f"assets/{uid}/permission-assignments/", json={
+        "user": f"{dp.KOBO_URL}/api/v2/users/{user}/", "permission": perm})
+    print(f"       {user} can now submit to {uid}")
+
+
 # ------------------------------------------------------------------ main
 
-def main():
+def main(mode="deploy"):
+    """mode 'deploy': forms (deploy, media) with the manager's token; 'submit': submissions with an enumerator's."""
     args = sys.argv[1:]
 
     def opt(flag, n=1):
@@ -204,9 +231,13 @@ def main():
     data = opt("--data") or os.path.join(HERE, "revised_questionnaires_cas_pvam", "legacy_migration", "out")
     site = opt("--site", 2)
     only = opt("--only")
-    steps = {only} if only else {"deploy", "media", "submit"}
+    allowed = {"deploy", "media"} if mode == "deploy" else {"submit"}
+    if only and only not in allowed:
+        raise SystemExit(f"--only {only}: not a step of this script"
+                         + (" (submissions are loaded by submit_cas_pvam.py)" if only == "submit" else ""))
+    steps = {only} if only else allowed
     dry, update, with_audio, skip_tests = "--dry-run" in args, "--update" in args, "--with-audio" in args, "--skip-tests" in args
-    collector = opt("--collector")
+    collector = [c for c in (opt("--collector") or "").split(",") if c]
     plots_file = opt("--plots")
     start = int(opt("--start") or 1)
     global CAS_FORM, PVAM_FORM, CAS_NAME, PVAM_NAME, USE_V13
@@ -239,9 +270,28 @@ def main():
     import deploy_projects as dp
     import synth_submissions as ss
 
-    token, submit_token = os.environ.get("KOBO_TOKEN"), os.environ.get("KOBO_SUBMIT_TOKEN")
-    if not token or ("submit" in steps and not submit_token):
-        raise SystemExit("Set KOBO_TOKEN and KOBO_SUBMIT_TOKEN (and KOBO_URL for a server other than kf.kobotoolbox.org).")
+    manager_token = os.environ.get("KOBO_MANAGER_TOKEN")
+    enum_token = os.environ.get("KOBO_SUBMIT_TOKEN")
+    if mode == "deploy":
+        if not manager_token:
+            raise SystemExit("Set KOBO_MANAGER_TOKEN, the Data Manager's API token (and KOBO_URL for a server other than kf.kobotoolbox.org).")
+        token = manager_token
+        if not collector and enum_token and "deploy" in steps and "--no-collector" not in args:
+            collector = [whoami(enum_token)]
+            print(f"collector: {collector[0]} (owner of KOBO_SUBMIT_TOKEN) will get 'Add submissions'")
+    else:                                            # submit: an enumerator, or --as manager
+        as_manager = opt("--as") == "manager"
+        token = manager_token if as_manager else enum_token
+        if not token:
+            raise SystemExit("Set " + ("KOBO_MANAGER_TOKEN" if as_manager else "KOBO_SUBMIT_TOKEN, an enumerator's API token (or use --as manager)")
+                             + " (and KOBO_URL for a server other than kf.kobotoolbox.org).")
+        who = requests.get(f"{dp.KOBO_URL}/me/", headers={"Authorization": f"Token {token}", "Accept": "application/json"}, timeout=60)
+        who = who.json() if who.status_code == 200 else {}
+        if who.get("is_superuser"):
+            raise SystemExit(f"{who.get('username')} is a Kobo superuser, and Kobo refuses a superuser's submissions. Use an enumerator, "
+                             "or for a Data Manager remove the platform permission formbuilder:all-forms (Identity & Access -> user -> removed permissions).")
+        print(f"submitting as {who.get('username', '?')}")
+    submit_token = token
     session = requests.Session()
     session.headers["Authorization"] = f"Token {token}"
     session.headers["Accept"] = "application/json"
@@ -277,10 +327,8 @@ def main():
                 dp.api(session, "POST", f"assets/{uid}/deployment/", json={"active": True})
                 uids[code] = uid
                 print(f"deployed {code}: {dp.KOBO_URL}/#/forms/{uid}/summary")
-            if collector:
-                dp.api(session, "POST", f"assets/{uids[code]}/permission-assignments/", json={
-                    "user": f"{dp.KOBO_URL}/api/v2/users/{collector}/",
-                    "permission": f"{dp.KOBO_URL}/api/v2/permissions/add_submissions/"})
+            for user in collector:
+                grant_submit(session, dp, uids[code], user)
         elif name in have:
             uids[code] = have[name][0]["uid"]
         else:
@@ -310,7 +358,7 @@ def main():
         submitter = requests.Session()
         submitter.headers["Authorization"] = f"Token {submit_token}"
         legacy = requests.Session()
-        legacy.headers["Authorization"] = f"Token {os.environ.get('KOBO_LEGACY_TOKEN', token)}"
+        legacy.headers["Authorization"] = f"Token {os.environ.get('KOBO_LEGACY_TOKEN') or os.environ.get('KOBO_TOKEN') or token}"
         for code, gen in (("CAS", cas_records(data)), ("PVM", pvam_records(data, skip_tests))):
             if code not in forms:
                 continue

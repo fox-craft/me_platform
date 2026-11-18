@@ -19,6 +19,7 @@ import com.foxcraft.meapi.corev2.dto.response.MinimalUser;
 import com.foxcraft.meapi.corev2.dto.response.ProjectFormResponse;
 import com.foxcraft.meapi.corev2.dto.response.ProjectFormsResponse;
 import com.foxcraft.meapi.corev2.model.CollectorStatus;
+import com.foxcraft.meapi.messaging.AccountEmails;
 import com.foxcraft.meapi.corev2.model.FormCollector;
 import com.foxcraft.meapi.corev2.model.Project;
 import com.foxcraft.meapi.corev2.model.ProjectForm;
@@ -60,6 +61,7 @@ import java.util.stream.Collectors;
 public class ProjectFormService {
     private final ProjectFormRepository forms;
     private final FormCollectorRepository collectors;
+    private final AccountEmails emails;
     private final ProjectKpiRepository projectKpis;
     private final ProjectService projectService;
     private final UserRepository users;
@@ -222,6 +224,22 @@ public class ProjectFormService {
         KoboForms.Collector rotated = kpi(() -> kobo.rotateCollector(collector.getKpiCollectorUid()));
         collector.setEnketoUrl(rotated.enketoUrl());
         collector.setCollectUrl(rotated.collectUrl());
+        emails.collectorLink(collector);                    // the old link stopped working: send the new one
+        return toResponse(collectors.save(collector));
+    }
+
+    /** Emails the collector their current link again (e.g. they lost the first email). */
+    @Transactional
+    public FormCollectorResponse sendLink(UUID projectId, UUID formId, UUID collectorId) {
+        access.requireProject(projectId);
+        find(projectId, formId);
+        FormCollector collector = collectors.findById(collectorId)
+                .filter(c -> c.getForm().getId().equals(formId))
+                .orElseThrow(() -> CoreV2Errors.notFound("Data collector", collectorId));
+        if (collector.getStatus() != CollectorStatus.ACTIVE || collector.getEnketoUrl() == null) {
+            throw CoreV2Errors.conflict("This data collector's link isn't ready yet");
+        }
+        emails.collectorLink(collector);
         return toResponse(collectors.save(collector));
     }
 

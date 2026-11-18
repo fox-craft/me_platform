@@ -6,3 +6,5 @@
 2-cassava-trial-CAS/reference/migration_issues.csv
 **/deploy_out/
 *.dump
+__pycache__/
+.env

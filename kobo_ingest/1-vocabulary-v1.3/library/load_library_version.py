@@ -25,6 +25,8 @@ Commands (run from library/):
   python3 load_library_version.py status
       List the SSV collections and blocks on the server.
 
+`share <version> --all | --users A B` gives accounts view access to the collection (so it shows under Add from Library).
+
 Environment: KOBO_URL (default https://kf.kobotoolbox.org), KOBO_TOKEN (owner's API token).
 `load --dry-run` needs no token; the other commands read the server even in a dry run.
 """
@@ -193,6 +195,29 @@ def cmd_supersede(version, dry):
     print(f"tagged the collection's blocks ssv-superseded")
 
 
+def cmd_share(version, dry, users, everyone):
+    """Give users 'view' on the collection (Kobo hands it to the blocks inside), so it appears under Add from Library."""
+    k = Kobo(dry)
+    coll = k.collection(coll_name(version), create=False)
+    if not coll:
+        raise SystemExit(f"no collection '{coll_name(version)}' on the server; run: load {version}")
+    perm = f"{KOBO_URL}/api/v2/permissions/view_asset/"
+    if everyone:
+        users, url = [], "users/?limit=200"
+        while url:
+            page = k.call("GET", url)
+            users += [u["username"] for u in page["results"] if u.get("is_active", True) and u["username"] != "AnonymousUser"]
+            url = page.get("next")
+    assigned = {a["user"].rstrip("/").rsplit("/", 1)[-1] for a in k.call("GET", f"assets/{coll['uid']}/permission-assignments/")
+                if a["permission"] == perm}
+    for user in sorted(set(users) - assigned):
+        k.call("POST", f"assets/{coll['uid']}/permission-assignments/", write=True,
+               json={"user": f"{KOBO_URL}/api/v2/users/{user}/", "permission": perm})
+        print(f"shared '{coll['name']}' with {user}")
+    print(f"{len(assigned & set(users))} already had access; {len(set(users) - assigned)} newly shared. "
+          "Run `share --all` again whenever accounts are added.")
+
+
 def cmd_status():
     k = Kobo(True)
     for c in sorted(k.assets("asset_type:collection"), key=lambda x: x["name"]):
@@ -206,7 +231,7 @@ def cmd_status():
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("load", "adopt", "supersede", "status"):
+    if not a or a[0] not in ("load", "adopt", "supersede", "status", "share"):
         raise SystemExit(__doc__)
     dry = "--dry-run" in a
     only = {x.upper() for x in a[a.index("--only") + 1:] if not x.startswith("--")} if "--only" in a else set()
@@ -215,7 +240,9 @@ def main():
     if len(a) < 2 or not re.fullmatch(r"\d+\.\d+", a[1]):
         raise SystemExit(f"usage: {a[0]} <version, e.g. 1.3>")
     {"load": lambda: cmd_load(a[1], dry, only, "--replace" in a), "adopt": lambda: cmd_adopt(a[1], dry),
-     "supersede": lambda: cmd_supersede(a[1], dry)}[a[0]]()
+     "supersede": lambda: cmd_supersede(a[1], dry),
+     "share": lambda: cmd_share(a[1], dry, [x for x in a[a.index("--users") + 1:] if not x.startswith("--")] if "--users" in a else [],
+                                "--all" in a)}[a[0]]()
 
 
 if __name__ == "__main__":

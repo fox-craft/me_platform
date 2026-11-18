@@ -2,12 +2,15 @@ package com.foxcraft.meapi.messaging;
 
 import com.foxcraft.meapi.auth.domain.User;
 import com.foxcraft.meapi.config.AppConfig;
+import com.foxcraft.meapi.corev2.model.FormCollector;
+import com.foxcraft.meapi.corev2.model.ProjectForm;
 import com.foxcraft.meapi.messaging.outbox.EmailKind;
 import com.foxcraft.meapi.messaging.outbox.EmailOutboxService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
@@ -39,6 +42,23 @@ public class AccountEmails {
         String entityName = user.getEntity() == null ? null : user.getEntity().getName();
         outbox.enqueue(EmailKind.INVITATION, user.getId(), List.of(user.getEmail()), EmailTemplates.ssoInvitation(
                 user.getFirstName(), user.getEmail(), roles, entityName, signInName, link("/")));
+    }
+
+    /**
+     * To a data collector: their personal submission link for a project form (recorded on the assignment,
+     * so the same link isn't emailed twice). Call it inside the transaction that sets the link.
+     */
+    public void collectorLink(FormCollector collector) {
+        User user = collector.getUser();
+        if (collector.getEnketoUrl() == null || user.getEmail() == null) {
+            return;
+        }
+        ProjectForm form = collector.getForm();
+        outbox.enqueue(EmailKind.COLLECTOR_LINK, user.getId(), List.of(user.getEmail()), EmailTemplates.collectorLink(
+                user.getFirstName(), form.getProject().getName(), form.getName() != null ? form.getName() : form.getAssetUid(),
+                collector.getEnketoUrl(), collector.getCollectUrl(), link("/forms")));
+        collector.setEmailedEnketoUrl(collector.getEnketoUrl());
+        collector.setLinkEmailedAt(LocalDateTime.now());
     }
 
     /** To the configured admin mailbox (APP_ACCESS_REQUEST_EMAILS). */

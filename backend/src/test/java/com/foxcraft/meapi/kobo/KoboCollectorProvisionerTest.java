@@ -7,6 +7,7 @@ import com.foxcraft.meapi.corev2.model.CollectorStatus;
 import com.foxcraft.meapi.corev2.model.FormCollector;
 import com.foxcraft.meapi.corev2.model.ProjectForm;
 import com.foxcraft.meapi.corev2.repository.FormCollectorRepository;
+import com.foxcraft.meapi.messaging.AccountEmails;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -25,7 +26,8 @@ class KoboCollectorProvisionerTest {
     private final KoboClient kobo = mock(KoboClient.class);
     private final FormCollectorRepository repository = mock(FormCollectorRepository.class);
     private final KoboAccessSync accessSync = mock(KoboAccessSync.class);
-    private final KoboCollectorProvisioner provisioner = new KoboCollectorProvisioner(kobo, repository, accessSync);
+    private final AccountEmails emails = mock(AccountEmails.class);
+    private final KoboCollectorProvisioner provisioner = new KoboCollectorProvisioner(kobo, repository, accessSync, emails);
 
     @Test
     void userWithoutCollectorsCostsNoCallToKpi() {
@@ -61,6 +63,33 @@ class KoboCollectorProvisionerTest {
         assertThat(collector.getKpiCollectorUid()).isEqualTo("dc1");
         assertThat(collector.getEnketoUrl()).isEqualTo("http://ee.me.test/x/abc");
         assertThat(collector.getCollectUrl()).isEqualTo("http://kc.me.test/collector/tok");
+    }
+
+    @Test
+    void newAssignmentEmailsTheLinkToTheCollector() {
+        User user = user(Status.ACTIVE);
+        FormCollector collector = collector(user, CollectorStatus.PENDING, null);
+        when(repository.findByUserId(user.getId())).thenReturn(List.of(collector));
+        when(kobo.createCollector(anyString(), anyString())).thenReturn(new KoboForms.Collector("dc1",
+                "Amaka", "aAsset", "http://kc.me.test/collector/tok", "http://ee.me.test/x/abc"));
+
+        provisioner.handle(ProvisioningAction.SYNC, user);
+
+        verify(emails).collectorLink(collector);
+    }
+
+    @Test
+    void collectorsActiveBeforeEmailsExistedAreNotMailedOnResync() {
+        User user = user(Status.ACTIVE);
+        FormCollector collector = collector(user, CollectorStatus.ACTIVE, "dc1");
+        collector.setEnketoUrl("http://ee.me.test/x/abc");
+        when(repository.findByUserId(user.getId())).thenReturn(List.of(collector));
+        when(kobo.collector("dc1")).thenReturn(new KoboForms.Collector("dc1", "Amaka", "aAsset",
+                "http://kc.me.test/collector/tok", "http://ee.me.test/x/abc"));
+
+        provisioner.handle(ProvisioningAction.SYNC, user);
+
+        verify(emails, never()).collectorLink(collector);
     }
 
     @Test
