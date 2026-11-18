@@ -28,7 +28,7 @@ final class OutcomeSubmissions {
 
     static List<Map<String, Object>> contributing(List<Map<String, Object>> submissions, ProjectKpi pk,
             KpiOutcome outcome) {
-        DisaggregatorConfig config = pk.getDisaggregatorConfig();
+        DisaggregatorConfig config = pk.effectiveDisaggregatorConfig();
         Map<String, String> filters = config == null || config.filterMappings() == null ? Map.of()
                 : config.filterMappings();
         Map<String, String> admin = config == null || config.adminMappings() == null ? Map.of()

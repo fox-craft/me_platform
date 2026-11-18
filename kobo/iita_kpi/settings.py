@@ -61,3 +61,10 @@ LOGOUT_REDIRECT_URL = (
 
 # KPI's URLs plus the platform's private API (iita_kpi/api.py, service token KOBO_SERVICE_TOKEN)
 ROOT_URLCONF = 'iita_kpi.urls'
+
+# allauth ignores Django's LOGOUT_REDIRECT_URL (its own ACCOUNT_LOGOUT_REDIRECT_URL defaults to "/"):
+# KPI ended its session and went home, whose login redirect signed the user straight back in through
+# Keycloak's still-open session. Send logouts to the platform's single sign-out instead, and don't
+# stop at allauth's "are you sure?" page, since KPI's sign-out link is a plain GET.
+ACCOUNT_LOGOUT_REDIRECT_URL = LOGOUT_REDIRECT_URL
+ACCOUNT_LOGOUT_ON_GET = True

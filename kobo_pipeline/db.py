@@ -26,7 +26,11 @@ def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None =
     return conn.execute(
         """
         SELECT pk.id, pk.asset_uid, pk.block_key, pk.value_question,
-               pk.data_source_config, pk.disaggregator_config,
+               pk.data_source_config,
+               -- an indicator that inherits uses its KPI's institution-level config (whose aggregateMethod
+               -- is not used: the KPI's own aggregation_method applies)
+               CASE WHEN pk.inherit_disaggregator_config THEN k.disaggregator_config - 'aggregateMethod'
+                    ELSE pk.disaggregator_config END AS disaggregator_config,
                p.id AS project_id, p.code AS project_code,
                pg.id AS program_id, pg.code AS program_code,
                k.id AS kpi_id, k.code AS kpi_code, k.aggregation_method

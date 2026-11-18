@@ -186,4 +186,10 @@ for source in (KPI / "jsapp/js").rglob("*"):
 if not retitled:
     sys.exit("apply_theme: no DocumentTitle titles found, KPI changed")
 print(f"{retitled} page titles renamed")
+# 6. Sign-out: the menu's Logout ends KPI's session (allauth headless DELETE) and then reloads, which
+# sent the user back through Keycloak's still-open session, signing them straight in again. Hand over
+# to the platform's single sign-out instead (iita_kpi/views.py single_logout).
+edit(KPI / "jsapp/js/components/header/accountMenu.tsx",
+     lambda text: (must(text, "window.location.replace('')", "accountMenu.tsx"),
+                   text.replace("window.location.replace('')", "window.location.replace('/iita-sso/logout/')"))[1])
 print("IITA theme applied")

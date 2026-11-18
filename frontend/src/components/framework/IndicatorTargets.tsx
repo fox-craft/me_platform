@@ -43,15 +43,18 @@ const blank = (): Draft => ({
 const periodLabel = (t: TargetBaseline) => `${t.period.year}${t.period.quarter ? ` ${t.period.quarter}` : ""}`;
 
 /**
- * The targets and baselines of one project indicator (total rows). Everyone who may view targets
+ * The targets and baselines of one project indicator, or (given just a `kpiId`) of a KPI at
+ * institution level, with no program or project (total rows). Everyone who may view targets
  * sees the list; adding and editing needs targets:enter / targets:edit, removing targets:delete.
  */
-export function IndicatorTargets({ indicator }: { indicator: ProjectKpi }) {
+export function IndicatorTargets(props: { indicator: ProjectKpi } | { kpiId: string }) {
+  const indicator = "indicator" in props ? props.indicator : null;
+  const kpiId = indicator ? indicator.kpi.id : (props as { kpiId: string }).kpiId;
   const { has } = usePermissions();
   const canEnter = has("targets:enter");
   const canEdit = has("targets:edit");
   const canDelete = has("targets:delete");
-  const rows = useTargetsBaselines(indicator.project.id, indicator.kpi.id);
+  const rows = useTargetsBaselines(indicator?.project.id ?? null, kpiId);
   const save = useSaveTargetBaseline();
   const remove = useDeleteTargetBaseline();
   const [draft, setDraft] = React.useState<Draft>(blank);
@@ -67,9 +70,9 @@ export function IndicatorTargets({ indicator }: { indicator: ProjectKpi }) {
         id: draft.id,
         body: {
           type: draft.type,
-          kpiId: indicator.kpi.id,
-          programId: indicator.program.id,
-          projectId: indicator.project.id,
+          kpiId,
+          programId: indicator?.program.id ?? null,
+          projectId: indicator?.project.id ?? null,
           period: {
             year: Number(draft.year),
             quarter: draft.quarter || null,
@@ -227,7 +230,7 @@ export function IndicatorTargets({ indicator }: { indicator: ProjectKpi }) {
         </Stack>
       ) : (
         <Typography variant="caption" color="text.secondary">
-          View only: targets and baselines are managed by program and project leaders.
+          View only: you do not have permission to add targets and baselines.
         </Typography>
       )}
     </Stack>

@@ -15,4 +15,6 @@ public interface AppEntityRepository extends JpaRepository<AppEntity, UUID>, Jpa
     Optional<AppEntity> findByNameAndType(String name, AppEntityType type);
 
     boolean existsByParentId(UUID parentId);
+
+    Optional<AppEntity> findByNameAndParentId(String name, UUID parentId);
 }

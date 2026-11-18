@@ -22,6 +22,7 @@ export function KpiDetails({ detail, kpi }: { detail: KpiDetail; kpi?: Kpi }) {
       facts={[
         ["Aggregation", AGGREGATION_LABELS[detail.aggregationMethod]],
         ["Unit", detail.unit],
+        ["Source", kpi?.sourceEntityName],
       ]}
     />
   );

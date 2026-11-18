@@ -18,5 +18,7 @@ public record TargetBaselineFilter(
         String admin0En,
         String region,
         String admin1En,
-        List<String> disaggregate) {
+        List<String> disaggregate,
+        /** true = only institution-level rows (no program, no project); null/false = no such restriction. */
+        Boolean institutional) {
 }

@@ -15,6 +15,7 @@ import java.util.UUID;
 /**
  * ownerEntityId: the owning tenant; defaults to the caller's tenant on create and is kept on update when null.
  * linkedEntityIds: partner/donor tenants that see the project's data; left unchanged when null.
+ * programIds: the programs the project belongs to (the caller must see them); left unchanged when null.
  * managerId: the platform user managing the project; null for none.
  * budget: the total project budget, in `currency`.
  */
@@ -24,6 +25,7 @@ public record ProjectRequest(
         String summary,
         UUID ownerEntityId,
         Set<UUID> linkedEntityIds,
+        Set<UUID> programIds,
         @Pattern(regexp = "[A-Z]{3}", message = "must be a 3-letter currency code") String currency,
         @Min(1900) @Max(2200) Integer startYear,
         @Min(1900) @Max(2200) Integer endYear,

@@ -51,12 +51,22 @@ public class ScopeResolver {
             .formatted(ids("tenants"));
 
     private static final String PROGRAMS_OF_PROJECTS_SQL = """
-            SELECT DISTINCT program_id FROM project_kpi
-            WHERE deleted_date IS NULL AND project_id = ANY(%s)""".formatted(ids("ids"));
+            SELECT program_id FROM project_kpi
+            WHERE deleted_date IS NULL AND project_id = ANY(%s)
+            UNION
+            SELECT pp.program_id FROM project_program pp
+            JOIN program pg ON pg.id = pp.program_id AND pg.deleted_date IS NULL
+            WHERE pp.project_id = ANY(%s)"""
+            .formatted(ids("ids"), ids("ids"));
 
     private static final String PROJECTS_OF_PROGRAMS_SQL = """
-            SELECT DISTINCT project_id FROM project_kpi
-            WHERE deleted_date IS NULL AND program_id = ANY(%s)""".formatted(ids("ids"));
+            SELECT project_id FROM project_kpi
+            WHERE deleted_date IS NULL AND program_id = ANY(%s)
+            UNION
+            SELECT pp.project_id FROM project_program pp
+            JOIN project p ON p.id = pp.project_id AND p.deleted_date IS NULL
+            WHERE pp.program_id = ANY(%s)"""
+            .formatted(ids("ids"), ids("ids"));
 
     private final NamedParameterJdbcTemplate jdbc;
 
@@ -87,14 +97,14 @@ public class ScopeResolver {
                 .addValue("includesRoot", includesRoot));
     }
 
-    /** Programs the projects report KPIs to (through project_kpi). */
+    /** Programs the projects report KPIs to (project_kpi) or were put in (project_program). */
     public Set<UUID> programsOfProjects(Set<UUID> projectIds) {
         if (projectIds.isEmpty())
             return Set.of();
         return query(PROGRAMS_OF_PROJECTS_SQL, new MapSqlParameterSource("ids", join(projectIds)));
     }
 
-    /** Projects reporting KPIs to the programs (through project_kpi). */
+    /** Projects reporting KPIs to the programs (project_kpi) or put in them (project_program). */
     public Set<UUID> projectsOfPrograms(Set<UUID> programIds) {
         if (programIds.isEmpty())
             return Set.of();

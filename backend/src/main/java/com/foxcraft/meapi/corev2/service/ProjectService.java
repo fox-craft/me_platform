@@ -6,6 +6,7 @@ import com.foxcraft.meapi.corev2.dto.response.ProjectResponse;
 import com.foxcraft.meapi.corev2.mapper.CoreV2Mapper;
 import com.foxcraft.meapi.corev2.model.Project;
 import com.foxcraft.meapi.corev2.repository.CoreV2Specifications;
+import com.foxcraft.meapi.corev2.repository.ProgramRepository;
 import com.foxcraft.meapi.corev2.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -26,6 +27,7 @@ public class ProjectService {
     private final CoreV2Mapper mapper;
     private final AccessService access;
     private final UserRefService users;
+    private final ProgramRepository programs;
 
     public Page<ProjectResponse> list(String search, Pageable pageable) {
         Specification<Project> spec = CoreV2Specifications.<Project>codeOrNameContains(search).and(CoreV2Specifications.idIn(access.scope().projectIds()));
@@ -49,6 +51,9 @@ public class ProjectService {
         if (request.linkedEntityIds() != null) {
             entity.setLinkedEntityIds(checkedTenants(request.linkedEntityIds()));
         }
+        if (request.programIds() != null) {
+            entity.setProgramIds(checkedPrograms(request.programIds()));
+        }
         return mapper.toResponse(repository.save(entity));
     }
 
@@ -69,6 +74,9 @@ public class ProjectService {
         }
         if (request.linkedEntityIds() != null) {
             entity.setLinkedEntityIds(checkedTenants(request.linkedEntityIds()));
+        }
+        if (request.programIds() != null) {
+            entity.setProgramIds(checkedPrograms(request.programIds()));
         }
         return mapper.toResponse(repository.saveAndFlush(entity));
     }
@@ -105,6 +113,17 @@ public class ProjectService {
         }
         access.requireTenant(requested);
         return requested;
+    }
+
+    /** The programs must exist and be ones the caller can see. */
+    private Set<UUID> checkedPrograms(Set<UUID> programIds) {
+        Set<UUID> checked = new HashSet<>();
+        for (UUID programId : programIds) {
+            access.requireProgram(programId);
+            programs.findById(programId).orElseThrow(() -> CoreV2Errors.notFound("Program", programId));
+            checked.add(programId);
+        }
+        return checked;
     }
 
     private Set<UUID> checkedTenants(Set<UUID> entityIds) {

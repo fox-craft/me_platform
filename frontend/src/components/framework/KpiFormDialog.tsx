@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   Alert,
+  Autocomplete,
   Box,
   Button,
   Dialog,
@@ -10,24 +11,33 @@ import {
   DialogContent,
   DialogTitle,
   FormControlLabel,
+  Divider,
   FormHelperText,
   MenuItem,
   Stack,
   Switch,
   TextField,
+  Typography,
 } from "@mui/material";
-import { useSaveKpi } from "@/lib/framework/queries";
+import { uniqueCategories } from "@/lib/framework/kpi-categories";
+import { useKpiOptions, useSaveKpi } from "@/lib/framework/queries";
 import { errorMessage } from "@/lib/notify";
+import { DisaggregationFields, isEmptyConfig } from "./DisaggregationFields";
+import { SourceUnitField } from "./SourceUnitField";
 import { AGGREGATION_LABELS, type AggregationMethod, type Kpi, type KpiRequest } from "@/types/framework";
 
 /** Create or edit a KPI of the framework. Mounted per open, so the form starts from `kpi`. */
 export function KpiFormDialog({ kpi, onClose }: { kpi: Kpi | null; onClose: () => void }) {
   const save = useSaveKpi();
+  // categories already in use, from the KPIs the client has fetched
+  const categories = useKpiOptions({ select: uniqueCategories });
   const [form, setForm] = React.useState<KpiRequest>(() => ({
     code: kpi?.code ?? "",
     name: kpi?.name ?? "",
     details: kpi?.details ?? "",
     category: kpi?.category ?? "",
+    sourceEntityId: kpi?.sourceEntityId ?? null,
+    disaggregatorConfig: kpi?.disaggregatorConfig ?? null,
     unit: kpi?.unit ?? "",
     aggregationMethod: kpi?.aggregationMethod ?? "SUM",
     donorRelevant: kpi?.donorRelevant ?? false,
@@ -59,11 +69,15 @@ export function KpiFormDialog({ kpi, onClose }: { kpi: Kpi | null; onClose: () =
             />
           </Stack>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-            <TextField
-              label="Category"
-              value={form.category}
-              onChange={(e) => set("category", e.target.value)}
+            <Autocomplete
+              freeSolo
               fullWidth
+              options={categories.data ?? []}
+              inputValue={form.category ?? ""}
+              onInputChange={(_, text) => set("category", text)}
+              renderInput={(params) => (
+                <TextField {...params} label="Category" helperText="Pick an existing category or type a new one." />
+              )}
             />
             <TextField
               label="Unit"
@@ -73,6 +87,7 @@ export function KpiFormDialog({ kpi, onClose }: { kpi: Kpi | null; onClose: () =
               fullWidth
             />
           </Stack>
+          <SourceUnitField value={form.sourceEntityId ?? null} onChange={(id) => set("sourceEntityId", id)} />
           <TextField
             select
             label="Aggregation method"
@@ -95,6 +110,19 @@ export function KpiFormDialog({ kpi, onClose }: { kpi: Kpi | null; onClose: () =
             minRows={3}
             fullWidth
           />
+          <Divider />
+          <Box>
+            <Typography variant="subtitle2">Default disaggregation</Typography>
+            <Typography variant="caption" color="text.secondary">
+              How survey data becomes this KPI&apos;s outcomes, as question keys of the data dictionary. Project
+              indicators inherit it unless they define their own.
+            </Typography>
+          </Box>
+          <DisaggregationFields
+            value={form.disaggregatorConfig}
+            onChange={(patch) => set("disaggregatorConfig", { ...form.disaggregatorConfig, ...patch })}
+          />
+          <Divider />
           <Box>
             <FormControlLabel
               control={<Switch checked={form.donorRelevant} onChange={(e) => set("donorRelevant", e.target.checked)} />}
@@ -120,7 +148,21 @@ export function KpiFormDialog({ kpi, onClose }: { kpi: Kpi | null; onClose: () =
         <Button
           variant="contained"
           disabled={save.isPending || !form.code.trim() || !form.name.trim()}
-          onClick={() => save.mutate({ id: kpi?.id, body: form }, { onSuccess: onClose })}
+          onClick={() =>
+            save.mutate(
+              {
+                id: kpi?.id,
+                // the institution level has no aggregation override: the KPI's own method applies
+                body: {
+                  ...form,
+                  disaggregatorConfig: isEmptyConfig({ ...form.disaggregatorConfig, aggregateMethod: null })
+                    ? null
+                    : { ...form.disaggregatorConfig, aggregateMethod: null },
+                },
+              },
+              { onSuccess: onClose },
+            )
+          }
         >
           {save.isPending ? "Saving…" : kpi ? "Save changes" : "Create KPI"}
         </Button>

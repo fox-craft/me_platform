@@ -1,15 +1,23 @@
 package com.foxcraft.meapi.corev2.dto.request;
 
 import com.foxcraft.meapi.corev2.model.AggregationMethod;
+import com.foxcraft.meapi.corev2.model.DisaggregatorConfig;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-/** donorRelevant / sensitive: left unchanged when null (false on create). */
+import java.util.UUID;
+
+/**
+ * donorRelevant / sensitive: left unchanged when null (false on create). sourceEntityId: the tenant the data
+ * comes from (an IITA unit); null clears it.
+ */
 public record KpiRequest(
         @NotBlank String code,
         @NotBlank String name,
         String details,
         String category,
+        UUID sourceEntityId,
+        DisaggregatorConfig disaggregatorConfig,
         String unit,
         @NotNull AggregationMethod aggregationMethod,
         Boolean donorRelevant,

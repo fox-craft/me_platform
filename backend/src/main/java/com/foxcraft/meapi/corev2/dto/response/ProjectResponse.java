@@ -16,6 +16,7 @@ public record ProjectResponse(
         String currency,
         UUID ownerEntityId,
         Set<UUID> linkedEntityIds,
+        Set<UUID> programIds,
         Integer startYear,
         Integer endYear,
         BigDecimal budget,

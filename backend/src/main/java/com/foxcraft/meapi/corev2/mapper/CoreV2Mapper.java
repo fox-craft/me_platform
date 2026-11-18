@@ -72,10 +72,15 @@ public interface CoreV2Mapper {
     // ---- Kpi / Program / Project ----
 
     @Mapping(target = "audit", source = "entity")
+    @Mapping(target = "sourceEntityId", source = "source.id")
+    @Mapping(target = "sourceEntityName", source = "source.name")
     KpiResponse toResponse(Kpi entity);
 
+    // the source tenant is resolved (and checked) by KpiService
+    @Mapping(target = "source", ignore = true)
     Kpi toEntity(KpiRequest request);
 
+    @Mapping(target = "source", ignore = true)
     void update(KpiRequest request, @MappingTarget Kpi entity);
 
     @Mapping(target = "audit", source = "entity")
@@ -96,11 +101,13 @@ public interface CoreV2Mapper {
 
     @Mapping(target = "ownerEntityId", ignore = true)
     @Mapping(target = "linkedEntityIds", ignore = true)
+    @Mapping(target = "programIds", ignore = true)
     @Mapping(target = "manager", ignore = true)
     Project toEntity(ProjectRequest request);
 
     @Mapping(target = "ownerEntityId", ignore = true)
     @Mapping(target = "linkedEntityIds", ignore = true)
+    @Mapping(target = "programIds", ignore = true)
     @Mapping(target = "manager", ignore = true)
     void update(ProjectRequest request, @MappingTarget Project entity);
 
@@ -109,6 +116,7 @@ public interface CoreV2Mapper {
     ProgramKpiResponse toResponse(ProgramKpi entity);
 
     @Mapping(target = "audit", source = "entity")
+    @Mapping(target = "effectiveDisaggregatorConfig", expression = "java(entity.effectiveDisaggregatorConfig())")
     ProjectKpiResponse toResponse(ProjectKpi entity);
 
     @Mapping(target = "project", ignore = true)

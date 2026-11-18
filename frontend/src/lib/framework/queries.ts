@@ -215,11 +215,12 @@ export function useDeleteProjectKpi() {
 
 // ---------------------------------------------------------------- targets & baselines
 
-export function useTargetsBaselines(projectId: string, kpiId: string, enabled = true) {
+/** `projectId` null = the KPI's institution-level targets and baselines (no program or project). */
+export function useTargetsBaselines(projectId: string | null, kpiId: string, enabled = true) {
   return useQuery({
     queryKey: qk.targetsBaselines.byIndicator(projectId, kpiId),
     queryFn: () => frameworkApi.targetsBaselines(projectId, kpiId),
-    enabled: enabled && !!projectId && !!kpiId,
+    enabled: enabled && !!kpiId,
   });
 }
 

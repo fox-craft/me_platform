@@ -1,5 +1,13 @@
 package com.foxcraft.meapi.corev2.model;
 
+import com.foxcraft.meapi.auth.domain.AppEntity;
+import jakarta.persistence.JoinColumn;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+import jakarta.persistence.ManyToOne;
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
+
 import com.foxcraft.meapi.lib.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,6 +35,21 @@ public class Kpi extends AbstractEntity {
     private String details;
 
     private String category;
+
+    /**
+     * How survey data is turned into this KPI's outcomes by default (disaggregates, admin areas, filters, as
+     * question keys of the standard data dictionary). Project indicators inherit it unless they define their own
+     * (ProjectKpi.inheritDisaggregatorConfig). aggregateMethod is not used here: see aggregationMethod.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private DisaggregatorConfig disaggregatorConfig;
+
+    /** Where the KPI's data comes from: an IITA unit (a sub entity of the institution), or the institution itself. */
+    @ManyToOne
+    @JoinColumn(name = "source_entity_id")
+    @NotFound(action = NotFoundAction.IGNORE)
+    private AppEntity source;
 
     private String unit;
 

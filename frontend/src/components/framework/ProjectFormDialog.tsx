@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import { AdminAreasField } from "@/components/geo/AdminAreasField";
 import { OwnerEntityField } from "./shared";
-import { useSaveProject, useUserOptions } from "@/lib/framework/queries";
+import { useProgramOptions, useSaveProject, useUserOptions } from "@/lib/framework/queries";
 import { useEntityTree } from "@/lib/iam/queries";
 import { flattenTree } from "@/lib/iam/api";
 import { errorMessage } from "@/lib/notify";
@@ -52,6 +52,7 @@ export function ProjectFormDialog({
     currency: project?.currency ?? "USD",
     ownerEntityId: project?.ownerEntityId ?? null,
     linkedEntityIds: project?.linkedEntityIds ?? [],
+    programIds: project?.programIds ?? [],
     startYear: project?.startYear ?? null,
     endYear: project?.endYear ?? null,
     budget: project?.budget ?? null,
@@ -59,6 +60,7 @@ export function ProjectFormDialog({
     managerId: project?.manager?.id ?? null,
     areas: project?.areas ?? null,
   }));
+  const programs = useProgramOptions();
   const users = useUserOptions();
   // the current manager stays listed even when the caller can't pick among that user's entity
   const managers = [
@@ -94,6 +96,28 @@ export function ProjectFormDialog({
               fullWidth
             />
           </Stack>
+          <Autocomplete
+            multiple
+            options={programs.data ?? []}
+            loading={programs.isLoading}
+            value={(programs.data ?? []).filter((p) => form.programIds?.includes(p.id))}
+            onChange={(_, next) =>
+              set(
+                "programIds",
+                next.map((p) => p.id),
+              )
+            }
+            getOptionLabel={(p) => `${p.code} · ${p.name}`}
+            getOptionKey={(p) => p.id}
+            isOptionEqualToValue={(a, b) => a.id === b.id}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Programs"
+                helperText="The programs this project belongs to; its indicators report under them."
+              />
+            )}
+          />
           <TextField
             label="Summary"
             value={form.summary}

@@ -46,6 +46,15 @@ public class Project extends AbstractEntity {
     @Column(name = "owner_entity_id")
     private UUID ownerEntityId;
 
+    /**
+     * The programs the project belongs to, chosen with the project. A project also belongs to the programs it
+     * reports KPIs under (ProjectKpi), so it can be in a program before it has indicators.
+     */
+    @ElementCollection
+    @CollectionTable(name = "project_program", joinColumns = @JoinColumn(name = "project_id"))
+    @Column(name = "program_id")
+    private Set<UUID> programIds = new HashSet<>();
+
     /** Partner and donor tenants linked to the project: their users see its data. */
     @ElementCollection
     @CollectionTable(name = "project_entity", joinColumns = @JoinColumn(name = "project_id"))

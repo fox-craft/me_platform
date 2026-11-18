@@ -1,25 +1,21 @@
-code,name,category,unit,aggregation_method,donor_relevant,sensitive,details
-KPI 1,Papers in Thomson-indexed journals,Research Outputs,papers,SUM,true,false,COUNT(DISTINCT paper) from pub.record: Article/Review in SCIE/SSCI/AHCI/ESCI with a matched IITA author; distinct at each level
-KPI 2,Papers per Internationally Recruited Staff,Research Outputs,ratio,RATIO,false,false,"KPI 1 numerator / IRS FTE-years from org.staff_assignment, recomputed at each level"
-KPI 3,Papers with impact factor > 10,Research Outputs,papers,SUM,true,false,KPI 1 papers whose journal has JIF > 10 in the publication year (pub.journal_metric)
-KPI 4,PhD and MSc students enrolled,Training and Capacity Building,students,DISTINCT_COUNT,true,true,COUNT(DISTINCT student) from feed.student enrolled in period
-KPI 4a,% enrolled students who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female / total enrolled (KPI 4)
-KPI 5,PhD and MSc theses accepted,Training and Capacity Building,theses,DISTINCT_COUNT,true,true,COUNT(DISTINCT student) with thesis_accepted_on in period
-KPI 5a,% theses by female students,Training and Capacity Building,%,PERCENTAGE,false,true,female / total theses (KPI 5)
-KPI 6,Delivery partners trained,Training and Capacity Building,people,DISTINCT_COUNT,true,true,Distinct respondents with exp_registered = yes or a named project training attended; dedup on rsp_key
-KPI 6a,% delivery partners trained who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female distinct / total distinct (KPI 6)
-KPI 7,National scientists trained,Training and Capacity Building,people,DISTINCT_COUNT,true,true,Distinct course attendees from feed.training_attendance (switch source to survey when the Kobo course-attendance form is live); dedup on attendee hash
-KPI 7a,% scientists trained who are female,Training and Capacity Building,%,PERCENTAGE,false,true,female / total trained (KPI 7)
-KPI 8,Varieties released,Product Development,varieties,SUM,true,false,"feed.variety_release, deduplicated by variety_id across programs"
-KPI 9,Average % yield-related genetic gain,Product Development,%,WEIGHTED_AVERAGE,true,false,Σ(trial_count × gain_pct) / Σ trial_count across crops (feed.genetic_gain)
-KPI 10,Crop Trust performance compliance rate,Product Development,%,LATEST,false,false,Most recent validated feed.genebank_assessment on or before period end; never summed
-KPI 11,Innovations in TAAT e-Catalogue,Product Development,items,DISTINCT_COUNT,true,false,COUNT(DISTINCT innovation_id) from feed.taat_catalogue
-KPI 12,Innovations taken on by scaling partners,Product Development,items,DISTINCT_COUNT,true,false,COUNT(DISTINCT innovation_id) from feed.innovation_adoption
-KPI 13,Collaborations with ARIs,Recognition and Reputation,partners,DISTINCT_COUNT,false,false,"COUNT(DISTINCT partner_org_id) from feed.collaboration where partner_type = ari, active in period"
-KPI 14,Active collaborations with scaling partners,Recognition and Reputation,partners,DISTINCT_COUNT,false,false,"COUNT(DISTINCT source_record_id) from feed.collaboration where partner_type = scaling_partner, active in period"
-KPI 15,Awards to staff or project teams,Recognition and Reputation,awards,SUM,false,false,feed.engagement where engagement_type = award
-KPI 16,Invitations for presentations or seminars,Recognition and Reputation,invites,SUM,false,false,feed.engagement where engagement_type = invitation
-KPI 17,Direct engagements with senior policy makers,Recognition and Reputation,meetings,SUM,false,false,"feed.engagement where engagement_type = policy_engagement, deduplicated by event_id"
-KPI 18,% proposals with gender/youth/inclusion,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_gysi / approved proposals decided in period (feed.proposal)
-KPI 19,% proposals with adaptation/mitigation,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_climate / approved proposals decided in period
-KPI 20,% proposals with nutrition and health,Society Impact and Inclusion,%,PERCENTAGE,false,false,has_nutrition / approved proposals decided in period
+code,name,category,unit,aggregation_method,donor_relevant,sensitive,source,details
+PR1,Clarivate Web of Science publications,Research Outputs,papers,SUM,false,false,Knowledge Center,Number of papers published in Clarivate Web of Science. Annual target: At least 2 times the number of IRS.
+PR2,Clarivate Web of Science publications per IRS,Research Outputs,papers per IRS,RATIO,false,false,Knowledge Center,Number of papers published in Clarivate Web of Science per IRS. Annual target: At least 2 per IRS.
+PR3,Clarivate Web of Science publications with an impact factor > 10,Research Outputs,papers,SUM,false,false,Knowledge Center,Number Clarivate Web of Science publications with an impact factor > 10.. Annual target: At least 13.
+PR4,MSc and PhD Enrollment,Training and Capacity Building,students,SUM,false,false,Capacity Development Office,Number of MSc and PhD students enrolled at IITA; gender-disaggregated. Annual target: At least 100 MSc and 50 PhD students; at least 50% female.
+PR5,MSc and PhD Thesis Accepted,Training and Capacity Building,theses,SUM,false,false,Capacity Development Office,Number of MSc and PhD thesis defended and accepted; gender-disaggregated. Annual target: At least 50 MSc and 10 PhD theses; at least 50% female.
+PR6,Training Reach on IITA Innovations,Training and Capacity Building,people,SUM,false,false,Capacity Development Office,"Number of extensionists, value chain actors etc. trained in IITA innovations. Annual target: At least 12,000."
+PR7,Training to external Scientists,Training and Capacity Building,people,SUM,false,false,Capacity Development Office,Number of people (NARS) attending courses delivered by scientists and specialists. Annual target: At least 150 (disaggregated by Gender).
+PR8,New Variety Release,Product Development,varieties,SUM,false,false,Breeding Program,Number of new varieties released disaggregated by crops. Annual target: At least 6 varieties per year.
+PR9,Rate of Genetic Gain,Product Development,%,AVERAGE,false,false,Breeding Program,"Annual rate of genetic gain, by crop (%). Annual target: At least 1.5%."
+PR10,Crop Trust Performance Compliance Rate,Product Development,%,LATEST,false,false,Gene bank and Crop Trust,Consistently meeting performance criteria set by the Crop Trust. Annual target: Meeting all performance criteria.
+PR11,IITA Innovations integrated into a catalog,Product Development,innovations,SUM,false,false,TAAT e-Catalogue,Number of IITA innovations incorporated into the TAAT e-Catalogue. Annual target: At least 20.
+PR12,IITA Innovations accepted by scaling partners,Product Development,innovations,SUM,false,false,PDAU,"Number of IITA innovations taken on by scaling partners (e.g., IFIs, private sector). Annual target: At least 30."
+PR13,Collaboration with Advanced Research Institutes (ARIs),Recognition and Reputation,collaborations,LATEST,false,false,Capacity Development Office,Number of active collaborations with ARIs. Annual target: At least 30.
+PR14,Collaboration with scaling partners,Recognition and Reputation,collaborations,LATEST,false,false,PDAU,Number of active collaborations with scaling partners. Annual target: At least 30.
+PR15,Recognition of IITA Staff,Recognition and Reputation,awards,SUM,false,false,Capacity Development Office,Number of awards granted to IITA staff/project teams. Annual target: At least 10.
+PR16,Guest Speaker Engagements for IITA Staff,Recognition and Reputation,invitations,SUM,false,false,Capacity Development Office,"Number of invitations to IITA staff to give seminars, as guest speakers etc.. Annual target: At least 30."
+PR17,Number of engagements with Policy makers,Recognition and Reputation,engagements,SUM,false,false,Office of the Director for Strategy,"Number of direct engagements with senior policymakers to provide strategic advice, influence reforms, or shape national strategies.. Annual target: At least 30."
+PR18,Inclusion of gender/social inclusion in approved proposals,Societal Impact and Inclusivity,%,PERCENTAGE,false,false,PDAU,Percentage of proposals developed with gender/youth/social inclusion components. Annual target: At least 25%.
+PR19,Inclusion of climate adaptation/mitigation in approved proposals,Societal Impact and Inclusivity,%,PERCENTAGE,false,false,PDAU,Percentage of approved proposals with inclusion of adaptation/ mitigation activities. Annual target: At least 25%.
+PR20,Inclusion of nutrition and health activities in approved proposals,Societal Impact and Inclusivity,%,PERCENTAGE,false,false,PDAU,Percentage of approved proposals with inclusion of nutrition and health activities. Annual target: At least 25%.

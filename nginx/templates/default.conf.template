@@ -19,6 +19,15 @@ map $http_x_forwarded_proto $fwd_proto {
     default $scheme;
     https   https;
 }
+# KPI's login page is handed to Keycloak unless it is the break-glass form (?local=1). Only GETs are
+# handed over: the form's POST goes to /accounts/login/ without the query string, and redirecting it
+# would bounce the super_admin to Keycloak after they submit the password.
+map "$request_method:$arg_local" $kpi_login_to_sso {
+    default   0;
+    "GET:"    1;
+    "HEAD:"   1;
+}
+
 map $http_x_forwarded_proto $fwd_port {
     default $server_port;
     https   443;
@@ -88,7 +97,7 @@ server {
     }
 
     location = /accounts/login/ {
-        if ($arg_local = "") {
+        if ($kpi_login_to_sso) {
             return 302 $fwd_proto://formbuilder.${BASE_DOMAIN}/accounts/oidc/keycloak/login/?process=login&next=$arg_next;
         }
         set $kobo http://kobo-nginx;

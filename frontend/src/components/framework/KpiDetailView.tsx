@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import NextLink from "next/link";
-import { Alert, Box, Button, Skeleton, Stack } from "@mui/material";
+import { Alert, Box, Button, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import CompareArrowsRoundedIcon from "@mui/icons-material/CompareArrowsRounded";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import { PageHeader } from "@/components/common/PageHeader";
 import { formatNumber, isPercentUnit } from "@/components/kpi/kpi-format";
 import { KpiDetails } from "./KpiDetails";
+import { IndicatorTargets } from "./IndicatorTargets";
 import { KpiFormDialog } from "./KpiFormDialog";
 import { KpiProgramsProgress, KpiProjectsProgress } from "./KpiLevelProgress";
 import { SummaryCards, type SummaryCard } from "./SummaryCards";
@@ -88,6 +89,18 @@ export function KpiDetailView({ kpiId }: { kpiId: string }) {
           <KpiProgramsProgress rows={d.programs} unit={d.unit} />
           <KpiProjectsProgress rows={d.projects} unit={d.unit} />
         </>
+      )}
+
+      {has("targets:view") && (
+        <Paper variant="outlined" sx={{ p: 2 }}>
+          <Stack spacing={1}>
+            <Typography variant="h6">Institution targets</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Targets and baselines for this KPI across the institution, independent of any program or project.
+            </Typography>
+            <IndicatorTargets kpiId={kpiId} />
+          </Stack>
+        </Paper>
       )}
 
       {editing && kpi.data && <KpiFormDialog kpi={kpi.data} onClose={() => setEditing(false)} />}

@@ -1,0 +1,294 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+adm,adm_enum_id,adm/adm_enum_id,,text,,n,Enumerator identity
+adm,adm_consent,adm/adm_consent,,yesno,S1,n,Consent agreement recorded
+adm,adm_mode,adm/adm_mode,,text,,n,Administration mode (in person / phone / online / workshop)
+adm,adm_adm1,adm/adm_adm1,,text,,n,Administrative unit level 1 (province)
+adm,adm_adm2,adm/adm_adm2,,text,,n,Administrative unit level 2 (district)
+adm,adm_adm3,adm/adm_adm3,,text,,n,Administrative unit level 3 (sector)
+adm,adm_study_arm,adm/adm_study_arm,,text,,n,Control / intervention arm
+adm,adm_enum_id_oth,adm/adm_enum_id_oth,,text,,n,Enumerator name when not on the roster (other/specify)
+adm,adm_cati_time_ok,adm/adm_cati_time_ok,,yesno,S1,n,CATI readiness: respondent has time available (phone mode only)
+adm,adm_cati_battery_ok,adm/adm_cati_battery_ok,,yesno,S1,n,CATI readiness: phone sufficiently charged (phone mode only)
+adm,adm_anon,adm/adm_anon,,yesno,S1,n,Anonymous-mode flag (internal surveys; consent block skipped)
+adm,adm_consent_undstd,adm/adm_consent_undstd,,yesno,S1,n,Comprehension check after the consent script
+adm,adm_consent_decline,adm/adm_consent_decline,,text,,n,Reason given for declining consent (open)
+adm,adm_eligible,adm/adm_eligible,,yesno,S1,n,Eligibility screen result
+adm,adm_id_scan,adm/adm_id_scan,,text,,n,Barcode/QR scan of the program ID card (optional)
+adm,adm_adm4,adm/adm_adm4,,text,,n,Administrative unit level 4 (cell / village)
+adm,adm_site_type,adm/adm_site_type,,text,,n,Setting of the interview (home / field / office / workshop / phone)
+adm,adm_gps,adm/adm_gps,,text,,n,Geopoint 'lat lon alt acc' as text until the geopoint type lands (design notes issue 2)
+rsp,rsp_roster_id,rsp/rsp_roster_id,,text,,n,Respondent roster ID
+rsp,rsp_program_id,rsp/rsp_program_id,,text,,n,Program/beneficiary linking ID
+rsp,rsp_sex,rsp/rsp_sex,,text,,n,Sex of respondent
+rsp,rsp_age,rsp/rsp_age,,numeric,,y,Age in completed years
+rsp,rsp_educ_years,rsp/rsp_educ_years,,numeric,,y,Completed years of schooling
+rsp,rsp_role,rsp/rsp_role,,text,,n,Respondent category/role
+tec,tec_phone_own,tec/tec_phone_own,,yesno,S1,n,Owns a phone personally
+tec,tec_phone_type,tec/tec_phone_type,,text,,n,Type of phone (basic/feature/smartphone)
+tec,tec_net_voice,tec/tec_net_voice,,numeric,S11,y,Voice/SMS network quality at plot
+kno,kno_problem_seen_12m,kno/kno_problem_seen_12m,,yesno,S1,n,Problem observed in own context last 12 months
+kno,kno_symptoms,kno/kno_symptoms,,select_multiple,,n,Symptoms known (unprompted)
+kno,kno_tool_aware,kno/kno_tool_aware,,select_multiple,,n,Tools/services known
+exp,exp_registered,exp/exp_registered,,yesno,S1,n,Registered in program/tool
+exp,exp_visit_times,exp/exp_visit_times,,numeric,,y,Number of visits received
+use,use_ever_own,use/use_ever_own,,yesno,S1,n,Ever used tool in own context
+use,use_freq,use/use_freq,,numeric,S9,y,Frequency of use (S9 8-point)
+use,use_nonuse_reason,use/use_nonuse_reason,,select_multiple,,n,Reasons for no/rare use
+per,per_useful_ext,per/per_useful_ext,,numeric,S4,y,Perceived usefulness (S4 extent)
+per,per_conf_advice,per/per_conf_advice,,numeric,S13,y,Confidence to ask advisor (S13)
+per,per_wtp,per/per_wtp,,yesno,S1,n,Willing to pay for service
+per,per_wtp_amount,per/per_wtp_amount,,numeric,,y,WTP amount (local currency)
+out,out_impact_production,out/out_impact_production,,numeric,S4,y,Perceived impact on production (S4)
+out,out_practice_prevent,out/out_practice_prevent,,select_multiple,,n,Prevention practices adopted
+out,out_contrib_pct,out/out_contrib_pct,,numeric,S16,y,Attributed contribution band (S16)
+eco,eco_rev_product_12m,eco/eco_rev_product_12m,,numeric,,y,Revenue from product last 12m (local currency)
+eco,eco_share_ag_12m,eco/eco_share_ag_12m,,numeric,S17,y,Share of income from agriculture (S17)
+net,net_gen_n,net/net_gen_n,,numeric,,y,Number of people discussed with (name generator)
+net,alter_name,net/net_alters/alter_name,net/net_alters,text,,n,Alter name or identifier
+net,alter_sex,net/net_alters/alter_sex,net/net_alters,text,,n,Alter sex
+net,alter_role,net/net_alters/alter_role,net/net_alters,text,,n,Alter role category
+net,alter_freq,net/net_alters/alter_freq,net/net_alters,numeric,S21,y,Discussion frequency (S21)
+net,alter_trust,net/net_alters/alter_trust,net/net_alters,numeric,S22,y,Trust in alter's advice (S22)
+cls,cls_enum_comment,cls/cls_enum_comment,,text,,n,Enumerator observations
+per,per_ease,per/per_ease,,numeric,S8,y,Overall ease of use (S8)
+cmp,cmp_prefer_by_purpose,cmp/cmp_prefer_by_purpose,,text,,n,Preferred tool for diagnosis
+hhd,hhd_head,hhd/hhd_head,,yesno,S1,n,Respondent is household head
+hhd,hhd_size,hhd/hhd_size,,numeric,,y,Household size (resident 3+ months/yr)
+frm,frm_land_cultivated,frm/frm_land_cultivated,,numeric,,y,Area cultivated last 12m (ha)
+frm,frm_crops,frm/frm_crops,,select_multiple,,n,Crop portfolio
+frm,frm_livestock_n,frm/frm_livestock_n,,numeric,,y,Number of livestock kinds kept
+frm,lvstk_species,frm/frm_livestock/lvstk_species,frm/frm_livestock,text,,n,Livestock species (repeat)
+frm,lvstk_n,frm/frm_livestock/lvstk_n,frm/frm_livestock,numeric,,y,Head count for species (repeat)
+fsn,fsn_hunger_months,fsn/fsn_hunger_months,,select_multiple,,n,Months with reduced food availability
+tec,tec_app_functional,tec/tec_app_functional,,yesno,S1,n,App installed and working on device
+mon,mon_tool_status,mon/mon_tool_status,,text,,n,Open description of any tool issue (working status is tec_app_functional)
+mon,mon_reg_2w,mon/mon_reg_2w,,yesno,S1,n,Any farmers registered last 2 weeks (dashboard-checked)
+mon,mon_reg_total,mon/mon_reg_total,,numeric,,y,Farmers registered last 2 weeks (total)
+mon,mon_reg_m,mon/mon_reg_m,,numeric,,y,Farmers registered last 2 weeks (male)
+mon,mon_reg_f,mon/mon_reg_f,,numeric,,y,Farmers registered last 2 weeks (female)
+mon,mon_rated_ability,mon/mon_rated_ability,,numeric,S26,y,Observer-rated agent competency (rater=enumerator)
+mon,mon_issue_open,mon/mon_issue_open,,yesno,S1,n,Agent has unresolved challenge
+mon,mon_action_taken,mon/mon_action_taken,,select_multiple,,n,Corrective actions taken
+use,use_freq,use/use_frequency,,numeric,S9,y,LEGACY PATH map for TPL-B defect
+rsp,rsp_name,rsp/rsp_name,,text,,n,Respondent full name
+rsp,rsp_marital,rsp/rsp_marital,,text,,n,Marital status (coded)
+rsp,rsp_phone1,rsp/rsp_phone1,,text,,n,Primary phone number
+rsp,rsp_farmer_type,rsp/rsp_farmer_type,,text,,n,Program segmentation typology (e.g. A-D)
+rsp,rsp_recontact,rsp/rsp_recontact,,yesno,S1,n,Recontact permission: call-back consent
+rsp,rsp_recontact_sms,rsp/rsp_recontact_sms,,yesno,S1,n,Recontact permission: SMS opt-in
+rsp,rsp_recontact_number,rsp/rsp_recontact_number,,text,,n,Recontact permission: preferred number
+hhd,hhd_type,hhd/hhd_type,,text,,n,Household type (coded)
+hhd,hhd_max_educ,hhd/hhd_max_educ,,text,,n,Highest education in household (coded level)
+frm,frm_land_cultivated,frm/frm_land,,numeric,,y,SECOND PATH: library-block name for area cultivated (unit in frm_land_unit)
+frm,frm_land_unit,frm/frm_land_unit,,text,,n,Unit of frm_land (acre / ha)
+eco,eco_income_sources,eco/eco_income_sources,,select_multiple,,n,Household cash income sources (multi)
+eco,eco_share_nonag_12m,eco/eco_share_nonag_12m,,numeric,S17,y,Share of income not from agriculture (S17)
+eco,eco_expenditure_1w,eco/eco_expenditure_1w,,numeric,,y,Household expenditure in one week (local currency)
+eco,eco_incuse,eco/eco_incuse,,select_multiple,,n,Top uses of income (multi)
+exp,exp_training_named,exp/exp_training_named,,select_multiple,,n,Attendance at named project trainings (multi + none)
+out,out_impact_income,out/out_impact_income,,numeric,S4,y,Perceived impact on household income (S4)
+out,out_impact_food,out/out_impact_food,,numeric,S4,y,Perceived impact on food availability (S4)
+kno,kno_info_source,kno/kno_info_source,,select_multiple,,n,Where respondent heard about the tool/campaign (multi)
+kno,kno_media,kno/kno_media,,yesno,S1,n,Media behaviour: listens to radio
+use,use_paid_service,use/use_paid_service,,select_multiple,,n,Fee-for-service: services contracted (multi)
+use,use_paid_service_amount,use/use_paid_service_amount,,numeric,,y,Fee-for-service: total amount paid (local currency)
+fsn,fsn_hdds,fsn/fsn_hdds_score,,numeric,,y,Household Dietary Diversity Score (0-12; form calculates from 12 S1 items)
+cls,cls_resp_comment,cls/cls_resp_comment,,text,,n,Respondent's own open comment
+cls,cls_sup_date,cls/cls_sup_date,,text,,n,Supervisor QA: inspection date
+cls,cls_sup_checked,cls/cls_sup_checked,,yesno,S1,n,Supervisor QA: questionnaire certified complete
+cls,cls_sup_comment,cls/cls_sup_comment,,text,,n,Supervisor QA: comments
+rsp,rsp_prior_contact,rsp/rsp_prior_contact,,yesno,S1,n,Interviewed (or household member) in a named earlier study
+rsp,rsp_phone2,rsp/rsp_phone2,,text,,n,Alternate / trusted phone number (incentive delivery)
+kno,kno_symptoms_oth,kno/kno_symptoms_oth,,text,,n,Other symptom (specify)
+kno,kno_tool_aware_oth,kno/kno_tool_aware_oth,,text,,n,Other tool (specify)
+kno,kno_tool_functions,kno/kno_tool_functions,,select_multiple,,n,Functions of the named tool the respondent can describe (multi)
+kno,kno_tool_functions_oth,kno/kno_tool_functions_oth,,text,,n,Other function (specify)
+kno,kno_shared_symptoms_12m,kno/kno_shared_symptoms_12m,,yesno,S1,n,Told anyone about symptoms within recall window
+kno,kno_shared_control_12m,kno/kno_shared_control_12m,,yesno,S1,n,Told anyone about control within recall window
+exp,exp_reg_place,exp/exp_reg_place,,text,,n,Where registration happened (coded)
+exp,exp_reg_place_oth,exp/exp_reg_place_oth,,text,,n,Other registration place (specify)
+exp,exp_visited,exp/exp_visited,,yesno,S1,n,Received a program/extension visit using the tool
+exp,exp_visit_farms,exp/exp_visit_farms,,numeric,,y,Number of the respondent's fields covered during visits
+exp,exp_accompanied,exp/exp_accompanied,,yesno,S1,n,A household member accompanied the visit
+exp,exp_info_received,exp/exp_info_received,,select_multiple,,n,Information conveyed during the visit (multi)
+exp,exp_info_received_oth,exp/exp_info_received_oth,,text,,n,Other information (specify)
+exp,exp_video_shown,exp/exp_video_shown,,yesno,S1,n,Instructional video shown during the visit
+exp,exp_session_problems,exp/exp_session_problems,,select_multiple,,n,Problems experienced during the assisted session (multi)
+exp,exp_session_problems_oth,exp/exp_session_problems_oth,,text,,n,Other problem (specify)
+out,out_ability_change,out/out_ability_change,,numeric,S6,y,Change in ability to identify/do the task since using the tool (S6)
+out,out_timeliness,out/out_timeliness,,numeric,S5,y,Whether the tool improved timeliness (S5)
+out,out_new_learned,out/out_new_learned,,select_multiple,,n,New practices learned during assisted tool use (multi)
+out,out_new_learned_oth,out/out_new_learned_oth,,text,,n,Other practice learned (specify)
+out,out_practice_control,out/out_practice_control,,select_multiple,,n,Control practices adopted since the intervention (multi)
+out,out_practice_control_oth,out/out_practice_control_oth,,text,,n,Other control practice (specify)
+out,out_practice_prevent_oth,out/out_practice_prevent_oth,,text,,n,Other prevention practice (specify)
+out,out_impact_nutrition,out/out_impact_nutrition,,numeric,S4,y,Perceived impact on household nutrition (S4)
+per,per_trust_change,per/per_trust_change,,numeric,S7,y,Change in confidence in the advisor compared with before the tool (S7)
+per,per_trust_role,per/per_trust_role,,numeric,S7,y,Contribution of the tool to trust in the advice (S7)
+per,per_rel_change,per/per_rel_change,,numeric,S7,y,Effect of the tool on the working relationship with advisors (S7)
+use,use_pathway,use/use_pathway,,text,,n,Use pathway: self / intermediary / both (coded)
+use,use_ever_others,use/use_ever_others,,yesno,S1,n,Used the tool in other people's farms/context
+use,use_count_band,use/use_count_band,,numeric,S14,y,Total times used since deployment (S14 band)
+use,use_barrier_service,use/use_barrier_service,,select_multiple,,n,Barriers to using the service/tool (multi)
+use,use_barrier_service_oth,use/use_barrier_service_oth,,text,,n,Other barrier (specify)
+cls,cls_incentive_confirm,cls/cls_incentive_confirm,,yesno,S1,n,Respondent confirms incentive details understood
+nds,nds_topic,nds/nds_topic_ranked/nds_topic,nds/nds_topic_ranked,text,,n,Topic or need named by the respondent (one per repeat instance)
+nds,nds_topic_rank,nds/nds_topic_ranked/nds_topic_rank,nds/nds_topic_ranked,numeric,,n,Rank of the topic (1 = most important; the instance position)
+adm,adm_ssv_version,adm/adm_ssv_version,,text,,n,SSV vocabulary version the form was built from (absent = 1.2)
+adm,adm_date,adm/adm_date,,date,,n,Data-collection date (defaults to today; back-entered sheets)
+adm,adm_audio,adm/adm_audio,,yesno,S1,n,Form audio-records answers (flag)
+adm,adm_consent_record,adm/adm_consent_record,,yesno,S1,n,Consent to audio recording
+adm,adm_study_rep,adm/adm_study_rep,,numeric,,y,Replicate (block) number
+adm,adm_enum_entry,adm/adm_enum_entry,,text,,n,Enumerator ID entry method (scan / manual) - pattern
+adm,adm_enum_scan,adm/adm_enum_scan,,text,,n,Enumerator barcode - pattern
+adm,adm_enum_typed,adm/adm_enum_typed,,text,,n,Enumerator ID typed - pattern
+rsp,rsp_group_size,rsp/rsp_group_size,,numeric,,y,Participants in a group discussion
+pro,pro_members_n,pro/pro_members_n,,numeric,,y,Members of the organization or association
+pro,pro_pvam_share_pct,pro/pro_pvam_share_pct,,numeric,,y,"Share of seed sales that is the focal variety type, %"
+pro,pro_referral_ok,pro/pro_referral_ok,,yesno,S1,n,Agrees to link the study to main clients
+plt,plt_stand,plt/plt_stand,,numeric,,y,Plants / stand count in the plot
+plt,plt_stand,trl/plt_stand,,numeric,,y,"Plants in the plot, asked in the TRL group (CAS v1.3 form)"
+plt,plt_observation,plt/plt_observation,,text,,n,General plot observation (enumerator)
+fsn,fsn_maize_freq,fsn/fsn_maize_freq,,numeric,S21,y,Frequency of maize consumption (S21)
+trl,trl_id_entry,trl/trl_id/trl_id_entry,,text,,n,How will you enter the plot ID?
+trl,trl_id_entry,plt/plt_id/plt_id_entry,,text,,n,How will you enter the plot ID? [v1.2 CAS path]
+trl,trl_id_scan,trl/trl_id/trl_id_scan,,text,,n,Scan the plot barcode
+trl,trl_id_scan,plt/plt_id/plt_id_scan,,text,,n,Scan the plot barcode [v1.2 CAS path]
+trl,trl_id_typed,trl/trl_id/trl_id_typed,,text,,n,Enter the plot ID
+trl,trl_id_typed,plt/plt_id/plt_id_typed,,text,,n,Enter the plot ID [v1.2 CAS path]
+trl,trl_plot_id,trl/trl_id/trl_plot_id,,text,,n,trl_plot_id
+trl,trl_plot_id,plt/plt_id/plt_plot_id,,text,,n,trl_plot_id [v1.2 CAS path]
+trl,trl_country,trl/trl_id/trl_country,,text,,n,trl_country
+trl,trl_country,plt/plt_id/plt_country,,text,,n,trl_country [v1.2 CAS path]
+trl,trl_year,trl/trl_id/trl_year,,text,,n,trl_year
+trl,trl_year,plt/plt_id/plt_year,,text,,n,trl_year [v1.2 CAS path]
+trl,trl_season,trl/trl_id/trl_season,,text,,n,trl_season
+trl,trl_season,plt/plt_id/plt_season,,text,,n,trl_season [v1.2 CAS path]
+trl,trl_crop,trl/trl_id/trl_crop,,text,,n,trl_crop
+trl,trl_crop,plt/plt_id/plt_crop,,text,,n,trl_crop [v1.2 CAS path]
+trl,trl_plot_number,trl/trl_id/trl_plot_number,,text,,n,trl_plot_number
+trl,trl_plot_number,plt/plt_id/plt_plot_number,,text,,n,trl_plot_number [v1.2 CAS path]
+trl,trl_unique_id,trl/trl_id/trl_unique_id,,text,,n,trl_unique_id
+trl,trl_unique_id,plt/plt_id/plt_unique_id,,text,,n,trl_unique_id [v1.2 CAS path]
+trl,trl_rater,trl/trl_rater,,text,,n,Who is making the observations on this visit?
+trl,trl_rater,plt/plt_rater,,text,,n,Who is making the observations on this visit? [v1.2 CAS path]
+trl,trl_wap,trl/trl_wap,,numeric,,y,Weeks after planting (WAP)
+trl,trl_wap,plt/plt_wap,,numeric,,y,Weeks after planting (WAP) [v1.2 CAS path]
+trl,trl_measures,trl/trl_measures,,select_multiple,,n,What data will you collect today?
+trl,trl_measures,plt/plt_measures,,select_multiple,,n,What data will you collect today? [v1.2 CAS path]
+trl,trl_observation,trl/trl_obs/trl_observation,,text,,n,Describe the unexpected events and their effects in the plot
+trl,trl_observation,plt/plt_obs/plt_observation,,text,,n,Describe the unexpected events and their effects in the plot [v1.2 CAS path]
+trl,trl_observation_date,trl/trl_obs/trl_observation_date,,date,,n,Date of the unexpected event in the plot
+trl,trl_observation_date,plt/plt_obs/plt_observation_date,,date,,n,Date of the unexpected event in the plot [v1.2 CAS path]
+trl,trl_plant_date,trl/trl_dates/trl_plant_date,,date,,n,Planting date
+trl,trl_plant_date,plt/plt_dates/plt_plant_date,,date,,n,Planting date [v1.2 CAS path]
+trl,trl_replant_date,trl/trl_dates/trl_replant_date,,date,,n,Replanting date
+trl,trl_replant_date,plt/plt_dates/plt_replant_date,,date,,n,Replanting date [v1.2 CAS path]
+trl,trl_replant_plants,trl/trl_dates/trl_replant_plants,,select_multiple,,n,Select all plants that have been replanted in this plot
+trl,trl_replant_plants,plt/plt_dates/plt_replant_plants,,select_multiple,,n,Select all plants that have been replanted in this plot [v1.2 CAS path]
+trl,trl_plants_n,trl/trl_per_plant/trl_plants_n,,numeric,,y,How many plants are measured on this visit?
+trl,plant_no,trl/trl_per_plant/trl_plants/plant_no,trl/trl_per_plant/trl_plants,text,,n,plant_no
+trl,plant_no,plt/plt_per_plant/plt_plants/plant_no,plt/plt_per_plant/plt_plants,text,,n,plant_no [v1.2 CAS path]
+trl,plant_height_cm,trl/trl_per_plant/trl_plants/plant_height_cm,trl/trl_per_plant/trl_plants,numeric,,y,Plant plant_no: height (cm)
+trl,plant_height_cm,plt/plt_per_plant/plt_plants/plant_height_cm,plt/plt_per_plant/plt_plants,numeric,,y,Plant plant_no: height (cm) [v1.2 CAS path]
+trl,plant_stems_n,trl/trl_per_plant/trl_plants/plant_stems_n,trl/trl_per_plant/trl_plants,numeric,,y,Plant plant_no: number of stems
+trl,plant_stems_n,plt/plt_per_plant/plt_plants/plant_stems_n,plt/plt_per_plant/plt_plants,numeric,,y,Plant plant_no: number of stems [v1.2 CAS path]
+trl,plant_leaves_n,trl/trl_per_plant/trl_plants/plant_leaves_n,trl/trl_per_plant/trl_plants,numeric,,y,Plant plant_no: number of living leaves
+trl,plant_leaves_n,plt/plt_per_plant/plt_plants/plant_leaves_n,plt/plt_per_plant/plt_plants,numeric,,y,Plant plant_no: number of living leaves [v1.2 CAS path]
+trl,trl_spad,trl/trl_spad,,numeric,,y,Leaf chlorophyll concentration (SPAD)
+trl,trl_spad,plt/plt_spad,,numeric,,y,Leaf chlorophyll concentration (SPAD) [v1.2 CAS path]
+trl,trl_hv_date,trl/trl_hv/trl_hv_date,,date,,n,Harvest date in plot
+trl,trl_hv_date,plt/plt_hv/plt_hv_date,,date,,n,Harvest date in plot [v1.2 CAS path]
+trl,trl_hv_rot,trl/trl_hv/trl_hv_rot,,yesno,S1,n,Presence of roots with rot
+trl,trl_hv_rot,plt/plt_hv/plt_hv_rot,,yesno,S1,n,Presence of roots with rot [v1.2 CAS path]
+trl,trl_hv_pest_roots_n,trl/trl_hv/trl_hv_pest_roots_n,,numeric,,y,Number of roots affected by pests
+trl,trl_hv_pest_roots_n,plt/plt_hv/plt_hv_pest_roots_n,,numeric,,y,Number of roots affected by pests [v1.2 CAS path]
+trl,hv_fraction,trl/trl_hv/trl_hv_fractions/hv_fraction,trl/trl_hv/trl_hv_fractions,text,,n,hv_fraction
+trl,hv_fraction,plt/plt_hv/plt_hv_fractions/hv_fraction,plt/plt_hv/plt_hv_fractions,text,,n,hv_fraction [v1.2 CAS path]
+trl,hv_count,trl/trl_hv/trl_hv_fractions/hv_count,trl/trl_hv/trl_hv_fractions,numeric,,y,hv_fraction_label: number in plot
+trl,hv_count,plt/plt_hv/plt_hv_fractions/hv_count,plt/plt_hv/plt_hv_fractions,numeric,,y,hv_fraction_label: number in plot [v1.2 CAS path]
+trl,hv_mass,trl/trl_hv/trl_hv_fractions/hv_mass,trl/trl_hv/trl_hv_fractions,numeric,,y,hv_fraction_label: fresh mass in plot
+trl,hv_mass,plt/plt_hv/plt_hv_fractions/hv_mass,plt/plt_hv/plt_hv_fractions,numeric,,y,hv_fraction_label: fresh mass in plot [v1.2 CAS path]
+trl,hv_mass_unit,trl/trl_hv/trl_hv_fractions/hv_mass_unit,trl/trl_hv/trl_hv_fractions,text,,n,Unit of the fresh mass
+trl,hv_mass_unit,plt/plt_hv/plt_hv_fractions/hv_mass_unit,plt/plt_hv/plt_hv_fractions,text,,n,Unit of the fresh mass [v1.2 CAS path]
+trl,hv_sample_mass_g,trl/trl_hv/trl_hv_fractions/hv_sample_mass_g,trl/trl_hv/trl_hv_fractions,numeric,,y,hv_fraction_label: fresh mass of the lab sample (g)
+trl,hv_sample_mass_g,plt/plt_hv/plt_hv_fractions/hv_sample_mass_g,plt/plt_hv/plt_hv_fractions,numeric,,y,hv_fraction_label: fresh mass of the lab sample (g) [v1.2 CAS path]
+trl,trl_hv_sample_date,trl/trl_hv/trl_hv_sample_date,,date,,n,Harvest sampling date
+trl,trl_hv_sample_date,plt/plt_hv/plt_hv_sample_date,,date,,n,Harvest sampling date [v1.2 CAS path]
+trl,trl_pd_any,trl/trl_pd/trl_pd_any,,yesno,S1,n,Are the plants in this plot suffering from any problem?
+trl,trl_pd_any,plt/plt_pd/plt_pd_any,,yesno,S1,n,Are the plants in this plot suffering from any problem? [v1.2 CAS path]
+trl,trl_pd_type,trl/trl_pd/trl_pd_type,,select_multiple,,n,What are the plants suffering from?
+trl,trl_pd_type,plt/plt_pd/plt_pd_type,,select_multiple,,n,What are the plants suffering from? [v1.2 CAS path]
+trl,trl_pd_disease_n,trl/trl_pd/trl_pd_disease_n,,numeric,,y,How many plant diseases are present in the plot?
+trl,trl_pd_disease_n,plt/plt_pd/plt_pd_disease_n,,numeric,,y,How many plant diseases are present in the plot? [v1.2 CAS path]
+trl,pd_disease_no,trl/trl_pd/trl_pd_diseases/pd_disease_no,trl/trl_pd/trl_pd_diseases,text,,n,pd_disease_no
+trl,pd_disease_no,plt/plt_pd/plt_pd_diseases/pd_disease_no,plt/plt_pd/plt_pd_diseases,text,,n,pd_disease_no [v1.2 CAS path]
+trl,pd_disease,trl/trl_pd/trl_pd_diseases/pd_disease,trl/trl_pd/trl_pd_diseases,text,,n,Disease pd_disease_no
+trl,pd_disease,plt/plt_pd/plt_pd_diseases/pd_disease,plt/plt_pd/plt_pd_diseases,text,,n,Disease pd_disease_no [v1.2 CAS path]
+trl,pd_disease_oth,trl/trl_pd/trl_pd_diseases/pd_disease_oth,trl/trl_pd/trl_pd_diseases,text,,n,Other (specify)
+trl,pd_disease_oth,plt/plt_pd/plt_pd_diseases/pd_disease_oth,plt/plt_pd/plt_pd_diseases,text,,n,Other (specify) [v1.2 CAS path]
+trl,pd_disease_level,trl/trl_pd/trl_pd_diseases/pd_disease_level,trl/trl_pd/trl_pd_diseases,numeric,S26,n,Severity of this disease in the plot
+trl,pd_disease_level,plt/plt_pd/plt_pd_diseases/pd_disease_level,plt/plt_pd/plt_pd_diseases,numeric,S26,n,Severity of this disease in the plot [v1.2 CAS path]
+trl,trl_pd_pest_n,trl/trl_pd/trl_pd_pest_n,,numeric,,y,How many plant pests are present in the plot?
+trl,trl_pd_pest_n,plt/plt_pd/plt_pd_pest_n,,numeric,,y,How many plant pests are present in the plot? [v1.2 CAS path]
+trl,pd_pest_no,trl/trl_pd/trl_pd_pests/pd_pest_no,trl/trl_pd/trl_pd_pests,text,,n,pd_pest_no
+trl,pd_pest_no,plt/plt_pd/plt_pd_pests/pd_pest_no,plt/plt_pd/plt_pd_pests,text,,n,pd_pest_no [v1.2 CAS path]
+trl,pd_pest,trl/trl_pd/trl_pd_pests/pd_pest,trl/trl_pd/trl_pd_pests,text,,n,Pest pd_pest_no
+trl,pd_pest,plt/plt_pd/plt_pd_pests/pd_pest,plt/plt_pd/plt_pd_pests,text,,n,Pest pd_pest_no [v1.2 CAS path]
+trl,pd_pest_oth,trl/trl_pd/trl_pd_pests/pd_pest_oth,trl/trl_pd/trl_pd_pests,text,,n,Other (specify)
+trl,pd_pest_oth,plt/plt_pd/plt_pd_pests/pd_pest_oth,plt/plt_pd/plt_pd_pests,text,,n,Other (specify) [v1.2 CAS path]
+trl,pd_pest_level,trl/trl_pd/trl_pd_pests/pd_pest_level,trl/trl_pd/trl_pd_pests,numeric,S26,n,Severity of this pest in the plot
+trl,pd_pest_level,plt/plt_pd/plt_pd_pests/pd_pest_level,plt/plt_pd/plt_pd_pests,numeric,S26,n,Severity of this pest in the plot [v1.2 CAS path]
+trl,trl_pd_shoots_cut_n,trl/trl_pd/trl_pd_shoots_cut_n,,numeric,,y,Number of plants with shoots cut off by pests in this plot
+trl,trl_pd_shoots_cut_n,plt/plt_pd/plt_pd_shoots_cut_n,,numeric,,y,Number of plants with shoots cut off by pests in this plot [v1.2 CAS path]
+trl,trl_soil_date,trl/trl_soil/trl_soil_date,,date,,n,Soil sample date
+trl,trl_soil_date,plt/plt_soil/plt_soil_date,,date,,n,Soil sample date [v1.2 CAS path]
+trl,trl_micro_date,trl/trl_micro/trl_micro_date,,date,,n,Date of sampling for the microbial lab
+trl,trl_micro_date,plt/plt_micro/plt_micro_date,,date,,n,Date of sampling for the microbial lab [v1.2 CAS path]
+pro,pro_org_desc_rec,pro/pro_org_desc_rec,,text,,n,Audio: description of the informant's organisation; operations or role (prompt varies by rsp_role)
+pro,frm_varieties_txt,pro/frm_varieties_txt,,text,,n,What maize varieties do you currently produce and market (including pVAM and non-pVAM)?
+pro,pro_seed_sold_t_2024,pro/pro_seed_sold_t_2024,,numeric,,y,What quantity of maize seed did the company sell in 2024; pVAM and non-pVAM together (metric tonnes)?
+pro,pro_seed_sold_t_2025,pro/pro_seed_sold_t_2025,,numeric,,y,What quantity of maize seed did the company sell in 2025; pVAM and non-pVAM together (metric tonnes)?
+pro,pro_sales_channel_rec,pro/pro_sales_channel_rec,,text,,n,Audio recording: Do you sell directly to farmers or to input dealers?
+pro,pro_pvam_varieties_rec,pro/pro_pvam_varieties_rec,,text,,n,Audio recording: Could you specify the pVAM maize varieties you produce and their respective quantities?
+pro,pro_buyer_db_rec,pro/pro_buyer_db_rec,,text,,n,Audio recording: Do you maintain a database of your major buyers or distributors? If yes; can you describe the type of buyers and average pu
+pro,pro_sales_peak_rec,pro/pro_sales_peak_rec,,text,,n,Audio recording: What are your peak sales periods and patterns of recurrent purchases?
+pro,nds_challenge_prod_rec,pro/nds_challenge_prod_rec,,text,,n,Audio recording: What challenges is the company facing with regard to production and sales of pVAM maize seed?
+pro,pro_processors_rec,pro/pro_processors_rec,,text,,n,Audio recording: What do you know about pVAM maize processors in Kaduna — scale; location and product types?
+frm,frm_varieties_rec,frm/frm_varieties_rec,,text,,n,Audio: maize varieties grown (prompt varies by rsp_role)
+frm,frm_areas_rec,frm/frm_areas_rec,,text,,n,Audio recording: Where are the major maize-growing areas among your members (locations; LGAs)?
+frm,frm_area_pvam_rec,frm/frm_area_pvam_rec,,text,,n,Audio: land area under pVAM relative to non-pVAM maize
+frm,frm_seed_system_rec,frm/frm_seed_system_rec,,text,,n,Audio: sources of seed / grain (prompt varies by rsp_role)
+frm,frm_storage_rec,frm/frm_storage_rec,,text,,n,Audio: post-harvest storage and preservation practices (prompt varies by rsp_role)
+kno,kno_adapt_rec,kno/kno_adapt_rec,,text,,n,Audio recording: How well have pVAM maize varieties adapted to the agro-ecological zones in Northern Nigeria?
+kno,kno_findings_rec,kno/kno_findings_rec,,text,,n,Audio recording: What research findings exist regarding yield performance; pest resistance or soil suitability?
+kno,kno_trials_rec,kno/kno_trials_rec,,text,,n,Audio recording: What ongoing or completed trials exist for pVAM varieties in the region?
+kno,kno_dissem_rec,kno/kno_dissem_rec,,text,,n,Audio recording: How are findings shared with seed companies; extension agents or farmers?
+kno,kno_data_rec,kno/kno_data_rec,,text,,n,Audio recording: Could you share available data or findings from recent surveys or annual reports on pVAM production and adoption in Kaduna?
+kno,kno_farmer_aware,kno/kno_farmer_aware,,text,S26,n,What level of awareness do farmers have about pVAM maize varieties?
+kno,kno_farmer_aware_rec,kno/kno_farmer_aware_rec,,text,,n,Audio recording: Tell us more about farmers' awareness of pVAM varieties (well-informed or not).
+kno,kno_pvam_aware,kno/kno_pvam_aware,,yesno,S1,n,Have you heard of; or consumed; pro-vitamin A maize before?
+kno,kno_pvam_aware_rec,kno/kno_pvam_aware_rec,,text,,n,Audio recording: Tell us how you came to know of pro-vitamin A maize.
+kno,kno_local_name_rec,kno/kno_local_name_rec,,text,,n,Audio recording: If yes; what do you call it locally?
+kno,kno_health_benefit,kno/kno_health_benefit,,yesno,S1,n,Are you aware of any health benefits associated with pro-vitamin A maize?
+kno,kno_health_benefit_rec,kno/kno_health_benefit_rec,,text,,n,Audio recording: Which health benefits are you aware of?
+use,use_var_pref_rec,use/use_var_pref_rec,,text,,n,Audio: varieties preferred or performing best (prompt varies by rsp_role)
+use,use_motivation_rec,use/use_motivation_rec,,text,,n,Audio: factors driving adoption or variety choice (prompt varies by rsp_role)
+use,use_pvam_share,use/use_pvam_share,,text,S17,n,What proportion of farmers in your group currently plant pVAM maize?
+use,use_pvam_share_rec,use/use_pvam_share_rec,,text,,n,Audio recording: Tell us more about how many of your farmers plant pVAM maize.
+use,out_adopt_trend_rec,use/out_adopt_trend_rec,,text,,n,Audio recording: How has pVAM adoption evolved over recent years in your experience?
+use,use_adopt_rate_pct,use/use_adopt_rate_pct,,numeric,,y,What is the estimated pVAM adoption rate in your area (percentage of maize farmers)?
+use,exp_interventions_rec,use/exp_interventions_rec,,text,,n,Audio recording: Are there any value-chain interventions or partnerships that have influenced adoption or awareness?
+per,per_accept_rec,per/per_accept_rec,,text,,n,Audio: acceptance or perception of pVAM compared with white maize (prompt varies by rsp_role)
+per,per_pref_type,per/per_pref_type,,text,,n,What type of maize do you prefer?
+per,per_pref_why_rec,per/per_pref_why_rec,,text,,n,Audio recording: Why do you prefer that type of maize?
+cmp,cmp_pvam_quality_rec,cmp/cmp_pvam_quality_rec,,text,,n,Audio: pVAM compared with conventional maize; inputs or quality (prompt varies by rsp_role)
+fsn,fsn_maize_forms_rec,fsn/fsn_maize_forms_rec,,text,,n,Audio recording: In what form do you consume maize (products mainly eaten)?
+nds,nds_challenge_adopt_rec,nds/nds_challenge_adopt_rec,,text,,n,Audio recording: What challenges is the company facing with regard to adoption and acceptability of pVAM maize?
+nds,nds_challenge_store_rec,nds/nds_challenge_store_rec,,text,,n,Audio recording: Are there storage or quality challenges specific to pVAM maize?
+nds,nds_challenge_rec,nds/nds_challenge_rec,,text,,n,Audio: main challenges (prompt varies by rsp_role)
+nds,nds_improve_rec,nds/nds_improve_rec,,text,,n,Audio: recommendations (prompt varies by rsp_role)
+nds,pvm_notes_txt,nds/pvm_notes_txt,,text,,n,Key points of the interview; by question (recording declined)
+prg,prg_program,prg/prg_program,,text,,n,Programme code the survey serves (Program.code)
+prg,prg_project,prg/prg_project,,text,,n,Project code the survey belongs to (Project.code)
+prg,prg_kpi,prg/prg_kpi,,text,,n,KPI code the survey reports on (Kpi.code; PR1 to PR20)

@@ -51,6 +51,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -255,6 +256,9 @@ public class TrendService {
         List<UUID> programIds = programs.stream().map(Program::getId).toList();
         Map<UUID, Set<UUID>> kpisByProgram = pairs(programKpiRepository.findKpiIdsByPrograms(programIds));
         Map<UUID, Set<UUID>> projectsByProgram = pairs(projectKpiRepository.findProjectIdsByPrograms(programIds));
+        // plus the projects put in a program (even before they have indicators)
+        pairs(projectRepository.findProgramProjectPairs(programIds))
+                .forEach((program, ids) -> projectsByProgram.computeIfAbsent(program, k -> new HashSet<>()).addAll(ids));
         // the visible projects of all the programs, once, for their years, budgets and areas
         Map<UUID, Project> projectsById = projectRepository
                 .findAllById(projectsByProgram.values().stream().flatMap(Set::stream).filter(scope::canSeeProject)
@@ -302,7 +306,15 @@ public class TrendService {
                 .toList();
         Map<UUID, Set<UUID>> kpisByProject = pairs(links);
         Map<UUID, Set<UUID>> programsByProject = pairs(links.stream().map(r -> new Object[] { r[0], r[2] }).toList());
-        List<Project> projects = projectRepository.findAllById(kpisByProject.keySet()).stream()
+        // projects put in a program count too, even before they have indicators
+        Set<UUID> projectKeys = new HashSet<>(kpisByProject.keySet());
+        for (Object[] declared : projectRepository.findProjectProgramPairs()) {
+            if (programs.isEmpty() || programs.contains((UUID) declared[1])) {
+                projectKeys.add((UUID) declared[0]);
+                programsByProject.computeIfAbsent((UUID) declared[0], k -> new HashSet<>()).add((UUID) declared[1]);
+            }
+        }
+        List<Project> projects = projectRepository.findAllById(projectKeys).stream()
                 .filter(p -> scope.canSeeProject(p.getId()))
                 .filter(p -> only == null || only.contains(p.getId()))
                 .filter(p -> projectIds == null || projectIds.contains(p.getId()))
@@ -311,7 +323,7 @@ public class TrendService {
 
         List<ProjectSummaryResponse> result = new ArrayList<>();
         for (Project project : projects) {
-            Set<UUID> kpiIds = wanted(kpisByProject.get(project.getId()), filter);
+            Set<UUID> kpiIds = wanted(kpisByProject.getOrDefault(project.getId(), Set.of()), filter);
             List<KpiTrendResponse> trends = kpiIds.isEmpty() ? List.of()
                     : trends(new TrendRequest(kpiIds, filter.withProject(project.getId()), TrendGranularity.YEARS));
             Tally tally = tally(trends);

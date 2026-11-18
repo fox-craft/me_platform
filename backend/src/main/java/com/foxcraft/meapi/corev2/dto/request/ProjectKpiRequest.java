@@ -17,5 +17,6 @@ public record ProjectKpiRequest(
         String assetUid,
         String blockKey,
         String valueQuestion,
-        DisaggregatorConfig disaggregatorConfig) {
+        DisaggregatorConfig disaggregatorConfig,
+        Boolean inheritDisaggregatorConfig) {
 }

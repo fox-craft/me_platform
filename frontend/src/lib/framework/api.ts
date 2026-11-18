@@ -62,8 +62,13 @@ export const frameworkApi = {
   deleteProjectKpi: (id: string) => apiMutate<void>("DELETE", `/v2/project-kpis/${id}`),
 
   // ---- targets & baselines ----
-  targetsBaselines: (projectId: string, kpiId: string) =>
-    apiGet<Page<TargetBaseline>>(`/v2/targets-baselines${query({ projectId, kpiId, size: 200 })}`).then(
+  /** A project indicator's rows, or (projectId null) the KPI's institution-level rows. */
+  targetsBaselines: (projectId: string | null, kpiId: string) =>
+    apiGet<Page<TargetBaseline>>(
+      `/v2/targets-baselines${query(
+        projectId ? { projectId, kpiId, size: 200 } : { institutional: true, kpiId, size: 200 },
+      )}`,
+    ).then(
       (p) => p.content,
     ),
   createTargetBaseline: (body: TargetBaselineRequest) =>

@@ -89,7 +89,7 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
           </TableHead>
           <TableBody>
             {(indicators.data ?? []).map((pk) => {
-              const disaggregates = Object.keys(pk.disaggregatorConfig?.disaggregatorMappings ?? {});
+              const disaggregates = Object.keys(pk.effectiveDisaggregatorConfig?.disaggregatorMappings ?? {});
               return (
                 <TableRow key={pk.id} hover>
                   <TableCell sx={{ maxWidth: 280 }}>
@@ -126,7 +126,7 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
                     )}
                   </TableCell>
                   <TableCell>
-                    {pk.disaggregatorConfig?.aggregateMethod
+                    {!pk.inheritDisaggregatorConfig && pk.disaggregatorConfig?.aggregateMethod
                       ? AGGREGATION_LABELS[pk.disaggregatorConfig.aggregateMethod]
                       : "KPI default"}
                   </TableCell>

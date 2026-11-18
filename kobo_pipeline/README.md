@@ -106,6 +106,8 @@ Exit code is 1 when any project (dump), ProjectKpi (extract) or dump (geom) fail
 | `disaggregatorConfig.filterMappings` | `{"consent": "yes"}`: rows whose answer lacks the value are skipped (select_multiple aware) |
 | `disaggregatorConfig.aggregateMethod` | overrides the KPI's aggregation method |
 
+A KPI can carry the same `disaggregatorConfig` (disaggregators, admin and filter mappings; its `aggregateMethod` is not used) as an institution-level default. A ProjectKpi with `inherit_disaggregator_config` (the default for new ones) uses its KPI's, and the pipeline reads that instead of the ProjectKpi's own; with it off, the ProjectKpi's own applies.
+
 Question keys match by full path (`adm/adm0`) or bare name (`adm0`), preferring the block.
 
 `disaggregatorConfig.adminMappings` may also map `admin2_en` (used for the submissions' admin 2 only; outcomes stay at the finest of the three levels above).

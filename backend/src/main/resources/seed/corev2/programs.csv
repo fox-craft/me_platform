@@ -1,9 +1,14 @@
-code,name,summary,currency,start_year,end_year,status
-BIOTECH,Biotechnology,"Biotechnology and genetic improvement: genome editing, transformation and virus-resistant crops.",USD,2023,2026,ACTIVE
-BREED,Breeding,"Crop breeding across IITA's mandate crops, and the platforms that connect breeding programs.",USD,2023,2027,ACTIVE
-BREED-BAN,Banana and Plantain Breeding Program,Breeding better bananas and plantains for Africa.,USD,2018,2028,ACTIVE
-BREED-CAS,Cassava Breeding Program,"Cassava varieties with higher yield, disease resistance and farmer-preferred traits.",USD,2018,2028,ACTIVE
-BREED-COW,Cowpea Breeding Program,"Climate-resilient, market-preferred cowpea varieties.",USD,2019,2027,ACTIVE
-BREED-MZE,Maize Improvement Program,Improved maize for the savanna and mid-altitude zones.,USD,,,ACTIVE
-BREED-SOY,Soybean Breeding Program,"Productive, rust-tolerant soybean varieties.",USD,2023,2027,ACTIVE
-BREED-YAM,Yam Improvement Program,Yam varieties and seed systems for West Africa.,USD,2021,2026,ACTIVE
+code,name,science_area,status
+BIO,Biotechnology,Genetic Innovation Science Area,ACTIVE
+BREED,Breeding,Genetic Innovation Science Area,ACTIVE
+GENE,Genebank,Genetic Innovation Science Area,ACTIVE
+SEED,Seed System,Genetic Innovation Science Area,ACTIVE
+FARSA,Farming Systems Agronomy,Resilient Agrifood Systems Science Area,ACTIVE
+PLEA,Plant Health,Resilient Agrifood Systems Science Area,ACTIVE
+NRM,Natural Resource Management,Resilient Agrifood Systems Science Area,ACTIVE
+MECH,Mechanization,Resilient Agrifood Systems Science Area,ACTIVE
+FIAS,"Foresight, Impact Assessment and Scaling",Systems Transformation Science Area,ACTIVE
+RECLAD,Resilience and Climate Adaptation,Systems Transformation Science Area,ACTIVE
+NUTHE,Nutrition and Health,Systems Transformation Science Area,ACTIVE
+GEYSI,"Gender, Youth and Social Inclusion",Systems Transformation Science Area,ACTIVE
+VCMA,"Value-chains, Markets, and Agribusiness",Systems Transformation Science Area,ACTIVE

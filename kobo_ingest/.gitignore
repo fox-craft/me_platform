@@ -1,0 +1,8 @@
+.venv
+# Research data stays out of git: the migrated BioSSA records (GPS points, plot register, measurements),
+# the migration's flagged values, and the XML a dry run writes. Keep them on the machine that loads them.
+2-cassava-trial-CAS/data/*.csv
+2-cassava-trial-CAS/data/*.txt
+2-cassava-trial-CAS/reference/migration_issues.csv
+**/deploy_out/
+*.dump

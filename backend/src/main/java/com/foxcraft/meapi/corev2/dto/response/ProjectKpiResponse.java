@@ -19,5 +19,7 @@ public record ProjectKpiResponse(
         String blockKey,
         String valueQuestion,
         DisaggregatorConfig disaggregatorConfig,
+        boolean inheritDisaggregatorConfig,
+        DisaggregatorConfig effectiveDisaggregatorConfig,
         AuditResponse audit) {
 }

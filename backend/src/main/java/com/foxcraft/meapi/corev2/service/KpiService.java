@@ -1,6 +1,8 @@
 package com.foxcraft.meapi.corev2.service;
 
 import com.foxcraft.meapi.auth.access.AccessService;
+import com.foxcraft.meapi.auth.domain.AppEntity;
+import com.foxcraft.meapi.auth.repository.AppEntityRepository;
 import com.foxcraft.meapi.corev2.dto.request.KpiRequest;
 import com.foxcraft.meapi.corev2.dto.response.KpiResponse;
 import com.foxcraft.meapi.corev2.mapper.CoreV2Mapper;
@@ -24,6 +26,7 @@ public class KpiService {
     private final KpiRepository repository;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final AppEntityRepository entities;
 
     public Page<KpiResponse> list(String search, Pageable pageable) {
         boolean donorOnly = access.scope().policy().donorKpisOnly();
@@ -45,7 +48,9 @@ public class KpiService {
         if (repository.existsByCodeIgnoreCase(request.code())) {
             throw CoreV2Errors.conflict("KPI code already exists: " + request.code());
         }
-        return mapper.toResponse(repository.save(mapper.toEntity(request)));
+        Kpi entity = mapper.toEntity(request);
+        entity.setSource(source(request));
+        return mapper.toResponse(repository.save(entity));
     }
 
     @Transactional
@@ -55,12 +60,20 @@ public class KpiService {
             throw CoreV2Errors.conflict("KPI code already exists: " + request.code());
         }
         mapper.update(request, entity);
+        entity.setSource(source(request));
         return mapper.toResponse(repository.saveAndFlush(entity));
     }
 
     @Transactional
     public void delete(UUID id) {
         repository.delete(find(id));
+    }
+
+    /** The unit (tenant) the KPI's data comes from; none when not given. */
+    private AppEntity source(KpiRequest request) {
+        return request.sourceEntityId() == null ? null
+                : entities.findById(request.sourceEntityId())
+                        .orElseThrow(() -> CoreV2Errors.notFound("Source unit", request.sourceEntityId()));
     }
 
     Kpi find(UUID id) {

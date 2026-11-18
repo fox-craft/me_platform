@@ -12,19 +12,24 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
+  FormControlLabel,
+  FormHelperText,
   MenuItem,
   Stack,
+  Switch,
   TextField,
   Typography,
 } from "@mui/material";
+import { DisaggregationFields } from "./DisaggregationFields";
 import { IndicatorTargets } from "./IndicatorTargets";
-import { KeyValueEditor, OptionField, type KeyValueOption } from "./KeyValueEditor";
+import { OptionField, type KeyValueOption } from "./KeyValueEditor";
 import { useFormStructure, useProjectForms } from "@/lib/forms/queries";
 import { NUMERIC_TYPES, type FormQuestion } from "@/types/forms";
 import {
   useKpiOptions,
   useProgramKpis,
   useProgramOptions,
+  useProject,
   useProjectKpis,
   useSaveProjectKpi,
 } from "@/lib/framework/queries";
@@ -33,18 +38,45 @@ import {
   AGGREGATION_LABELS,
   COUNT_BASED,
   type AggregationMethod,
+  type DisaggregatorConfig,
   type Kpi,
   type ProjectKpi,
   type ProjectKpiRequest,
   type Ref,
 } from "@/types/framework";
 
-const ADMIN_KEYS = ["admin0_en", "region", "admin1_en"];
-
 const questionOption = (q: FormQuestion): KeyValueOption => ({
   value: q.path,
   label: [q.label, q.type].filter(Boolean).join(" · "),
 });
+
+/** The KPI's institution-level disaggregation, read-only, as an indicator that inherits it uses it. */
+function InheritedConfig({ config }: { config?: DisaggregatorConfig | null }) {
+  const rows: [string, string[]][] = [
+    ["Disaggregations", Object.entries(config?.disaggregatorMappings ?? {}).map(([k, v]) => `${k} → ${v}`)],
+    ["Admin areas", Object.entries(config?.adminMappings ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} → ${v}`)],
+    ["Filters", Object.entries(config?.filterMappings ?? {}).map(([k, v]) => `${k} = ${v}`)],
+  ];
+  if (rows.every(([, items]) => items.length === 0)) {
+    return <Alert severity="info">The KPI has no default disaggregation yet: totals only.</Alert>;
+  }
+  return (
+    <Stack spacing={1}>
+      {rows
+        .filter(([, items]) => items.length)
+        .map(([label, items]) => (
+          <Stack key={label} direction="row" sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+            <Typography variant="body2" color="text.secondary" sx={{ minWidth: 120 }}>
+              {label}
+            </Typography>
+            {items.map((item) => (
+              <Chip key={item} size="small" variant="outlined" label={item} sx={{ fontFamily: "monospace" }} />
+            ))}
+          </Stack>
+        ))}
+    </Stack>
+  );
+}
 
 /**
  * A project indicator: a KPI the project reports under one of its programs, and where its data
@@ -66,10 +98,13 @@ export function ProjectKpiFormDialog({
 }) {
   const save = useSaveProjectKpi();
   const allPrograms = useProgramOptions();
-  // a project sits under the programs its indicators report to; a new indicator joins them, so with
-  // a single program it is filled in and fixed, with several the choice is limited to them
+  // a project sits under the programs it was put in and those its indicators report to; a new indicator
+  // joins them, so with a single program it is filled in and fixed, with several the choice is limited to them
   const existing = useProjectKpis(projectId);
-  const projectProgramIds = [...new Set((existing.data ?? []).map((k) => k.program.id))];
+  const project = useProject(projectId);
+  const projectProgramIds = [
+    ...new Set([...(project.data?.programIds ?? []), ...(existing.data ?? []).map((k) => k.program.id)]),
+  ];
   const linkedKpiIds = new Set((existing.data ?? []).map((k) => k.kpi.id));
   const programOptions = (allPrograms.data ?? []).filter(
     (p) => !!indicator || projectProgramIds.length === 0 || projectProgramIds.includes(p.id),
@@ -86,6 +121,8 @@ export function ProjectKpiFormDialog({
     assetUid: indicator?.assetUid ?? "",
     blockKey: indicator?.blockKey ?? "",
     valueQuestion: indicator?.valueQuestion ?? "",
+    // new indicators inherit the KPI's disaggregation; the indicator's own config is kept while it does
+    inheritDisaggregatorConfig: indicator?.inheritDisaggregatorConfig ?? true,
     disaggregatorConfig: {
       disaggregatorMappings: cfg?.disaggregatorMappings ?? {},
       aggregateMethod: cfg?.aggregateMethod ?? null,
@@ -93,6 +130,7 @@ export function ProjectKpiFormDialog({
       filterMappings: cfg?.filterMappings ?? {},
     },
   }));
+  const inherit = form.inheritDisaggregatorConfig !== false;
   const programId = lockedProgram ? programOptions[0].id : form.programId;
   const set = <K extends keyof ProjectKpiRequest>(key: K, value: ProjectKpiRequest[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -116,13 +154,14 @@ export function ProjectKpiFormDialog({
   const programKpis = useProgramKpis(programId || undefined, {
     select: (links) => links.map((l) => l.kpi),
   });
-  // the KPI's own aggregation method, from the cached KPI list
-  const kpiMethods = useKpiOptions({
-    select: (kpis: Kpi[]) =>
-      Object.fromEntries(kpis.map((k) => [k.id, k.aggregationMethod])) as Record<string, AggregationMethod>,
+  // the KPI's own aggregation method and institution-level disaggregation, from the cached KPI list
+  const kpisById = useKpiOptions({
+    select: (kpis: Kpi[]) => Object.fromEntries(kpis.map((k) => [k.id, k])) as Record<string, Kpi>,
   });
+  const kpiMethod = kpisById.data?.[form.kpiId]?.aggregationMethod;
+  const inheritedConfig = kpisById.data?.[form.kpiId]?.disaggregatorConfig;
   const method: AggregationMethod | undefined =
-    form.disaggregatorConfig?.aggregateMethod ?? kpiMethods.data?.[form.kpiId];
+    (inherit ? null : form.disaggregatorConfig?.aggregateMethod) ?? kpiMethod;
   const countBased = !!method && COUNT_BASED.includes(method);
   const needsValue = !!form.blockKey && !!method && !countBased;
 
@@ -359,15 +398,16 @@ export function ProjectKpiFormDialog({
                   select
                   label="Aggregation"
                   sx={{ flex: 1, minWidth: 0 }}
-                  value={form.disaggregatorConfig?.aggregateMethod ?? ""}
+                  value={inherit ? "" : (form.disaggregatorConfig?.aggregateMethod ?? "")}
+                  disabled={inherit}
                   onChange={(e) =>
                     setCfg({
                       aggregateMethod: (e.target.value || null) as AggregationMethod | null,
                     })
                   }
                   helperText={
-                    kpiMethods.data?.[form.kpiId]
-                      ? `The KPI's default is ${AGGREGATION_LABELS[kpiMethods.data[form.kpiId]]}.`
+                    kpiMethod
+                      ? `The KPI's default is ${AGGREGATION_LABELS[kpiMethod]}.`
                       : "Overrides the KPI's method for this project."
                   }
                 >
@@ -410,34 +450,32 @@ export function ProjectKpiFormDialog({
                 )}
               </Stack>
               <Box>
-                <KeyValueEditor
-                  label="Disaggregations"
-                  help="Breakdown name → question key, e.g. sex → rsp_sex."
-                  value={form.disaggregatorConfig?.disaggregatorMappings ?? {}}
-                  onChange={(v) => setCfg({ disaggregatorMappings: v })}
-                  keyLabel="Disaggregate"
-                  valueOptions={structured ? (selectQuestions.length ? selectQuestions : allQuestions) : undefined}
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={inherit}
+                      onChange={(e) => set("inheritDisaggregatorConfig", e.target.checked)}
+                    />
+                  }
+                  label="Inherit the KPI's disaggregation"
                 />
+                <FormHelperText sx={{ mt: -0.5, ml: 6 }}>
+                  {inherit
+                    ? "Uses the disaggregations, admin areas and filters set on the KPI (Admin → Framework → KPIs). Turn off to define this indicator's own."
+                    : "This indicator's own disaggregations, admin areas and filters are used."}
+                </FormHelperText>
               </Box>
-              <KeyValueEditor
-                label="Admin areas"
-                help="Admin level → question key."
-                value={form.disaggregatorConfig?.adminMappings ?? {}}
-                onChange={(v) => setCfg({ adminMappings: v })}
-                fixedKeys={ADMIN_KEYS}
-                keyLabel="Level"
-                valueOptions={structured ? allQuestions : undefined}
-              />
-              <KeyValueEditor
-                label="Filters"
-                help="Only submissions where the question has this value count, e.g. consent → yes."
-                value={form.disaggregatorConfig?.filterMappings ?? {}}
-                onChange={(v) => setCfg({ filterMappings: v })}
-                keyLabel="Question key"
-                valueLabel="Required value"
-                keyOptions={structured ? allQuestions : undefined}
-                valueOptions={structured ? choicesOf : undefined}
-              />
+              {inherit ? (
+                <InheritedConfig config={inheritedConfig} />
+              ) : (
+                <DisaggregationFields
+                  value={form.disaggregatorConfig}
+                  onChange={setCfg}
+                  disaggregateOptions={structured ? (selectQuestions.length ? selectQuestions : allQuestions) : undefined}
+                  questionOptions={structured ? allQuestions : undefined}
+                  choicesOf={structured ? choicesOf : undefined}
+                />
+              )}
             </Stack>
           </Box>
           {indicator ? (

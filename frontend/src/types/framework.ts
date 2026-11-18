@@ -31,6 +31,11 @@ export interface Kpi {
   name: string;
   details?: string | null;
   category?: string | null;
+  /** The unit (entity) the KPI's data comes from. */
+  sourceEntityId?: string | null;
+  sourceEntityName?: string | null;
+  /** The institution-level default disaggregations, admin areas and filters; project indicators inherit it. */
+  disaggregatorConfig?: DisaggregatorConfig | null;
   unit?: string | null;
   aggregationMethod: AggregationMethod;
   donorRelevant: boolean;
@@ -43,6 +48,8 @@ export interface KpiRequest {
   name: string;
   details?: string;
   category?: string;
+  sourceEntityId?: string | null;
+  disaggregatorConfig?: DisaggregatorConfig | null;
   unit?: string;
   aggregationMethod: AggregationMethod;
   donorRelevant: boolean;
@@ -121,6 +128,8 @@ export interface Project {
   currency?: string | null;
   ownerEntityId?: string | null;
   linkedEntityIds: string[];
+  /** The programs the project was put in (it is also in those its indicators report under). */
+  programIds: string[];
   startYear?: number | null;
   endYear?: number | null;
   /** the total project budget, in `currency` */
@@ -138,6 +147,7 @@ export interface ProjectRequest {
   currency?: string | null;
   ownerEntityId?: string | null;
   linkedEntityIds?: string[];
+  programIds?: string[];
   startYear?: number | null;
   endYear?: number | null;
   budget?: number | null;
@@ -165,7 +175,11 @@ export interface ProjectKpi {
   assetUid?: string | null;
   blockKey?: string | null;
   valueQuestion?: string | null;
+  /** The indicator's own config; ignored while it inherits the KPI's. */
   disaggregatorConfig?: DisaggregatorConfig | null;
+  inheritDisaggregatorConfig: boolean;
+  /** The config in force: the KPI's when inherited, else the indicator's own. */
+  effectiveDisaggregatorConfig?: DisaggregatorConfig | null;
   audit?: Audit;
 }
 
@@ -180,6 +194,8 @@ export interface ProjectKpiRequest {
   blockKey?: string | null;
   valueQuestion?: string | null;
   disaggregatorConfig?: DisaggregatorConfig | null;
+  /** true (the default for new indicators): use the KPI's disaggregator config. */
+  inheritDisaggregatorConfig?: boolean;
 }
 
 export type ActivityStatus = "PLANNED" | "IN_PROGRESS" | "ON_HOLD" | "COMPLETED" | "CANCELLED";

@@ -121,6 +121,10 @@ public final class CoreV2Specifications {
                 p.add(disaggregateContains(root, cb, pairs));
             if (f.type() != null)
                 p.add(cb.equal(root.get("type"), f.type()));
+            if (Boolean.TRUE.equals(f.institutional())) {
+                p.add(cb.isNull(root.get("program")));
+                p.add(cb.isNull(root.get("project")));
+            }
             return cb.and(p.toArray(new Predicate[0]));
         };
     }

@@ -30,7 +30,8 @@ export const qk = {
   },
   targetsBaselines: {
     all: ["targets-baselines"] as const,
-    byIndicator: (projectId: string, kpiId: string) => ["targets-baselines", projectId, kpiId] as const,
+    byIndicator: (projectId: string | null, kpiId: string) =>
+      ["targets-baselines", projectId ?? "institution", kpiId] as const,
   },
   forms: {
     all: ["forms"] as const,
