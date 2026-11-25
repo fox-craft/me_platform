@@ -1,0 +1,629 @@
+{
+ "name": "SSV v1.2 · 02 RSP — Respondent identification",
+ "module": "RSP",
+ "order": 2,
+ "prefix": "rsp_",
+ "description": "Standardized Survey Vocabulary v1.2, Module RSP (Respondent identification). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/02_ssv_rsp_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "rsp_roster_id · Respondent selected from a pre-loaded participant list (external CSV)…",
+   "variables": [
+    "rsp_roster_id"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one rsp_roster_id",
+     "name": "rsp_roster_id",
+     "label::English (en)": "Respondent selected from a pre-loaded participant list (external CSV), by ID",
+     "hint::English (en)": "Sources: CB, EF1, EF2. Replace the placeholder list with the roster (or use a select_one_from_file)."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_roster_id",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_roster_id",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_roster_id",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_verify · Confirmation that the listed person is the person being interviewed;…",
+   "variables": [
+    "rsp_verify"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "rsp_verify",
+     "label::English (en)": "Confirmation that the listed person is the person being interviewed; 'No' routes to manual identification",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_name · Respondent full name (text; spelling checked against roster)",
+   "variables": [
+    "rsp_name"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "rsp_name",
+     "label::English (en)": "Respondent full name (text; spelling checked against roster)",
+     "hint::English (en)": "Sources: AC, CB, EF1, EF2."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_sex · Sex of respondent",
+   "variables": [
+    "rsp_sex"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one sex",
+     "name": "rsp_sex",
+     "label::English (en)": "Sex of respondent",
+     "required": "yes"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "sex",
+     "name": "female",
+     "label::English (en)": "Female"
+    },
+    {
+     "list_name": "sex",
+     "name": "male",
+     "label::English (en)": "Male"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_age · Age in completed years",
+   "variables": [
+    "rsp_age"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "rsp_age",
+     "label::English (en)": "Age in completed years",
+     "hint::English (en)": "-98 refused, -99 don't know",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 16 and . <= 120)",
+     "constraint_message::English (en)": "16-120, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_role · Respondent category relative to the program (e.g., farmer; farmer pro…",
+   "variables": [
+    "rsp_role"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one rsp_role",
+     "name": "rsp_role",
+     "label::English (en)": "Respondent category relative to the program (e.g., farmer; farmer promoter; sector agronomist; district agronomist; expert category)",
+     "hint::English (en)": "Sources: All."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_role",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_role",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_role",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_phone1 · Primary phone number",
+   "variables": [
+    "rsp_phone1"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "rsp_phone1",
+     "label::English (en)": "Primary phone number",
+     "hint::English (en)": "Digits only, with country code where used.",
+     "constraint": "regex(., '^\\+?[0-9]{9,13}$')",
+     "constraint_message::English (en)": "9-13 digits, optional leading +"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_phone2 · Alternate or trusted phone number (for incentive delivery)",
+   "variables": [
+    "rsp_phone2"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "rsp_phone2",
+     "label::English (en)": "Alternate or trusted phone number (for incentive delivery)",
+     "constraint": "regex(., '^\\+?[0-9]{9,13}$')",
+     "constraint_message::English (en)": "9-13 digits, optional leading +"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_prior_contact · Whether respondent (or household member) was interviewed in a named e…",
+   "variables": [
+    "rsp_prior_contact"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "rsp_prior_contact",
+     "label::English (en)": "Whether respondent (or household member) was interviewed in a named earlier study/campaign",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_educ_years · Education: completed years of schooling",
+   "variables": [
+    "rsp_educ_years"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "rsp_educ_years",
+     "label::English (en)": "Education: completed years of schooling",
+     "hint::English (en)": "-98 refused, -99 don't know",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 25)",
+     "constraint_message::English (en)": "0-25, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "rsp_marital · Marital status (married / single / widowed / divorced / separated / o…",
+   "variables": [
+    "rsp_marital",
+    "rsp_marital_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one rsp_marital",
+     "name": "rsp_marital",
+     "label::English (en)": "Marital status (married / single / widowed / divorced / separated / other + specify)",
+     "hint::English (en)": "Sources: AOS, ICT, RED, TR2, GST, RDE."
+    },
+    {
+     "type": "text",
+     "name": "rsp_marital_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "${rsp_marital}='other'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_marital",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_marital",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_marital",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_marital",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_lang · Languages spoken (multi + other)",
+   "variables": [
+    "rsp_lang"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple rsp_lang",
+     "name": "rsp_lang",
+     "label::English (en)": "Languages spoken (multi + other)",
+     "hint::English (en)": "Sources: FBL, FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_lang",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_lang",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_lang",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_religion · Religion (coded + other); collect only where analytically required",
+   "variables": [
+    "rsp_religion"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one rsp_religion",
+     "name": "rsp_religion",
+     "label::English (en)": "Religion (coded + other); collect only where analytically required",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_religion",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_religion",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_religion",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "rsp_group_member · Is the respondent a member of a producer organisation, cooperative or…",
+   "variables": [
+    "rsp_group_member",
+    "rsp_group_type",
+    "rsp_group_name"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "rsp_group_member",
+     "label::English (en)": "Is the respondent a member of a producer organisation, cooperative or farmer group?"
+    },
+    {
+     "type": "select_one rsp_group_type",
+     "name": "rsp_group_type",
+     "label::English (en)": "Type of group",
+     "relevant": "${rsp_group_member}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "rsp_group_name",
+     "label::English (en)": "Name of the group",
+     "relevant": "${rsp_group_member}='yes'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "rsp_group_type",
+     "name": "cooperative",
+     "label::English (en)": "Cooperative"
+    },
+    {
+     "list_name": "rsp_group_type",
+     "name": "producer_org",
+     "label::English (en)": "Producer organisation"
+    },
+    {
+     "list_name": "rsp_group_type",
+     "name": "farmer_group",
+     "label::English (en)": "Farmer / self-help group"
+    },
+    {
+     "list_name": "rsp_group_type",
+     "name": "other",
+     "label::English (en)": "Other"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_program_id · Program/beneficiary ID linking to the project register (e.g., Olam fa…",
+   "variables": [
+    "rsp_program_id"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "rsp_program_id",
+     "label::English (en)": "Program/beneficiary ID linking to the project register (e.g., Olam farmer ID)",
+     "hint::English (en)": "Sources: TR2, TRD."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_farmer_type · Program segmentation typology of the respondent (e.g., typology A–D)",
+   "variables": [
+    "rsp_farmer_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one rsp_farmer_type",
+     "name": "rsp_farmer_type",
+     "label::English (en)": "Program segmentation typology of the respondent (e.g., typology A–D)",
+     "hint::English (en)": "Sources: TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "rsp_farmer_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_farmer_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "rsp_farmer_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "rsp_is_beneficiary · [DESIGN REQUIRED] Whether the respondent is the beneficiary or a proxy; a bnf…",
+   "variables": [
+    "rsp_is_beneficiary"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "rsp_is_beneficiary_design",
+     "label::English (en)": "[DESIGN REQUIRED] rsp_is_beneficiary: Whether the respondent is the beneficiary or a proxy; a bnf_ mirror set (name, sex, age, education) identifies the beneficiary when proxied",
+     "hint::English (en)": "Response set: S1 + bnf_*. Build this structure per study, keeping the 'rsp_is_beneficiary' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "rsp_displaced · [DESIGN REQUIRED] Displacement block: refugee/host status, camp, country of o…",
+   "variables": [
+    "rsp_displaced"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "rsp_displaced_design",
+     "label::English (en)": "[DESIGN REQUIRED] rsp_displaced: Displacement block: refugee/host status, camp, country of origin, years in country; any biometric/refugee ID follows the PII rule of §3.4",
+     "hint::English (en)": "Response set: Coded block. Build this structure per study, keeping the 'rsp_displaced' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "rsp_recontact · May we call you back for a follow-up interview?",
+   "variables": [
+    "rsp_recontact",
+    "rsp_recontact_sms",
+    "rsp_recontact_number"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-rsp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "rsp_recontact",
+     "label::English (en)": "May we call you back for a follow-up interview?",
+     "required": "yes"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "rsp_recontact_sms",
+     "label::English (en)": "May we send you SMS messages about this study?",
+     "relevant": "${rsp_recontact}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "rsp_recontact_number",
+     "label::English (en)": "Preferred number for recontact",
+     "relevant": "${rsp_recontact}='yes'",
+     "constraint": "regex(., '^\\+?[0-9]{9,13}$')",
+     "constraint_message::English (en)": "9-13 digits, optional leading +"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

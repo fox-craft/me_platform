@@ -1,0 +1,15 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+rsp,exp_demo_hosted,rsp/exp_demo_hosted,,yesno,S1,n,2.4 Has the farmer hosted a demo garden before? [RDE]
+rsp,scf_champion,rsp/scf_champion,,text,,n,Select the scaling champion the enabler works with [SCF]
+rsp,scf_champion_oth,rsp/scf_champion_oth,,text,,n,Write the scaling champion's name [SCF]
+rsp,scf_champion_phone,rsp/scf_champion_phone,,text,,n,Primary phone number of the scaling champion [SCF]
+rsp,scf_champion_village,rsp/scf_champion_village,,text,,n,Village where the scaling champion lives [SCF]
+rsp,mon_cascade_confirm,rsp/mon_cascade_confirm,,yesno,S1,n,Has a farmer promoter called you to ask how many banana farmers you trained on controlling and preventing BXW in your village? [SCF]
+mon,mon_cascade,mon/mon_cascade,,yesno,S1,n,Has the scaling champion been able to follow up with the assigned scaling enablers in the last two weeks? [SCF]
+mon,mon_cascade_n,mon/mon_cascade_n,,numeric,,y,How many scaling enablers did the scaling champion call and support in the last two weeks? [SCF]
+mon,mon_engage_2w,mon/mon_engage_2w,,yesno,S1,n,"During the last two weeks, were the scaling enablers under the SC's supervision able to approach farmers? [SCF]"
+mon,mon_engage_total,mon/mon_engage_total,,numeric,,y,"During the last two weeks, how many farmers in total were engaged by the scaling enablers assigned to the SC? [SCF]"
+mon,mon_engage_m,mon/mon_engage_m,,numeric,,y,... of whom male farmers [SCF]
+mon,mon_engage_f,mon/mon_engage_f,,numeric,,y,... of whom female farmers [SCF]
+frm,ay_season_label,frm/frm_area_yield/ay_season_label,frm/frm_area_yield,text,,n,ay_season_label (repeat) [AOS]
+frm,prc_count,frm/frm_practice/prc_count,frm/frm_practice,numeric,,y,How many pest traps do you have in this crop? (repeat) [AOS]

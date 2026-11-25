@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSV v1.4 Question Library — Block Reference</title>
+</head>
+<body>
+<main>
+<h1>SSV v1.4 Question Library — Block Reference</h1><p>Nov 24, 2026</p>
+<p>This reference lists every row of the 26 Question Library blocks of the Standardized Survey Vocabulary (SSV) v1.4, exactly as the block files define them, with every choice list. It is generated from the files in <code>ssv-warehouse/library-blocks-v1.4/</code>; if a block and this document ever disagree, the block file is right.</p>
+<h2>How to read this reference</h2>
+<p>Each block has one table, in form order, then the choice lists only that block uses. Lists used by several blocks (such as <code>yes_no</code> and the numbered scales) are in the appendix at the end.</p>
+<table><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
+<tr><td>#</td><td>Row position within the block (end-of-group rows are left out).</td></tr>
+<tr><td>Name</td><td>The canonical question name. Keep it unchanged in any form: the warehouse and KPI crosswalk read it.</td></tr>
+<tr><td>Type</td><td>The XLSForm type. <code>select_one &lt;list&gt;</code> / <code>select_multiple &lt;list&gt;</code> name the choice list the question uses. <code>calculate</code> rows store a value without asking anything. <code>note</code> rows show text only. <code>begin_group</code> / <code>begin_repeat</code> start a group or repeat. Each block is one outer group; rows inside a nested group or repeat are marked ↳ in the Name column.</td></tr>
+<tr><td>Label</td><td>The question text (English). Words in [BRACKETS] are placeholders the study fills in.</td></tr>
+<tr><td>Hint</td><td>Guidance shown under the question. Hints that cite sources or tell the designer what to replace are for the designer: clear them before deploying.</td></tr>
+<tr><td>Req.</td><td><code>yes</code> = the question must be answered before the form can move on.</td></tr>
+<tr><td>Logic</td><td><b>Show if</b> (relevant): the question appears only when this is true. <b>Constraint</b>: the rule an answer must meet, with the error message in quotes. <b>Calc</b>: the calculation for a <code>calculate</code> row. <b>Choice filter</b>: limits the options to those matching an earlier answer (cascading lists). <b>Repeat count</b>, <b>Default</b> and <b>Appearance</b> as in XLSForm.</td></tr></tbody></table>
+<p>Conventions that apply throughout:</p><ul>
+<li><code>${name}</code> in a rule refers to another question's answer; <code>.</code> refers to the current answer.</li>
+<li><b>-97 / -98 / -99</b> in numeric constraints are the vocabulary's reserved codes, allowed on every numeric question: -97 = not applicable, -98 = refused, -99 = don't know.</li>
+<li><b>[DESIGN REQUIRED]</b> and <b>[PATTERN]</b> notes describe a structure each study builds under the same name prefix. Build it, then delete the note.</li>
+<li><b>Placeholder lists</b> (<code>opt_1 … opt_3</code>, the enumerator roster, the <code>adm1</code>–<code>adm4</code> gazetteer, the TRL pest and disease lists, and the EVT/INV project, partner, innovation and crop lists) must be replaced with the study's own options before deployment. Keep the list names. The event class, type and focus lists are vocabulary lists: studies do not edit them.</li>
+<li><b>Suffixes</b>: <code>_oth</code> = "other, specify" text; <code>_txt</code> = typed notes of an open answer; <code>_rec</code> = an audio recording of an open answer (ask <code>adm_consent_record</code> first). <code>nds_scaleup_rec</code> is the one exception: a list of recommendations, named before the rule.</li></ul>
+<h2>The 26 blocks at a glance</h2>
+<p>v1.4 has 26 blocks: the 24 from v1.3, unchanged except where noted, plus the new <b>25 EVT</b> and <b>26 INV</b>. Nothing from v1.3 was renamed, removed or re-scaled, so forms built from v1.3 blocks keep working. v1.4 adds a second kind of record, the <b>event report</b> (<code>adm_mode</code> = <code>event_report</code>): one record per event, built from ADM + EVT + INV + CLS, with the participants as instances of the repeat <code>evt_participants</code>.</p>
+<table><thead><tr><th>#</th><th>Module</th><th>Ready questions</th><th>Needs study-specific design</th><th>Change from v1.3</th></tr></thead><tbody>
+<tr><td>01</td><td>ADM — Administration and metadata</td><td>23</td><td>—</td><td>+ event_report mode</td></tr>
+<tr><td>02</td><td>RSP — Respondent identification</td><td>24</td><td><code>rsp_is_beneficiary</code>, <code>rsp_displaced</code></td><td>+ rsp_age_band (S39)</td></tr>
+<tr><td>03</td><td>PRO — Professional and organizational profile</td><td>17</td><td>—</td><td>+ pro_job_title</td></tr>
+<tr><td>04</td><td>TEC — Technology access and assets</td><td>22</td><td>—</td><td>—</td></tr>
+<tr><td>05</td><td>KNO — Knowledge and awareness</td><td>22</td><td>—</td><td>—</td></tr>
+<tr><td>06</td><td>EXP — Program exposure</td><td>18</td><td><code>exp_materials_qty</code>, <code>exp_demo</code></td><td>—</td></tr>
+<tr><td>07</td><td>USE — Usage and adoption</td><td>25</td><td>—</td><td>—</td></tr>
+<tr><td>08</td><td>PER — Perceptions and attitudes</td><td>21</td><td><code>per_benefit_*</code></td><td>—</td></tr>
+<tr><td>09</td><td>OUT — Outcomes and behavior change</td><td>23</td><td><code>out_new_applied</code>, <code>out_practice_audit</code></td><td>—</td></tr>
+<tr><td>10</td><td>CMP — Comparative evaluation</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>11</td><td>ECO — Economics and livelihood</td><td>13</td><td><code>eco_inc_seasonal</code>, <code>eco_incsrc_matrix</code>, <code>eco_cost</code></td><td>—</td></tr>
+<tr><td>12</td><td>NDS — Needs and recommendations</td><td>21</td><td><code>nds_qty_needed</code></td><td>—</td></tr>
+<tr><td>13</td><td>CLS — Closing</td><td>8</td><td><code>cls_debrief</code></td><td>—</td></tr>
+<tr><td>14</td><td>ELI — Expert elicitation</td><td>1</td><td><code>eli_item_validate</code>, <code>eli_swot_s</code>, <code>eli_swot_w</code>, <code>eli_swot_o</code>, <code>eli_swot_t</code>, <code>eli_model_complete</code></td><td>—</td></tr>
+<tr><td>15</td><td>HHD — Household demography and composition</td><td>4</td><td><code>hhd_comp</code>, <code>hhd_max_educ</code></td><td>—</td></tr>
+<tr><td>16</td><td>FRM — Farm profile and production</td><td>12</td><td><code>frm_area_yield</code>, <code>frm_trees</code></td><td>—</td></tr>
+<tr><td>17</td><td>PLT — Plot characterization</td><td>9</td><td><code>plt_context</code></td><td>—</td></tr>
+<tr><td>18</td><td>FSN — Food security and nutrition</td><td>6</td><td><code>fsn_hdds</code>, <code>fsn_mdd</code>, <code>fsn_food_env</code></td><td>—</td></tr>
+<tr><td>19</td><td>RES — Shocks and resilience</td><td>5</td><td>—</td><td>—</td></tr>
+<tr><td>20</td><td>NET — Social network elicitation</td><td>9</td><td><code>net_alter_adopt</code></td><td>—</td></tr>
+<tr><td>21</td><td>ENV — Environment and natural resources</td><td>14</td><td><code>env_soil</code>, <code>env_trees</code></td><td>—</td></tr>
+<tr><td>22</td><td>GEN — Gender and intra-household decision-making</td><td>3</td><td><code>gen_sexdisagg</code></td><td>—</td></tr>
+<tr><td>23</td><td>MON — Monitoring and supervision</td><td>16</td><td>—</td><td>—</td></tr>
+<tr><td>24</td><td>TRL — Trial measurements</td><td>50</td><td>—</td><td>—</td></tr>
+<tr><td>25</td><td>EVT — Events and participants</td><td>40</td><td>—</td><td>new module</td></tr>
+<tr><td>26</td><td>INV — Innovations</td><td>9</td><td>—</td><td>new module</td></tr>
+</tbody></table>
+<h2>01 ADM — Administration and metadata</h2>
+<p>File <code>01_ssv_adm_block.xlsx</code> · 23 ready questions · needs study design: — · change from v1.3: + event_report mode</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>adm</td><td>begin_group</td><td>Administration</td><td>Standardized Survey Vocabulary v1.4 — Module ADM. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>adm_enum_id</td><td>select_one enumerators</td><td>Enumerator: select your name</td><td>From the project enumerator roster (replace the placeholder list in the choices sheet).</td><td>yes</td><td></td></tr>
+<tr><td>3</td><td>adm_enum_id_oth</td><td>text</td><td>Enumerator: specify your name</td><td></td><td>yes</td><td>Show if: ${adm_enum_id}='other'</td></tr>
+<tr><td>4</td><td>adm_enum_entry_pattern</td><td>note</td><td>[PATTERN] Scan-or-type enumerator entry: where enumerators carry an ID barcode, replace the roster select with adm_enum_entry (select_one entry_method: scan / manual), adm_enum_scan (barcode), adm_enum_typed (text) and make adm_enum_id a calculate: if(adm_enum_entry = scan, adm_enum_scan, adm_enum_typed) (reference each name with a dollar sign and braces). Delete this note.</td><td>As in the BioSSA cassava trial form (CAS). adm_enum_id keeps its name, so the warehouse spine is unchanged.</td><td></td><td></td></tr>
+<tr><td>5</td><td>adm_mode</td><td>select_one mode</td><td>How is this interview administered?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>6</td><td>adm_cati_time_ok</td><td>select_one yes_no</td><td>Phone interview: does the respondent have about [DURATION] minutes available now?</td><td>If no, arrange a call-back and end.</td><td></td><td>Show if: ${adm_mode}='phone'</td></tr>
+<tr><td>7</td><td>adm_cati_battery_ok</td><td>select_one yes_no</td><td>Phone interview: is the respondent's phone sufficiently charged to complete the call?</td><td></td><td></td><td>Show if: ${adm_mode}='phone'</td></tr>
+<tr><td>8</td><td>adm_date</td><td>date</td><td>Data collection date</td><td>Defaults to today. Change it only when entering a paper field sheet from an earlier day.</td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"<br/>Default: today()</td></tr>
+<tr><td>9</td><td>adm_anon</td><td>calculate</td><td></td><td></td><td></td><td>Calc: 'no'</td></tr>
+<tr><td>10</td><td>adm_ssv_version</td><td>calculate</td><td></td><td></td><td></td><td>Calc: '1.4'</td></tr>
+<tr><td>11</td><td>adm_anon_notice</td><td>note</td><td>This survey is anonymous. No name, phone number, ID or location that could identify you is collected. By continuing you agree that your answers may be used in aggregate.</td><td></td><td></td><td>Show if: ${adm_anon}='yes'</td></tr>
+<tr><td>12</td><td>adm_audio</td><td>calculate</td><td></td><td></td><td></td><td>Calc: 'no'</td></tr>
+<tr><td>13</td><td>adm_consent_script</td><td>note</td><td>Read to the respondent: My name is [ENUMERATOR] and I work with [PROJECT / ORGANISATION]. We are conducting a survey about [SUBJECT] to [PURPOSE]. The interview takes about [DURATION] minutes. Your answers will be kept confidential and reported only in combination with other people's answers. Participation is voluntary: you may skip any question or stop at any time, and this will not affect any service or benefit you receive. Do you have any questions for me before we begin?</td><td>Replace the bracketed placeholders with the study's details before deployment.</td><td></td><td>Show if: ${adm_anon}!='yes' and ${adm_mode}!='monitoring' and ${adm_mode}!='field_measurement' and ${adm_mode}!='event_report'</td></tr>
+<tr><td>14</td><td>adm_consent</td><td>select_one yes_no</td><td>Does the respondent agree to participate?</td><td>Record the explicit answer. 'No' ends the interview after the next question.</td><td>yes</td><td>Show if: ${adm_anon}!='yes' and ${adm_mode}!='monitoring' and ${adm_mode}!='field_measurement' and ${adm_mode}!='event_report'</td></tr>
+<tr><td>15</td><td>adm_consent_record</td><td>select_one yes_no</td><td>Does the respondent agree to the interview being audio-recorded?</td><td>If no, type the key points of each answer instead (the form's _txt notes fields).</td><td>yes</td><td>Show if: ${adm_consent}='yes' and ${adm_audio}='yes'</td></tr>
+<tr><td>16</td><td>adm_consent_undstd</td><td>select_one yes_no</td><td>Comprehension check: does the respondent confirm they understood what was explained?</td><td></td><td></td><td>Show if: ${adm_consent}='yes'</td></tr>
+<tr><td>17</td><td>adm_consent_reexplain</td><td>note</td><td>Re-explain the purpose, duration, confidentiality and the right to stop, in the respondent's own words. Then update the comprehension check above; if the respondent still does not understand, do not continue.</td><td></td><td></td><td>Show if: ${adm_consent_undstd}='no'</td></tr>
+<tr><td>18</td><td>adm_consent_decline</td><td>text</td><td>Reason given for declining (if any)</td><td>Optional. Record briefly, then thank the respondent and end.</td><td></td><td>Show if: ${adm_consent}='no' <br/>Appearance: multiline</td></tr>
+<tr><td>19</td><td>adm_end_declined</td><td>note</td><td>Thank the respondent for their time. End the interview here — submit the form so the refusal is recorded.</td><td></td><td></td><td>Show if: ${adm_consent}='no'</td></tr>
+<tr><td>20</td><td>adm_eligible</td><td>select_one yes_no</td><td>Is the respondent eligible for this survey?</td><td>Criteria: [ELIGIBILITY CRITERIA, e.g. aged 16 or over; member of a participating household]. Set in the host form's instructions.</td><td>yes</td><td>Show if: ${adm_consent}='yes'</td></tr>
+<tr><td>21</td><td>adm_eligible_end</td><td>note</td><td>The respondent is not eligible. If the sampling protocol allows a replacement respondent, end this form and start a new one for the replacement; otherwise thank the respondent and end.</td><td></td><td></td><td>Show if: ${adm_eligible}='no'</td></tr>
+<tr><td>22</td><td>adm_id_scan</td><td>barcode</td><td>Scan the respondent's program ID card (if available)</td><td>Optional. Leave blank if the respondent has no card; RSP module records the ID manually.</td><td></td><td>Show if: ${adm_consent}='yes'</td></tr>
+<tr><td>23</td><td>adm_adm1</td><td>select_one adm1</td><td>Administrative level 1 (province)</td><td></td><td>yes</td><td></td></tr>
+<tr><td>24</td><td>adm_adm2</td><td>select_one adm2</td><td>Administrative level 2 (district)</td><td></td><td>yes</td><td>Choice filter: adm1=${adm_adm1}</td></tr>
+<tr><td>25</td><td>adm_adm3</td><td>select_one adm3</td><td>Administrative level 3 (sector)</td><td></td><td></td><td>Choice filter: adm2=${adm_adm2}</td></tr>
+<tr><td>26</td><td>adm_adm4</td><td>select_one adm4</td><td>Administrative level 4 (cell / village)</td><td></td><td></td><td>Choice filter: adm3=${adm_adm3}</td></tr>
+<tr><td>27</td><td>adm_site_type</td><td>select_one site_type</td><td>Where is the interview taking place?</td><td></td><td></td><td></td></tr>
+<tr><td>28</td><td>adm_gps</td><td>geopoint</td><td>Record the GPS location of the interview or site</td><td>Wait for accuracy below 10 m where possible. Not collected for phone or online interviews.</td><td></td><td>Show if: ${adm_mode}='in_person' or ${adm_mode}='workshop' or ${adm_mode}='field_measurement'</td></tr>
+<tr><td>29</td><td>adm_study_arm</td><td>select_one arm</td><td>Study arm</td><td>From the sample list. Leave blank for studies without a control/intervention design.</td><td></td><td></td></tr>
+<tr><td>30</td><td>adm_study_rep</td><td>integer</td><td>Replicate (block) number</td><td>From the sample list or plot register. Leave blank for studies without replicates.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 1 and . &lt;= 99) — "1-99, or -97 / -98 / -99"</td></tr>
+</tbody></table>
+<h3>Choice lists in ADM</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th><th>adm1</th><th>adm2</th><th>adm3</th></tr></thead><tbody>
+<tr><td><code>enumerators</code></td><td><code>enum_01</code></td><td>Enumerator 01</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>enum_02</code></td><td>Enumerator 02</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>enum_03</code></td><td>Enumerator 03</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td><td></td></tr>
+<tr><td><code>mode</code></td><td><code>in_person</code></td><td>In person</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>phone</code></td><td>Phone (CATI)</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>online</code></td><td>Online, self-administered</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>workshop</code></td><td>Workshop / group setting</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>monitoring</code></td><td>Administrative monitoring (agent follow-up; consent waived)</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>field_measurement</code></td><td>Field measurement (no respondent, e.g. a trial plot; consent waived)</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>event_report</code></td><td>Event report (the record describes an event; participant-list consent)</td><td></td><td></td><td></td></tr>
+<tr><td><code>site_type</code></td><td><code>home</code></td><td>Respondent's home</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>field</code></td><td>Field / farm / plot</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>office</code></td><td>Office</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>workshop</code></td><td>Workshop venue</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>phone</code></td><td>Phone (no physical site)</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td><td></td><td></td><td></td></tr>
+<tr><td><code>arm</code></td><td><code>control</code></td><td>Control</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>intervention</code></td><td>Intervention</td><td></td><td></td><td></td></tr>
+<tr><td><code>adm1</code></td><td><code>north</code></td><td>Northern Province</td><td></td><td></td><td></td></tr>
+<tr><td></td><td><code>south</code></td><td>Southern Province</td><td></td><td></td><td></td></tr>
+<tr><td><code>adm2</code></td><td><code>musanze</code></td><td>Musanze</td><td>north</td><td></td><td></td></tr>
+<tr><td></td><td><code>burera</code></td><td>Burera</td><td>north</td><td></td><td></td></tr>
+<tr><td></td><td><code>huye</code></td><td>Huye</td><td>south</td><td></td><td></td></tr>
+<tr><td></td><td><code>nyanza</code></td><td>Nyanza</td><td>south</td><td></td><td></td></tr>
+<tr><td><code>adm3</code></td><td><code>musanze_s1</code></td><td>Sector A (placeholder)</td><td></td><td>musanze</td><td></td></tr>
+<tr><td></td><td><code>burera_s1</code></td><td>Sector B (placeholder)</td><td></td><td>burera</td><td></td></tr>
+<tr><td></td><td><code>huye_s1</code></td><td>Sector C (placeholder)</td><td></td><td>huye</td><td></td></tr>
+<tr><td></td><td><code>nyanza_s1</code></td><td>Sector D (placeholder)</td><td></td><td>nyanza</td><td></td></tr>
+<tr><td><code>adm4</code></td><td><code>musanze_s1_c1</code></td><td>Cell A1 (placeholder)</td><td></td><td></td><td>musanze_s1</td></tr>
+<tr><td></td><td><code>burera_s1_c1</code></td><td>Cell B1 (placeholder)</td><td></td><td></td><td>burera_s1</td></tr>
+<tr><td></td><td><code>huye_s1_c1</code></td><td>Cell C1 (placeholder)</td><td></td><td></td><td>huye_s1</td></tr>
+<tr><td></td><td><code>nyanza_s1_c1</code></td><td>Cell D1 (placeholder)</td><td></td><td></td><td>nyanza_s1</td></tr>
+</tbody></table>
+<h2>02 RSP — Respondent identification</h2>
+<p>File <code>02_ssv_rsp_block.xlsx</code> · 24 ready questions · needs study design: <code>rsp_is_beneficiary</code>, <code>rsp_displaced</code> · change from v1.3: + rsp_age_band (S39)</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>rsp</td><td>begin_group</td><td>Respondent identification</td><td>Standardized Survey Vocabulary v1.4 — Module RSP. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>rsp_roster_id</td><td>select_one rsp_roster_id</td><td>Respondent selected from a pre-loaded participant list (external CSV), by ID</td><td>Sources: CB, EF1, EF2. Replace the placeholder list with the roster (or use a select_one_from_file).</td><td></td><td></td></tr>
+<tr><td>3</td><td>rsp_verify</td><td>select_one yes_no</td><td>Confirmation that the listed person is the person being interviewed; 'No' routes to manual identification</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>4</td><td>rsp_name</td><td>text</td><td>Respondent full name (text; spelling checked against roster)</td><td>Sources: AC, CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>5</td><td>rsp_sex</td><td>select_one sex</td><td>Sex of respondent</td><td></td><td>yes</td><td></td></tr>
+<tr><td>6</td><td>rsp_age</td><td>integer</td><td>Age in completed years</td><td>-98 refused, -99 don't know</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 16 and . &lt;= 120) — "16-120, or -97 / -98 / -99"</td></tr>
+<tr><td>7</td><td>rsp_age_band</td><td>select_one s39</td><td>Age band</td><td>Only where the form cannot ask age in years (rsp_age). Never ask both.</td><td></td><td></td></tr>
+<tr><td>8</td><td>rsp_role</td><td>select_one rsp_role</td><td>Respondent category relative to the program (e.g., farmer; farmer promoter; sector agronomist; district agronomist; expert category)</td><td>Sources: All.</td><td></td><td></td></tr>
+<tr><td>9</td><td>rsp_group_size</td><td>integer</td><td>Number of participants in the group discussion</td><td>Group discussions (FGD) only: one record per group. Set its relevance to the study's FGD role code in rsp_role.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 1 and . &lt;= 50) — "1-50, or -97 / -98 / -99"</td></tr>
+<tr><td>10</td><td>rsp_phone1</td><td>text</td><td>Primary phone number</td><td>Digits only, with country code where used.</td><td></td><td>Constraint: regex(., '^\+?[0-9]{9,13}$') — "9-13 digits, optional leading +"</td></tr>
+<tr><td>11</td><td>rsp_phone2</td><td>text</td><td>Alternate or trusted phone number (for incentive delivery)</td><td></td><td></td><td>Constraint: regex(., '^\+?[0-9]{9,13}$') — "9-13 digits, optional leading +"</td></tr>
+<tr><td>12</td><td>rsp_prior_contact</td><td>select_one yes_no</td><td>Whether respondent (or household member) was interviewed in a named earlier study/campaign</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>rsp_educ_years</td><td>integer</td><td>Education: completed years of schooling</td><td>-98 refused, -99 don't know</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 25) — "0-25, or -97 / -98 / -99"</td></tr>
+<tr><td>14</td><td>rsp_marital</td><td>select_one rsp_marital</td><td>Marital status (married / single / widowed / divorced / separated / other + specify)</td><td>Sources: AOS, ICT, RED, TR2, GST, RDE.</td><td></td><td></td></tr>
+<tr><td>15</td><td>rsp_marital_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: ${rsp_marital}='other'</td></tr>
+<tr><td>16</td><td>rsp_lang</td><td>select_multiple rsp_lang</td><td>Languages spoken (multi + other)</td><td>Sources: FBL, FPB.</td><td></td><td></td></tr>
+<tr><td>17</td><td>rsp_religion</td><td>select_one rsp_religion</td><td>Religion (coded + other); collect only where analytically required</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>18</td><td>rsp_group_member</td><td>select_one yes_no</td><td>Is the respondent a member of a producer organisation, cooperative or farmer group?</td><td></td><td></td><td></td></tr>
+<tr><td>19</td><td>rsp_group_type</td><td>select_one rsp_group_type</td><td>Type of group</td><td></td><td></td><td>Show if: ${rsp_group_member}='yes'</td></tr>
+<tr><td>20</td><td>rsp_group_name</td><td>text</td><td>Name of the group</td><td></td><td></td><td>Show if: ${rsp_group_member}='yes'</td></tr>
+<tr><td>21</td><td>rsp_program_id</td><td>text</td><td>Program/beneficiary ID linking to the project register (e.g., Olam farmer ID)</td><td>Sources: TR2, TRD.</td><td></td><td></td></tr>
+<tr><td>22</td><td>rsp_farmer_type</td><td>select_one rsp_farmer_type</td><td>Program segmentation typology of the respondent (e.g., typology A–D)</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>23</td><td>rsp_is_beneficiary_design</td><td>note</td><td>[DESIGN REQUIRED] rsp_is_beneficiary: Whether the respondent is the beneficiary or a proxy; a bnf_ mirror set (name, sex, age, education) identifies the beneficiary when proxied</td><td>Response set: S1 + bnf_*. Build this structure per study, keeping the 'rsp_is_beneficiary' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>24</td><td>rsp_displaced_design</td><td>note</td><td>[DESIGN REQUIRED] rsp_displaced: Displacement block: refugee/host status, camp, country of origin, years in country; any biometric/refugee ID follows the PII rule of §3.4</td><td>Response set: Coded block. Build this structure per study, keeping the 'rsp_displaced' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>25</td><td>rsp_recontact</td><td>select_one yes_no</td><td>May we call you back for a follow-up interview?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>26</td><td>rsp_recontact_sms</td><td>select_one yes_no</td><td>May we send you SMS messages about this study?</td><td></td><td></td><td>Show if: ${rsp_recontact}='yes'</td></tr>
+<tr><td>27</td><td>rsp_recontact_number</td><td>text</td><td>Preferred number for recontact</td><td></td><td></td><td>Show if: ${rsp_recontact}='yes' <br/>Constraint: regex(., '^\+?[0-9]{9,13}$') — "9-13 digits, optional leading +"</td></tr>
+</tbody></table>
+<h3>Choice lists in RSP</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>rsp_roster_id</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>rsp_role</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>rsp_marital</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>rsp_lang</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>rsp_religion</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>rsp_group_type</code></td><td><code>cooperative</code></td><td>Cooperative</td></tr>
+<tr><td></td><td><code>producer_org</code></td><td>Producer organisation</td></tr>
+<tr><td></td><td><code>farmer_group</code></td><td>Farmer / self-help group</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td></tr>
+<tr><td><code>rsp_farmer_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>03 PRO — Professional and organizational profile</h2>
+<p>File <code>03_ssv_pro_block.xlsx</code> · 17 ready questions · needs study design: — · change from v1.3: + pro_job_title</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>pro</td><td>begin_group</td><td>Professional and organizational profile</td><td>Standardized Survey Vocabulary v1.4 — Module PRO. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>pro_exp_years</td><td>integer</td><td>Years of experience in the relevant field</td><td>Sources: UG.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>pro_expert_cat</td><td>select_multiple pro_expert_cat</td><td>Expert qualification category (selection criteria met)</td><td>Sources: UG.</td><td></td><td></td></tr>
+<tr><td>4</td><td>pro_org_name</td><td>text</td><td>Name of respondent's organization</td><td>Sources: UG.</td><td></td><td></td></tr>
+<tr><td>5</td><td>pro_job_title</td><td>text</td><td>What is your job title or position in your organization?</td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td>pro_org_years</td><td>integer</td><td>Years the organization has been in operation</td><td>Sources: UG.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>7</td><td>pro_org_focus</td><td>select_one pro_org_focus</td><td>Main focus of the organization</td><td>Sources: UG.</td><td></td><td></td></tr>
+<tr><td>8</td><td>pro_org_model</td><td>select_one yes_no</td><td>Whether the organization operates on a structured business model; if yes, which</td><td>Sources: UG.</td><td></td><td></td></tr>
+<tr><td>9</td><td>pro_expertise_crop</td><td>select_multiple pro_expertise_crop</td><td>Crops the respondent knows most about (multi from the standard crop list)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>10</td><td>pro_given_training</td><td>select_one pro_given_training</td><td>Extension DELIVERY mirror: training/information given in recall window — recipients, counts, recency (S20)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>11</td><td>pro_given_training_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>12</td><td>pro_given_training_recency</td><td>select_one s20</td><td>When most recently?</td><td></td><td></td><td></td></tr>
+<tr><td>13</td><td>pro_work_phone</td><td>select_one yes_no</td><td>Uses own phone for the professional role; channels used with clients (call / SMS / WhatsApp / email / social media)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>14</td><td>pro_work_phone_why</td><td>select_multiple pro_work_phone_why</td><td>Why? (select all that apply)</td><td></td><td></td><td>Show if: ${pro_work_phone}='yes'</td></tr>
+<tr><td>15</td><td>pro_work_phone_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${pro_work_phone_why}, 'other')</td></tr>
+<tr><td>16</td><td>pro_members_n</td><td>integer</td><td>How many members does your organization, chapter or association currently have?</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 1000000) — "0-1000000, or -97 / -98 / -99"</td></tr>
+<tr><td>17</td><td>pro_seed_sold_t_pattern</td><td>note</td><td>[PATTERN] pro_seed_sold_t_&lt;year&gt;: one decimal question per sales year, e.g. pro_seed_sold_t_2025 "What quantity of [CROP] seed did the company sell in 2025, all varieties together (metric tonnes)?", constraint 0–100000 or -97/-98/-99. Delete this note.</td><td></td><td></td><td></td></tr>
+<tr><td>18</td><td>pro_pvam_share_pct</td><td>decimal</td><td>What percentage of total seed sales was [FOCAL VARIETY TYPE, e.g. pro-vitamin A maize]?</td><td>Percentage, without the sign. Replace the bracketed wording; keep the name.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 100) — "0-100, or -97 / -98 / -99"</td></tr>
+<tr><td>19</td><td>pro_referral_ok</td><td>select_one yes_no</td><td>Can you put us in touch with your main clients or buyers?</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in PRO</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>pro_expert_cat</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>pro_org_focus</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>pro_expertise_crop</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>pro_given_training</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>pro_work_phone_why</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+</tbody></table>
+<h2>04 TEC — Technology access and assets</h2>
+<p>File <code>04_ssv_tec_block.xlsx</code> · 22 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>tec</td><td>begin_group</td><td>Technology access and assets</td><td>Standardized Survey Vocabulary v1.4 — Module TEC. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>tec_hh_devices</td><td>select_multiple tec_hh_devices</td><td>ICT devices present in the household (radio; TV; basic phone; feature phone; smartphone; tablet; desktop; laptop; none)</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>tec_dev_used_ever</td><td>select_multiple tec_dev_used_ever</td><td>Devices the respondent has ever used</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>4</td><td>tec_dev_used_30d</td><td>select_multiple tec_dev_used_30d</td><td>Devices used in the last 30 days</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>5</td><td>tec_phone_own</td><td>select_one yes_no</td><td>Owns a phone personally</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>6</td><td>tec_phone_access</td><td>select_one yes_no</td><td>If not an owner: can access and use a phone when needed (household, neighbors, elsewhere)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>7</td><td>tec_phone_type</td><td>select_one tec_phone_type</td><td>Type of phone owned or accessible (1 = basic; 2 = feature; 3 = smartphone)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>8</td><td>tec_airtime_1w</td><td>select_one yes_no</td><td>Had airtime/credit on the phone in the last week</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>tec_net_voice</td><td>select_one s11</td><td>Voice/SMS network quality at the respondent's plot or workplace</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>10</td><td>tec_net_data_use</td><td>select_one yes_no</td><td>Uses mobile internet; quality of data connectivity at the plot</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>11</td><td>tec_net_data_use_quality</td><td>select_one s11</td><td>Rate the quality</td><td></td><td></td><td>Show if: ${tec_net_data_use}='yes'</td></tr>
+<tr><td>12</td><td>tec_net_data</td><td>select_one yes_no</td><td>Uses mobile internet; quality of data connectivity at the plot</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>tec_net_data_quality</td><td>select_one s11</td><td>Rate the quality</td><td></td><td></td><td>Show if: ${tec_net_data}='yes'</td></tr>
+<tr><td>14</td><td>tec_skill_self</td><td>select_one s26</td><td>Self-rated ability to use a smartphone</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>15</td><td>tec_electricity</td><td>select_one tec_electricity</td><td>Household electricity: source (grid / solar / generator / none) and reliability (S11)</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>16</td><td>tec_electricity_rating</td><td>select_one s11</td><td>Rating</td><td></td><td></td><td></td></tr>
+<tr><td>17</td><td>tec_phone_brand</td><td>select_multiple tec_phone_brand</td><td>Phone brand; SIM ownership; mobile operator(s)</td><td>Sources: FBL, FPB.</td><td></td><td></td></tr>
+<tr><td>18</td><td>tec_hh_phone_n</td><td>integer</td><td>Number of phones in the household</td><td>Sources: FBL.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>19</td><td>tec_borrow_source</td><td>select_one tec_borrow_source</td><td>Access pathway for non-owners: from whom the phone is usually borrowed</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>20</td><td>tec_borrow_source_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: ${tec_borrow_source}='other'</td></tr>
+<tr><td>21</td><td>tec_spend_month</td><td>decimal</td><td>Monthly airtime/data expenditure (local currency)</td><td>Sources: FBL, FPB. Local currency; 0 = none.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>22</td><td>tec_device_cond</td><td>select_multiple tec_device_cond</td><td>Device-condition audit: storage overloaded, broken screen, outdated software, lost/stolen, hardware damage, none, other</td><td>Sources: NSC, SCF.</td><td></td><td></td></tr>
+<tr><td>23</td><td>tec_app_functional</td><td>select_one yes_no</td><td>Whether the deployed app is still installed and working on the device (verified where possible)</td><td>Sources: PSF, NSC, SCF.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in TEC</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>tec_hh_devices</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>tec_dev_used_ever</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>tec_dev_used_30d</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>tec_phone_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>s11</code></td><td><code>5</code></td><td>Very good, always works</td></tr>
+<tr><td></td><td><code>4</code></td><td>Good, mostly works</td></tr>
+<tr><td></td><td><code>3</code></td><td>Fair, sometimes fails</td></tr>
+<tr><td></td><td><code>2</code></td><td>Poor, often fails</td></tr>
+<tr><td></td><td><code>1</code></td><td>Very poor, almost never works</td></tr>
+<tr><td><code>tec_electricity</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>tec_phone_brand</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>tec_borrow_source</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>tec_device_cond</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>none</code></td><td>None of these</td></tr>
+</tbody></table>
+<h2>05 KNO — Knowledge and awareness</h2>
+<p>File <code>05_ssv_kno_block.xlsx</code> · 22 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>kno</td><td>begin_group</td><td>Knowledge and awareness</td><td>Standardized Survey Vocabulary v1.4 — Module KNO. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>kno_problem_seen_12m</td><td>select_one yes_no</td><td>Whether [SUBJECT problem] was observed in the respondent's own farm/context within the recall window</td><td>Sources: EF1 (3y), EF2 (12m).</td><td></td><td></td></tr>
+<tr><td>3</td><td>kno_3y</td><td>select_one yes_no</td><td>Whether [SUBJECT problem] was observed in the respondent's own farm/context within the recall window</td><td>Sources: EF1 (3y), EF2 (12m).</td><td></td><td></td></tr>
+<tr><td>4</td><td>kno_symptoms</td><td>select_multiple kno_symptoms</td><td>Symptoms/signs of [SUBJECT] the respondent can name — unprompted, multi-select against the technical list + other</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>5</td><td>kno_symptoms_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_symptoms}, 'other')</td></tr>
+<tr><td>6</td><td>kno_tool_aware</td><td>select_multiple kno_tool_aware</td><td>Tools/services for [SUBJECT] the respondent knows (tool list + 'none' + other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>7</td><td>kno_tool_aware_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_tool_aware}, 'other')</td></tr>
+<tr><td>8</td><td>kno_tool_functions</td><td>select_multiple kno_tool_functions</td><td>Functions of a named tool the respondent can describe (registration; diagnosis; content; advice; training; alerts …)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>kno_tool_functions_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_tool_functions}, 'other')</td></tr>
+<tr><td>10</td><td>kno_info_source</td><td>select_multiple kno_info_source</td><td>Where respondent heard about the tool/campaign (print; radio; TV; radio drama; nowhere; other)</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>11</td><td>kno_info_source_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_info_source}, 'other')</td></tr>
+<tr><td>12</td><td>kno_shared_symptoms_12m</td><td>select_one yes_no</td><td>Told anyone about the symptoms of [SUBJECT] within the recall window</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>kno_shared_control_12m</td><td>select_one yes_no</td><td>Told anyone about controlling [SUBJECT] within the recall window</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>14</td><td>kno_self_level</td><td>select_one s26</td><td>Self-assessed knowledge stock of [SUBJECT domain] (distinct from performance self-rating S10)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>15</td><td>kno_incidence</td><td>select_one kno_incidence</td><td>Epidemiological detail: current problem status (graded), episode counts over recall windows, neighbors affected, other diseases present</td><td>Sources: FBL, EF0, FIS.</td><td></td><td></td></tr>
+<tr><td>16</td><td>kno_incidence_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>17</td><td>kno_advice_content</td><td>select_multiple kno_advice_content</td><td>Advice repertoire: which recommendations the respondent gives when [SUBJECT problem] is found (practice list + other)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>18</td><td>kno_advice_content_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_advice_content}, 'other')</td></tr>
+<tr><td>19</td><td>kno_media</td><td>select_one yes_no</td><td>Media behavior: listens to radio, preferred station, heard the campaign broadcast, recalled message content (multi), other awareness channels</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>20</td><td>kno_media_why</td><td>select_multiple kno_media_why</td><td>Why? (select all that apply)</td><td></td><td></td><td>Show if: ${kno_media}='yes'</td></tr>
+<tr><td>21</td><td>kno_media_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${kno_media_why}, 'other')</td></tr>
+<tr><td>22</td><td>kno_media_txt</td><td>text</td><td>Details</td><td></td><td></td><td>Show if: ${kno_media}='yes'</td></tr>
+<tr><td>23</td><td>kno_event_aware</td><td>select_one yes_no</td><td>Awareness of an upcoming program event or service</td><td>Sources: RSR.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in KNO</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>kno_symptoms</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>kno_tool_aware</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>kno_tool_functions</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>kno_info_source</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>kno_incidence</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>kno_advice_content</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>kno_media_why</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+</tbody></table>
+<h2>06 EXP — Program exposure</h2>
+<p>File <code>06_ssv_exp_block.xlsx</code> · 18 ready questions · needs study design: <code>exp_materials_qty</code>, <code>exp_demo</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>exp</td><td>begin_group</td><td>Program exposure</td><td>Standardized Survey Vocabulary v1.4 — Module EXP. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>exp_registered</td><td>select_one yes_no</td><td>Respondent registered/enrolled in the program or tool</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>exp_reg_place</td><td>select_one exp_reg_place</td><td>Where registration happened (by phone; at home; in the field; village meeting; elsewhere)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>4</td><td>exp_reg_place_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: ${exp_reg_place}='other'</td></tr>
+<tr><td>5</td><td>exp_visited</td><td>select_one yes_no</td><td>Received a program/extension visit using the tool</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>6</td><td>exp_visit_farms</td><td>integer</td><td>Number of the respondent's fields covered during visits</td><td>Sources: EF1, EF2.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>7</td><td>exp_visit_times</td><td>integer</td><td>Number of visits received</td><td>Sources: EF1, EF2.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>8</td><td>exp_accompanied</td><td>select_one yes_no</td><td>A household member accompanied the visit</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>exp_info_received</td><td>select_multiple exp_info_received</td><td>Information conveyed during the visit (project goal; tool purpose; symptoms; control; prevention; good practice; status notifications; other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>10</td><td>exp_info_received_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${exp_info_received}, 'other')</td></tr>
+<tr><td>11</td><td>exp_video_shown</td><td>select_one yes_no</td><td>Instructional video shown during the visit</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>12</td><td>exp_session_problems</td><td>select_multiple exp_session_problems</td><td>Problems experienced during the assisted session (screen too small; unclear photos/video; language; app froze; took too long; none; other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>exp_session_problems_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${exp_session_problems}, 'other')</td></tr>
+<tr><td>14</td><td>exp_materials_qty_design</td><td>note</td><td>[DESIGN REQUIRED] exp_materials_qty: Materials received, by type and count (e.g., booklets, small posters, big posters)</td><td>Response set: Integer per type. Build this structure per study, keeping the 'exp_materials_qty' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>15</td><td>exp_receiver</td><td>text</td><td>Name/position and phone of the person receiving materials (distribution surveys)</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>16</td><td>exp_training</td><td>select_one exp_training</td><td>General extension exposure: training/advice received in recall window — provider (coded), number of times, recency (S20), delivery mode (in person / phone / remote)</td><td>Sources: FBL, FPB, SNS, RED, TR2, PSF.</td><td></td><td></td></tr>
+<tr><td>17</td><td>exp_training_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>18</td><td>exp_training_recency</td><td>select_one s20</td><td>When most recently?</td><td></td><td></td><td></td></tr>
+<tr><td>19</td><td>exp_training_named</td><td>select_multiple exp_training_named</td><td>Attendance at named project trainings (study-specific list + none)</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>20</td><td>exp_demo_design</td><td>note</td><td>[DESIGN REQUIRED] exp_demo: Demonstration-plot exposure: access to a named demo, distance (km), last visit (S20); hosted a demo before; willing to host one</td><td>Response set: Mixed. Build this structure per study, keeping the 'exp_demo' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>21</td><td>exp_support_12m</td><td>select_one yes_no</td><td>Post-program support: contacted by institutional staff for support within recall window</td><td>Sources: PSF.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in EXP</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>exp_reg_place</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>exp_info_received</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>exp_session_problems</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td></td><td><code>none</code></td><td>None of these</td></tr>
+<tr><td><code>exp_training</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>exp_training_named</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>07 USE — Usage and adoption</h2>
+<p>File <code>07_ssv_use_block.xlsx</code> · 25 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>use</td><td>begin_group</td><td>Usage and adoption</td><td>Standardized Survey Vocabulary v1.4 — Module USE. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>use_ever_own</td><td>select_one yes_no</td><td>Successfully used the tool in own farm/context</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>use_ever_others</td><td>select_one yes_no</td><td>Used the tool in other people's farms/context</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>4</td><td>use_count_band</td><td>select_one s14</td><td>Total times used since deployment</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>5</td><td>use_freq</td><td>select_one s9</td><td>Frequency of use since becoming aware</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>6</td><td>use_purpose_field</td><td>select_multiple use_purpose_field</td><td>What the phone/tool is used for while in the field (call advisor; call agronomist; order inputs; diagnose; market information; alert neighbors; helpline; none; other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>7</td><td>use_purpose_field_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${use_purpose_field}, 'other')</td></tr>
+<tr><td>8</td><td>use_purpose_general</td><td>select_multiple use_purpose_general</td><td>General smartphone uses (calls; SMS; WhatsApp; Facebook; internet; project app; radio; video; helpline; other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>use_purpose_general_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${use_purpose_general}, 'other')</td></tr>
+<tr><td>10</td><td>use_services_30d</td><td>select_multiple use_services_30d</td><td>Mobile ag services accessed in the last 30 days (weather; market prices; agronomy; buying/selling; targeted notifications; pest/disease alerts; other; none)</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>11</td><td>use_nonuse_reason</td><td>select_multiple use_nonuse_reason</td><td>Reasons for never/rarely using (skill; time; illness; device dead/stolen/absent; battery; app malfunction; airtime cost; connectivity; age; support; incentives; distance; acceptance; other)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>12</td><td>use_nonuse_reason_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${use_nonuse_reason}, 'other')</td></tr>
+<tr><td>13</td><td>use_barrier_device</td><td>select_multiple use_barrier_device</td><td>Most serious barriers to using the device itself (limit 3: language; font size; app navigation; fear of damage; repair cost; freezes; none; other)</td><td>Sources: EF1.</td><td></td><td>Constraint: count-selected(.) &lt;= 3 — "Select at most 3"</td></tr>
+<tr><td>14</td><td>use_barrier_service</td><td>select_multiple use_barrier_service</td><td>Barriers to using digital ag services (unaware; unavailable locally; skills; other sources preferred; time; language; irrelevant content; literacy; cost; not the decision-maker; other)</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>15</td><td>use_barrier_service_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${use_barrier_service}, 'other')</td></tr>
+<tr><td>16</td><td>use_last</td><td>select_one s20</td><td>Recency of last use of the tool</td><td>Sources: PSF.</td><td></td><td></td></tr>
+<tr><td>17</td><td>use_pathway</td><td>select_one use_pathway</td><td>Use pathway: used by self / used through an intermediary (e.g., promoter used it on my farm) / never used</td><td>Sources: FIS.</td><td></td><td></td></tr>
+<tr><td>18</td><td>use_intent</td><td>select_one yes_no</td><td>Intention to use / continue using the tool (kept separate from current use)</td><td>Sources: EF0, FIS, RED.</td><td></td><td></td></tr>
+<tr><td>19</td><td>use_duration</td><td>select_one s31</td><td>How long the practice/tool has been in use</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>20</td><td>use_motivation</td><td>select_multiple use_motivation</td><td>Motivations for adopting (yield, soil, water, training, peer influence, conservation, other)</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>21</td><td>use_motivation_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${use_motivation}, 'other')</td></tr>
+<tr><td>22</td><td>use_adherence</td><td>select_one yes_no</td><td>Followed the tool's recommended protocol/steps</td><td>Sources: FIS.</td><td></td><td></td></tr>
+<tr><td>23</td><td>use_paid_service</td><td>select_multiple use_paid_service</td><td>Fee-for-service usage: services contracted (list), amount paid per service</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>24</td><td>use_paid_service_amount</td><td>decimal</td><td>Amount paid (local currency)</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>25</td><td>use_supported_n</td><td>integer</td><td>Dissemination reach: people supported in recall window (integer) with optional referral roster (name + phone repeat group, consent required)</td><td>Sources: PSF, EF0.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>26</td><td>use_supported_n_names</td><td>text</td><td>Names or IDs of the people (optional referral roster)</td><td></td><td></td><td>Appearance: multiline</td></tr>
+</tbody></table>
+<h3>Choice lists in USE</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>s14</code></td><td><code>1</code></td><td>0–5</td></tr>
+<tr><td></td><td><code>2</code></td><td>6–10</td></tr>
+<tr><td></td><td><code>3</code></td><td>11–20</td></tr>
+<tr><td></td><td><code>4</code></td><td>&gt;20 times</td></tr>
+<tr><td><code>use_purpose_field</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>use_purpose_general</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>use_services_30d</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>use_nonuse_reason</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>use_barrier_device</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>use_barrier_service</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>use_pathway</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>s31</code></td><td><code>1</code></td><td>Less than 1 year</td></tr>
+<tr><td></td><td><code>2</code></td><td>1–2 years</td></tr>
+<tr><td></td><td><code>3</code></td><td>3–5 years</td></tr>
+<tr><td></td><td><code>4</code></td><td>More than 5 years</td></tr>
+<tr><td><code>use_motivation</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>use_paid_service</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>08 PER — Perceptions and attitudes</h2>
+<p>File <code>08_ssv_per_block.xlsx</code> · 21 ready questions · needs study design: <code>per_benefit_*</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>per</td><td>begin_group</td><td>Perceptions and attitudes</td><td>Standardized Survey Vocabulary v1.4 — Module PER. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>per_useful_ext</td><td>select_one s4</td><td>Perceived usefulness of the tool/channel for [outcome domain] — one variable per domain (production; food availability; nutrition; other crops)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>per_ease</td><td>select_one s8</td><td>Overall ease-of-use rating of the tool</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>4</td><td>per_benefit_item_design</td><td>note</td><td>[DESIGN REQUIRED] per_benefit_*: Benefit agreement battery, one statement per item: saves time; saves money; improves farm work; eases learning; speeds access to information; strengthens social ties; improves extension access; eases risk awareness; eases knowledge sharing; increases autonomy; eases labor access</td><td>Response set: S3 per item. One question per item in the study's battery, named per_benefit_&lt;item&gt;.</td><td></td><td></td></tr>
+<tr><td>5</td><td>per_conf_advice</td><td>select_one s13</td><td>Confidence to approach the advisor for advice on [SUBJECT]</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>6</td><td>per_trust_change</td><td>select_one s7</td><td>Change in confidence in the advisor compared with before the tool</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>7</td><td>per_trust_role</td><td>select_one s7</td><td>Contribution of the tool to trust in the advice received</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>8</td><td>per_rel_change</td><td>select_one s7</td><td>Effect of the tool on the working relationship with advisors</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>per_info_sharing</td><td>select_one s3</td><td>Agreement that the tool makes farmer-to-farmer information exchange easier</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>10</td><td>per_channel_role</td><td>select_one s3</td><td>Agreement that the phone can play a role in delivering advisory services</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>11</td><td>per_wtp</td><td>select_one yes_no</td><td>Would pay to access the information/service</td><td>Sources: EF2.</td><td></td><td></td></tr>
+<tr><td>12</td><td>per_selfconf_explain</td><td>integer</td><td>Self-rated confidence explaining the tool to peers (one per tool)</td><td>Sources: EF1.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 5) — "0-5, or -97 / -98 / -99"</td></tr>
+<tr><td>13</td><td>per_knowledge_change</td><td>select_one s19</td><td>Self-assessed knowledge now vs before the program</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>14</td><td>per_trust_level</td><td>select_one s22</td><td>Absolute trust in a source's advice (S7 remains for trust change)</td><td>Sources: SNS.</td><td></td><td></td></tr>
+<tr><td>15</td><td>per_decision_right</td><td>select_one s3</td><td>Post-decision confirmation: 'I made the right decision by [not] adopting'</td><td>Sources: SNS.</td><td></td><td></td></tr>
+<tr><td>16</td><td>per_future_adopt</td><td>select_one s3</td><td>Expectation that more community members will adopt [SUBJECT]</td><td>Sources: SNS.</td><td></td><td></td></tr>
+<tr><td>17</td><td>per_report_willing</td><td>select_one s29</td><td>Disease-surveillance willingness: report own case / alert neighbors / report others' cases (one item each)</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>18</td><td>per_report_norm</td><td>select_one s21</td><td>Descriptive norm: how often others in the community report [SUBJECT problem]</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>19</td><td>per_autonomy</td><td>select_one s33</td><td>Knowledge autonomy: dependence vs self-reliance for [SUBJECT domain] knowledge</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>20</td><td>per_wtp_amount</td><td>decimal</td><td>Willingness-to-pay amount (open, local currency), following the yes/no gate</td><td>Sources: FBL, FPB, TR2.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>21</td><td>per_price_fair</td><td>select_one yes_no</td><td>Perceived fairness of a price paid + counter-offer amount</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>22</td><td>per_price_fair_amount</td><td>decimal</td><td>Amount (local currency)</td><td></td><td></td><td>Show if: ${per_price_fair}='yes' <br/>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>23</td><td>per_motiv_continue</td><td>select_one yes_no</td><td>Sustained motivation to continue a program role (the motivators wanted are recorded in nds_motivators)</td><td>Sources: PSF.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in PER</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>s8</code></td><td><code>4</code></td><td>Very easy</td></tr>
+<tr><td></td><td><code>3</code></td><td>Somewhat easy</td></tr>
+<tr><td></td><td><code>2</code></td><td>Somewhat difficult</td></tr>
+<tr><td></td><td><code>1</code></td><td>Very difficult</td></tr>
+<tr><td><code>s13</code></td><td><code>5</code></td><td>Very confident</td></tr>
+<tr><td></td><td><code>4</code></td><td>Confident</td></tr>
+<tr><td></td><td><code>3</code></td><td>Somewhat confident</td></tr>
+<tr><td></td><td><code>2</code></td><td>Slightly confident</td></tr>
+<tr><td></td><td><code>1</code></td><td>Not at all confident</td></tr>
+<tr><td><code>s7</code></td><td><code>5</code></td><td>Increased a lot</td></tr>
+<tr><td></td><td><code>4</code></td><td>Increased somewhat</td></tr>
+<tr><td></td><td><code>3</code></td><td>No change</td></tr>
+<tr><td></td><td><code>2</code></td><td>Decreased somewhat</td></tr>
+<tr><td></td><td><code>1</code></td><td>Decreased a lot</td></tr>
+<tr><td><code>s3</code></td><td><code>5</code></td><td>Strongly agree</td></tr>
+<tr><td></td><td><code>4</code></td><td>Agree</td></tr>
+<tr><td></td><td><code>3</code></td><td>Neither</td></tr>
+<tr><td></td><td><code>2</code></td><td>Disagree</td></tr>
+<tr><td></td><td><code>1</code></td><td>Strongly disagree</td></tr>
+<tr><td><code>s29</code></td><td><code>5</code></td><td>Very possible</td></tr>
+<tr><td></td><td><code>4</code></td><td>Possible</td></tr>
+<tr><td></td><td><code>3</code></td><td>Undecided</td></tr>
+<tr><td></td><td><code>2</code></td><td>Probably not possible</td></tr>
+<tr><td></td><td><code>1</code></td><td>Not possible</td></tr>
+<tr><td><code>s33</code></td><td><code>5</code></td><td>Fully self-reliant</td></tr>
+<tr><td></td><td><code>4</code></td><td>Mostly self-reliant</td></tr>
+<tr><td></td><td><code>3</code></td><td>Equally self-reliant and dependent</td></tr>
+<tr><td></td><td><code>2</code></td><td>Mostly dependent on others</td></tr>
+<tr><td></td><td><code>1</code></td><td>Fully dependent on others</td></tr>
+</tbody></table>
+<h2>09 OUT — Outcomes and behavior change</h2>
+<p>File <code>09_ssv_out_block.xlsx</code> · 23 ready questions · needs study design: <code>out_new_applied</code>, <code>out_practice_audit</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>out</td><td>begin_group</td><td>Outcomes and behavior change</td><td>Standardized Survey Vocabulary v1.4 — Module OUT. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>out_ability_change</td><td>select_one s6</td><td>Change in ability to identify/do [SUBJECT task] since using the tool</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>3</td><td>out_timeliness</td><td>select_one s5</td><td>Whether the tool improved timeliness of diagnosis/action</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>4</td><td>out_practice_prevent</td><td>select_multiple out_practice_prevent</td><td>Prevention practices adopted since the intervention (study list + none + other)</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>5</td><td>out_practice_prevent_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${out_practice_prevent}, 'other')</td></tr>
+<tr><td>6</td><td>out_practice_control</td><td>select_multiple out_practice_control</td><td>Control practices adopted since the intervention (study list + none + other)</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>7</td><td>out_practice_control_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${out_practice_control}, 'other')</td></tr>
+<tr><td>8</td><td>out_new_learned</td><td>select_multiple out_new_learned</td><td>New practices learned during assisted tool use</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>9</td><td>out_new_learned_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${out_new_learned}, 'other')</td></tr>
+<tr><td>10</td><td>out_new_applied_design</td><td>note</td><td>[DESIGN REQUIRED] out_new_applied: Which of the newly learned practices were applied in own farm</td><td>Response set: Multi (subset). Build this structure per study, keeping the 'out_new_applied' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>11</td><td>out_impact_production</td><td>select_one s4</td><td>Perceived impact of the tool on [SUBJECT] production</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>12</td><td>out_impact_nutrition</td><td>select_one s4</td><td>Perceived impact on household nutrition/diet diversity</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>out_impact_income</td><td>select_one s4</td><td>Perceived impact on household income</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>14</td><td>out_impact_food</td><td>select_one s4</td><td>Perceived impact on household food availability</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>15</td><td>out_impact_othercrops</td><td>select_one s4</td><td>Impact of [SUBJECT] control on other crops (skip if none grown)</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>16</td><td>out_contrib_pct</td><td>select_one s16</td><td>Attributed contribution of the tool to [domain], as a percentage band — one per domain claimed above</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>17</td><td>out_adopt_year</td><td>integer</td><td>Year the practice was first adopted (integer year)</td><td>Sources: SNS.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>18</td><td>out_adopt_extent</td><td>decimal</td><td>Extent of adoption: area under practice, trees/count treated, applications per year</td><td>Sources: SNS, AOS, ICT.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>19</td><td>out_adopt_extent_unit</td><td>select_one out_adopt_extent_unit</td><td>Unit</td><td></td><td></td><td></td></tr>
+<tr><td>20</td><td>out_yield_change</td><td>integer</td><td>Recall-based quantitative yield before vs after adoption, per product form (kg/year), with reason for any reduction</td><td>Sources: SNS.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 999) — "0-999, or -97 / -98 / -99"</td></tr>
+<tr><td>21</td><td>out_change</td><td>select_one s19</td><td>Directional change in [domain] (income, production, incidence) — one per domain</td><td>Sources: FIS, AOS.</td><td></td><td></td></tr>
+<tr><td>22</td><td>out_attrib</td><td>select_multiple out_attrib</td><td>Source attribution of a reported change: multi-select of plausible causes including the tool/program (one per changed domain)</td><td>Sources: FIS.</td><td></td><td></td></tr>
+<tr><td>23</td><td>out_attrib_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${out_attrib}, 'other')</td></tr>
+<tr><td>24</td><td>out_problem_status</td><td>select_one out_problem_status</td><td>Current problem status: resolved / persisting / never had it</td><td>Sources: FIS.</td><td></td><td></td></tr>
+<tr><td>25</td><td>out_practice_audit_design</td><td>note</td><td>[DESIGN REQUIRED] out_practice_audit: Probed practice-verification battery: enumerator asks/observes each named practice (yes/no), grouped under criteria (e.g., post-harvest, agrochemical stewardship, water, soil, biodiversity, diversification)</td><td>Response set: S1 battery. Build this structure per study, keeping the 'out_practice_audit' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>26</td><td>out_skills_applied</td><td>select_one yes_no</td><td>Applied skills from training to support third parties</td><td>Sources: PSF.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in OUT</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>s6</code></td><td><code>2</code></td><td>Got better</td></tr>
+<tr><td></td><td><code>1</code></td><td>Stayed the same</td></tr>
+<tr><td></td><td><code>0</code></td><td>Got worse</td></tr>
+<tr><td><code>s5</code></td><td><code>2</code></td><td>Improved significantly</td></tr>
+<tr><td></td><td><code>1</code></td><td>Improved slightly</td></tr>
+<tr><td></td><td><code>0</code></td><td>No improvement</td></tr>
+<tr><td></td><td><code>-99</code></td><td>Don't know</td></tr>
+<tr><td><code>out_practice_prevent</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>out_practice_control</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>out_new_learned</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>s16</code></td><td><code>4</code></td><td>81–100%</td></tr>
+<tr><td></td><td><code>3</code></td><td>51–80%</td></tr>
+<tr><td></td><td><code>2</code></td><td>50%</td></tr>
+<tr><td></td><td><code>1</code></td><td>1–49%</td></tr>
+<tr><td></td><td><code>0</code></td><td>0%</td></tr>
+<tr><td><code>out_adopt_extent_unit</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>out_attrib</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>out_problem_status</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>10 CMP — Comparative evaluation</h2>
+<p>File <code>10_ssv_cmp_block.xlsx</code> · 9 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>cmp</td><td>begin_group</td><td>Comparative evaluation</td><td>Standardized Survey Vocabulary v1.4 — Module CMP. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>cmp_most_important</td><td>select_one cmp_most_important</td><td>Which of the tools encountered was most important</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>3</td><td>cmp_easiest</td><td>select_one cmp_easiest</td><td>Which tool was easiest to use</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>4</td><td>cmp_most_communicable</td><td>select_one cmp_most_communicable</td><td>Which tool is easiest to understand and explain to others</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>5</td><td>cmp_prefer_by_purpose</td><td>select_one cmp_prefer_by_purpose</td><td>Preferred tool for [purpose] (one variable per purpose, e.g., diagnosis vs information access)</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>6</td><td>cmp_advantages</td><td>select_multiple cmp_advantages</td><td>Perceived advantages of tool A over tool B (picture quality; access; interactivity; stability; content clarity; none; other)</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>7</td><td>cmp_advantages_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${cmp_advantages}, 'other')</td></tr>
+<tr><td>8</td><td>cmp_limitations</td><td>select_multiple cmp_limitations</td><td>Major limitations experienced with the tool (training; malfunction; connectivity cost; missing features; none; other)</td><td>Sources: CB.</td><td></td><td></td></tr>
+<tr><td>9</td><td>cmp_limitations_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${cmp_limitations}, 'other')</td></tr>
+<tr><td>10</td><td>cmp_recommend</td><td>select_one s18</td><td>Willingness to recommend the tool to peers</td><td>Sources: EF1, EF2.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in CMP</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>cmp_most_important</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>cmp_easiest</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>cmp_most_communicable</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>cmp_prefer_by_purpose</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>cmp_advantages</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>cmp_limitations</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>s18</code></td><td><code>5</code></td><td>Would tell them immediately</td></tr>
+<tr><td></td><td><code>4</code></td><td>Would tell them</td></tr>
+<tr><td></td><td><code>3</code></td><td>Might or might not</td></tr>
+<tr><td></td><td><code>2</code></td><td>Probably not</td></tr>
+<tr><td></td><td><code>1</code></td><td>Could not</td></tr>
+<tr><td></td><td><code>0</code></td><td>Definitely not</td></tr>
+</tbody></table>
+<h2>11 ECO — Economics and livelihood</h2>
+<p>File <code>11_ssv_eco_block.xlsx</code> · 13 ready questions · needs study design: <code>eco_inc_seasonal</code>, <code>eco_incsrc_matrix</code>, <code>eco_cost</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>eco</td><td>begin_group</td><td>Economics and livelihood</td><td>Standardized Survey Vocabulary v1.4 — Module ECO. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>eco_rev_product_12m</td><td>decimal</td><td>Revenue from selling [product] in the last 12 months, local currency (repeat per product; 0 = never sold; −99 = doesn't recall)</td><td>Sources: EF1.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>eco_income_nonfarm</td><td>select_one yes_no</td><td>Household has income sources other than agriculture/livestock</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>4</td><td>eco_income_sources</td><td>select_multiple eco_income_sources</td><td>Non-farm income sources (farm labor for others; non-farm employment; local business work; own business; remittances; public sector; land rental; equipment/livestock rental; other)</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>5</td><td>eco_income_sources_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${eco_income_sources}, 'other')</td></tr>
+<tr><td>6</td><td>eco_share_ag_12m</td><td>select_one s17</td><td>Share of total household income from agriculture/livestock, last 12 months</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>7</td><td>eco_share_nonag_12m</td><td>select_one s17</td><td>Share of total household income not from agriculture/livestock</td><td>Sources: EF1.</td><td></td><td></td></tr>
+<tr><td>8</td><td>eco_expenditure_1w</td><td>decimal</td><td>Household expenditure in one week, local currency</td><td>Sources: EF1.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>9</td><td>eco_income_main</td><td>select_one eco_income_main</td><td>Main household income source (coded)</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>10</td><td>eco_inc_seasonal_design</td><td>note</td><td>[DESIGN REQUIRED] eco_inc_seasonal: On-farm and off-farm income amounts per named agricultural season (repeat per season)</td><td>Response set: Currency per season. Build this structure per study, keeping the 'eco_inc_seasonal' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>11</td><td>eco_incsrc_matrix_design</td><td>note</td><td>[DESIGN REQUIRED] eco_incsrc_matrix: Income-source matrix: sources engaged in window (multi), months per year per source, amount per source per window, importance share per source (S17)</td><td>Response set: Mixed grid. Build this structure per study, keeping the 'eco_incsrc_matrix' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>12</td><td>eco_cost_design</td><td>note</td><td>[DESIGN REQUIRED] eco_cost: Cost of production: expenditure per input category (seeds, fertilizer, pesticides, labor, tools, veterinary) per enterprise; plus practice-episode labor accounting (household persons × days, hired workers × days × wage, community help, replanting)</td><td>Response set: Currency grid. Build this structure per study, keeping the 'eco_cost' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>13</td><td>eco_incuse</td><td>select_multiple eco_incuse</td><td>Use of income: top uses before vs after the program, intensity per category (High/Medium/Low)</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>14</td><td>eco_credit</td><td>select_one yes_no</td><td>Household credit: borrowed in window, source, reasons for not borrowing</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>15</td><td>eco_credit_type</td><td>select_one eco_credit_type</td><td>Type</td><td></td><td></td><td>Show if: ${eco_credit}='yes'</td></tr>
+<tr><td>16</td><td>eco_assets</td><td>select_multiple eco_assets</td><td>Non-ICT asset ownership (transport and similar)</td><td>Sources: FBL, FPB.</td><td></td><td></td></tr>
+<tr><td>17</td><td>eco_farming_type</td><td>select_one eco_farming_type</td><td>Farming orientation: subsistence / commercial / both</td><td>Sources: GST, RDE.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in ECO</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>eco_income_sources</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>s17</code></td><td><code>0</code></td><td>0%</td></tr>
+<tr><td></td><td><code>1</code></td><td>1-10%</td></tr>
+<tr><td></td><td><code>2</code></td><td>11-40%</td></tr>
+<tr><td></td><td><code>3</code></td><td>41-60%</td></tr>
+<tr><td></td><td><code>4</code></td><td>61-90%</td></tr>
+<tr><td></td><td><code>5</code></td><td>91-100%</td></tr>
+<tr><td><code>eco_income_main</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>eco_incuse</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>eco_credit_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>eco_assets</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>eco_farming_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>12 NDS — Needs and recommendations</h2>
+<p>File <code>12_ssv_nds_block.xlsx</code> · 21 ready questions · needs study design: <code>nds_qty_needed</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>nds</td><td>begin_group</td><td>Needs and recommendations</td><td>Standardized Survey Vocabulary v1.4 — Module NDS. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>nds_useful</td><td>select_one yes_no</td><td>Whether the intervention/materials are useful to the respondent and their constituency</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>3</td><td>nds_useful_why</td><td>select_multiple nds_useful_why</td><td>Why? (select all that apply)</td><td></td><td></td><td>Show if: ${nds_useful}='yes'</td></tr>
+<tr><td>4</td><td>nds_useful_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${nds_useful_why}, 'other')</td></tr>
+<tr><td>5</td><td>nds_more</td><td>select_one yes_no</td><td>Wants to receive more of the intervention in future</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>6</td><td>nds_freq_needed</td><td>select_one s9</td><td>How often the intervention would be useful (map onto S9 categories plus 'one time')</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>7</td><td>nds_qty_needed_design</td><td>note</td><td>[DESIGN REQUIRED] nds_qty_needed: Quantities needed by material type</td><td>Response set: Integer per type. Build this structure per study, keeping the 'nds_qty_needed' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>8</td><td>nds_reach_known</td><td>select_one yes_no</td><td>Whether the respondent knows the target population size (farms, area, farmers) + estimate</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>9</td><td>nds_reach_known_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Show if: ${nds_reach_known}='yes' <br/>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>10</td><td>nds_reach_est</td><td>select_one yes_no</td><td>Whether the respondent knows the target population size (farms, area, farmers) + estimate</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>11</td><td>nds_reach_est_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Show if: ${nds_reach_est}='yes' <br/>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>12</td><td>nds_improve</td><td>select_multiple nds_improve</td><td>Recommendations to improve usage/adoption (training; maintenance; connectivity; more champions; devices; supervision; equipment; other)</td><td>Sources: CB, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>13</td><td>nds_improve_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${nds_improve}, 'other')</td></tr>
+<tr><td>14</td><td>nds_improve_open</td><td>text</td><td>Anything else? (open)</td><td></td><td></td><td>Appearance: multiline</td></tr>
+<tr><td>15</td><td>nds_open</td><td>text</td><td>Any other needs (open text)</td><td>Sources: AC.</td><td></td><td></td></tr>
+<tr><td>16</td><td>nds_topic_ranked</td><td>begin_repeat</td><td>Topics or needs, most important first</td><td>Add one entry per topic, in order of importance; stop when the respondent has no more.</td><td></td><td></td></tr>
+<tr><td>17</td><td>↳ nds_topic</td><td>text</td><td>Topic or need</td><td></td><td></td><td></td></tr>
+<tr><td>18</td><td>↳ nds_topic_rank</td><td>calculate</td><td></td><td></td><td></td><td>Calc: position(..)</td></tr>
+<tr><td>19</td><td>nds_motivators</td><td>select_multiple nds_motivators</td><td>Desired motivators/incentives to sustain a role or behavior (multi + other)</td><td>Sources: PSF.</td><td></td><td></td></tr>
+<tr><td>20</td><td>nds_motivators_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${nds_motivators}, 'other')</td></tr>
+<tr><td>21</td><td>nds_scaleup_rec</td><td>select_multiple nds_scaleup_rec</td><td>Closed recommendation list for scaling the intervention (training, devices, support, transport, stability…) + open other</td><td>Sources: EF0, EF1, EF2.</td><td></td><td></td></tr>
+<tr><td>22</td><td>nds_scaleup_rec_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${nds_scaleup_rec}, 'other')</td></tr>
+<tr><td>23</td><td>nds_ict_usecase</td><td>select_multiple nds_ict_usecase</td><td>Anticipated use cases for a future ICT service (alerting, prevention info, peer contact, record-keeping…)</td><td>Sources: FBL, FPB.</td><td></td><td></td></tr>
+<tr><td>24</td><td>nds_support_adeq</td><td>select_one yes_no</td><td>Perceived adequacy of institutional support received</td><td>Sources: RED.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in NDS</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>nds_useful_why</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>nds_improve</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>nds_motivators</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>nds_scaleup_rec</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>nds_ict_usecase</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>13 CLS — Closing</h2>
+<p>File <code>13_ssv_cls_block.xlsx</code> · 8 ready questions · needs study design: <code>cls_debrief</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>cls</td><td>begin_group</td><td>Closing</td><td>Standardized Survey Vocabulary v1.4 — Module CLS. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>cls_incentive_script</td><td>note</td><td>Read: Thank you for your time. As a token of appreciation you will receive [INCENTIVE] by [CHANNEL].</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>cls_incentive_confirm</td><td>select_one yes_no</td><td>Respondent confirms the incentive details are understood</td><td></td><td>yes</td><td></td></tr>
+<tr><td>4</td><td>cls_enum_comment</td><td>text</td><td>Enumerator observations about the interview (open text)</td><td>Sources: AC, CB, EF1, EF2.</td><td></td><td>Appearance: multiline</td></tr>
+<tr><td>5</td><td>cls_debrief_design</td><td>note</td><td>[DESIGN REQUIRED] cls_debrief: Enumerator data-quality debrief (private): ease of interview, rapport, respondent willingness, perceived truthfulness, answer credibility</td><td>Response set: S32 family. Build this structure per study, keeping the 'cls_debrief' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>6</td><td>cls_sup_date</td><td>date</td><td>Supervisor: date of inspection</td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td>cls_sup_checked</td><td>select_one yes_no</td><td>Supervisor: questionnaire checked and certified complete</td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td>cls_sup_comment</td><td>text</td><td>Supervisor: comments</td><td></td><td></td><td>Appearance: multiline</td></tr>
+<tr><td>9</td><td>cls_resp_comment</td><td>text</td><td>Respondent's own open comment (counterpart to the enumerator comment)</td><td>Sources: RSR.</td><td></td><td>Appearance: multiline</td></tr>
+<tr><td>10</td><td>cls_recruit_partner</td><td>select_one yes_no</td><td>Would you be willing to partner with the project in future activities?</td><td></td><td></td><td></td></tr>
+<tr><td>11</td><td>cls_recruit_train</td><td>select_one yes_no</td><td>Would you be willing to be trained for a role in the project (e.g. promoter)?</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h2>14 ELI — Expert elicitation</h2>
+<p>File <code>14_ssv_eli_block.xlsx</code> · 1 ready questions · needs study design: <code>eli_item_validate</code>, <code>eli_swot_s</code>, <code>eli_swot_w</code>, <code>eli_swot_o</code>, <code>eli_swot_t</code>, <code>eli_model_complete</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>eli</td><td>begin_group</td><td>Expert elicitation</td><td>Standardized Survey Vocabulary v1.4 — Module ELI. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>eli_rank_item</td><td>integer</td><td>Importance of each framework element (repeat over elements, e.g., the nine business-model canvas elements)</td><td>Sources: UG.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 1 and . &lt;= 9) — "1-9, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>eli_item_validate_design</td><td>note</td><td>[DESIGN REQUIRED] eli_item_validate: For each element: select/reject/add sub-items from a proposed composition list (Delphi round)</td><td>Response set: Multi + repeat 'add'. Build this structure per study, keeping the 'eli_item_validate' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>4</td><td>eli_swot_s_design</td><td>note</td><td>[DESIGN REQUIRED] eli_swot_s: Elicited strengths, weaknesses, opportunities, threats for the focal decision</td><td>Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_s' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>5</td><td>eli_swot_w_design</td><td>note</td><td>[DESIGN REQUIRED] eli_swot_w: Elicited strengths, weaknesses, opportunities, threats for the focal decision</td><td>Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_w' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>6</td><td>eli_swot_o_design</td><td>note</td><td>[DESIGN REQUIRED] eli_swot_o: Elicited strengths, weaknesses, opportunities, threats for the focal decision</td><td>Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_o' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>7</td><td>eli_swot_t_design</td><td>note</td><td>[DESIGN REQUIRED] eli_swot_t: Elicited strengths, weaknesses, opportunities, threats for the focal decision</td><td>Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_t' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>8</td><td>eli_model_complete_design</td><td>note</td><td>[DESIGN REQUIRED] eli_model_complete: Guided completion of the framework (e.g., a farmer business model canvas) using validated sub-items</td><td>Response set: Structured group. Build this structure per study, keeping the 'eli_model_complete' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+</tbody></table>
+<h2>15 HHD — Household demography and composition</h2>
+<p>File <code>15_ssv_hhd_block.xlsx</code> · 4 ready questions · needs study design: <code>hhd_comp</code>, <code>hhd_max_educ</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>hhd</td><td>begin_group</td><td>Household demography and composition</td><td>Standardized Survey Vocabulary v1.4 — Module HHD. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>hhd_head</td><td>select_one yes_no</td><td>Household headship: respondent is head (or joint head / spouse of head / other member); head's name, sex, age where the head is not the respondent</td><td>Sources: FBL, AOS, RED, TR2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>hhd_type</td><td>select_one hhd_type</td><td>Household type: adults live together / single–divorced–widowed / spouse works away / another adult in charge / child-headed</td><td>Sources: RED, TR2.</td><td></td><td></td></tr>
+<tr><td>4</td><td>hhd_size</td><td>integer</td><td>How many people live in this household (sharing meals)?</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 1 and . &lt;= 30) — "1-30, or -97 / -98 / -99"</td></tr>
+<tr><td>5</td><td>hhd_comp_design</td><td>note</td><td>[DESIGN REQUIRED] hhd_comp: Composition counts by sex × age band (bands fixed: &lt;7, 7–14, 15–24, 25–64, &gt;64 or study equivalent)</td><td>Response set: Integer grid. Build this structure per study, keeping the 'hhd_comp' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>6</td><td>hhd_migrant</td><td>select_one hhd_migrant</td><td>Migrant-labor status: whether adult members work away from home &gt; 3 months/year</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>7</td><td>hhd_max_educ_design</td><td>note</td><td>[DESIGN REQUIRED] hhd_max_educ: Highest education attained by any household member</td><td>Response set: As rsp_educ. Build this structure per study, keeping the 'hhd_max_educ' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in HHD</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>hhd_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>hhd_migrant</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>16 FRM — Farm profile and production</h2>
+<p>File <code>16_ssv_frm_block.xlsx</code> · 12 ready questions · needs study design: <code>frm_area_yield</code>, <code>frm_trees</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>frm</td><td>begin_group</td><td>Farm profile and production</td><td>Standardized Survey Vocabulary v1.4 — Module FRM. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>frm_land</td><td>decimal</td><td>Land tenure decomposition: area owned / leased in / leased out / cultivated / other use (value + unit)</td><td>Sources: AOS, ICT, RED, TR2, GST, RDE.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>frm_land_unit</td><td>select_one frm_land_unit</td><td>Unit</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>frm_crops</td><td>select_multiple frm_crops</td><td>Crop portfolio (multi from the standard crop list) and main crops (top 5)</td><td>Sources: FBL, AOS, ICT, RED.</td><td></td><td></td></tr>
+<tr><td>5</td><td>frm_area_yield_design</td><td>note</td><td>[DESIGN REQUIRED] frm_area_yield: Per focal crop: area under crop; yield per season (kg, unit-converted)</td><td>Response set: Value + unit grid. Build this structure per study, keeping the 'frm_area_yield' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>6</td><td>frm_varieties</td><td>select_multiple frm_varieties</td><td>Named varieties/cultivars grown per crop type (study codelists + other)</td><td>Sources: FBL, ICT.</td><td></td><td></td></tr>
+<tr><td>7</td><td>frm_varieties_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${frm_varieties}, 'other')</td></tr>
+<tr><td>8</td><td>frm_typology</td><td>select_one frm_typology</td><td>Producer typology for the focal crop (none / homestead / subsistence / semi-commercial / commercial)</td><td>Sources: FPB.</td><td></td><td></td></tr>
+<tr><td>9</td><td>frm_livestock_n</td><td>integer</td><td>How many? (frm_livestock_n)</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 10) — "0-10"</td></tr>
+<tr><td>10</td><td>frm_livestock</td><td>begin_repeat</td><td>Frm livestock</td><td></td><td></td><td>Repeat count: ${frm_livestock_n}</td></tr>
+<tr><td>11</td><td>↳ lvstk_species</td><td>select_one lvstk_species</td><td>Livestock species</td><td></td><td></td><td></td></tr>
+<tr><td>12</td><td>↳ lvstk_n</td><td>integer</td><td>Head count for species</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>13</td><td>frm_inputs</td><td>select_multiple frm_inputs</td><td>Input use (fertilizers, manure, compost, pesticides, improved seed, none)</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>14</td><td>frm_labor_src</td><td>select_multiple frm_labor_src</td><td>Farm labor sources (household members, exchange labor, hired workers)</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>15</td><td>frm_seed_system</td><td>select_multiple frm_seed_system</td><td>Planting-material source and exchange: bought/received/gave, channel (farmers, multipliers, NGO, government)</td><td>Sources: FBL, RED.</td><td></td><td></td></tr>
+<tr><td>16</td><td>frm_system</td><td>select_multiple frm_system</td><td>Cropping system (monocrop / intercrop) and seasons cultivated per year; intercrops with focal crop</td><td>Sources: RED, FBL.</td><td></td><td></td></tr>
+<tr><td>17</td><td>frm_trees_design</td><td>note</td><td>[DESIGN REQUIRED] frm_trees: On-farm tree roster: species, count, benefits, establishment mode, management (pruning type, regularity)</td><td>Response set: Repeat group. Build this structure per study, keeping the 'frm_trees' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in FRM</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>frm_land_unit</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>frm_crops</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>frm_varieties</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>frm_typology</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>lvstk_species</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>frm_inputs</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>frm_labor_src</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>frm_seed_system</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>frm_system</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>17 PLT — Plot characterization</h2>
+<p>File <code>17_ssv_plt_block.xlsx</code> · 9 ready questions · needs study design: <code>plt_context</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>plt</td><td>begin_group</td><td>Plot characterization</td><td>Standardized Survey Vocabulary v1.4 — Module PLT. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>plt_area</td><td>decimal</td><td>Plot area, area offered for the demo/trial (value + unit)</td><td>Sources: GST, RDE.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>plt_area_unit</td><td>select_one plt_area_unit</td><td>Unit</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>plt_stand</td><td>integer</td><td>Stand density: total bushes/mats/trees (count), spacing (m)</td><td>Sources: GST, RDE.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>5</td><td>plt_stand_value</td><td>decimal</td><td>Value</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>6</td><td>plt_age</td><td>integer</td><td>Average stand age (bounded numeric)</td><td>Sources: GST, RDE.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 30) — "0-30, or -97 / -98 / -99"</td></tr>
+<tr><td>7</td><td>plt_intercrops</td><td>select_multiple plt_intercrops</td><td>Intercrops present on the plot (multi + none + other)</td><td>Sources: GST, RDE.</td><td></td><td></td></tr>
+<tr><td>8</td><td>plt_canopy</td><td>select_one s36</td><td>Canopy closure (observed)</td><td>Sources: GST, RDE.</td><td></td><td></td></tr>
+<tr><td>9</td><td>plt_mgmt</td><td>select_one s37</td><td>Management status (observed)</td><td>Sources: GST, RDE.</td><td></td><td></td></tr>
+<tr><td>10</td><td>plt_context_design</td><td>note</td><td>[DESIGN REQUIRED] plt_context: Surrounding land use; adjacent connecting plot; plot accessibility</td><td>Response set: Multi + S1 ×2. Build this structure per study, keeping the 'plt_context' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>11</td><td>plt_observation</td><td>text</td><td>General plot observation (open, enumerator)</td><td>Sources: GST, RDE.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in PLT</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>plt_area_unit</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>plt_intercrops</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>s36</code></td><td><code>3</code></td><td>Heavy</td></tr>
+<tr><td></td><td><code>2</code></td><td>Intermediate</td></tr>
+<tr><td></td><td><code>1</code></td><td>Low</td></tr>
+<tr><td><code>s37</code></td><td><code>3</code></td><td>Good</td></tr>
+<tr><td></td><td><code>2</code></td><td>Fair</td></tr>
+<tr><td></td><td><code>1</code></td><td>Poor</td></tr>
+</tbody></table>
+<h2>18 FSN — Food security and nutrition</h2>
+<p>File <code>18_ssv_fsn_block.xlsx</code> · 6 ready questions · needs study design: <code>fsn_hdds</code>, <code>fsn_mdd</code>, <code>fsn_food_env</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>fsn</td><td>begin_group</td><td>Food security and nutrition</td><td>Standardized Survey Vocabulary v1.4 — Module FSN. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>fsn_hunger_months</td><td>select_multiple fsn_hunger_months</td><td>Months of the year the household experienced reduced food availability (multi of 12 + none); lean-season existence and length</td><td>Sources: FBL, TR2.</td><td></td><td></td></tr>
+<tr><td>3</td><td>fsn_hdds_design</td><td>note</td><td>[DESIGN REQUIRED] fsn_hdds: Household Dietary Diversity Score: 12 food groups eaten by anyone in household, last 24h</td><td>Response set: S1 × 12. Build this structure per study, keeping the 'fsn_hdds' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>4</td><td>fsn_fcs</td><td>integer</td><td>WFP Food Consumption Score: days each food item eaten in last 7 days + up to two sources per item</td><td>Sources: TR2.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 7) — "0-7, or -97 / -98 / -99"</td></tr>
+<tr><td>5</td><td>fsn_mdd_design</td><td>note</td><td>[DESIGN REQUIRED] fsn_mdd: Individual dietary diversity (mother / child &lt; 23m): 24h meal-occasion recall plus food-group checklist</td><td>Response set: Recall + S1 grid. Build this structure per study, keeping the 'fsn_mdd' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>6</td><td>fsn_fies</td><td>select_one fsn_fies</td><td>FIES 8-item experiential food-insecurity battery, 12m recall</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>7</td><td>fsn_hfias</td><td>select_one fsn_hfias</td><td>HFIAS-type 9-item experience battery with frequency responses</td><td>Sources: TR2.</td><td></td><td></td></tr>
+<tr><td>8</td><td>fsn_meals</td><td>integer</td><td>Meals eaten yesterday by adults and by children 6–13</td><td>Sources: TR2.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>9</td><td>fsn_food_env_design</td><td>note</td><td>[DESIGN REQUIRED] fsn_food_env: Food environment: foods locally available, acquisition source, transport, spend on food (daily meal / weekly)</td><td>Response set: Mixed. Build this structure per study, keeping the 'fsn_food_env' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>10</td><td>fsn_maize_freq</td><td>select_one s21</td><td>How often do you consume maize and maize-based products?</td><td>Pattern fsn_&lt;crop&gt;_freq on S21: copy and rename for another crop (fsn_cassava_freq). Delete if not needed.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in FSN</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>fsn_hunger_months</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>fsn_fies</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>fsn_hfias</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>19 RES — Shocks and resilience</h2>
+<p>File <code>19_ssv_res_block.xlsx</code> · 5 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>res</td><td>begin_group</td><td>Shocks and resilience</td><td>Standardized Survey Vocabulary v1.4 — Module RES. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>res_shock_12m</td><td>select_multiple res_shock_12m</td><td>Shocks experienced in last 12 months (standard 16-item list: rainfall extremes, erosion, land loss, price spikes, theft, pests/diseases, input failure, illness, death…)</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+<tr><td>3</td><td>res_severity</td><td>select_one s24</td><td>Severity of shock impact on household food consumption</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+<tr><td>4</td><td>res_coping</td><td>select_multiple res_coping</td><td>Coping measures/technologies used (open or coded)</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+<tr><td>5</td><td>res_ability_now</td><td>select_one s19</td><td>Current ability to meet food needs relative to before the shocks</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+<tr><td>6</td><td>res_ability_next</td><td>select_one s19</td><td>Expected ability to meet food needs over the next 12 months (prospective)</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in RES</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>res_shock_12m</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>s24</code></td><td><code>4</code></td><td>Extremely severe</td></tr>
+<tr><td></td><td><code>3</code></td><td>Severe</td></tr>
+<tr><td></td><td><code>2</code></td><td>Somewhat severe</td></tr>
+<tr><td></td><td><code>1</code></td><td>Not severe</td></tr>
+<tr><td><code>res_coping</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>20 NET — Social network elicitation</h2>
+<p>File <code>20_ssv_net_block.xlsx</code> · 9 ready questions · needs study design: <code>net_alter_adopt</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>net</td><td>begin_group</td><td>Social network elicitation</td><td>Standardized Survey Vocabulary v1.4 — Module NET. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>net_gen_n</td><td>integer</td><td>Name generator: number of people with whom [SUBJECT] was discussed / to whom advice was given, in recall window</td><td>Sources: FBL, FPB, SNS.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>3</td><td>net_alters</td><td>begin_repeat</td><td>Net alters</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>↳ alter_name</td><td>text</td><td>Alter name or identifier</td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td>↳ alter_sex</td><td>select_one sex</td><td>Alter sex</td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td>↳ alter_role</td><td>select_one alter_role</td><td>Alter role category</td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td>↳ alter_freq</td><td>select_one s21</td><td>Discussion frequency</td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td>↳ alter_trust</td><td>select_one s22</td><td>Trust in alter's advice</td><td></td><td></td><td></td></tr>
+<tr><td>9</td><td>net_alter_percep</td><td>select_one s22</td><td>Per alter: trust in advice (S22), farming-style and belief similarity (S23), education and age relative to the respondent (S34)</td><td>Sources: SNS.</td><td></td><td></td></tr>
+<tr><td>10</td><td>net_alter_adopt_design</td><td>note</td><td>[DESIGN REQUIRED] net_alter_adopt: Per alter: adoption status of each focal practice (yes / no / don't know)</td><td>Response set: Coded × practice. Build this structure per study, keeping the 'net_alter_adopt' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>11</td><td>net_influencer</td><td>select_one net_influencer</td><td>Most influential person in the decision to adopt — and separately not to adopt (role codelist)</td><td>Sources: SNS.</td><td></td><td></td></tr>
+<tr><td>12</td><td>net_influencer_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: ${net_influencer}='other'</td></tr>
+</tbody></table>
+<h3>Choice lists in NET</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>alter_role</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>net_influencer</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+</tbody></table>
+<h2>21 ENV — Environment and natural resources</h2>
+<p>File <code>21_ssv_env_block.xlsx</code> · 14 ready questions · needs study design: <code>env_soil</code>, <code>env_trees</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>env</td><td>begin_group</td><td>Environment and natural resources</td><td>Standardized Survey Vocabulary v1.4 — Module ENV. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>env_land_status</td><td>select_one s35</td><td>How degraded is the land?</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>env_land_change</td><td>select_one s19</td><td>Over the last 5 years, how has the condition of the land changed?</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>env_land_change_type</td><td>select_multiple env_land_change_type</td><td>What kinds of change? (select all that apply)</td><td></td><td></td><td>Show if: ${env_land_change}!='' and ${env_land_change}!='3'</td></tr>
+<tr><td>5</td><td>env_land_change_type_oth</td><td>text</td><td>Other change (specify)</td><td></td><td></td><td>Show if: selected(${env_land_change_type}, 'other')</td></tr>
+<tr><td>6</td><td>env_soil_design</td><td>note</td><td>[DESIGN REQUIRED] env_soil: Soil fertility trend; amendments used (organic/inorganic/none), organic sources with quantity/price grid, residues used, application challenges</td><td>Response set: S19 + grids. Build this structure per study, keeping the 'env_soil' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>7</td><td>env_trees_design</td><td>note</td><td>[DESIGN REQUIRED] env_trees: Restoration assets: area/trees under afforestation, woodlots, beehives; species lists; garden tree integration and management; reasons for non-integration</td><td>Response set: Mixed. Build this structure per study, keeping the 'env_trees' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+<tr><td>8</td><td>env_forest</td><td>select_one s19</td><td>Forest cover change (5y), causes, forest-resource uses</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>9</td><td>env_forest_why</td><td>select_multiple env_forest_why</td><td>Why? (select all that apply)</td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td>env_forest_oth</td><td>text</td><td>Other (specify)</td><td></td><td></td><td>Show if: selected(${env_forest_why}, 'other')</td></tr>
+<tr><td>11</td><td>env_energy</td><td>select_multiple env_energy</td><td>Household energy: sources (multi), weekly cost per source, consumption trend, who collects fuel, source market</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>12</td><td>env_energy_change</td><td>select_one s19</td><td>How did the quantity change?</td><td></td><td></td><td></td></tr>
+<tr><td>13</td><td>env_energy_amount</td><td>decimal</td><td>Amount paid (local currency)</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>14</td><td>env_drivers</td><td>select_multiple env_drivers</td><td>Degradation drivers (human, natural) and impacts on income, productivity, resource access, health, education, livelihoods; vulnerable groups; forced livelihood change</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>15</td><td>env_drivers_change</td><td>select_one s19</td><td>How did the quantity change?</td><td></td><td></td><td></td></tr>
+<tr><td>16</td><td>env_response</td><td>select_multiple env_response</td><td>Authority/community measures taken and their perceived effectiveness</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>17</td><td>env_response_effect</td><td>select_one s27</td><td>How effective was it?</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in ENV</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>env_land_change_type</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>s35</code></td><td><code>4</code></td><td>Severely degraded</td></tr>
+<tr><td></td><td><code>3</code></td><td>Moderately degraded</td></tr>
+<tr><td></td><td><code>2</code></td><td>Slightly degraded</td></tr>
+<tr><td></td><td><code>1</code></td><td>Not degraded</td></tr>
+<tr><td><code>env_forest_why</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>env_energy</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>env_drivers</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>env_response</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>s27</code></td><td><code>4</code></td><td>Very effective</td></tr>
+<tr><td></td><td><code>3</code></td><td>Effective</td></tr>
+<tr><td></td><td><code>2</code></td><td>Somewhat effective</td></tr>
+<tr><td></td><td><code>1</code></td><td>Ineffective</td></tr>
+</tbody></table>
+<h2>22 GEN — Gender and intra-household decision-making</h2>
+<p>File <code>22_ssv_gen_block.xlsx</code> · 3 ready questions · needs study design: <code>gen_sexdisagg</code> · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>gen</td><td>begin_group</td><td>Gender and intra-household decision-making</td><td>Standardized Survey Vocabulary v1.4 — Module GEN. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>gen_decider</td><td>select_one gen_decider</td><td>Decision-maker for [practice/resource] — attach as a _dm companion to any practice or asset variable</td><td>Sources: AOS, ICT.</td><td></td><td></td></tr>
+<tr><td>3</td><td>gen_labor_role</td><td>select_one gen_labor_role</td><td>Who in the household performs [task] (sourcing, applying, collecting fuel…)</td><td>Sources: RED.</td><td></td><td></td></tr>
+<tr><td>4</td><td>gen_land_owner</td><td>select_one gen_land_owner</td><td>Intra-household ownership of [asset/land] by sex and age category</td><td>Sources: FBL.</td><td></td><td></td></tr>
+<tr><td>5</td><td>gen_sexdisagg_design</td><td>note</td><td>[DESIGN REQUIRED] gen_sexdisagg: Convention carrier: sex-disaggregated counts follow the total + _m + _f pattern (§3.4)</td><td>Response set: Pattern. Build this structure per study, keeping the 'gen_sexdisagg' prefix; add each resulting variable to crosswalk.csv.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in GEN</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>gen_decider</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>gen_labor_role</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>gen_land_owner</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+</tbody></table>
+<h2>23 MON — Monitoring and supervision</h2>
+<p>File <code>23_ssv_mon_block.xlsx</code> · 16 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>mon</td><td>begin_group</td><td>Monitoring and supervision</td><td>Standardized Survey Vocabulary v1.4 — Module MON. Keep question names unchanged.</td><td></td><td></td></tr>
+<tr><td>2</td><td>mon_tool_status</td><td>text</td><td>Describe any problem with the tool on the agent's device</td><td>Whether the tool works is recorded once, in tec_app_functional (TEC block, verified on the device).</td><td></td><td>Appearance: multiline</td></tr>
+<tr><td>3</td><td>mon_reg_2w</td><td>select_one yes_no</td><td>In the last two weeks, did you register any farmers for the service?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>4</td><td>mon_reg_total</td><td>integer</td><td>How many farmers did you register in the last two weeks?</td><td></td><td>yes</td><td>Show if: ${mon_reg_2w}='yes' <br/>Constraint: . &gt;= 0 and . &lt;= 500 — "0-500"</td></tr>
+<tr><td>5</td><td>mon_reg_m</td><td>integer</td><td>... of whom male</td><td></td><td>yes</td><td>Show if: ${mon_reg_2w}='yes' <br/>Constraint: . &gt;= 0 and . &lt;= ${mon_reg_total} — "cannot exceed the total"</td></tr>
+<tr><td>6</td><td>mon_reg_f</td><td>integer</td><td>... of whom female</td><td></td><td>yes</td><td>Show if: ${mon_reg_2w}='yes' <br/>Constraint: . + ${mon_reg_m} = ${mon_reg_total} — "male + female must equal the total"</td></tr>
+<tr><td>7</td><td>mon_activity_note</td><td>note</td><td>[PATTERN] Repeat the gate + total + _m + _f block for each activity in the study's recall window (_2w), e.g. mon_visit_*, mon_demo_*. Keep total = m + f as a constraint.</td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td>mon_cascade</td><td>select_one yes_no</td><td>Supervision cascade: follow-up of assigned junior agents (count supported), and triangulation from the counterpart's side</td><td>Sources: SCF.</td><td></td><td></td></tr>
+<tr><td>9</td><td>mon_cascade_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Show if: ${mon_cascade}='yes' <br/>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>10</td><td>mon_peer_share</td><td>select_one yes_no</td><td>Peer knowledge-sharing: shared tool knowledge with peer agents (count, _m/_f)</td><td>Sources: NSC, SCF.</td><td></td><td></td></tr>
+<tr><td>11</td><td>mon_peer_share_n</td><td>integer</td><td>How many?</td><td></td><td></td><td>Show if: ${mon_peer_share}='yes' <br/>Constraint: . = -97 or . = -98 or . = -99 or . &gt;= 0 — "0 or more, or -97 / -98 / -99"</td></tr>
+<tr><td>12</td><td>mon_device_audit</td><td>select_multiple mon_device_audit</td><td>Device-condition audit (uses tec_device_cond codelist)</td><td>Sources: NSC, SCF.</td><td></td><td></td></tr>
+<tr><td>13</td><td>mon_app_audit</td><td>select_multiple mon_app_audit</td><td>App-issue audit: connectivity, forgotten skills, navigation confusion, outdated version, partial functionality, freezing</td><td>Sources: NSC, SCF.</td><td></td><td></td></tr>
+<tr><td>14</td><td>mon_rated_ability</td><td>select_one s26</td><td>Observer-rated competency of the agent with the tool (rater = enumerator)</td><td>Sources: NSC, SCF.</td><td></td><td></td></tr>
+<tr><td>15</td><td>mon_issue_open</td><td>select_one yes_no</td><td>Did the agent report a challenge with the tool or the work?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>16</td><td>mon_issue_resolved</td><td>select_one yes_no</td><td>Was it resolved on the spot?</td><td></td><td></td><td>Show if: ${mon_issue_open}='yes'</td></tr>
+<tr><td>17</td><td>mon_action_taken</td><td>select_multiple mon_action_taken</td><td>Corrective actions taken</td><td></td><td></td><td>Show if: ${mon_issue_open}='yes'</td></tr>
+<tr><td>18</td><td>mon_action_taken_oth</td><td>text</td><td>Other action (specify)</td><td></td><td></td><td>Show if: selected(${mon_action_taken}, 'other')</td></tr>
+</tbody></table>
+<h3>Choice lists in MON</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>mon_device_audit</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td><code>mon_app_audit</code></td><td><code>opt_1</code></td><td>Option 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Option 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Option 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>none</code></td><td>None of these</td></tr>
+<tr><td><code>mon_action_taken</code></td><td><code>retrained</code></td><td>Re-trained on the tool</td></tr>
+<tr><td></td><td><code>replaced_device</code></td><td>Device repaired or replaced</td></tr>
+<tr><td></td><td><code>escalated</code></td><td>Escalated to supervisor</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+</tbody></table>
+<h2>24 TRL — Trial measurements</h2>
+<p>File <code>24_ssv_trl_block.xlsx</code> · 50 ready questions · needs study design: — · change from v1.3: —</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>trl</td><td>begin_group</td><td>Trial measurements</td><td>Standardized Survey Vocabulary v1.4 — Module TRL. Keep question names unchanged. The unit of observation is the plot: forms with no respondent set adm_mode to field_measurement and declare ssv_exempt = 'adm_consent rsp_sex rsp_id'.</td><td></td><td></td></tr>
+<tr><td>2</td><td>trl_id</td><td>begin_group</td><td>Plot identification</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>↳ trl_id_entry</td><td>select_one entry_method</td><td>How will you enter the plot ID?</td><td>Choose 'Enter manually' only if scanning the barcode is not possible.</td><td>yes</td><td></td></tr>
+<tr><td>4</td><td>↳ trl_id_scan</td><td>barcode</td><td>Scan the plot barcode</td><td>If scanning fails, go back and choose manual entry.</td><td>yes</td><td>Show if: ${trl_id_entry}='scan'</td></tr>
+<tr><td>5</td><td>↳ trl_id_typed</td><td>text</td><td>Enter the plot ID</td><td>As printed on the plot label.</td><td>yes</td><td>Show if: ${trl_id_entry}='manual'</td></tr>
+<tr><td>6</td><td>↳ trl_plot_id</td><td>calculate</td><td></td><td></td><td></td><td>Calc: if(${trl_id_entry}='scan', ${trl_id_scan}, ${trl_id_typed})</td></tr>
+<tr><td>7</td><td>↳ trl_country</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'country', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>8</td><td>↳ trl_year</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'year', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>9</td><td>↳ trl_season</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'season', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>10</td><td>↳ trl_crop</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'crop', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>11</td><td>↳ trl_plot_number</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'plot_number', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>12</td><td>↳ trl_unique_id</td><td>calculate</td><td></td><td></td><td></td><td>Calc: pulldata('plots', 'unique_id', 'plot_id', ${trl_plot_id})</td></tr>
+<tr><td>13</td><td>↳ trl_register_note</td><td>note</td><td>Plot details — country: ${trl_country}; year: ${trl_year}; season: ${trl_season}; crop: ${trl_crop}; plot number: ${trl_plot_number}; unique ID: ${trl_unique_id}</td><td>Looked up from the plot register: attach plots.csv (plot_id, country, year, season, crop, plot_number, treatment, rep, unique_id) as form media. If blank, the plot ID is not on the register. Without a register, delete the lookups and this note.</td><td></td><td></td></tr>
+<tr><td>14</td><td>trl_rater</td><td>select_one trl_rater</td><td>Who is making the observations on this visit?</td><td></td><td>yes</td><td>Default: enumerator</td></tr>
+<tr><td>15</td><td>trl_wap</td><td>integer</td><td>Weeks after planting (WAP)</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 104) — "0-104, or -97 / -98 / -99"</td></tr>
+<tr><td>16</td><td>trl_measures</td><td>select_multiple trl_measures</td><td>What data will you collect today?</td><td>Delete the options the protocol does not use.</td><td>yes</td><td></td></tr>
+<tr><td>17</td><td>trl_obs</td><td>begin_group</td><td>Unforeseen observation</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'observation')</td></tr>
+<tr><td>18</td><td>↳ trl_observation</td><td>text</td><td>Describe the unexpected events and their effects in the plot</td><td></td><td>yes</td><td>Appearance: multiline</td></tr>
+<tr><td>19</td><td>↳ trl_observation_date</td><td>date</td><td>Date of the unexpected event in the plot</td><td></td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>20</td><td>trl_dates</td><td>begin_group</td><td>Planting and replanting</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'planting') or selected(${trl_measures}, 'replanting')</td></tr>
+<tr><td>21</td><td>↳ trl_plant_date</td><td>date</td><td>Planting date</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'planting') <br/>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>22</td><td>↳ trl_replant_date</td><td>date</td><td>Replanting date</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'replanting') <br/>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>23</td><td>↳ trl_replant_plants</td><td>select_multiple plant_slots</td><td>Select all plants that have been replanted in this plot</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'replanting') <br/>Constraint: not(selected(., 'none') and count-selected(.) &gt; 1) — "'None' cannot be combined with plant numbers"</td></tr>
+<tr><td>24</td><td>trl_per_plant</td><td>begin_group</td><td>Per-plant measurements</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'height') or selected(${trl_measures}, 'stems') or selected(${trl_measures}, 'leaves')</td></tr>
+<tr><td>25</td><td>↳ trl_plants_n</td><td>integer</td><td>How many plants are measured on this visit?</td><td>As the protocol specifies (the cassava protocol: 9 centre plants for height, 5 selected plants for stems and leaves).</td><td>yes</td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 1 and . &lt;= 50) — "1-50, or -97 / -98 / -99"</td></tr>
+<tr><td>26</td><td>↳ trl_plants</td><td>begin_repeat</td><td>Plant ${plant_no}</td><td></td><td></td><td>Repeat count: ${trl_plants_n}</td></tr>
+<tr><td>27</td><td>↳ ↳ plant_no</td><td>calculate</td><td></td><td></td><td></td><td>Calc: position(..)</td></tr>
+<tr><td>28</td><td>↳ ↳ plant_height_cm</td><td>decimal</td><td>Plant ${plant_no}: height (cm)</td><td>0 = plant is dead</td><td>yes</td><td>Show if: selected(${trl_measures}, 'height') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 500) — "0-500, or -97 / -98 / -99"</td></tr>
+<tr><td>29</td><td>↳ ↳ plant_stems_n</td><td>integer</td><td>Plant ${plant_no}: number of stems</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'stems') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 50) — "0-50, or -97 / -98 / -99"</td></tr>
+<tr><td>30</td><td>↳ ↳ plant_leaves_n</td><td>integer</td><td>Plant ${plant_no}: number of living leaves</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'leaves') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 500) — "0-500, or -97 / -98 / -99"</td></tr>
+<tr><td>31</td><td>trl_spad</td><td>decimal</td><td>Leaf chlorophyll concentration (SPAD)</td><td></td><td>yes</td><td>Show if: selected(${trl_measures}, 'spad') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 99.9) — "0-99.9, or -97 / -98 / -99"</td></tr>
+<tr><td>32</td><td>trl_hv</td><td>begin_group</td><td>Harvest in plot</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'harvest')</td></tr>
+<tr><td>33</td><td>↳ trl_hv_date</td><td>date</td><td>Harvest date in plot</td><td></td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>34</td><td>↳ trl_hv_rot</td><td>select_one yes_no</td><td>Presence of roots with rot</td><td></td><td>yes</td><td></td></tr>
+<tr><td>35</td><td>↳ trl_hv_pest_roots_n</td><td>integer</td><td>Number of roots affected by pests</td><td></td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 9999) — "0-9999, or -97 / -98 / -99"</td></tr>
+<tr><td>36</td><td>↳ trl_hv_fractions</td><td>begin_repeat</td><td>Harvest fraction: ${hv_fraction_label}</td><td>Default fractions: the cassava protocol. For another crop, edit the three calculates below, the repeat count and the count/sample relevance.</td><td></td><td>Repeat count: 8</td></tr>
+<tr><td>37</td><td>↳ ↳ hv_fraction</td><td>calculate</td><td></td><td></td><td></td><td>Calc: if(position(..) = 1, 'leaves', if(position(..) = 2, 'green_stem', if(position(..) = 3, 'lign_stem', if(position(..) = 4, 'stakes', if(position(..) = 5, 'feeder_roots', if(position(..) = 6, 'roots_mkt', if(position(..) = 7, 'roots_small', 'roots_rot')))))))</td></tr>
+<tr><td>38</td><td>↳ ↳ hv_fraction_label</td><td>calculate</td><td></td><td></td><td></td><td>Calc: if(position(..) = 1, 'Leaves (including petioles)', if(position(..) = 2, 'Green stem', if(position(..) = 3, 'Lignified stem', if(position(..) = 4, 'Planting stakes', if(position(..) = 5, 'Feeder roots', if(position(..) = 6, 'Marketable roots (tubers)', if(position(..) = 7, 'Small or useless roots (tubers)', 'Rotten or rot-affected roots (tubers)')))))))</td></tr>
+<tr><td>39</td><td>↳ ↳ hv_unit_hint</td><td>calculate</td><td></td><td></td><td></td><td>Calc: if(position(..) = 1, 'kg', if(position(..) = 2, 'kg', if(position(..) = 3, 'kg', if(position(..) = 4, 'kg', if(position(..) = 5, 'g', if(position(..) = 6, 'kg', if(position(..) = 7, 'kg', 'kg')))))))</td></tr>
+<tr><td>40</td><td>↳ ↳ hv_fraction_note</td><td>note</td><td>**${hv_fraction_label}**</td><td></td><td></td><td></td></tr>
+<tr><td>41</td><td>↳ ↳ hv_count</td><td>integer</td><td>${hv_fraction_label}: number in plot</td><td></td><td></td><td>Show if: ${hv_fraction}='roots_mkt' or ${hv_fraction}='roots_small' or ${hv_fraction}='roots_rot' <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 99999) — "0-99999, or -97 / -98 / -99"</td></tr>
+<tr><td>42</td><td>↳ ↳ hv_mass</td><td>decimal</td><td>${hv_fraction_label}: fresh mass in plot</td><td>The protocol records this fraction in ${hv_unit_hint}.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 99999) — "0-99999, or -97 / -98 / -99"</td></tr>
+<tr><td>43</td><td>↳ ↳ hv_mass_unit</td><td>select_one mass_unit</td><td>Unit of the fresh mass</td><td></td><td>yes</td><td></td></tr>
+<tr><td>44</td><td>↳ ↳ hv_sample_mass_g</td><td>decimal</td><td>${hv_fraction_label}: fresh mass of the lab sample (g)</td><td>Weigh the sample, label it and send it to the lab.</td><td></td><td>Show if: ${hv_fraction}='leaves' or ${hv_fraction}='green_stem' or ${hv_fraction}='lign_stem' or ${hv_fraction}='stakes' or ${hv_fraction}='feeder_roots' or ${hv_fraction}='roots_mkt' <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 99999) — "0-99999, or -97 / -98 / -99"</td></tr>
+<tr><td>45</td><td>↳ trl_hv_sample_date</td><td>date</td><td>Harvest sampling date</td><td>Date the lab samples were taken.</td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>46</td><td>trl_pd</td><td>begin_group</td><td>Pest and disease</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'pest_disease')</td></tr>
+<tr><td>47</td><td>↳ trl_pd_any</td><td>select_one yes_no</td><td>Are the plants in this plot suffering from any problem?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>48</td><td>↳ trl_pd_type</td><td>select_multiple pd_type</td><td>What are the plants suffering from?</td><td></td><td>yes</td><td>Show if: ${trl_pd_any}='yes'</td></tr>
+<tr><td>49</td><td>↳ trl_pd_disease_n</td><td>integer</td><td>How many plant diseases are present in the plot?</td><td></td><td>yes</td><td>Show if: selected(${trl_pd_type}, 'disease') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 20) — "0-20, or -97 / -98 / -99"</td></tr>
+<tr><td>50</td><td>↳ trl_pd_diseases</td><td>begin_repeat</td><td>Disease ${pd_disease_no}</td><td>Up to 5, most important first.</td><td></td><td>Show if: ${trl_pd_disease_n} &gt; 0 <br/>Repeat count: if(${trl_pd_disease_n} &gt; 5, 5, ${trl_pd_disease_n})</td></tr>
+<tr><td>51</td><td>↳ ↳ pd_disease_no</td><td>calculate</td><td></td><td></td><td></td><td>Calc: position(..)</td></tr>
+<tr><td>52</td><td>↳ ↳ pd_disease</td><td>select_one trl_diseases</td><td>Disease ${pd_disease_no}</td><td>Replace the placeholder list with the crop's diseases; keep 'other'.</td><td>yes</td><td></td></tr>
+<tr><td>53</td><td>↳ ↳ pd_disease_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: selected(${pd_disease}, 'other')</td></tr>
+<tr><td>54</td><td>↳ ↳ pd_disease_level</td><td>select_one s26</td><td>Severity of this disease in the plot</td><td>Rated by the observer in trl_rater.</td><td>yes</td><td></td></tr>
+<tr><td>55</td><td>↳ trl_pd_pest_n</td><td>integer</td><td>How many plant pests are present in the plot?</td><td></td><td>yes</td><td>Show if: selected(${trl_pd_type}, 'pest') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 20) — "0-20, or -97 / -98 / -99"</td></tr>
+<tr><td>56</td><td>↳ trl_pd_pests</td><td>begin_repeat</td><td>Pest ${pd_pest_no}</td><td>Up to 5, most important first.</td><td></td><td>Show if: ${trl_pd_pest_n} &gt; 0 <br/>Repeat count: if(${trl_pd_pest_n} &gt; 5, 5, ${trl_pd_pest_n})</td></tr>
+<tr><td>57</td><td>↳ ↳ pd_pest_no</td><td>calculate</td><td></td><td></td><td></td><td>Calc: position(..)</td></tr>
+<tr><td>58</td><td>↳ ↳ pd_pest</td><td>select_one trl_pests</td><td>Pest ${pd_pest_no}</td><td>Replace the placeholder list with the crop's pests; keep 'other'.</td><td>yes</td><td></td></tr>
+<tr><td>59</td><td>↳ ↳ pd_pest_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: selected(${pd_pest}, 'other')</td></tr>
+<tr><td>60</td><td>↳ ↳ pd_pest_level</td><td>select_one s26</td><td>Severity of this pest in the plot</td><td>Rated by the observer in trl_rater.</td><td>yes</td><td></td></tr>
+<tr><td>61</td><td>↳ trl_pd_shoots_cut_n</td><td>integer</td><td>Number of plants with shoots cut off by pests in this plot</td><td></td><td></td><td>Show if: selected(${trl_pd_type}, 'pest') <br/>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 9999) — "0-9999, or -97 / -98 / -99"</td></tr>
+<tr><td>62</td><td>trl_soil</td><td>begin_group</td><td>Soil sampling</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'soil')</td></tr>
+<tr><td>63</td><td>↳ trl_soil_note</td><td>note</td><td>Collect soil samples as per the protocol. Label each sample and send them to the soil lab.</td><td></td><td></td><td></td></tr>
+<tr><td>64</td><td>↳ trl_soil_date</td><td>date</td><td>Soil sample date</td><td></td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>65</td><td>trl_micro</td><td>begin_group</td><td>Microbiological determinations</td><td></td><td></td><td>Show if: selected(${trl_measures}, 'microbial')</td></tr>
+<tr><td>66</td><td>↳ trl_micro_note</td><td>note</td><td>Take a root sample in each plot, label it and send it to the microbial lab.</td><td></td><td></td><td></td></tr>
+<tr><td>67</td><td>↳ trl_micro_date</td><td>date</td><td>Date of sampling for the microbial lab</td><td></td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+</tbody></table>
+<h3>Choice lists in TRL</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>entry_method</code></td><td><code>scan</code></td><td>Scan barcode</td></tr>
+<tr><td></td><td><code>manual</code></td><td>Enter manually</td></tr>
+<tr><td><code>trl_rater</code></td><td><code>enumerator</code></td><td>Enumerator</td></tr>
+<tr><td></td><td><code>technician</code></td><td>Field technician</td></tr>
+<tr><td></td><td><code>researcher</code></td><td>Researcher / breeder</td></tr>
+<tr><td></td><td><code>farmer</code></td><td>Farmer</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td></tr>
+<tr><td><code>trl_measures</code></td><td><code>observation</code></td><td>Unforeseen observation</td></tr>
+<tr><td></td><td><code>planting</code></td><td>Planting date</td></tr>
+<tr><td></td><td><code>replanting</code></td><td>Replanting date</td></tr>
+<tr><td></td><td><code>plants</code></td><td>Plant number (recorded in plt_stand, PLT block)</td></tr>
+<tr><td></td><td><code>height</code></td><td>Plant height</td></tr>
+<tr><td></td><td><code>stems</code></td><td>Stem number</td></tr>
+<tr><td></td><td><code>leaves</code></td><td>Leaf number</td></tr>
+<tr><td></td><td><code>spad</code></td><td>SPAD</td></tr>
+<tr><td></td><td><code>harvest</code></td><td>Harvest</td></tr>
+<tr><td></td><td><code>pest_disease</code></td><td>Pest and disease</td></tr>
+<tr><td></td><td><code>soil</code></td><td>Soil sampling</td></tr>
+<tr><td></td><td><code>microbial</code></td><td>Microbiological determinations</td></tr>
+<tr><td><code>plant_slots</code></td><td><code>none</code></td><td>None</td></tr>
+<tr><td></td><td><code>p1</code></td><td>Plant number 1</td></tr>
+<tr><td></td><td><code>p2</code></td><td>Plant number 2</td></tr>
+<tr><td></td><td><code>p3</code></td><td>Plant number 3</td></tr>
+<tr><td></td><td><code>p4</code></td><td>Plant number 4</td></tr>
+<tr><td></td><td><code>p5</code></td><td>Plant number 5</td></tr>
+<tr><td></td><td><code>p6</code></td><td>Plant number 6</td></tr>
+<tr><td></td><td><code>p7</code></td><td>Plant number 7</td></tr>
+<tr><td></td><td><code>p8</code></td><td>Plant number 8</td></tr>
+<tr><td></td><td><code>p9</code></td><td>Plant number 9</td></tr>
+<tr><td><code>mass_unit</code></td><td><code>kg</code></td><td>kg</td></tr>
+<tr><td></td><td><code>g</code></td><td>g</td></tr>
+<tr><td><code>pd_type</code></td><td><code>disease</code></td><td>Disease</td></tr>
+<tr><td></td><td><code>pest</code></td><td>Pest</td></tr>
+<tr><td><code>trl_diseases</code></td><td><code>opt_1</code></td><td>Disease 1 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Disease 2 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Disease 3 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>trl_pests</code></td><td><code>opt_1</code></td><td>Pest 1 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Pest 2 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Pest 3 (replace with the crop's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+</tbody></table>
+<h2>25 EVT — Events and participants</h2>
+<p>File <code>25_ssv_evt_block.xlsx</code> · 40 ready questions · needs study design: — · change from v1.3: new module</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>evt</td><td>begin_group</td><td>Event</td><td>Standardized Survey Vocabulary v1.4 — Module EVT. Keep question names unchanged. One record per event: set adm_mode to event_report; participants are instances of evt_participants. Interview consent does not apply (declare ssv_exempt = 'adm_consent adm_adm1'); evt_list_consent covers the participant list.</td><td></td><td></td></tr>
+<tr><td>2</td><td>evt_id</td><td>calculate</td><td></td><td></td><td></td><td>Calc: once(concat('EVT-', substr(uuid(), 0, 8)))</td></tr>
+<tr><td>3</td><td>evt_id_note</td><td>note</td><td>Event ID: **${evt_id}**</td><td>Write this ID on the paper participant list. A separate participant form links to the event by this ID ([PATTERN] below).</td><td></td><td></td></tr>
+<tr><td>4</td><td>evt_project</td><td>select_one evt_projects</td><td>Which project organised or funded this event?</td><td>Replace the placeholder list with the project codes of the dashboard's project register; keep the list name.</td><td>yes</td><td></td></tr>
+<tr><td>5</td><td>evt_class</td><td>select_one evt_class</td><td>How would you classify this event?</td><td>SSV list (v1.4). Use 'other' for anything that does not fit; recurring 'other' answers are added as codes in a later vocabulary version, never per study.</td><td>yes</td><td></td></tr>
+<tr><td>6</td><td>evt_class_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: ${evt_class}='other'</td></tr>
+<tr><td>7</td><td>evt_type</td><td>select_one evt_type</td><td>What type of event was it?</td><td>SSV list (v1.4). Use 'other' for anything that does not fit; recurring 'other' answers are added as codes in a later vocabulary version, never per study.</td><td>yes</td><td></td></tr>
+<tr><td>8</td><td>evt_type_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: ${evt_type}='other'</td></tr>
+<tr><td>9</td><td>evt_title</td><td>text</td><td>Title of the event</td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td>evt_start</td><td>date</td><td>Start date of the event</td><td></td><td>yes</td><td>Constraint: . &lt;= today() — "Cannot be in the future"</td></tr>
+<tr><td>11</td><td>evt_end</td><td>date</td><td>End date of the event</td><td>Same as the start date for a one-day event.</td><td>yes</td><td>Constraint: . &gt;= ${evt_start} and . &lt;= today() — "On or after the start date, and not in the future"<br/>Default: ${evt_start}</td></tr>
+<tr><td>12</td><td>evt_delivery</td><td>select_one evt_delivery</td><td>How was the event delivered?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>13</td><td>evt_focus</td><td>select_one evt_focus</td><td>What was the focus of the event?</td><td>SSV list (v1.4). Use 'other' for anything that does not fit; recurring 'other' answers are added as codes in a later vocabulary version, never per study.</td><td>yes</td><td></td></tr>
+<tr><td>14</td><td>evt_focus_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: ${evt_focus}='other'</td></tr>
+<tr><td>15</td><td>evt_org</td><td>begin_group</td><td>Organiser and collaborators</td><td></td><td></td><td></td></tr>
+<tr><td>16</td><td>↳ evt_partner</td><td>select_one evt_partners</td><td>Which partner organised the event?</td><td>Replace the placeholder list with the partner register (the one the partnership KPIs use); keep 'other'.</td><td>yes</td><td></td></tr>
+<tr><td>17</td><td>↳ evt_partner_oth</td><td>text</td><td>Name of the organising partner</td><td></td><td>yes</td><td>Show if: ${evt_partner}='other'</td></tr>
+<tr><td>18</td><td>↳ evt_partner_type</td><td>select_one evt_partner_type</td><td>What type of organization is the organiser?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>19</td><td>↳ evt_collab</td><td>select_one yes_no</td><td>Did the organiser work with other organizations on this event?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>20</td><td>↳ evt_collab_orgs</td><td>text</td><td>Names of the collaborating organizations</td><td>Separate names with semicolons.</td><td>yes</td><td>Show if: ${evt_collab}='yes'</td></tr>
+<tr><td>21</td><td>↳ evt_collab_contacts</td><td>text</td><td>Contact persons at the collaborating organizations</td><td>Optional. Personal data: export and share only under the project's data-protection rules.</td><td></td><td>Show if: ${evt_collab}='yes'</td></tr>
+<tr><td>22</td><td>evt_loc</td><td>begin_group</td><td>Event location</td><td></td><td></td><td></td></tr>
+<tr><td>23</td><td>↳ evt_country</td><td>select_one evt_country</td><td>Country where the event took place</td><td></td><td>yes</td><td></td></tr>
+<tr><td>24</td><td>↳ evt_adm1</td><td>select_one evt_adm1</td><td>Administrative level 1 (province / region)</td><td>Replace with the gazetteer for the study countries; keep the list names.</td><td>yes</td><td>Choice filter: country=${evt_country}</td></tr>
+<tr><td>25</td><td>↳ evt_adm2</td><td>select_one evt_adm2</td><td>Administrative level 2 (district)</td><td></td><td></td><td>Choice filter: adm1=${evt_adm1}</td></tr>
+<tr><td>26</td><td>↳ evt_place</td><td>text</td><td>Town or village where the event took place</td><td></td><td></td><td></td></tr>
+<tr><td>27</td><td>↳ evt_venue</td><td>text</td><td>Venue of the event</td><td>For example the school, farm or hall.</td><td></td><td></td></tr>
+<tr><td>28</td><td>↳ evt_gps_source</td><td>select_one evt_gps_source</td><td>How is the venue's GPS location being recorded?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>29</td><td>↳ evt_gps</td><td>geopoint</td><td>Record the GPS location of the venue</td><td></td><td>yes</td><td>Show if: ${evt_gps_source}='device'</td></tr>
+<tr><td>30</td><td>↳ evt_gps_manual</td><td>text</td><td>Enter the venue's GPS location</td><td>Latitude and longitude in decimal degrees, separated by a space, e.g. -3.4264 30.2489</td><td>yes</td><td>Show if: ${evt_gps_source}='manual' <br/>Constraint: regex(., '^-?[0-9]{1,2}(\.[0-9]+)? -?[0-9]{1,3}(\.[0-9]+)?$') — "Two decimal numbers: latitude longitude"</td></tr>
+<tr><td>31</td><td>evt_content</td><td>begin_group</td><td>Materials</td><td></td><td></td><td></td></tr>
+<tr><td>32</td><td>↳ evt_materials</td><td>select_multiple evt_materials</td><td>Which formats or supporting materials were used?</td><td></td><td>yes</td><td>Constraint: not(selected(., 'none') and count-selected(.) &gt; 1) — "'None' cannot be combined with other answers"</td></tr>
+<tr><td>33</td><td>↳ evt_materials_oth</td><td>text</td><td>Other (specify)</td><td></td><td>yes</td><td>Show if: selected(${evt_materials}, 'other')</td></tr>
+<tr><td>34</td><td>↳ evt_photo</td><td>image</td><td>Take a picture of the event showing the setup and participation</td><td>Avoid close-ups of faces unless the participants agreed to photos.</td><td></td><td></td></tr>
+<tr><td>35</td><td>evt_part</td><td>begin_group</td><td>Participants</td><td></td><td></td><td></td></tr>
+<tr><td>36</td><td>↳ evt_attendance_n</td><td>integer</td><td>How many people attended the event in total?</td><td>Including anyone who is not on the participant list. Leave blank if unknown.</td><td></td><td>Constraint: . = -97 or . = -98 or . = -99 or (. &gt;= 0 and . &lt;= 100000) — "0-100000, or -97 / -98 / -99"</td></tr>
+<tr><td>37</td><td>↳ evt_listed_n</td><td>integer</td><td>How many participants are on the participant list?</td><td>Enter 0 if no list was kept. Each listed participant is entered below.</td><td>yes</td><td>Constraint: (. &gt;= 0 and . &lt;= 300) and (${evt_attendance_n} = '' or ${evt_attendance_n} &lt; 0 or . &lt;= ${evt_attendance_n}) — "0-300, and not more than the total attendance"</td></tr>
+<tr><td>38</td><td>↳ evt_list_consent</td><td>select_one yes_no</td><td>Did the participants on the list agree to their details being recorded for the project?</td><td>If no, the participants are not entered; the event still counts with its attendance figure.</td><td>yes</td><td>Show if: ${evt_listed_n} &gt; 0</td></tr>
+<tr><td>39</td><td>evt_participants</td><td>begin_repeat</td><td>Participant ${evt_part_no}</td><td></td><td></td><td>Show if: ${evt_list_consent}='yes' <br/>Repeat count: ${evt_listed_n}</td></tr>
+<tr><td>40</td><td>↳ evt_part_no</td><td>calculate</td><td></td><td></td><td></td><td>Calc: position(..)</td></tr>
+<tr><td>41</td><td>↳ rsp_name</td><td>text</td><td>Participant's full name</td><td>Personal data: export and share only under the project's data-protection rules.</td><td></td><td></td></tr>
+<tr><td>42</td><td>↳ rsp_sex</td><td>select_one sex</td><td>Sex</td><td></td><td>yes</td><td></td></tr>
+<tr><td>43</td><td>↳ rsp_age_band</td><td>select_one s39</td><td>Age band</td><td>If the form can ask age in years, replace this with rsp_age from the RSP block.</td><td>yes</td><td></td></tr>
+<tr><td>44</td><td>↳ pro_org_name</td><td>text</td><td>Organization</td><td>Sources: UG.</td><td></td><td></td></tr>
+<tr><td>45</td><td>↳ pro_job_title</td><td>text</td><td>Job title or position in the organization</td><td></td><td></td><td></td></tr>
+<tr><td>46</td><td>↳ rsp_phone1</td><td>text</td><td>Primary phone number</td><td>Digits only, with country code where used. Personal data: export and share only under the project's data-protection rules.</td><td></td><td>Constraint: regex(., '^\+?[0-9]{9,13}$') — "9-13 digits, optional leading +"</td></tr>
+<tr><td>47</td><td>↳ rsp_program_id</td><td>text</td><td>Participant ID</td><td>The ID from the project register. If the person is on no register, record their primary phone number, starting with 0. Used to count each person once across events.</td><td>yes</td><td></td></tr>
+<tr><td>48</td><td>evt_participant_form_pattern</td><td>note</td><td>[PATTERN] Separate participant form: where participants register themselves (a sign-in form per person) instead of being listed in the event report, delete the evt_participants repeat here and build a participant form with adm_mode event_report, evt_id (text, typed or scanned from the event's list), and the same rsp_ / pro_ questions inside a group named rsp. Delete this note.</td><td>The warehouse links the two by evt_id.</td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in EVT</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th><th>adm1</th><th>country</th></tr></thead><tbody>
+<tr><td><code>evt_projects</code></td><td><code>opt_1</code></td><td>Project 1 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Project 2 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Project 3 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td><code>evt_class</code></td><td><code>scaling_piloting</code></td><td>Scaling / piloting event</td><td></td><td></td></tr>
+<tr><td></td><td><code>capacity_development</code></td><td>Capacity development event</td><td></td><td></td></tr>
+<tr><td></td><td><code>dissemination</code></td><td>Dissemination or outreach event</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td></tr>
+<tr><td><code>evt_type</code></td><td><code>training</code></td><td>Training</td><td></td><td></td></tr>
+<tr><td></td><td><code>field_day</code></td><td>Field day</td><td></td><td></td></tr>
+<tr><td></td><td><code>demonstration_field</code></td><td>Demonstration field</td><td></td><td></td></tr>
+<tr><td></td><td><code>input_distribution</code></td><td>Input distribution</td><td></td><td></td></tr>
+<tr><td></td><td><code>stakeholder_meeting</code></td><td>Stakeholder meeting (e.g. service providers, traders, researchers)</td><td></td><td></td></tr>
+<tr><td></td><td><code>workshop</code></td><td>Workshop or conference</td><td></td><td></td></tr>
+<tr><td></td><td><code>exhibition</code></td><td>Exhibition, show or fair</td><td></td><td></td></tr>
+<tr><td></td><td><code>media_campaign</code></td><td>Media or radio campaign</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td></tr>
+<tr><td><code>evt_delivery</code></td><td><code>in_person</code></td><td>In person</td><td></td><td></td></tr>
+<tr><td></td><td><code>virtual</code></td><td>Virtual</td><td></td><td></td></tr>
+<tr><td></td><td><code>blended</code></td><td>Blended (in person and virtual)</td><td></td><td></td></tr>
+<tr><td><code>evt_focus</code></td><td><code>advisory_recommendation</code></td><td>Advisory recommendation</td><td></td><td></td></tr>
+<tr><td></td><td><code>digital_tool</code></td><td>Digital tool</td><td></td><td></td></tr>
+<tr><td></td><td><code>product_input</code></td><td>Product or input</td><td></td><td></td></tr>
+<tr><td></td><td><code>practice</code></td><td>Practice or technique</td><td></td><td></td></tr>
+<tr><td></td><td><code>none</code></td><td>None (the event covers no content or tool)</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td></tr>
+<tr><td><code>evt_partners</code></td><td><code>opt_1</code></td><td>Partner 1 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Partner 2 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Partner 3 (replace with the study's list)</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td></tr>
+<tr><td><code>evt_partner_type</code></td><td><code>cgiar</code></td><td>CGIAR centre</td><td></td><td></td></tr>
+<tr><td></td><td><code>nars</code></td><td>National agricultural research system (NARS)</td><td></td><td></td></tr>
+<tr><td></td><td><code>government</code></td><td>Government (other than NARS)</td><td></td><td></td></tr>
+<tr><td></td><td><code>ngo</code></td><td>Non-governmental organization (NGO)</td><td></td><td></td></tr>
+<tr><td></td><td><code>private</code></td><td>Private sector</td><td></td><td></td></tr>
+<tr><td></td><td><code>farmer_org</code></td><td>Farmer organization or cooperative</td><td></td><td></td></tr>
+<tr><td></td><td><code>academic</code></td><td>University or academic institution</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td><td></td><td></td></tr>
+<tr><td><code>evt_country</code></td><td><code>bdi</code></td><td>Burundi</td><td></td><td></td></tr>
+<tr><td></td><td><code>moz</code></td><td>Mozambique</td><td></td><td></td></tr>
+<tr><td></td><td><code>rwa</code></td><td>Rwanda</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td><td></td><td></td></tr>
+<tr><td><code>evt_adm1</code></td><td><code>ruyigi</code></td><td>Ruyigi</td><td></td><td>bdi</td></tr>
+<tr><td></td><td><code>zambezia</code></td><td>Zambezia</td><td></td><td>moz</td></tr>
+<tr><td></td><td><code>kigali</code></td><td>Kigali</td><td></td><td>rwa</td></tr>
+<tr><td><code>evt_adm2</code></td><td><code>gasabo</code></td><td>Gasabo</td><td>kigali</td><td></td></tr>
+<tr><td><code>evt_gps_source</code></td><td><code>device</code></td><td>Recording now with this device</td><td></td><td></td></tr>
+<tr><td></td><td><code>manual</code></td><td>Entering a reading taken earlier with another device</td><td></td><td></td></tr>
+<tr><td></td><td><code>none</code></td><td>Not available</td><td></td><td></td></tr>
+<tr><td><code>evt_materials</code></td><td><code>presentation</code></td><td>Slide presentation</td><td></td><td></td></tr>
+<tr><td></td><td><code>paper</code></td><td>Paper (leaflet, flyer, manual, brochure)</td><td></td><td></td></tr>
+<tr><td></td><td><code>video</code></td><td>Video</td><td></td><td></td></tr>
+<tr><td></td><td><code>audio</code></td><td>Audio or radio</td><td></td><td></td></tr>
+<tr><td></td><td><code>demo_plot</code></td><td>Demonstration plot</td><td></td><td></td></tr>
+<tr><td></td><td><code>digital_tool</code></td><td>Digital tool or app</td><td></td><td></td></tr>
+<tr><td></td><td><code>samples</code></td><td>Samples or inputs</td><td></td><td></td></tr>
+<tr><td></td><td><code>none</code></td><td>None</td><td></td><td></td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td><td></td><td></td></tr>
+</tbody></table>
+<h2>26 INV — Innovations</h2>
+<p>File <code>26_ssv_inv_block.xlsx</code> · 9 ready questions · needs study design: — · change from v1.3: new module</p>
+<table><thead><tr><th>#</th><th>Name</th><th>Type</th><th>Label</th><th>Hint</th><th>Req.</th><th>Logic</th></tr></thead><tbody>
+<tr><td>1</td><td>inv</td><td>begin_group</td><td>Innovation</td><td>Standardized Survey Vocabulary v1.4 — Module INV. Keep question names unchanged. One innovation per record; for several, see the [PATTERN] note.</td><td></td><td></td></tr>
+<tr><td>2</td><td>inv_name</td><td>select_one inv_list</td><td>Which innovation was promoted or discussed?</td><td>Replace the placeholder list with the innovation register; keep 'other'.</td><td>yes</td><td></td></tr>
+<tr><td>3</td><td>inv_name_oth</td><td>text</td><td>Name of the innovation</td><td></td><td>yes</td><td>Show if: ${inv_name}='other'</td></tr>
+<tr><td>4</td><td>inv_type</td><td>select_one inv_type</td><td>What type of innovation is it?</td><td></td><td>yes</td><td></td></tr>
+<tr><td>5</td><td>inv_readiness</td><td>select_one s40</td><td>What is the innovation's readiness level?</td><td>As assessed by the innovation's team on the 0–9 scale. If unsure, ask the contact point; do not estimate.</td><td>yes</td><td></td></tr>
+<tr><td>6</td><td>inv_crop</td><td>select_one inv_crops</td><td>Which crop does the innovation concern?</td><td>Replace the placeholder list with the study's crops; keep 'not_crop' and 'other'.</td><td>yes</td><td></td></tr>
+<tr><td>7</td><td>inv_crop_oth</td><td>text</td><td>Other crop (specify)</td><td></td><td>yes</td><td>Show if: ${inv_crop}='other'</td></tr>
+<tr><td>8</td><td>inv_variety_status</td><td>select_one inv_variety_status</td><td>Is it a new or an existing variety?</td><td></td><td></td><td>Show if: ${inv_crop}!='not_crop' and ${inv_crop}!=''</td></tr>
+<tr><td>9</td><td>inv_variety_name</td><td>text</td><td>Name of the variety</td><td></td><td></td><td>Show if: ${inv_variety_status}='new' or ${inv_variety_status}='existing'</td></tr>
+<tr><td>10</td><td>inv_contact</td><td>text</td><td>Innovation contact point (name or email)</td><td>Personal data: export and share only under the project's data-protection rules.</td><td></td><td></td></tr>
+<tr><td>11</td><td>inv_items_pattern</td><td>note</td><td>[PATTERN] Several innovations per record: wrap these questions in a repeat named inv_items, with inv_items_n (integer) as its repeat count. Names inside the repeat stay the same. Delete this note.</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h3>Choice lists in INV</h3><table><thead><tr><th>List</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>inv_list</code></td><td><code>opt_1</code></td><td>Innovation 1 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Innovation 2 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>opt_3</code></td><td>Innovation 3 (replace with the study's list)</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>inv_type</code></td><td><code>technological</code></td><td>Technological innovation</td></tr>
+<tr><td></td><td><code>capacity_development</code></td><td>Capacity development innovation</td></tr>
+<tr><td></td><td><code>policy_institutional</code></td><td>Policy, organizational or institutional innovation</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other</td></tr>
+<tr><td><code>s40</code></td><td><code>0</code></td><td>0 – Idea</td></tr>
+<tr><td></td><td><code>1</code></td><td>1 – Basic research</td></tr>
+<tr><td></td><td><code>2</code></td><td>2 – Formulation</td></tr>
+<tr><td></td><td><code>3</code></td><td>3 – Proof of concept</td></tr>
+<tr><td></td><td><code>4</code></td><td>4 – Controlled testing</td></tr>
+<tr><td></td><td><code>5</code></td><td>5 – Model / early prototype</td></tr>
+<tr><td></td><td><code>6</code></td><td>6 – Semi-controlled testing</td></tr>
+<tr><td></td><td><code>7</code></td><td>7 – Prototype</td></tr>
+<tr><td></td><td><code>8</code></td><td>8 – Uncontrolled testing</td></tr>
+<tr><td></td><td><code>9</code></td><td>9 – Proven innovation</td></tr>
+<tr><td><code>inv_crops</code></td><td><code>opt_1</code></td><td>Crop 1 (replace with the study's crops)</td></tr>
+<tr><td></td><td><code>opt_2</code></td><td>Crop 2</td></tr>
+<tr><td></td><td><code>not_crop</code></td><td>Not crop-based</td></tr>
+<tr><td></td><td><code>other</code></td><td>Other (specify)</td></tr>
+<tr><td><code>inv_variety_status</code></td><td><code>new</code></td><td>New variety</td></tr>
+<tr><td></td><td><code>existing</code></td><td>Existing variety</td></tr>
+<tr><td></td><td><code>not_applicable</code></td><td>Not a variety</td></tr>
+</tbody></table>
+<h2>Appendix — lists used by several blocks</h2>
+<table><thead><tr><th>List</th><th>Used in</th><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>sex</code></td><td>EVT, NET, RSP</td><td><code>female</code></td><td>Female</td></tr>
+<tr><td></td><td></td><td><code>male</code></td><td>Male</td></tr>
+<tr><td><code>yes_no</code></td><td>ADM, CLS, ECO, EVT, EXP, HHD, KNO, MON, NDS, OUT, PER, PRO, RSP, TEC, TRL, USE</td><td><code>yes</code></td><td>Yes</td></tr>
+<tr><td></td><td></td><td><code>no</code></td><td>No</td></tr>
+<tr><td><code>s4</code> (S4 Extent, 6-point)</td><td>OUT, PER</td><td><code>5</code></td><td>Very high extent</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>High extent</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>Moderate extent</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>Low extent</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Very low extent</td></tr>
+<tr><td></td><td></td><td><code>0</code></td><td>Not at all</td></tr>
+<tr><td><code>s9</code> (S9 Frequency of use, 8-point)</td><td>NDS, USE</td><td><code>7</code></td><td>Daily</td></tr>
+<tr><td></td><td></td><td><code>6</code></td><td>At least 3 days a week</td></tr>
+<tr><td></td><td></td><td><code>5</code></td><td>Weekly</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>Every two weeks</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>Monthly</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>Rarely</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Very rarely</td></tr>
+<tr><td></td><td></td><td><code>0</code></td><td>Never</td></tr>
+<tr><td><code>s19</code> (S19 Quantity change, 5-point)</td><td>ENV, OUT, PER, RES</td><td><code>5</code></td><td>Greatly increased</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>Somewhat increased</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>No change</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>Somewhat decreased</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Greatly decreased</td></tr>
+<tr><td><code>s20</code> (S20 Recency, 6-band)</td><td>EXP, PRO, USE</td><td><code>5</code></td><td>Within the last month</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>1 to under 3 months ago</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>3 to under 6 months ago</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>6 to under 12 months ago</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>12 months or more ago</td></tr>
+<tr><td></td><td></td><td><code>0</code></td><td>Never</td></tr>
+<tr><td><code>s21</code> (S21 Battery frequency, 6-point)</td><td>FSN, NET, PER</td><td><code>5</code></td><td>Daily or almost daily</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>A few times a week</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>About once a week</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>About once a month</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Less than monthly</td></tr>
+<tr><td></td><td></td><td><code>0</code></td><td>Never</td></tr>
+<tr><td><code>s22</code> (S22 Trust level, 5-point)</td><td>NET, PER</td><td><code>5</code></td><td>Completely</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>Mostly</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>Moderately</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>Slightly</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Not at all</td></tr>
+<tr><td><code>s26</code> (S26 Level rating, 5-point)</td><td>KNO, MON, TEC, TRL</td><td><code>5</code></td><td>Very high</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>High</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>Moderate</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>Low</td></tr>
+<tr><td></td><td></td><td><code>1</code></td><td>Very low</td></tr>
+<tr><td><code>s39</code> (S39 Age band, 10-year)</td><td>EVT, RSP</td><td><code>1</code></td><td>15–24</td></tr>
+<tr><td></td><td></td><td><code>2</code></td><td>25–34</td></tr>
+<tr><td></td><td></td><td><code>3</code></td><td>35–44</td></tr>
+<tr><td></td><td></td><td><code>4</code></td><td>45–54</td></tr>
+<tr><td></td><td></td><td><code>5</code></td><td>55–64</td></tr>
+<tr><td></td><td></td><td><code>6</code></td><td>65 and over</td></tr>
+</tbody></table>
+</main>
+</body>
+</html>

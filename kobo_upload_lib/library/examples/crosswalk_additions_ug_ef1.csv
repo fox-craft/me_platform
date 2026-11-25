@@ -1,0 +1,78 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+pro,pro_exp_years,pro/pro_exp_years,,numeric,,y,Years of experience in the relevant field
+pro,pro_expert_cat,pro/pro_expert_cat,,select_multiple,,n,Expert qualification category (selection criteria met)
+pro,pro_org_name,pro/pro_org_name,,text,,n,Name of respondent's organization
+pro,pro_org_years,pro/pro_org_years,,numeric,,y,Years the organization has been in operation
+pro,pro_org_focus,pro/pro_org_focus,,text,,n,Main focus of the organization
+pro,pro_org_model,pro/pro_org_model,,yesno,S1,n,"Whether the organization operates on a structured business model; if yes, which"
+pro,pro_org_model_which,pro/pro_org_model_which,,text,,n,Business model the organization follows (follow-up of pro_org_model)
+eli,eli_rank_element,eli/eli_rank/eli_rank_element,eli/eli_rank,text,,n,Business-model element of this instance (repeat key)
+eli,eli_rank_item,eli/eli_rank/eli_rank_item,eli/eli_rank,numeric,S12,y,"Importance of the element, 1-9 (S12; repeat over elements)"
+eli,eli_validate_element,eli/eli_validate/eli_validate_element,eli/eli_validate,text,,n,Business-model element of this instance (repeat key)
+eli,eli_item_validate,eli/eli_validate/eli_item_validate,eli/eli_validate,select_multiple,,n,Proposed sub-items the expert accepts for the element; unticked = rejected (repeat over elements)
+eli,eli_item_add_any,eli/eli_item_add_any,,yesno,S1,n,Expert would add sub-items not on the lists
+eli,eli_item_add_element,eli/eli_item_added/eli_item_add_element,eli/eli_item_added,text,,n,Element a sub-item is added to (repeat)
+eli,eli_item_add_text,eli/eli_item_added/eli_item_add_text,eli/eli_item_added,text,,n,Sub-item the expert adds (repeat)
+eli,eli_model_element,eli/eli_model/eli_model_element,eli/eli_model,text,,n,Business-model element of this instance (repeat key)
+eli,eli_model_complete,eli/eli_model/eli_model_complete,eli/eli_model,text,,n,Farmer business model content for the element (repeat over elements)
+eli,eli_swot_s,eli/eli_swot_s_list/eli_swot_s,eli/eli_swot_s_list,text,,n,Strength (one per repeat instance) (repeat)
+eli,eli_swot_w,eli/eli_swot_w_list/eli_swot_w,eli/eli_swot_w_list,text,,n,Weakness (one per repeat instance) (repeat)
+eli,eli_swot_o,eli/eli_swot_o_list/eli_swot_o,eli/eli_swot_o_list,text,,n,Opportunity (one per repeat instance) (repeat)
+eli,eli_swot_t,eli/eli_swot_t_list/eli_swot_t,eli/eli_swot_t_list,text,,n,Threat (one per repeat instance) (repeat)
+rsp,ef1_promoter_name,rsp/ef1_promoter_name,,text,,n,STUDY EXTENSION (EF1): farmer promoter serving the farmer
+rsp,ef1_promoter_phone,rsp/ef1_promoter_phone,,text,,n,STUDY EXTENSION (EF1): that promoter's phone
+kno,kno_3y,kno/kno_3y,,yesno,S1,n,BXW observed on own farm in the past 3 years
+kno,ef1_told_peers,kno/ef1_told_peers,,yesno,S1,n,STUDY EXTENSION (EF1): promoter told promoters outside the project about the tools
+kno,ef1_told_peers_tools,kno/ef1_told_peers_tools,,select_multiple,,n,STUDY EXTENSION (EF1): tools the promoter told them about
+kno,kno_info_source_oth,kno/kno_info_source_oth,,text,,n,Other (specify) for kno_info_source
+kno,kno_tool_functions_845,kno/kno_tool_functions_845,,select_multiple,,n,Functions of the 845 line the respondent can describe (per-tool variant of kno_tool_functions)
+kno,kno_tool_functions_845_oth,kno/kno_tool_functions_845_oth,,text,,n,Other function of the 845 line (specify)
+kno,kno_shared_symptoms_3y,kno/kno_shared_symptoms_3y,,yesno,S1,n,Told about BXW symptoms in the past 3 years (3-year recall variant of kno_shared_symptoms_12m)
+kno,kno_shared_control_3y,kno/kno_shared_control_3y,,yesno,S1,n,Told about BXW control in the past 3 years (3-year recall variant of kno_shared_control_12m)
+out,out_impact_production_845,out/out_impact_production_845,,numeric,S4,n,Perceived impact of the 845 line on production (S4; per-tool variant of out_impact_production)
+out,out_impact_othercrops,out/out_impact_othercrops,,numeric,S4,n,Impact of [SUBJECT] control on other crops (skip if none grown)
+out,ef1_impact_food_more,out/ef1_impact_food_more,,numeric,S4,n,STUDY EXTENSION (EF1): perceived help of the tools in increasing household food (S4)
+out,out_contrib_pct_nutrition,out/out_contrib_pct_nutrition,,numeric,S16,n,Attributed contribution of the BXW App to household nutrition (S16; per-domain variant of out_contrib_pct)
+per,ef1_info_sharing_tools,per/ef1_info_sharing_tools,,select_multiple,,n,STUDY EXTENSION (EF1): tools that make farmer information sharing easier
+per,ef1_recommend_tools,per/ef1_recommend_tools,,select_multiple,,n,STUDY EXTENSION (EF1): tools the farmer would encourage others to use
+per,per_channel_role,per/per_channel_role,,numeric,S3,n,Agreement that the phone can play a role in delivering advisory services
+per,ef1_train_ability,per/ef1_train_ability,,numeric,S2,n,STUDY EXTENSION (EF1): ability to train other promoters increased (S2)
+tec,tec_phone_access,tec/tec_phone_access,,yesno,S1,n,"If not an owner: can access and use a phone when needed (household, neighbors, elsewhere)"
+use,use_purpose_field,use/use_purpose_field,,select_multiple,,n,What the phone/tool is used for while in the field (call advisor; call agronomist; order inputs; diagnose; market information; alert neighbors; helpline; none; other)
+use,use_purpose_field_oth,use/use_purpose_field_oth,,text,,n,Other (specify) for use_purpose_field
+use,use_purpose_general,use/use_purpose_general,,select_multiple,,n,General smartphone uses (calls; SMS; WhatsApp; Facebook; internet; project app; radio; video; helpline; other)
+use,use_purpose_general_oth,use/use_purpose_general_oth,,text,,n,Other (specify) for use_purpose_general
+use,use_nonuse_reason_oth,use/use_nonuse_reason_oth,,text,,n,Other (specify) for use_nonuse_reason
+use,ef1_tool_benefits,use/ef1_tool_benefits,,select_multiple,,n,STUDY EXTENSION (EF1): benefits of the digital tools (multi)
+use,ef1_tool_benefits_oth,use/ef1_tool_benefits_oth,,text,,n,STUDY EXTENSION (EF1): other benefit (specify)
+use,use_barrier_device,use/use_barrier_device,,select_multiple,,n,Most serious barriers to using the device itself (limit 3: language; font size; app navigation; fear of damage; repair cost; freezes; none; other)
+use,use_barrier_device_oth,use/use_barrier_device_oth,,text,,n,Other device barrier (specify)
+use,use_supported_n,use/use_supported_n,,numeric,,y,"Dissemination reach: people supported in recall window (integer) with optional referral roster (name + phone repeat group, consent required)"
+use,tl_tool,use/use_by_tool/tl_tool,use/use_by_tool,text,,n,Tool of this instance: bxw_app / chatbot / ussd_845 (repeat key)
+use,per_selfconf_explain,use/use_by_tool/per_selfconf_explain,use/use_by_tool,numeric,S10,y,Self-rated confidence explaining the tool to peers (one per tool) (repeat)
+use,tl_rate_explain_peers,use/use_by_tool/tl_rate_explain_peers,use/use_by_tool,numeric,S10,y,Self-rating 0-5 explaining the tool to other promoters (S10; repeat)
+use,tl_contact_increase,use/use_by_tool/tl_contact_increase,use/use_by_tool,yesno,S1,n,Tool increased contact and BXW knowledge sharing with others (repeat)
+use,tl_contact_who,use/use_by_tool/tl_contact_who,use/use_by_tool,select_multiple,,n,With whom contact increased (repeat)
+use,tl_contact_who_oth,use/use_by_tool/tl_contact_who_oth,use/use_by_tool,text,,n,Other contact (specify) (repeat)
+use,tl_farmers_registered,use/use_by_tool/tl_farmers_registered,use/use_by_tool,numeric,,y,Farmers registered with the tool (repeat)
+use,tl_rate_explain_farmers,use/use_by_tool/tl_rate_explain_farmers,use/use_by_tool,numeric,S10,y,Self-rating 0-5 explaining the tool to farmers (S10; repeat)
+use,tl_skill_gap,use/use_by_tool/tl_skill_gap,use/use_by_tool,select_multiple,,n,Skills the promoter needs to improve for the tool (repeat)
+use,tl_skill_gap_oth,use/use_by_tool/tl_skill_gap_oth,use/use_by_tool,text,,n,Other skill gap (specify) (repeat)
+use,use_ever_others,use/use_by_tool/use_ever_others,use/use_by_tool,yesno,S1,n,Used the tool in other people's farms/context (repeat)
+use,tl_use_freq,use/use_by_tool/tl_use_freq,use/use_by_tool,numeric,S9,n,Frequency of use of the tool (S9; repeat)
+use,tl_nonuse_reason,use/use_by_tool/tl_nonuse_reason,use/use_by_tool,select_multiple,,n,Reasons for not or rarely using the tool (repeat)
+use,tl_nonuse_reason_oth,use/use_by_tool/tl_nonuse_reason_oth,use/use_by_tool,text,,n,Other reason (specify) (repeat)
+use,tl_selfconf_change,use/use_by_tool/tl_selfconf_change,use/use_by_tool,numeric,S7,n,Change in confidence advising farmers due to the tool (S7; repeat)
+use,nds_scaleup_rec,use/use_by_tool/nds_scaleup_rec,use/use_by_tool,select_multiple,,n,"Closed recommendation list for scaling the intervention (training, devices, support, transport, stability…) + open other (repeat)"
+use,nds_scaleup_rec_oth,use/use_by_tool/nds_scaleup_rec_oth,use/use_by_tool,text,,n,Other (specify) for nds_scaleup_rec (repeat)
+cmp,cmp_most_important,cmp/cmp_most_important,,text,,n,Which of the tools encountered was most important
+cmp,cmp_easiest,cmp/cmp_easiest,,text,,n,Which tool was easiest to use
+cmp,cmp_most_communicable,cmp/cmp_most_communicable,,text,,n,Which tool is easiest to understand and explain to others
+cmp,cmp_recommend,cmp/cmp_recommend,,numeric,S18,n,Willingness to recommend the tool to peers
+eco,eco_rev_product_12m_beer,eco/eco_rev_product_12m_beer,,numeric,,y,Revenue from selling beer banana in the last 12 months (per-product variant of eco_rev_product_12m)
+eco,eco_income_nonfarm,eco/eco_income_nonfarm,,yesno,S1,n,Household has income sources other than agriculture/livestock
+eco,eco_income_sources_oth,eco/eco_income_sources_oth,,text,,n,Other (specify) for eco_income_sources
+eli,eli_model_element_label,eli/eli_model/eli_model_element_label,eli/eli_model,text,,n,Display label of this instance's business-model element (calculated; repeat)
+eli,eli_rank_element_label,eli/eli_rank/eli_rank_element_label,eli/eli_rank,text,,n,Display label of this instance's business-model element (calculated; repeat)
+eli,eli_validate_element_label,eli/eli_validate/eli_validate_element_label,eli/eli_validate,text,,n,Display label of this instance's business-model element (calculated; repeat)
+use,tl_tool_label,use/use_by_tool/tl_tool_label,use/use_by_tool,text,,n,Display label of this instance's tool (calculated; repeat) [EF1]

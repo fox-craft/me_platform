@@ -11,6 +11,7 @@ Runs the whole stack on your machine and serves it on subdomains of `me.test`
 | http://formbuilder.me.test | KoboToolbox KPI, the FormBuilder (optional) |
 | http://kc.me.test | KPI's OpenRosa endpoint (optional) |
 | http://ee.me.test | Enketo web forms (optional) |
+| http://app.me.test/guides/ | The documentation site (user guides, administration, IT, SSV documents) |
 
 ## 1. Hostnames (once)
 

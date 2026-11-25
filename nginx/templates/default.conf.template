@@ -60,6 +60,19 @@ server {
         set $meapi http://meapi:5000;
         proxy_pass $meapi;
     }
+
+    # Documentation (documentation/: Zensical/MkDocs static site, built with relative links so it works under a path)
+    location = /guides {
+        absolute_redirect off;
+        return 302 /guides/;
+    }
+    location /guides/ {
+        set $docs http://docs:80;
+        rewrite ^/guides/(.*)$ /$1 break;
+        proxy_pass $docs;
+        # the docs container's own redirects (a missing trailing slash) stay under /guides/
+        proxy_redirect ~^/(.*)$ /guides/$1;
+    }
 }
 
 # Identity provider (Keycloak)

@@ -1,0 +1,10 @@
+survey_code,kobo_path,submissions_carrying_it,example_value
+CB2,cb/cb_age_group,45,18_24
+CB2,cb/cb_mm_paid_produce,43,dont_remember
+CB2,cb/cb_mm_past_month,45,helped
+FIS,fis/fis_momo_account,60,no
+FIS,fis/fis_momo_use,43,airtime receive
+FIS,fis/fis_momo_use_oth,2,Pay health insurance (Mutuelle)
+GLR2,glr/glr_compte_mm,40,non
+GLR2,glr/glr_usage_mm,16,credit envoyer
+GLR2,glr/glr_usage_mm_autre,1,Payer la tontine

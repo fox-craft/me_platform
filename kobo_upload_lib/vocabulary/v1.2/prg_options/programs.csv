@@ -1,0 +1,14 @@
+code,name,kpi_codes
+BIO,Biotechnology,none
+BREED,Breeding,none
+GENE,Genebank,none
+SEED,Seed System,PR6 PR12 PR14
+FARSA,Farming Systems Agronomy,PR6
+PLEA,Plant Health,none
+NRM,Natural Resource Management,PR6 PR14
+MECH,Mechanization,none
+FIAS,"Foresight, Impact Assessment and Scaling",PR12 PR14
+RECLAD,Resilience and Climate Adaptation,none
+NUTHE,Nutrition and Health,none
+GEYSI,"Gender, Youth and Social Inclusion",none
+VCMA,"Value-chains, Markets, and Agribusiness",PR6 PR14

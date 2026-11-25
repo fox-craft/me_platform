@@ -1,0 +1,535 @@
+{
+ "name": "SSV v1.2 · 21 ENV — Environment and natural resources",
+ "module": "ENV",
+ "order": 21,
+ "prefix": "env_",
+ "description": "Standardized Survey Vocabulary v1.2, Module ENV (Environment and natural resources). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/21_ssv_env_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "env_land_status · How degraded is the land?",
+   "variables": [
+    "env_land_status"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s35",
+     "name": "env_land_status",
+     "label::English (en)": "How degraded is the land?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s35",
+     "name": "4",
+     "label::English (en)": "Severely degraded"
+    },
+    {
+     "list_name": "s35",
+     "name": "3",
+     "label::English (en)": "Moderately degraded"
+    },
+    {
+     "list_name": "s35",
+     "name": "2",
+     "label::English (en)": "Slightly degraded"
+    },
+    {
+     "list_name": "s35",
+     "name": "1",
+     "label::English (en)": "Not degraded"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "env_land_change · Over the last 5 years, how has the condition of the land changed?",
+   "variables": [
+    "env_land_change",
+    "env_land_change_type",
+    "env_land_change_type_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "env_land_change",
+     "label::English (en)": "Over the last 5 years, how has the condition of the land changed?"
+    },
+    {
+     "type": "select_multiple env_land_change_type",
+     "name": "env_land_change_type",
+     "label::English (en)": "What kinds of change? (select all that apply)",
+     "relevant": "${env_land_change}!='' and ${env_land_change}!='3'"
+    },
+    {
+     "type": "text",
+     "name": "env_land_change_type_oth",
+     "label::English (en)": "Other change (specify)",
+     "relevant": "selected(${env_land_change_type}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "env_land_change_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_land_change_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_land_change_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_land_change_type",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    },
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_soil · [DESIGN REQUIRED] Soil fertility trend; amendments used (organic/inorganic/no…",
+   "variables": [
+    "env_soil"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "env_soil_design",
+     "label::English (en)": "[DESIGN REQUIRED] env_soil: Soil fertility trend; amendments used (organic/inorganic/none), organic sources with quantity/price grid, residues used, application challenges",
+     "hint::English (en)": "Response set: S19 + grids. Build this structure per study, keeping the 'env_soil' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "env_trees · [DESIGN REQUIRED] Restoration assets: area/trees under afforestation, woodlot…",
+   "variables": [
+    "env_trees"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "env_trees_design",
+     "label::English (en)": "[DESIGN REQUIRED] env_trees: Restoration assets: area/trees under afforestation, woodlots, beehives; species lists; garden tree integration and management; reasons for non-integration",
+     "hint::English (en)": "Response set: Mixed. Build this structure per study, keeping the 'env_trees' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "env_forest · Forest cover change (5y), causes, forest-resource uses",
+   "variables": [
+    "env_forest"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "env_forest",
+     "label::English (en)": "Forest cover change (5y), causes, forest-resource uses",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "env_forest_why · Why? (select all that apply)",
+   "variables": [
+    "env_forest_why",
+    "env_forest_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple env_forest_why",
+     "name": "env_forest_why",
+     "label::English (en)": "Why? (select all that apply)"
+    },
+    {
+     "type": "text",
+     "name": "env_forest_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${env_forest_why}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "env_forest_why",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_forest_why",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_forest_why",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_forest_why",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_energy · Household energy: sources (multi), weekly cost per source, consumptio…",
+   "variables": [
+    "env_energy"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple env_energy",
+     "name": "env_energy",
+     "label::English (en)": "Household energy: sources (multi), weekly cost per source, consumption trend, who collects fuel, source market",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "env_energy",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_energy",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_energy",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_energy_change · How did the quantity change?",
+   "variables": [
+    "env_energy_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "env_energy_change",
+     "label::English (en)": "How did the quantity change?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_energy_amount · Amount paid (local currency)",
+   "variables": [
+    "env_energy_amount"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "env_energy_amount",
+     "label::English (en)": "Amount paid (local currency)",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "env_drivers · Degradation drivers (human, natural) and impacts on income, productiv…",
+   "variables": [
+    "env_drivers"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple env_drivers",
+     "name": "env_drivers",
+     "label::English (en)": "Degradation drivers (human, natural) and impacts on income, productivity, resource access, health, education, livelihoods; vulnerable groups; forced livelihood change",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "env_drivers",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_drivers",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_drivers",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_drivers_change · How did the quantity change?",
+   "variables": [
+    "env_drivers_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "env_drivers_change",
+     "label::English (en)": "How did the quantity change?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_response · Authority/community measures taken and their perceived effectiveness",
+   "variables": [
+    "env_response"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple env_response",
+     "name": "env_response",
+     "label::English (en)": "Authority/community measures taken and their perceived effectiveness",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "env_response",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_response",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "env_response",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "env_response_effect · How effective was it?",
+   "variables": [
+    "env_response_effect"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-env"
+   ],
+   "survey": [
+    {
+     "type": "select_one s27",
+     "name": "env_response_effect",
+     "label::English (en)": "How effective was it?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s27",
+     "name": "4",
+     "label::English (en)": "Very effective"
+    },
+    {
+     "list_name": "s27",
+     "name": "3",
+     "label::English (en)": "Effective"
+    },
+    {
+     "list_name": "s27",
+     "name": "2",
+     "label::English (en)": "Somewhat effective"
+    },
+    {
+     "list_name": "s27",
+     "name": "1",
+     "label::English (en)": "Ineffective"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 5 Quality Checks and Remediation</title>
+</head>
+<body>
+<main>
+<h1>Quality Checks and Remediation</h1>
+<p>How drift and defects are detected after every sync, and fixed without touching forms or data</p>
+<p>checks.sql · ssv.crosswalk · ssv.answers_long · the remediation loop</p>
+<p><em>Pipeline explainer 5 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4: the crosswalk file is crosswalk_v1.4.csv, the suite has an eighth check (core-field gaps, which respects each form's ssv_exempt), and answers_long leaves out Kobo meta questions and ssv_exempt, so they never appear as drift.</p>
+</blockquote>
+<h2>1. The idea in one paragraph</h2>
+<p>Forms change, enumerators run old versions, projects add questions, and someone eventually names a question wrong. None of that is preventable; all of it is detectable. After every sync, a short suite of SQL checks compares what forms <em>actually submitted</em> with what the crosswalk <em>expects</em>, verifies the integrity rules the vocabulary promises, and confirms the KPI drill-down still reaches live data. Every finding has one of two resolutions — a crosswalk row or a vocabulary proposal — and neither one edits a form or a stored record. The suite was designed around a test with two planted problems, so its expected output is known exactly, which is what makes it a test and not just a report.</p>
+<aside><strong>Rule of thumb:</strong> Run checks.sql after every sync. The unmapped-path report should be empty or contain only things you can name; anything else is drift to investigate before the KPIs are read.</aside>
+<h2>2. What the checks need in place</h2>
+<p>The checks rely on two things beyond the raw table. First, the crosswalk must be loaded into the database so SQL can join against it — a <code>\copy</code> after every crosswalk change:</p>
+<blockquote>
+<pre><code>TRUNCATE ssv.crosswalk;
+\copy ssv.crosswalk FROM 'crosswalk_v1.4.csv' WITH (FORMAT csv, HEADER true)</code></pre>
+
+</blockquote>
+<p>Second, <code>ssv.answers_long</code> (explainer 4) must exist: it unpivots every submission into (path, raw value) rows, which is the only way to see paths the generated views do not know about. The suite is then a single file run at a psql prompt:</p>
+<blockquote>
+<pre><code>psql "$PG_DSN" -f checks.sql</code></pre>
+</blockquote>
+<h2>3. The eight checks</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>#</strong></th>
+<th><strong>Check</strong></th>
+<th><strong>What it protects</strong></th>
+<th><strong>Expected in the three-form test</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Unmapped paths</td>
+<td>Drift detection: every submitted path the crosswalk does not know, per form, with a count and an example value.</td>
+<td>Exactly two rows: <code>use/use_frequency</code> (TPL-B defect) and <code>use/use_voice_notes</code> (TPL-A new concept).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Coverage matrix</td>
+<td>Which crosswalk variable is populated in which form, and how often — the denominator question answered before any percentage.</td>
+<td>NULL-heavy by design; each form shows only its own modules.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Standardization payoff</td>
+<td>The same construct (<code>per_useful_ext</code>) queried across three questionnaires with one query.</td>
+<td>Three rows, one per form, with n and mean.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sex-count integrity</td>
+<td>total = m + f for every monitoring record that reports counts.</td>
+<td>Zero rows.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Consent across modes</td>
+<td>Research forms true/false; consent-waived monitoring NULL — all three states present.</td>
+<td>TPL-A/B true and false; TPL-C NULL only.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repeat-group child views</td>
+<td>Two repeat shapes coexist; declared alter count equals child rows.</td>
+<td>Row counts for both child views; declared = rows.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>KPI drill-down</td>
+<td>For KPI 12, which mapped variables have live data per form — the <code>ssv.kpi_map</code> link from KPI to source. Plus the KPI 6a-style share recomputed from counts.</td>
+<td>Rows per (variable, form) with answer counts; one percentage.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Core-field gaps</td>
+<td>Per form, the submissions missing consent, region (adm_adm1), sex or a respondent ID, so dropping out of the respondent counts or their breakdowns. Fields the form names in its ssv_exempt calculate are not counted, nor are refused-consent interviews. Reads ssv.core_gaps.</td>
+<td>Zero gaps for forms built from the Library; trial-plot and event forms list their declared exemptions in the exempt column.</td>
+</tr>
+</tbody>
+</table>
+<p>Check 1 is the heart of the suite, so here it is in full:</p>
+<blockquote>
+<pre><code>SELECT a.survey_code, l.kobo_path,
+       count(*)         AS submissions_carrying_it,
+       min(l.raw_value) AS example_value
+FROM ssv.answers_long l
+JOIN kobo.asset a USING (asset_uid)
+LEFT JOIN ssv.crosswalk c
+       ON c.kobo_path = l.kobo_path OR c.repeat_group = l.kobo_path
+WHERE c.kobo_path IS NULL
+GROUP BY 1, 2 ORDER BY 1, 2;</code></pre>
+
+
+
+
+
+
+
+
+</blockquote>
+<p>The <code>OR c.repeat_group = l.kobo_path</code> clause is what keeps a repeat group's array key (<code>frm/frm_livestock</code>) from being reported as unmapped: the crosswalk knows it as a repeat, not as a variable. Kobo's own metadata keys are excluded upstream in <code>answers_long</code>.</p>
+<p>Since v1.4, <code>answers_long</code> also drops the Kobo meta questions (<code>start</code>, <code>end</code>, <code>today</code>, <code>deviceid</code>, …) and the <code>ssv_exempt</code> calculate, so event and trial-plot forms, which declare their exemptions there, do not show it as drift. The drift report columns are the ones the maintainer exercises use (Exercise F gives a worked excerpt).</p>
+<p>Check 4 is the one that should worry you if it ever returns a row, because the form's own constraint makes the identity impossible to violate at capture time:</p>
+<blockquote>
+<pre><code>SELECT sub_id, mon_reg_total, mon_reg_m, mon_reg_f
+FROM ssv.v_mon
+WHERE (mon_reg_total IS NOT NULL OR mon_reg_m IS NOT NULL OR mon_reg_f IS NOT NULL)
+  AND coalesce(mon_reg_total, -1) &lt;&gt; coalesce(mon_reg_m, 0) + coalesce(mon_reg_f, 0);</code></pre>
+
+
+
+</blockquote>
+<p>An early version of this check returned 67 spurious rows: non-monitoring forms have all three columns NULL, and NULL ≠ 0 + 0 was true for each of them. The <code>WHERE (… IS NOT NULL …)</code> guard restricts the check to records that report counts at all — a small example of the "three meanings of NULL" rule applied to a check itself.</p>
+<h2>4. The remediation loop, as run in the test</h2>
+<p>The three-form exercise was designed so that the suite's first run has a known answer and the remediation has a measurable effect. This is the sequence exactly as executed against the live hosted server:</p>
+<ol type="1">
+<li><p>Sync the three forms; run <code>checks.sql</code>. Check 1 returns two rows — the planted defect and the new concept — and nothing else. (If it returned a third row, that would be real drift.)</p></li>
+<li><p>Classify each row. <code>use/use_frequency</code> is a known concept under a wrong path: <strong>map it</strong>. <code>use/use_voice_notes</code> is a concept the vocabulary lacks: <strong>propose it</strong> for v1.2 and leave it unmapped.</p></li>
+<li><p>Add one crosswalk row — the canonical variable, the defective path, and a description saying why:</p></li>
+</ol>
+<blockquote>
+<pre><code>use,use_freq,use/use_frequency,,numeric,S9,y,LEGACY PATH map for TPL-B defect</code></pre>
+</blockquote>
+<ol start="4" type="1">
+<li><p>Regenerate and re-apply the views; reload <code>ssv.crosswalk</code>. The generator merges the two <code>use_freq</code> rows into one COALESCE column (explainer 4).</p></li>
+<li><p>Measure the effect. Before the row, TPL-B had zero populated use_freq values in the canonical view; after it, 26 — every TPL-B submission that answered the question. Re-running check 1 returns one row: only the new concept remains.</p></li>
+</ol>
+<blockquote>
+<pre><code>-- before                      -- after
+survey_code | n_use_freq          survey_code | n_use_freq
+TPL-A       | 30                  TPL-A       | 30
+TPL-B       | 0                   TPL-B       | 26
+TPL-C       | 0                   TPL-C       | 0      (TPL-C has no USE module: correct)</code></pre>
+
+
+
+
+</blockquote>
+<p>Nothing about the deployed TPL-B form changed, and no stored record was edited. The audit trail still shows what the form actually submitted; the canonical view shows what it means. The same fix flows into the KPI base, which carries the same COALESCE, so anything in it that reads <code>use_freq</code> was corrected by the same row.</p>
+<aside><strong>Why the row says LEGACY PATH:</strong> The description column is the remediation record. A year from now, someone reading the crosswalk sees at once that the second path exists because of a deployed defect, not because the vocabulary has two names for the concept.</aside>
+<h2>5. What to do with each kind of finding</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>Finding</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>Action</strong></th>
+<th><strong>Who</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unmapped path, name close to a canonical one</td>
+<td>Naming drift or a typo in a deployed form.</td>
+<td>Crosswalk row mapping the path to the canonical variable; note the defect in description. Optionally fix the form for future versions.</td>
+<td>Data manager</td>
+</tr>
+<tr>
+<td>Unmapped path, unfamiliar name</td>
+<td>A new concept a project added.</td>
+<td>Leave unmapped; add to the vocabulary v-next proposal list. Map only when the concept is agreed and named.</td>
+<td>Data manager → MELIA / vocabulary owner</td>
+</tr>
+<tr>
+<td>Unmapped path with a small count</td>
+<td>An old form version still in use on one device.</td>
+<td>Check <code>version_uid</code> on those submissions; map via <code>asset_version.path_changes</code> or a crosswalk row; chase the device.</td>
+<td>Data manager / field lead</td>
+</tr>
+<tr>
+<td>Check 4 rows</td>
+<td>A form without the total = m + f constraint, or an edited record.</td>
+<td>Do not correct the data. Flag the records; fix the form's constraint; report to the project.</td>
+<td>Data manager → project</td>
+</tr>
+<tr>
+<td>Check 5 missing a state</td>
+<td>A research form without a consent question, or a monitoring form that asks one.</td>
+<td>Confirm the form's intended mode; if wrong, the form is fixed and re-deployed — the records keep their history.</td>
+<td>Data manager → project</td>
+</tr>
+<tr>
+<td>Check 6 declared ≠ rows</td>
+<td><code>repeat_count</code> not bound to the gate, or a device that skipped instances.</td>
+<td>Inspect the submissions; usually a form-design fix.</td>
+<td></td>
+</tr>
+<tr>
+<td>Check 7 a mapped variable with zero live answers</td>
+<td>A KPI mapping points at a variable no deployed form carries.</td>
+<td>Either the form should carry it (project) or <code>ssv.kpi_map</code> is out of date (MELIA).</td>
+<td>MELIA</td>
+</tr>
+<tr>
+<td>Check 8 gaps</td>
+<td>A form without a required core field, or a form without a respondent that does not declare it in ssv_exempt.</td>
+<td>Fix the form: make the field required, or add the field to ssv_exempt if the gap is by design; redeploy. Existing records keep their history.</td>
+<td>Data manager → form designer</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Extending the suite and wiring it to the dashboard</h2>
+<h3>Adding a check</h3>
+<p>A check is a SELECT whose empty result means "fine" (integrity checks) or whose rows are each a decision to make (drift and coverage checks). Add it to <code>checks.sql</code> with a numbered heading, a comment saying what a row means and what the expected output is, and — if it is an integrity check — the phrase <em>(expect zero rows)</em>. Two candidates from the pipeline design notes are queued: a coordinate bounds check and a gazetteer-vs-GPS mismatch check, both for the geospatial component.</p>
+<h3>From a psql session to the Data status screen</h3>
+<p>The dashboard's Data status screen and the API's <code>/quality/checks</code> endpoint show the same checks with a count and a severity. The intended implementation is mechanical: each check becomes a named query the API runs (or a small results table the sync job populates), with <code>count = 0 → ok</code> and otherwise the check's configured severity — unmapped paths a warning, integrity violations an error. The detail endpoint returns the check's rows, never raw answers. The reconciliation status from explainer 2 sits beside them, so one screen answers "is the data complete, and is it clean?"</p>
+<h3>Relationship to the other checks in the pipeline</h3>
+<ul>
+<li><p>The reconciliation in <code>kobo_sync.py --reconcile</code> is about <em>completeness</em> — did every submission arrive.</p></li>
+<li><p>The checks here are about <em>conformance</em> — does what arrived match the vocabulary and its rules.</p></li>
+<li><p>The pre-publication checklist in the pitfalls guide is about <em>presentation</em> — is a figure derived from clean, complete data being shown honestly.</p></li>
+</ul>
+<p>Three different questions, three different tools, one habit: run them in that order.</p>
+<aside><strong>Where to go next:</strong> Explainer 6 — <em>KPI Queries</em> — reads the now-clean respondent rows and rolls them up to the dashboard view.</aside>
+
+</main>
+</body>
+</html>

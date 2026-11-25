@@ -1,0 +1,219 @@
+{
+ "name": "SSV v1.2 · 19 RES — Shocks and resilience",
+ "module": "RES",
+ "order": 19,
+ "prefix": "res_",
+ "description": "Standardized Survey Vocabulary v1.2, Module RES (Shocks and resilience). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/19_ssv_res_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "res_shock_12m · Shocks experienced in last 12 months (standard 16-item list: rainfall…",
+   "variables": [
+    "res_shock_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-res"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple res_shock_12m",
+     "name": "res_shock_12m",
+     "label::English (en)": "Shocks experienced in last 12 months (standard 16-item list: rainfall extremes, erosion, land loss, price spikes, theft, pests/diseases, input failure, illness, death…)",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "res_shock_12m",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "res_shock_12m",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "res_shock_12m",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "res_severity · Severity of shock impact on household food consumption",
+   "variables": [
+    "res_severity"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-res"
+   ],
+   "survey": [
+    {
+     "type": "select_one s24",
+     "name": "res_severity",
+     "label::English (en)": "Severity of shock impact on household food consumption",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s24",
+     "name": "4",
+     "label::English (en)": "Extremely severe"
+    },
+    {
+     "list_name": "s24",
+     "name": "3",
+     "label::English (en)": "Severe"
+    },
+    {
+     "list_name": "s24",
+     "name": "2",
+     "label::English (en)": "Somewhat severe"
+    },
+    {
+     "list_name": "s24",
+     "name": "1",
+     "label::English (en)": "Not severe"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "res_coping · Coping measures/technologies used (open or coded)",
+   "variables": [
+    "res_coping"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-res"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple res_coping",
+     "name": "res_coping",
+     "label::English (en)": "Coping measures/technologies used (open or coded)",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "res_coping",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "res_coping",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "res_coping",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "res_ability_now · Current ability to meet food needs relative to before the shocks",
+   "variables": [
+    "res_ability_now"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-res"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "res_ability_now",
+     "label::English (en)": "Current ability to meet food needs relative to before the shocks",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "res_ability_next · Expected ability to meet food needs over the next 12 months (prospect…",
+   "variables": [
+    "res_ability_next"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-res"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "res_ability_next",
+     "label::English (en)": "Expected ability to meet food needs over the next 12 months (prospective)",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  }
+ ]
+}

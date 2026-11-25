@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 4 Canonical Views</title>
+</head>
+<body>
+<main>
+<h1>Canonical Views</h1>
+<p>How the crosswalk becomes the typed query surface for every questionnaire</p>
+<p>crosswalk_v1.4.csv · generate_views.py · ssv.v_* · repeat groups · drift detection</p>
+<p><em>Pipeline explainer 4 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4. The crosswalk for v1.4 is crosswalk_v1.4.csv and the generated file is views_v1.4.sql (22 module views, 12 repeat views). Module views now return only the submissions that use the module, and every view carries interviewed_at in its spine. The examples below use the original three-form test, whose rows are kept in the v1.4 crosswalk.</p>
+</blockquote>
+<h2>1. The idea in one paragraph</h2>
+<p>The Standardized Survey Vocabulary gives every concept a canonical name — <code>use_freq</code>, <code>rsp_age</code>, <code>lvstk_species</code> — grouped into modules. The crosswalk is a spreadsheet that says, for each canonical variable, where it lives in the Kobo JSON and what type it has. A small generator reads that spreadsheet and writes one PostgreSQL view per module, in which each canonical variable is a typed column extracted from the raw JSON by the spine's helper functions. Analysts and the API query the views by canonical name and never see a Kobo path. Growing the vocabulary, or mapping a legacy form, is editing the spreadsheet and regenerating — the raw table is never touched.</p>
+<aside><strong>Rule of thumb:</strong> The crosswalk (crosswalk_v1.4.csv for v1.4) is the single source of truth for structure. If a query needs a column the views don't have, the fix is a crosswalk row, never hand-written SQL against the JSON.</aside>
+<h2>2. The crosswalk file</h2>
+<p>One row per canonical variable per source path. Eight columns:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module</code></td>
+<td>Vocabulary module; becomes the view name suffix.</td>
+<td><code>use</code></td>
+</tr>
+<tr>
+<td><code>variable</code></td>
+<td>Canonical name; becomes the column name.</td>
+<td><code>use_freq</code></td>
+</tr>
+<tr>
+<td><code>kobo_path</code></td>
+<td>Where the answer sits in the JSON (flat key).</td>
+<td><code>use/use_freq</code></td>
+</tr>
+<tr>
+<td><code>repeat_group</code></td>
+<td>Empty for ordinary questions; the repeat's path for questions inside a repeat.</td>
+<td><code>frm/frm_livestock</code></td>
+</tr>
+<tr>
+<td><code>pg_type</code></td>
+<td>One of <code>text numeric yesno select_multiple date timestamptz</code> — picks the helper.</td>
+<td><code>numeric</code></td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Scale-library id from the vocabulary (S1–S40); documentation and comparability, not extraction.</td>
+<td><code>S9</code></td>
+</tr>
+<tr>
+<td><code>keep_code</code></td>
+<td>y adds a companion &lt;variable&gt;_code column carrying −97/−98/−99.</td>
+<td><code>y</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Human label; also the remediation note for legacy rows.</td>
+<td>Frequency of use (S9 8-point)</td>
+</tr>
+</tbody>
+</table>
+<p>The rows behind the worked example in explainer 3:</p>
+<blockquote>
+<pre><code>module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+use,use_ever_own,use/use_ever_own,,yesno,S1,n,Ever used on own farm
+use,use_freq,use/use_freq,,numeric,S9,y,Frequency of use (S9 8-point)
+use,use_nonuse_reason,use/use_nonuse_reason,,select_multiple,S10,n,Reasons for non-use
+frm,frm_livestock_n,frm/frm_livestock_n,,numeric,,y,Number of livestock kinds kept
+frm,lvstk_species,frm/frm_livestock/lvstk_species,frm/frm_livestock,text,,n,Livestock species (repeat)
+frm,lvstk_n,frm/frm_livestock/lvstk_n,frm/frm_livestock,numeric,,y,Head count (repeat)
+use,use_freq,use/use_frequency,,numeric,S9,y,LEGACY PATH map for TPL-B defect</code></pre>
+
+
+
+
+
+
+
+</blockquote>
+<p>The last row is the interesting one: a second row for <code>use_freq</code> with a different path. Section 5 explains what the generator does with it.</p>
+<p>The same file is also loaded into the database as <code>ssv.crosswalk</code> (<code>\copy</code> after every change) so that SQL — notably the drift check in section 6 — can join against it.</p>
+<h2>3. What the generator does</h2>
+<p><code>generate_views.py</code> is under 200 lines with no dependencies beyond the standard library. Its logic:</p>
+<ol type="1">
+<li><p>Read the CSV; split rows into <em>plain</em> (no repeat_group) keyed by module, and <em>repeat</em> keyed by (module, repeat_group).</p></li>
+<li><p>For each module, group rows by canonical variable — preserving file order — so that several source paths for one variable become one column.</p></li>
+<li><p>For each variable, pick the extraction expression from <code>pg_type</code>: <code>text→ssv.txt</code>, <code>numeric→ssv.num</code>, <code>yesno→ssv.yn</code>, <code>select_multiple→ssv.multi</code>, <code>date→ssv.txt(…)::date</code>, <code>timestamptz→ssv.ts_utc(ssv.txt(…))</code>. With <code>keep_code=y</code>, add a second column using <code>ssv.code</code>.</p></li>
+<li><p>Emit <code>DROP VIEW IF EXISTS</code> and <code>CREATE VIEW ssv.v_&lt;module&gt;</code> selecting the spine (<code>asset_uid</code>, <code>survey_code</code>, <code>sub_id</code>, <code>rsp_key</code>, <code>submitted_at</code>, <code>interviewed_at</code>) followed by the module's columns, from <code>kobo.submission</code> joined to <code>kobo.asset</code>, and a <code>WHERE</code> clause that keeps only the submissions holding at least one of the module's paths (section 3, “Only the forms that use the module”).</p></li>
+<li><p>For each repeat group, emit <code>ssv.v_&lt;module&gt;_&lt;repeat&gt;</code> with the same spine plus <code>repeat_index</code>, from a LATERAL unnest of the array (section 4).</p></li>
+</ol>
+<p>The output for the use module — copied from the generated views_v1.4.sql and shortened to the three columns used here:</p>
+<blockquote>
+<pre><code>DROP VIEW IF EXISTS ssv.v_use;
+CREATE VIEW ssv.v_use AS
+SELECT
+  s.asset_uid,
+  a.survey_code,
+  s.sub_id,
+  s.rsp_key,
+  s.submitted_at,
+  s.interviewed_at,
+  ssv.yn(s.data, 'use/use_ever_own') AS use_ever_own,
+  coalesce(ssv.num(s.data, 'use/use_freq'), ssv.num(s.data, 'use/use_frequency')) AS use_freq,
+  coalesce(ssv.code(s.data, 'use/use_freq'), ssv.code(s.data, 'use/use_frequency')) AS use_freq_code,
+  ssv.multi(s.data, 'use/use_nonuse_reason') AS use_nonuse_reason,
+  ...                                       -- 14 more v1.4 columns
+FROM kobo.submission s
+JOIN kobo.asset a USING (asset_uid)
+WHERE num_nonnulls(
+    ssv.txt(s.data, 'use/use_ever_own'),
+    ssv.txt(s.data, 'use/use_freq'),
+    ssv.txt(s.data, 'use/use_nonuse_reason'),
+    ssv.txt(s.data, 'use/use_frequency'),
+    ...) &gt; 0;                               -- one entry per path in the module</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>And what the worked-example submission (TPL-B, sub_id 1031) looks like through it:</p>
+<blockquote>
+<pre><code>sub_id | use_ever_own | use_freq | use_freq_code | use_nonuse_reason
+1031   | f            | 3        |               |</code></pre>
+
+</blockquote>
+<p>Three things worth noticing. <code>use_ever_own</code> is a real boolean, not the string "no". <code>use_freq</code> is 3 even though the form stored it under the wrong path — the COALESCE found it in the second position. And <code>use_nonuse_reason</code> is NULL because the form's skip logic never asked it (the respondent is not a rare user) — a never-asked NULL, which is one of the three kinds of blank the pitfalls guide warns about.</p>
+<h3>Every view carries the spine</h3>
+<p>Because each view starts with the same six spine columns, module views join to one another and to the KPI base on (<code>asset_uid</code>, <code>sub_id</code>) and filter on <code>rsp_key</code> or <code>interviewed_at</code> without ever touching <code>kobo.submission</code> directly. Use <code>interviewed_at</code> for the year of a record: it is when the interview or visit took place, while <code>submitted_at</code> is when the form reached the server, which can be weeks later.</p>
+<h3>Only the forms that use the module</h3>
+<p>A module view returns one row for each submission that holds at least one of the module's paths; submissions from forms that do not use the module are left out. The test is the generated <code>WHERE num_nonnulls(…) &gt; 0</code> clause, which lists every path the crosswalk knows for the module (PostgreSQL allows 100 arguments per call, so long modules are split into several calls added together). So <code>count(*)</code> on <code>ssv.v_evt</code> counts event reports and <code>ssv.v_trl</code> holds only trial-plot visits. A form that uses the module but skipped a question still has its row, with NULL in that column: a never-asked NULL, which belongs in no denominator.</p>
+<p>Until 24 November 2026 the views were sparse instead: every module view returned a row for every submission of every form, all NULL for forms without the module. Queries that relied on that (for example a left join from <code>ssv.v_adm</code> to <code>ssv.v_per</code> that expected one row per submission on both sides) should join from the spine or from <code>kobo.submission</code> instead.</p>
+<h2>4. Repeat groups: one row per instance</h2>
+<p>A repeat group arrives as a JSON array on the parent submission, each element keeping the full key prefix (<code>frm/frm_livestock/lvstk_species</code>). The generator turns it into a child view with one row per instance, using <code>jsonb_array_elements … WITH ORDINALITY</code> in a LATERAL join so that the position in the array becomes <code>repeat_index</code>:</p>
+<blockquote>
+<pre><code>CREATE OR REPLACE VIEW ssv.v_frm_frm_livestock AS
+SELECT
+  s.asset_uid, a.survey_code, s.sub_id, s.rsp_key, s.submitted_at,
+  inst.idx AS repeat_index,
+  ssv.txt(inst.elem, 'frm/frm_livestock/lvstk_species') AS lvstk_species,
+  ssv.num(inst.elem, 'frm/frm_livestock/lvstk_n')       AS lvstk_n,
+  ssv.code(inst.elem, 'frm/frm_livestock/lvstk_n')      AS lvstk_n_code
+FROM kobo.submission s
+JOIN kobo.asset a USING (asset_uid),
+LATERAL (
+  SELECT elem, ordinality AS idx
+  FROM jsonb_array_elements(
+         coalesce(s.data -&gt; 'frm/frm_livestock',
+                  s.data #&gt; string_to_array('frm/frm_livestock', '/'),
+                  '[]'::jsonb)
+       ) WITH ORDINALITY AS t(elem, ordinality)
+) inst;</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>The worked-example submission yields three rows:</p>
+<blockquote>
+<pre><code>sub_id | repeat_index | lvstk_species | lvstk_n
+1031   | 1            | goats         | 21
+1031   | 2            | cattle        | 35
+1031   | 3            | rabbits       | 12</code></pre>
+
+
+
+</blockquote>
+<p>The <code>coalesce(…, '[]'::jsonb)</code> matters: a submission with no livestock has no array at all, and without the fallback <code>jsonb_array_elements(NULL)</code> would drop the parent from the join entirely. With it, such a submission simply contributes zero child rows. The helper expressions are the same ones used for ordinary questions — only the first argument changes from <code>s.data</code> to <code>inst.elem</code>.</p>
+<aside><strong>Fan-out warning:</strong> A child view has one row per instance. Joining it to an interview-level view and then averaging interview-level answers weights every interview by the length of its list — the pitfalls guide's 2.00 → 1.76 example. Aggregate the child view to one row per submission <em>first</em> (e.g. <code>count(*) AS livestock_kinds</code>), then join.</aside>
+<h3>Legacy flattened repeats</h3>
+<p>Older forms often flattened repeats into numbered columns (<code>tie1_name … tie5_name</code>). Those map in the crosswalk as five ordinary variables; if cross-study analysis at the child grain is needed, a small hand-written UNION view reshapes them into the same <code>repeat_index</code> structure. That is the one place where hand-written SQL sits beside the generated views, and it is documented as such.</p>
+<h2>5. Multi-path variables: remediation without touching forms</h2>
+<p>The three-form test planted a defect: TPL-B shipped its frequency question under <code>use/use_frequency</code> instead of the canonical <code>use/use_freq</code>. The pipeline is designed so that this is fixed with one crosswalk row and no change to the deployed form or the stored data:</p>
+<ol start="6" type="1">
+<li><p>The drift check (section 6) reports <code>use/use_frequency</code> as an unmapped path carried by TPL-B submissions.</p></li>
+<li><p>A second row for <code>use_freq</code> is added to the crosswalk with <code>kobo_path = use/use_frequency</code> and a description saying why.</p></li>
+<li><p>The generator groups the two rows and emits <code>coalesce(num(…'use/use_freq'), num(…'use/use_frequency')) AS use_freq</code>. The first row's <code>pg_type</code> and <code>keep_code</code> govern; paths coalesce in file order, so the canonical path always wins when both are present.</p></li>
+<li><p>Views are regenerated and re-applied; <code>ssv.v_use.use_freq</code> for TPL-B goes from 0 populated rows to 26. The drift report shrinks to one row — the genuinely new concept (<code>use/use_voice_notes</code>) that is a candidate for vocabulary v1.2, not a defect.</p></li>
+</ol>
+<p>The same mechanism serves legacy questionnaires whose paths were never going to match the template: give each legacy form its own crosswalk rows pointing at its actual paths, and its data appears in the canonical views alongside template-built forms. The vocabulary is the join key; the crosswalk absorbs the history.</p>
+<aside><strong>Why not fix the form?</strong> Editing a deployed form does nothing for the submissions already collected, and creates a second version whose paths differ from the first. Mapping at the crosswalk covers past and future records in one row and leaves the audit trail intact.</aside>
+<h2>6. Knowing what the views don't cover: answers_long and the drift check</h2>
+<p>A generated view only knows the paths in the crosswalk. To see everything a form actually submitted, <code>ssv.answers_long</code> unpivots each submission into one row per top-level key — path and raw text value — with the spine alongside, dropping Kobo's metadata keys:</p>
+<blockquote>
+<pre><code>CREATE OR REPLACE VIEW ssv.answers_long AS
+SELECT s.asset_uid, a.survey_code, s.sub_id, s.rsp_key, s.submitted_at,
+       kv.key   AS kobo_path,
+       kv.value AS raw_value
+FROM kobo.submission s
+JOIN kobo.asset a USING (asset_uid),
+LATERAL jsonb_each_text(s.data) kv
+WHERE kv.key NOT LIKE '\_%' AND kv.key NOT LIKE 'formhub%' AND kv.key NOT LIKE 'meta%';</code></pre>
+
+
+
+
+
+
+
+</blockquote>
+<p>An anti-join between that and <code>ssv.crosswalk</code> is the drift check — check #1 in <code>checks.sql</code>: every path any form submitted that the crosswalk does not know, with how many submissions carry it and an example value.</p>
+<blockquote>
+<pre><code>SELECT a.survey_code, l.kobo_path,
+       count(*) AS submissions_carrying_it, min(l.raw_value) AS example_value
+FROM ssv.answers_long l
+JOIN kobo.asset a USING (asset_uid)
+LEFT JOIN ssv.crosswalk c
+       ON c.kobo_path = l.kobo_path OR c.repeat_group = l.kobo_path
+WHERE c.kobo_path IS NULL
+GROUP BY 1, 2 ORDER BY 1, 2;</code></pre>
+
+
+
+
+
+
+
+</blockquote>
+<p>This is the control loop of the whole design. A form is redeployed with a renamed question, a project adds a question nobody told the data team about, an enumerator's tablet has an old version — all of it surfaces here as rows, none of it breaks a view, and each row has exactly two possible resolutions: a crosswalk row (it is a known concept under another path) or a vocabulary proposal (it is a new concept). Run it after every sync; the Data status screen of the dashboard shows its count.</p>
+<h3>The coverage matrix</h3>
+<p>Check #2 joins the crosswalk to <code>answers_long</code> the other way round: for every crosswalk variable and every form, how many answers exist. NULL-heavy cells are expected — a form only carries its own modules — and the matrix is what tells an analyst whether a question was ever asked of a given form before they put it in a denominator.</p>
+<h2>7. Working with the views</h2>
+<h3>The regeneration cycle</h3>
+<blockquote>
+<pre><code># after any crosswalk change
+python3 generate_views.py crosswalk_v1.4.csv &gt; views_v1.4.sql
+psql "$PG_DSN" -f views_v1.4.sql
+psql "$PG_DSN" -c "TRUNCATE ssv.crosswalk" \
+  -c "\copy ssv.crosswalk FROM 'crosswalk_v1.4.csv' WITH (FORMAT csv, HEADER true)"
+psql "$PG_DSN" -f checks.sql      # confirm the drift report shrank as expected</code></pre>
+
+
+
+
+
+</blockquote>
+<p><code>Each view is dropped and created again, so a regeneration can add, remove or reorder columns without a manual step. A view that something else depends on (a materialized view, an analyst's own view) blocks the drop: PostgreSQL refuses rather than cascading, and the dependent object has to be dropped and re-created around the regeneration. The generated file is checked in, so a diff of </code><code>views_v1.4.sql</code><code> shows exactly what changed.</code></p>
+<h3>Naming</h3>
+<p>Views are <code>ssv.v_&lt;module&gt;</code> and repeat views <code>ssv.v_&lt;module&gt;_&lt;last path segment&gt;</code> — hence <code>ssv.v_frm_frm_livestock</code>, <code>ssv.v_net_net_alters</code> and, in v1.4, <code>ssv.v_evt_evt_participants</code> (one row per event participant). Column names are the canonical variables, sanitized to snake_case identifiers. The scheme is boring on purpose: anyone who knows the vocabulary can guess the view.</p>
+<h3>Performance</h3>
+<p>Each view is computed on read from the JSON. On the demo dataset (16,000 submissions) every module view answers in milliseconds; the helpers are cheap and the GIN index serves containment filters. If a view ever becomes hot at scale, the right move is a materialized view refreshed after each sync — the generator's output is the definition, so nothing about the design changes. Do not be tempted to move answers into the spine to speed up one query: that trades a stable table for a growing one.</p>
+<p>The presence filter adds one pass over the module's paths for every submission; it is cheap next to the extraction itself, and it makes counts on a module view meaningful, which is worth more than the milliseconds.</p>
+<aside><strong>Where to go next:</strong> Explainer 5 — <em>Quality Checks and Remediation</em> — runs the drift check and the rest of the suite after every sync. Explainer 6 — <em>KPI Queries</em> — shows how <code>ssv.kpi_survey_base</code> reads these views' extraction expressions at respondent grain and rolls them up to <code>ssv.kpi_dashboard</code>.</aside>
+
+</main>
+</body>
+</html>

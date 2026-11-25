@@ -1,0 +1,7 @@
+# Only what the documentation image needs from the repository root.
+*
+!documentation
+!docs/SSV-v1.4-Documentation
+documentation/site
+documentation/.venv
+documentation/docs/assets/ssv

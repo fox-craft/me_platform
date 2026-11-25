@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSV Tutorial — Answer keys A-E</title>
+</head>
+<body>
+<main>
+<article id="exercise-ab-answer-key">
+<section id="exercise-ab-answer-key-top">
+<p>Answer key</p><h1>Exercises A and B: Answer key</h1>
+<p>For checking your work after building each form. The outlines list the blocks and the key questions; a different, well-argued choice of extra questions is not wrong.</p>
+<p>SSV v1.4</p>
+</section><article><p><strong>Placeholder answer lists.</strong> Several blocks leave lists marked "(replace with the study's list)". In Exercise A, replace the crop list (the check tests it) and the decision-maker's list; the land unit, shock, coping and roster lists may stay as placeholders in a practice form. On a real study, replace every one before deploying, together with any <code>[BRACKETED]</code> words in labels.</p>
+<h2 id="exercise-ab-answer-key-exercise-a-a-household-baseline">Exercise A: A household baseline</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Keep (examples)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 ADM</td>
+<td>consent, <code>adm_adm1</code>, <code>adm_adm2</code>, <code>adm_gps</code>, <code>adm_study_arm</code></td>
+<td>Use the study arm if the sample has treatment and control villages</td>
+</tr>
+<tr>
+<td>02 RSP</td>
+<td><code>rsp_roster_id</code> or <code>rsp_program_id</code>, <code>rsp_sex</code>, <code>rsp_age</code></td>
+<td>Respondents come from a sample list, so the roster ID fits; make it required. For practice, leave its placeholder list; on a real study, replace it with a <code>select_one_from_file</code> that reads the sample list attached as media</td>
+</tr>
+<tr>
+<td>15 HHD</td>
+<td><code>hhd_head</code>, <code>hhd_size</code></td>
+<td>Build <code>hhd_comp</code> (counts by sex × age band) from its <code>[DESIGN REQUIRED]</code> note, for example <code>hhd_comp_f_0_6</code>, <code>hhd_comp_m_0_6</code> for the under-7 band …</td>
+</tr>
+<tr>
+<td>16 FRM</td>
+<td><code>frm_land</code> + unit, <code>frm_crops</code></td>
+<td>Replace the crop list placeholder with the study's crops: maize, cassava, beans (codes <code>maize</code>, <code>cassava</code>, <code>beans</code>)</td>
+</tr>
+<tr>
+<td>18 FSN</td>
+<td><code>fsn_hunger_months</code>, <code>fsn_fies</code> or <code>fsn_hfias</code></td>
+<td>Pick one food-insecurity measure, not both</td>
+</tr>
+<tr>
+<td>19 RES</td>
+<td><code>res_shock_12m</code>, <code>res_severity</code>, <code>res_coping</code></td>
+<td></td>
+</tr>
+<tr>
+<td>22 GEN</td>
+<td><code>gen_decider</code></td>
+<td>Reword <code>[practice/resource]</code> to "the use of income from crop sales", and replace its list, for example Male member(s) alone, Female member(s) alone, Jointly (male and female)</td>
+</tr>
+<tr>
+<td>13 CLS</td>
+<td><code>cls_enum_comment</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercise-ab-answer-key-exercise-b-a-field-trial-with-no-respondent">Exercise B: A field trial with no respondent</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 ADM</td>
+<td>Keep the enumerator, <code>adm_mode</code>, <code>adm_date</code>, <code>adm_adm1</code> (the trial site), <code>adm_gps</code>, <code>adm_study_arm</code>, <code>adm_study_rep</code>, <code>adm_ssv_version</code>. Turn <code>adm_mode</code> into a calculate with the value <code>field_measurement</code>. The builder cannot change a question's type: delete <code>adm_mode</code>, add a Calculate in its place whose label box reads <code>'field_measurement'</code>, and name it <code>adm_mode</code> in Settings → Data Column Name. Delete the consent script, <code>adm_consent</code>, the calculates <code>adm_anon</code> and <code>adm_audio</code>, and every question whose skip logic refers to them (<code>adm_consent_record</code>, <code>adm_consent_undstd</code>, <code>adm_consent_reexplain</code>, <code>adm_consent_decline</code>, <code>adm_end_declined</code>, <code>adm_eligible</code>, <code>adm_eligible_end</code>, <code>adm_id_scan</code>), plus the two phone checks, the [PATTERN] and anonymity notes, <code>adm_adm2</code> to <code>adm_adm4</code> and the interview-location question; otherwise the preview fails.</td>
+</tr>
+<tr>
+<td>24 TRL</td>
+<td>Keep it all. Replace the pest and disease placeholder lists with cassava's, keeping Other: for example cassava mosaic disease (<code>cmd</code>), cassava brown streak disease (<code>cbsd</code>), cassava bacterial blight (<code>cbb</code>); cassava green mite (<code>green_mite</code>), cassava mealybug (<code>mealybug</code>), whitefly (<code>whitefly</code>). Attach the plot list as a media file named <code>plots.csv</code> (Settings → Media, then redeploy), with the columns <code>plot_id, country, year, season, crop, plot_number, treatment, rep, unique_id</code>.</td>
+</tr>
+<tr>
+<td>02 RSP</td>
+<td>Leave it out.</td>
+</tr>
+<tr>
+<td>13 CLS</td>
+<td><code>cls_enum_comment</code> only.</td>
+</tr>
+<tr>
+<td>Exemption</td>
+<td>Add a <strong>Calculate</strong> question at the top of the form, outside any group, named <code>ssv_exempt</code>, with the calculation <code>'adm_consent rsp_sex rsp_id'</code>. It tells the warehouse the gaps are deliberate. To place it at the top, add it after the Administration group, then drag it by its type icon (1+1) above the group.</td>
+</tr>
+</tbody>
+</table>
+<p>For the protocol's 9-and-5 rule, keep the plant count as a question (the enumerator enters 9 when height is measured, which the check expects) and limit the stem and leaf questions to the first 5 plants. In each one's Settings → Skip Logic, delete the builder's condition (it misreads <code>selected(…)</code>), choose <strong>Manually enter your skip logic in XLSForm code</strong>, and add to the existing condition <code>position(..) &lt;= 5</code>, for example <code>selected(${trl_measures}, 'stems') and position(..) &lt;= 5</code>. The full answer is the BioSSA CAS1 trial form in the ssv-warehouse repository (<code>library/examples/cas_from_blocks_v14.xlsx</code>).</p></article>
+</article>
+<article id="exercise-c-answer-key">
+<section id="exercise-c-answer-key-top">
+<p>Answer key</p><h1>Exercise C: Answer key</h1>
+<p>For checking your work after Step 3. Several rows are judgement calls, marked <strong>(decision)</strong>: a different, well-argued choice is not wrong, and those rows are the ones worth thinking through.</p>
+<p>SSV v1.4</p>
+</section><article><h2 id="exercise-c-answer-key-source-questions">Source questions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction script</td>
+<td><code>adm_consent_script</code>, then <code>adm_consent</code></td>
+<td>01 ADM</td>
+<td>The source reads a script but never records agreement; add <code>adm_consent</code>. "Confirm time and battery" is <code>adm_cati_time_ok</code> and <code>adm_cati_battery_ok</code>, shown when <code>adm_mode</code> is <code>phone</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td><code>adm_enum_id</code></td>
+<td>01 ADM</td>
+<td>Replace the placeholder roster with the 4 enumerators (the source does not give their names: use Enumerator 01–04); keep <code>other</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td><code>adm_enum_id_oth</code></td>
+<td>01 ADM</td>
+<td>same</td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td><code>adm_adm2</code></td>
+<td>01 ADM</td>
+<td>Rwanda's 30 districts, each filtered by its province (the builder cannot set a district's province: fill the <code>adm1</code> column in the XLS choices sheet and use Replace form) in <code>adm_adm1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td><code>rsp_program_id</code> + <code>rsp_name</code> <strong>(decision)</strong></td>
+<td>02 RSP</td>
+<td>A name picked from a list is not a reliable ID (two people can share a name; lists change). Record the project register ID in <code>rsp_program_id</code> (core) and the name in <code>rsp_name</code>. If the register is pre-loaded, <code>rsp_roster_id</code> is the alternative.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td><code>rsp_sex</code></td>
+<td>02 RSP</td>
+<td>same (<code>female</code>, <code>male</code>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number</td>
+<td><code>rsp_phone2</code></td>
+<td>02 RSP</td>
+<td>The vocabulary's number for incentive delivery. <code>rsp_phone1</code> is the number called.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Age range</td>
+<td><code>rsp_age</code> <strong>(decision)</strong></td>
+<td>02 RSP</td>
+<td>Cannot be mapped: bands cannot become years. Ask completed years; bands are computed later. Fix the "rears" slip.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Used chatbot on own farm</td>
+<td><code>use_ever_own</code></td>
+<td>07 USE</td>
+<td>same (yes / no)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Used chatbot on other farms</td>
+<td><code>use_ever_others</code></td>
+<td>07 USE</td>
+<td>same</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Times used, in total</td>
+<td><code>use_count_band</code></td>
+<td>07 USE</td>
+<td>same bands (S14): 0–5 = 1, 6–10 = 2, 11–20 = 3, &gt;20 = 4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Improved timeliness</td>
+<td><code>out_timeliness</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>S5: not at all → 0; a little → 1; very much → 2; moderate → 1 or 2, choose one and record it. The source's 4 levels do not survive.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Change in ability</td>
+<td><code>out_ability_change</code></td>
+<td>09 OUT</td>
+<td>S6, different codes: better 1 → 2; worse 2 → 0; same 3 → 1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Overall experience</td>
+<td><code>per_ease</code></td>
+<td>08 PER</td>
+<td>S8, reversed codes: 1 → 4; 2 → 3; 3 → 2; 4 → 1</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Changes in prevention</td>
+<td><code>out_practice_prevent</code></td>
+<td>09 OUT</td>
+<td>Replace the placeholder list with the 4 practices (fixing "Desinfecting", "grazzing", "planation", "Plant health"); add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Other, specify</td>
+<td><code>out_practice_prevent_oth</code></td>
+<td>09 OUT</td>
+<td>same</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Changes in control</td>
+<td><code>out_practice_control</code></td>
+<td>09 OUT</td>
+<td>Replace the placeholder list with the 5 practices; add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Other, specify</td>
+<td><code>out_practice_control_oth</code></td>
+<td>09 OUT</td>
+<td>same</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Can support nutrition</td>
+<td><code>out_impact_nutrition</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>S4 (extent, 0–5): in no way → 0; slightly → 2; significantly → 4. S4 has no don't-know option: leave unanswered and say so in the hint.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Can increase production</td>
+<td><code>out_impact_production</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>as Q19 (greatly → 4)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Can increase income</td>
+<td><code>out_impact_income</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>as Q19</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Advantages over App</td>
+<td><code>cmp_advantages</code></td>
+<td>10 CMP</td>
+<td>Replace the placeholder list with the 5 advantages; <code>Others</code> → <code>other</code> (+ <code>cmp_advantages_oth</code>); add <code>none</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Major limitations</td>
+<td><code>use_barrier_service</code> <strong>(decision)</strong></td>
+<td>07 USE</td>
+<td>The question is about obstacles to using a digital service, which is <code>use_barrier_service</code>; <code>cmp_limitations</code> is for a tool judged against another. Replace the list with the 4 limitations (fixing "stoped"); add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Other, specify</td>
+<td><code>use_barrier_service_oth</code></td>
+<td>07 USE</td>
+<td>same</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Preferred tool, diagnosis</td>
+<td><code>cmp_prefer_diagnosis</code></td>
+<td>10 CMP</td>
+<td>Built from <code>cmp_prefer_by_purpose</code>, one question per purpose (in Kobo: duplicate it with the copy icon, then rename each in Settings → Data Column Name); options <code>bxw_app</code>, <code>chatbot</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Preferred tool, control information</td>
+<td><code>cmp_prefer_control_info</code></td>
+<td>10 CMP</td>
+<td>as Q25</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Recommendations</td>
+<td><code>nds_improve</code></td>
+<td>12 NDS</td>
+<td>Replace the placeholder list with the 5 recommendations; keep <code>other</code></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Other, specify</td>
+<td><code>nds_improve_oth</code></td>
+<td>12 NDS</td>
+<td>same</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Thank-you and voucher</td>
+<td><code>cls_incentive_script</code> + <code>cls_incentive_confirm</code></td>
+<td>13 CLS</td>
+<td>Replace <code>[INCENTIVE]</code> with "a 500 RWF airtime voucher" and <code>[CHANNEL]</code> with the MTN number</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment</td>
+<td><code>cls_enum_comment</code></td>
+<td>13 CLS</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New questions:</strong> none. Every concept in this survey is already in the vocabulary; a <code>cb_</code> question means a vocabulary question was missed.</p>
+<h2 id="exercise-c-answer-key-questions-to-add">Questions to add</h2>
+<table>
+<thead>
+<tr>
+<th>SSV question</th>
+<th>Block</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adm_consent</code></td>
+<td>01 ADM</td>
+<td>Core field: refused interviews must be recorded and excluded</td>
+</tr>
+<tr>
+<td><code>adm_adm1</code></td>
+<td>01 ADM</td>
+<td>Core field: the province, which also filters the districts</td>
+</tr>
+<tr>
+<td><code>adm_mode</code> = <code>phone</code></td>
+<td>01 ADM</td>
+<td>Turns on the phone checks for time and battery</td>
+</tr>
+<tr>
+<td><code>rsp_program_id</code></td>
+<td>02 RSP</td>
+<td>Core field: KPIs count distinct people</td>
+</tr>
+<tr>
+<td><code>exp_training_named</code></td>
+<td>06 EXP</td>
+<td>Which trainings the respondent received (chatbot, BXW App, none): feeds KPI 6 and 6a</td>
+</tr>
+<tr>
+<td><code>use_freq</code></td>
+<td>07 USE</td>
+<td>How often the chatbot is used now (S9); Q11 only gives a lifetime total</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercise-c-answer-key-blocks-in-order">Blocks, in order</h2>
+<p>01 ADM · 02 RSP · 06 EXP · 07 USE · 09 OUT · 08 PER · 10 CMP · 12 NDS · 13 CLS</p>
+<p>The worked-dataset build of this survey, <code>cb_from_blocks.xlsx</code> (ssv-warehouse, <code>library/examples/</code>), is the reference for Q1–21, Q23–24 and Q29–30. It predates v1.3 and leaves out Q22 and Q25–28, which this key maps.</p></article>
+</article>
+<article id="exercise-d-answer-key">
+<section id="exercise-d-answer-key-top">
+<p>Answer key</p><h1>Exercise D: Answer key</h1>
+<p>The full answer is the cassava form <code>cas_from_blocks_v14.xlsx</code> (ssv-warehouse, <code>library/examples/</code>), deployed as "BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.4)". Rows marked <strong>(decision)</strong> are judgement calls.</p>
+<p>SSV v1.4</p>
+</section><article><h2 id="exercise-d-answer-key-source-questions">Source questions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>Shown / hidden</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Enumerator ID, scan or type</td>
+<td><code>adm_enum_entry</code>, <code>adm_enum_scan</code>, <code>adm_enum_typed</code> → <code>adm_enum_id</code></td>
+<td>01 ADM</td>
+<td>shown; <code>adm_enum_id</code> hidden</td>
+<td>Follow the ADM block's <code>[PATTERN]</code> note: <code>adm_enum_id</code> becomes a calculate taking whichever was entered, so the name the warehouse reads is unchanged. The welcome note can stay.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Weeks after planting</td>
+<td><code>trl_wap</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>0–104</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Data collected today</td>
+<td><code>trl_measures</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Same 12 options, as codes (<code>observation</code>, <code>planting</code>, … <code>stems</code>)</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>Plot ID, scan or type</td>
+<td><code>trl_id_entry</code>, <code>trl_id_scan</code>, <code>trl_id_typed</code> → <code>trl_plot_id</code></td>
+<td>24 TRL</td>
+<td>shown; <code>trl_plot_id</code> hidden</td>
+<td>The typed ID is 3 digits. In the old data the scanned barcode was the plot's unique ID, not its 3-digit number: worth fixing at the plot labels.</td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>Register lookups and note</td>
+<td><code>trl_country</code>, <code>trl_year</code>, <code>trl_season</code>, <code>trl_crop</code>, <code>trl_plot_number</code>, <code>trl_unique_id</code>, <code>trl_register_note</code></td>
+<td>24 TRL</td>
+<td>hidden; note shown</td>
+<td>Looked up from <code>plots.csv</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>treatment_out, replicate_out</td>
+<td><code>adm_study_arm</code>, <code>adm_study_rep</code></td>
+<td>01 ADM</td>
+<td>hidden</td>
+<td>Study design belongs in ADM, filled from the register with <code>pulldata()</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Data collection date</td>
+<td><code>adm_date</code></td>
+<td>01 ADM</td>
+<td>shown</td>
+<td>Defaults to today; for sheets entered later</td>
+</tr>
+<tr>
+<td>14</td>
+<td>GPS</td>
+<td><code>adm_gps</code></td>
+<td>01 ADM</td>
+<td>shown</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>15–16</td>
+<td>Unexpected events, date</td>
+<td><code>trl_observation</code>, <code>trl_observation_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Planting date</td>
+<td><code>trl_plant_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Fix "yam" to "cassava"</td>
+</tr>
+<tr>
+<td>18–19</td>
+<td>Replanting date, plants</td>
+<td><code>trl_replant_date</code>, <code>trl_replant_plants</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Options <code>none</code>, <code>p1</code> … <code>p9</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Number of plants</td>
+<td><code>plt_stand</code></td>
+<td>17 PLT concept, asked in the TRL group</td>
+<td>shown</td>
+<td>The vocabulary already has "plants in the plot" in PLT; reuse it rather than inventing a TRL name <strong>(decision)</strong></td>
+</tr>
+<tr>
+<td>21, 24</td>
+<td>Measuring instructions</td>
+<td><code>trl_plants_intro</code></td>
+<td>study note</td>
+<td>shown</td>
+<td>Keep the protocol's instructions</td>
+</tr>
+<tr>
+<td>22, 23, 25</td>
+<td>Plant heights, stems, leaves</td>
+<td>Repeat <code>trl_plants</code>: <code>plant_height_cm</code>, <code>plant_stems_n</code>, <code>plant_leaves_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>One repeat instead of 19 questions. <code>trl_plants_n</code> = 9 when height is measured, else 5 (a calculate replacing the block's number question, placed after <code>trl_measures</code>); stems and leaves only when <code>position(..) &lt;= 5</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>SPAD</td>
+<td><code>trl_spad</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>0–99.9</td>
+</tr>
+<tr>
+<td>27–29</td>
+<td>Harvest date, rot, roots with pests</td>
+<td><code>trl_hv_date</code>, <code>trl_hv_rot</code>, <code>trl_hv_pest_roots_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>30–32, 35</td>
+<td>Fraction masses, counts and lab samples</td>
+<td>Repeat <code>trl_hv_fractions</code>: <code>hv_fraction</code>, <code>hv_count</code>, <code>hv_mass</code>, <code>hv_mass_unit</code>, <code>hv_sample_mass_g</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>One repeat of 8 fractions instead of 17 questions. The unit is asked, not assumed. Sample masses are entered in grams; the old kilogram values were multiplied by 1,000.</td>
+</tr>
+<tr>
+<td>33</td>
+<td>"Soil Sampling Date" in the harvest section</td>
+<td><code>trl_hv_sample_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>It records when the harvest samples were taken <strong>(decision)</strong></td>
+</tr>
+<tr>
+<td>36–37</td>
+<td>Any problem; disease or pest</td>
+<td><code>trl_pd_any</code>, <code>trl_pd_type</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>38–39</td>
+<td>Diseases</td>
+<td><code>trl_pd_disease_n</code> + repeat <code>trl_pd_diseases</code>: <code>pd_disease</code>, <code>pd_disease_oth</code>, <code>pd_disease_level</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Cassava list: CMD, CBSD, CBB, anthracnose, root rot, other. Severity on S26 (1–5)</td>
+</tr>
+<tr>
+<td>40–41</td>
+<td>Pests</td>
+<td><code>trl_pd_pest_n</code> + repeat <code>trl_pd_pests</code>: <code>pd_pest</code>, <code>pd_pest_oth</code>, <code>pd_pest_level</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Cassava list: whitefly, mealybug, green mite, grasshoppers, termites, rodents, other</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Shoots cut off</td>
+<td><code>trl_pd_shoots_cut_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>43–44</td>
+<td>Soil sampling</td>
+<td><code>trl_soil_note</code>, <code>trl_soil_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>45–46</td>
+<td>Microbial sampling</td>
+<td><code>trl_micro_note</code>, <code>trl_micro_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>New questions:</strong> none. Every concept in the form is in the vocabulary.</p>
+<h2 id="exercise-d-answer-key-core-fields">Core fields</h2>
+<table>
+<thead>
+<tr>
+<th>Core field</th>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adm_consent</code></td>
+<td>Exempt</td>
+<td>No one is interviewed. <code>adm_mode</code> is a calculate <code>'field_measurement'</code>, and the consent questions are deleted.</td>
+</tr>
+<tr>
+<td><code>adm_adm1</code></td>
+<td>Asked</td>
+<td>The trial site (one option, IITA Ibadan): the KPIs break down by location.</td>
+</tr>
+<tr>
+<td><code>rsp_sex</code></td>
+<td>Exempt</td>
+<td>No respondent</td>
+</tr>
+<tr>
+<td>Respondent ID</td>
+<td>Exempt</td>
+<td>No respondent; the plot is identified by <code>trl_plot_id</code></td>
+</tr>
+</tbody>
+</table>
+<p>The three exemptions go in the calculate <code>ssv_exempt</code> = <code>'adm_consent rsp_sex rsp_id'</code>. The warehouse then reads the gaps as deliberate, and the records stay out of the person-based KPIs (6, 6a, 12), as they should.</p>
+<h2 id="exercise-d-answer-key-also-in-the-form">Also in the form</h2>
+<ul>
+<li><code>trl_rater</code>, from TRL: who made the observations. The block asks it, with Enumerator as the default; keep it asked, or make it a calculate <code>'enumerator'</code> if only enumerators record.</li>
+<li><code>adm_ssv_version</code> = 1.4, from the ADM block.</li>
+<li><code>cls_enum_comment</code> from CLS, for comments on the visit.</li>
+</ul>
+<h2 id="exercise-d-answer-key-blocks-in-order">Blocks, in order</h2>
+<p>01 ADM · 24 TRL · 13 CLS</p></article>
+</article>
+<article id="exercise-e-answer-key">
+<section id="exercise-e-answer-key-top">
+<p>Answer key</p><h1>Exercise E: Answer key</h1>
+<p>For checking your work after Step 5. Rows marked <strong>(decision)</strong> are judgement calls: a different, well-argued choice is not wrong. The reference form is <code>sev_from_blocks_v14.xlsx</code> (ssv-warehouse, <code>library/examples/</code>).</p>
+<p>SSV v1.4</p>
+</section><article><h2 id="exercise-e-answer-key-source-questions">Source questions</h2>
+<table>
+<thead><tr><th>#</th><th>Source question</th><th>SSV question</th><th>Block</th><th>Level</th><th>Answer options</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Country</td><td><code>evt_country</code></td><td>25 EVT</td><td>event</td><td>Burundi → <code>bdi</code>, Mozambique → <code>moz</code>, Rwanda → <code>rwa</code></td></tr>
+<tr><td>2</td><td>Farmer_Name</td><td><code>rsp_name</code></td><td>25 EVT (repeat)</td><td>participant</td><td>Personal data; the participants were not all farmers, so the source's name was misleading</td></tr>
+<tr><td>3</td><td>Sex</td><td><code>rsp_sex</code></td><td>25 EVT (repeat)</td><td>participant</td><td>Female → <code>female</code>, Male → <code>male</code></td></tr>
+<tr><td>4</td><td>Participant age</td><td><code>rsp_age_band</code> <strong>(decision)</strong></td><td>25 EVT (repeat)</td><td>participant</td><td>S39: 25-34 → 2, 35-44 → 3, 45-54 → 4, 55-64 → 5. If the organiser can ask years, use <code>rsp_age</code> instead.</td></tr>
+<tr><td>5</td><td>Participant organization</td><td><code>pro_org_name</code></td><td>25 EVT (repeat)</td><td>participant</td><td>same</td></tr>
+<tr><td>6</td><td>Participant title</td><td><code>pro_job_title</code></td><td>25 EVT (repeat)</td><td>participant</td><td>same (new in v1.4); fix "Chief marketing office"</td></tr>
+<tr><td>7</td><td>Phone number</td><td><code>rsp_phone1</code></td><td>25 EVT (repeat)</td><td>participant</td><td>same</td></tr>
+<tr><td>8</td><td>Classification</td><td><code>evt_class</code></td><td>25 EVT</td><td>event</td><td>Scaling/Piloting Event → <code>scaling_piloting</code></td></tr>
+<tr><td>9</td><td>Project</td><td><code>evt_project</code></td><td>25 EVT</td><td>event</td><td>A code from the project register, e.g. <code>runres_ii</code></td></tr>
+<tr><td>10–11</td><td>Event type, other</td><td><code>evt_type</code>, <code>evt_type_oth</code></td><td>25 EVT</td><td>event</td><td>Input Distribution → <code>input_distribution</code>; Demonstration field → <code>demonstration_field</code>; Stakeholder meetings → <code>stakeholder_meeting</code></td></tr>
+<tr><td>12</td><td>Partner</td><td><code>evt_partner</code></td><td>25 EVT</td><td>event</td><td>A code from the partner register, e.g. <code>iita</code></td></tr>
+<tr><td>13</td><td>Partner type</td><td><code>evt_partner_type</code> <strong>(decision)</strong></td><td>25 EVT</td><td>event</td><td>NGO → <code>ngo</code>; Government (Other than NARS) → <code>government</code>. IITA is a CGIAR centre: <code>cgiar</code>, whatever was typed</td></tr>
+<tr><td>14–16</td><td>Collaboration, names, organisations</td><td><code>evt_collab</code>, <code>evt_collab_contacts</code>, <code>evt_collab_orgs</code></td><td>25 EVT</td><td>event</td><td>yes/no on S1; the contact names are personal data</td></tr>
+<tr><td>17</td><td>Admin 1</td><td><code>evt_adm1</code> <strong>(decision)</strong></td><td>25 EVT</td><td>event</td><td>Not <code>adm_adm1</code>: that is where an interview happens. The event's place has its own cascade (country → admin 1 → admin 2)</td></tr>
+<tr><td>18–20</td><td>Admin 2, town, venue</td><td><code>evt_adm2</code>, <code>evt_place</code>, <code>evt_venue</code></td><td>25 EVT</td><td>event</td><td>same</td></tr>
+<tr><td>21–23</td><td>GPS source, GPS, typed GPS</td><td><code>evt_gps_source</code>, <code>evt_gps</code>, <code>evt_gps_manual</code></td><td>25 EVT</td><td>event</td><td><code>device</code> / <code>manual</code>, plus <code>none</code> when no reading exists</td></tr>
+<tr><td>24–25</td><td>Start and end date</td><td><code>evt_start</code>, <code>evt_end</code></td><td>25 EVT</td><td>event</td><td>The end defaults to the start and cannot be earlier</td></tr>
+<tr><td>26</td><td>Title</td><td><code>evt_title</code></td><td>25 EVT</td><td>event</td><td>same</td></tr>
+<tr><td>27</td><td>Delivery method</td><td><code>evt_delivery</code></td><td>25 EVT</td><td>event</td><td>In-Person → <code>in_person</code>; Blended → <code>blended</code></td></tr>
+<tr><td>28</td><td>Focus</td><td><code>evt_focus</code></td><td>25 EVT</td><td>event</td><td>Advisory Recommendation → <code>advisory_recommendation</code>; None (…) → <code>none</code></td></tr>
+<tr><td>29</td><td>Innovation</td><td><code>inv_name</code></td><td>26 INV</td><td>innovation</td><td>A code from the innovation register, e.g. <code>hqcpf_feed</code>, <code>seed</code></td></tr>
+<tr><td>30</td><td>Innovation type</td><td><code>inv_type</code></td><td>26 INV</td><td>innovation</td><td>Technological → <code>technological</code>; Capacity Development → <code>capacity_development</code></td></tr>
+<tr><td>31</td><td>Innovation readiness</td><td><code>inv_readiness</code> <strong>(decision)</strong></td><td>26 INV</td><td>innovation</td><td>S40, 0–9. One value per event: 9 for HQCPF (confirmed by the project). Values 10–17 are not readiness levels</td></tr>
+<tr><td>32</td><td>Innovation contact point</td><td><code>inv_contact</code></td><td>26 INV</td><td>innovation</td><td>Personal data</td></tr>
+<tr><td>33–34</td><td>Formats, other</td><td><code>evt_materials</code>, <code>evt_materials_oth</code></td><td>25 EVT</td><td>event</td><td>Power Point Presentation → <code>presentation</code>; Paper based → <code>paper</code>. Several can apply</td></tr>
+<tr><td>35</td><td>Photo</td><td><code>evt_photo</code></td><td>25 EVT</td><td>event</td><td>same</td></tr>
+<tr><td>36–37</td><td>Crop, other crop</td><td><code>inv_crop</code>, <code>inv_crop_oth</code> <strong>(decision)</strong></td><td>26 INV</td><td>innovation</td><td>The crop belongs to the innovation, not the event. Non_Crop_Based → <code>not_crop</code></td></tr>
+<tr><td>38–39</td><td>Variety, name</td><td><code>inv_variety_status</code>, <code>inv_variety_name</code></td><td>26 INV</td><td>innovation</td><td>Existing → <code>existing</code></td></tr>
+<tr><td>40</td><td>Participants on the list</td><td><code>evt_listed_n</code></td><td>25 EVT</td><td>event</td><td>Sets how many participant entries the form asks for</td></tr>
+</tbody></table>
+<p><strong>New questions:</strong> none. Every concept in this form is in the v1.4 vocabulary.</p>
+<h2 id="exercise-e-answer-key-core-fields-and-questions-to-add">Core fields and questions to add</h2>
+<table>
+<thead><tr><th>Core field or added question</th><th>Decision</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>adm_consent</code></td><td>Exempt</td><td>Nobody is interviewed. <code>adm_mode</code> is a calculate <code>'event_report'</code>.</td></tr>
+<tr><td><code>adm_adm1</code></td><td>Exempt</td><td>The place is the venue, in <code>evt_adm1</code>. KPIs that break down by location read it from the event.</td></tr>
+<tr><td><code>rsp_sex</code></td><td>Moved</td><td>Asked of each participant, inside <code>evt_participants</code>. The female shares need it.</td></tr>
+<tr><td><code>rsp_program_id</code></td><td>Moved, required</td><td>Inside the repeat: the register ID, else the phone number. It counts each person once across events.</td></tr>
+<tr><td><code>evt_list_consent</code></td><td>Added</td><td>The people on the list agreed to their details being kept. The source never asked.</td></tr>
+<tr><td><code>evt_attendance_n</code></td><td>Added</td><td>Total attendance, including people who did not sign the list. The source only counted the list.</td></tr>
+</tbody></table>
+<p>The two exemptions go in the calculate <code>ssv_exempt</code> = <code>'adm_adm1 adm_consent'</code>. The event's records stay out of the person-based KPI views; the events and their participants are counted from the event views.</p>
+<h2 id="exercise-e-answer-key-the-rwanda-event-as-entered">The Rwanda event, as entered</h2>
+<p>One record. Codes as stored; labels in brackets where they help.</p>
+<table>
+<thead><tr><th>Question</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>adm_mode</code> · <code>ssv_exempt</code></td><td><code>event_report</code> · <code>adm_adm1 adm_consent</code></td></tr>
+<tr><td><code>evt_project</code> · <code>evt_class</code> · <code>evt_type</code></td><td><code>runres_ii</code> · <code>scaling_piloting</code> · <code>stakeholder_meeting</code></td></tr>
+<tr><td><code>evt_title</code></td><td>Review meeting on HQCP production SOPs and business case</td></tr>
+<tr><td><code>evt_start</code> · <code>evt_end</code></td><td>2026-09-15 · 2026-09-15</td></tr>
+<tr><td><code>evt_delivery</code> · <code>evt_focus</code></td><td><code>blended</code> · <code>advisory_recommendation</code></td></tr>
+<tr><td><code>evt_partner</code> · <code>evt_partner_type</code> <strong>(decision)</strong></td><td><code>iita</code> · <code>cgiar</code> (the export says NGO)</td></tr>
+<tr><td><code>evt_collab</code></td><td><code>no</code> for this practice. The export has no answer; the form requires one, so a real report asks the organiser</td></tr>
+<tr><td><code>evt_gps_source</code></td><td><code>none</code>: the export holds no GPS reading</td></tr>
+<tr><td><code>evt_country</code> · <code>evt_adm1</code> · <code>evt_adm2</code></td><td><code>rwa</code> · <code>kigali</code> · <code>gasabo</code></td></tr>
+<tr><td><code>evt_place</code> · <code>evt_venue</code></td><td>Kacyiru · IITA Rwanda office</td></tr>
+<tr><td><code>evt_materials</code></td><td><code>presentation</code></td></tr>
+<tr><td><code>evt_listed_n</code> · <code>evt_list_consent</code></td><td>9 · yes (practice only: the real answer is unknown)</td></tr>
+<tr><td><code>inv_name</code> · <code>inv_type</code></td><td><code>hqcpf_feed</code> · <code>capacity_development</code></td></tr>
+<tr><td><code>inv_readiness</code> <strong>(decision)</strong></td><td>9 (one value for the innovation; the export's 10–17 were an error)</td></tr>
+<tr><td><code>inv_crop</code></td><td><code>not_crop</code> (no variety questions follow)</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Participant</th><th><code>rsp_sex</code></th><th><code>rsp_age_band</code></th><th><code>pro_org_name</code></th><th><code>pro_job_title</code></th><th><code>rsp_program_id</code></th></tr></thead>
+<tbody>
+<tr><td>1</td><td>female</td><td>4 (45–54)</td><td>Environmental research NGO</td><td>Researcher</td><td>P01</td></tr>
+<tr><td>2</td><td>male</td><td>2 (25–34)</td><td>Feed processor A Ltd</td><td>Production manager</td><td>P02</td></tr>
+<tr><td>3</td><td>female</td><td>2 (25–34)</td><td>Feed processor A Ltd</td><td>Chief Executive Officer (CEO)</td><td>P03</td></tr>
+<tr><td>4</td><td>male</td><td>3 (35–44)</td><td>Research centre (organiser)</td><td>Research Associate</td><td>P04</td></tr>
+<tr><td>5</td><td>male</td><td>2 (25–34)</td><td>Farmer business group B</td><td>Chief Executive Officer (CEO)</td><td>P05</td></tr>
+<tr><td>6</td><td>female</td><td>5 (55–64)</td><td>Feed processor C Ltd</td><td>Advisor</td><td>P06</td></tr>
+<tr><td>7</td><td>male</td><td>4 (45–54)</td><td>Research centre (organiser)</td><td>Researcher</td><td>P07</td></tr>
+<tr><td>8</td><td>male</td><td>2 (25–34)</td><td>Feed processor A Ltd</td><td>Chief marketing officer</td><td>P08</td></tr>
+<tr><td>9</td><td>male</td><td>2 (25–34)</td><td>Feed processor D Ltd</td><td>Production manager</td><td>P09</td></tr>
+</tbody></table>
+<p>A real report would carry each person's register ID, or their phone number, in <code>rsp_program_id</code>. With <code>P01</code>–<code>P09</code> the nine people can be counted for this event, but not matched with the same people at other events.</p>
+<h2 id="exercise-e-answer-key-the-burundi-events">The Burundi events</h2>
+<p><strong>Six events, seven participants</strong> <strong>(decision)</strong>. Everything that describes an event is the same on all seven rows except the date, so each date is one event:</p>
+<table>
+<thead><tr><th>Event</th><th>Date</th><th>Rows</th><th>Participants</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2025-01-06</td><td>1</td><td>1 (female, 25–34)</td></tr>
+<tr><td>2</td><td>2025-01-08</td><td>4, 5</td><td>2 (female 25–34; male 55–64)</td></tr>
+<tr><td>3</td><td>2025-01-09</td><td>2</td><td>1 (male, 25–34)</td></tr>
+<tr><td>4</td><td>2025-01-10</td><td>3</td><td>1 (female, 35–44)</td></tr>
+<tr><td>5</td><td>2025-01-29</td><td>6</td><td>1 (male, 25–34)</td></tr>
+<tr><td>6</td><td>2025-01-30</td><td>7</td><td>1 (female, 25–34)</td></tr>
+</tbody></table>
+<p>The assumption: the two rows of 8 January are one distribution, because no venue or title separates them. They could be two distributions in different villages on the same day. Ask the project, and ask why most distributions list a single participant: an input distribution usually reaches more people than signed the list, which is what <code>evt_attendance_n</code> is for.</p>
+<p>Counting submissions would have reported seven events. Counting distinct dates gives six, but only because nothing else varies; with a venue or a title on every row, the grouping would rest on facts instead of an assumption.</p>
+<h2 id="exercise-e-answer-key-blocks-in-order">Blocks, in order</h2>
+<p>01 ADM · 25 EVT · 26 INV · 13 CLS</p>
+<p>The reference form <code>sev_from_blocks_v14.xlsx</code> is built from these blocks by <code>library/examples/build_sev_form_v14.py</code>, with the three projects' partners and innovations in its lists.</p></article>
+</article>
+</main>
+</body>
+</html>

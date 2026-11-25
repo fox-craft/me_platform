@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.4)</title>
+</head>
+<body>
+<main>
+<h1>BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.4)</h1>
+<p>Cassava field-trial plot-measurement form, rebuilt from the Standardized Survey Vocabulary (SSV) v1.4 Question Library blocks 01 ADM, 24 TRL and 13 CLS, with the trial site set to IITA Ibadan as in the deployed project. One record per plot visit; no respondent and no consent (field measurement). Form ID <code>biossa_cas1_ssv14</code>, version <code>2026112401</code>.</p>
+<p><b>How to read this copy.</b> Questions are numbered in form order; the variable name is in brackets. REQUIRED marks questions that must be answered. <i>Shown when …</i> gives the condition for a question or section to appear. Dashed boxes list the values the form computes itself. The form also records <code>start</code>, <code>end</code>, <code>today</code> automatically.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>ssv_exempt = 'adm_consent rsp_id rsp_sex'</code></li></ul></div>
+<h2>Enumerator details and visit [adm]</h2>
+<p>1. How will you enter the enumerator ID? REQUIRED [adm_enum_entry]</p><p>Select one</p><p>○ Scan barcode scan</p><p>○ Enter manually manual</p><p>Choose 'Enter manually' only if scanning the barcode is not possible.</p>
+<p>2. Scan the enumerator barcode REQUIRED [adm_enum_scan]</p><p>Shown when adm_enum_entry = "Scan barcode"</p><p>Barcode scan</p><p>If scanning fails, go back and choose manual entry.</p>
+<p>3. Enter the enumerator ID REQUIRED [adm_enum_typed]</p><p>Shown when adm_enum_entry = "Enter manually"</p><p>Text</p><p>3 digits (001, 010, 050).</p><p>Check: 3 digits, e.g. 007</p>
+<p>Welcome, enumerator ${adm_enum_id} .</p>
+<p>4. Data collection date REQUIRED [adm_date]</p><p>Date · default <code>today()</code></p><p>Defaults to today. Change it only when entering a paper field sheet from an earlier day.</p><p>Check: Cannot be in the future</p>
+<p>5. Trial site REQUIRED [adm_adm1]</p><p>Select one</p><p>○ IITA Ibadan ibadan</p>
+<p>6. Record GPS for the plot REQUIRED [adm_gps]</p><p>GPS point</p><p>Wait for the accuracy to drop below 10 m where possible.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>adm_enum_id = if(${adm_enum_entry}='scan', ${adm_enum_scan}, ${adm_enum_typed})</code></li><li><code>adm_mode = 'field_measurement'</code></li><li><code>adm_ssv_version = '1.4'</code></li><li><code>adm_study_arm = pulldata('plots', 'treatment', 'plot_id', ${trl_plot_id})</code></li><li><code>adm_study_rep = pulldata('plots', 'rep', 'plot_id', ${trl_plot_id})</code></li></ul></div>
+<h2>Plot measurements [trl]</h2>
+<h3>Plot identification [trl_id]</h3>
+<p>7. How will you enter the plot ID? REQUIRED [trl_id_entry]</p><p>Select one</p><p>○ Scan barcode scan</p><p>○ Enter manually manual</p><p>Choose 'Enter manually' only if scanning the barcode is not possible.</p>
+<p>8. Scan the plot barcode REQUIRED [trl_id_scan]</p><p>Shown when trl_id_entry = "Scan barcode"</p><p>Barcode scan</p><p>If scanning fails, go back and choose manual entry.</p>
+<p>9. Enter the plot ID REQUIRED [trl_id_typed]</p><p>Shown when trl_id_entry = "Enter manually"</p><p>Text</p><p>3 digits (001, 010, 100).</p><p>Check: 3 digits, e.g. 042</p>
+<p>Plot details — country: ${trl_country} ; year: ${trl_year} ; season: ${trl_season} ; crop: ${trl_crop} ; plot number: ${trl_plot_number} ; unique ID: ${trl_unique_id}</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>trl_plot_id = if(${trl_id_entry}='scan', ${trl_id_scan}, ${trl_id_typed})</code></li><li><code>trl_country = pulldata('plots', 'country', 'plot_id', ${trl_plot_id})</code></li><li><code>trl_year = pulldata('plots', 'year', 'plot_id', ${trl_plot_id})</code></li><li><code>trl_season = pulldata('plots', 'season', 'plot_id', ${trl_plot_id})</code></li><li><code>trl_crop = pulldata('plots', 'crop', 'plot_id', ${trl_plot_id})</code></li><li><code>trl_plot_number = pulldata('plots', 'plot_number', 'plot_id', ${trl_plot_id})</code></li><li><code>trl_unique_id = pulldata('plots', 'unique_id', 'plot_id', ${trl_plot_id})</code></li></ul></div>
+<p>10. Weeks after planting (WAP) [trl_wap]</p><p>Whole number</p><p>Check: 0-104, or -97 / -98 / -99</p>
+<p>11. What data will you collect today? REQUIRED [trl_measures]</p><p>Select all that apply</p><p>☐ Unforeseen observation observation</p><p>☐ Planting date planting</p><p>☐ Replanting date replanting</p><p>☐ Plant number (recorded in plt_stand, PLT block) plants</p><p>☐ Plant height height</p><p>☐ Stem number stems</p><p>☐ Leaf number leaves</p><p>☐ SPAD spad</p><p>☐ Harvest harvest</p><p>☐ Pest and disease pest_disease</p><p>☐ Soil sampling soil</p><p>☐ Microbiological determinations microbial</p>
+<p>12. Number of plants in this plot REQUIRED [plt_stand]</p><p>Shown when "Plant number (recorded in plt_stand, PLT block)" is ticked in trl_measures</p><p>Whole number</p><p>Check: 0-9999, or -97 / -98 / -99</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>trl_rater = 'enumerator'</code></li></ul></div>
+<h3>Unforeseen observation [trl_obs]</h3>
+<p>Shown when "Unforeseen observation" is ticked in trl_measures</p>
+<p>13. Describe the unexpected events and their effects in the plot REQUIRED [trl_observation]</p><p>Text</p>
+<p>14. Date of the unexpected event in the plot REQUIRED [trl_observation_date]</p><p>Date</p><p>Check: Cannot be in the future</p>
+<h3>Planting and replanting [trl_dates]</h3>
+<p>Shown when "Planting date" is ticked in trl_measures or "Replanting date" is ticked in trl_measures</p>
+<p>15. Planting date REQUIRED [trl_plant_date]</p><p>Shown when "Planting date" is ticked in trl_measures</p><p>Date</p><p>Check: Cannot be in the future</p>
+<p>16. Replanting date REQUIRED [trl_replant_date]</p><p>Shown when "Replanting date" is ticked in trl_measures</p><p>Date</p><p>Check: Cannot be in the future</p>
+<p>17. Select all plants that have been replanted in this plot REQUIRED [trl_replant_plants]</p><p>Shown when "Replanting date" is ticked in trl_measures</p><p>Select all that apply</p><p>☐ None none</p><p>☐ Plant number 1 p1</p><p>☐ Plant number 2 p2</p><p>☐ Plant number 3 p3</p><p>☐ Plant number 4 p4</p><p>☐ Plant number 5 p5</p><p>☐ Plant number 6 p6</p><p>☐ Plant number 7 p7</p><p>☐ Plant number 8 p8</p><p>☐ Plant number 9 p9</p><p>Check: 'None' cannot be combined with plant numbers</p>
+<h3>Per-plant measurements [trl_per_plant]</h3>
+<p>Shown when "Plant height" is ticked in trl_measures or "Stem number" is ticked in trl_measures or "Leaf number" is ticked in trl_measures</p>
+<p>Plant height is measured on the 9 centre plants of the net plot; stem number and living leaves on the first 5 of them. Put 0 if the plant is dead.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>trl_plants_n = if(selected(${trl_measures}, 'height'), 9, 5)</code></li></ul></div>
+<h3>Plant ${plant_no} [trl_plants]</h3>
+<p>Repeated trl_plants_n times.</p>
+<p>18. Plant ${plant_no} : height (cm) REQUIRED [plant_height_cm]</p><p>Shown when "Plant height" is ticked in trl_measures</p><p>Number</p><p>0 = plant is dead</p><p>Check: 0-500, or -97 / -98 / -99</p>
+<p>19. Plant ${plant_no} : number of stems REQUIRED [plant_stems_n]</p><p>Shown when "Stem number" is ticked in trl_measures and position(..) &lt;= 5</p><p>Whole number</p><p>Check: 0-50, or -97 / -98 / -99</p>
+<p>20. Plant ${plant_no} : number of living leaves REQUIRED [plant_leaves_n]</p><p>Shown when "Leaf number" is ticked in trl_measures and position(..) &lt;= 5</p><p>Whole number</p><p>Check: 0-500, or -97 / -98 / -99</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>plant_no = position(..)</code></li></ul></div>
+<p>21. Leaf chlorophyll concentration (SPAD) REQUIRED [trl_spad]</p><p>Shown when "SPAD" is ticked in trl_measures</p><p>Number</p><p>Check: 0-99.9, or -97 / -98 / -99</p>
+<h3>Harvest in plot [trl_hv]</h3>
+<p>Shown when "Harvest" is ticked in trl_measures</p>
+<p>22. Harvest date in plot REQUIRED [trl_hv_date]</p><p>Date</p><p>Check: Cannot be in the future</p>
+<p>23. Presence of roots with rot REQUIRED [trl_hv_rot]</p><p>Select one</p><p>○ Yes yes</p><p>○ No no</p>
+<p>24. Number of roots affected by pests [trl_hv_pest_roots_n]</p><p>Whole number</p><p>Check: 0-9999, or -97 / -98 / -99</p>
+<h3>Harvest fraction: ${hv_fraction_label} [trl_hv_fractions]</h3>
+<p>Repeated 8 times.</p>
+<p><b>${hv_fraction_label}</b></p>
+<p>25. ${hv_fraction_label} : number in plot [hv_count]</p><p>Shown when hv_fraction = 'roots_mkt' or hv_fraction = 'roots_small' or hv_fraction = 'roots_rot'</p><p>Whole number</p><p>Check: 0-99999, or -97 / -98 / -99</p>
+<p>26. ${hv_fraction_label} : fresh mass in plot [hv_mass]</p><p>Number</p><p>The protocol records this fraction in ${hv_unit_hint} .</p><p>Check: 0-99999, or -97 / -98 / -99</p>
+<p>27. Unit of the fresh mass REQUIRED [hv_mass_unit]</p><p>Select one</p><p>○ kg kg</p><p>○ g g</p>
+<p>28. ${hv_fraction_label} : fresh mass of the lab sample (g) [hv_sample_mass_g]</p><p>Shown when hv_fraction = 'leaves' or hv_fraction = 'green_stem' or hv_fraction = 'lign_stem' or hv_fraction = 'stakes' or hv_fraction = 'feeder_roots' or hv_fraction = 'roots_mkt'</p><p>Number</p><p>Weigh the sample, label it and send it to the lab.</p><p>Check: 0-99999, or -97 / -98 / -99</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>hv_fraction = if(position(..) = 1, 'leaves', if(position(..) = 2, 'green_stem', if(position(..) = 3, 'lign_stem', if(position(..) = 4, 'stakes', if(position(..) = 5, 'feeder_roots', if(position(..) = 6, 'roots_mkt', if(position(..) = 7, 'roots_small', 'roots_rot')))))))</code></li><li><code>hv_fraction_label = if(position(..) = 1, 'Leaves (including petioles)', if(position(..) = 2, 'Green stem', if(position(..) = 3, 'Lignified stem', if(position(..) = 4, 'Planting stakes', if(position(..) = 5, 'Feeder roots', if(position(..) = 6, 'Marketable roots (tubers)', if(position(..) = 7, 'Small or useless roots (tubers)', 'Rotten or rot-affected roots (tubers)')))))))</code></li><li><code>hv_unit_hint = if(position(..) = 1, 'kg', if(position(..) = 2, 'kg', if(position(..) = 3, 'kg', if(position(..) = 4, 'kg', if(position(..) = 5, 'g', if(position(..) = 6, 'kg', if(position(..) = 7, 'kg', 'kg')))))))</code></li></ul></div>
+<p>29. Harvest sampling date REQUIRED [trl_hv_sample_date]</p><p>Date</p><p>Date the lab samples were taken.</p><p>Check: Cannot be in the future</p>
+<h3>Pest and disease [trl_pd]</h3>
+<p>Shown when "Pest and disease" is ticked in trl_measures</p>
+<p>30. Are the plants in this plot suffering from any problem? REQUIRED [trl_pd_any]</p><p>Select one</p><p>○ Yes yes</p><p>○ No no</p>
+<p>31. What are the plants suffering from? REQUIRED [trl_pd_type]</p><p>Shown when trl_pd_any = "Yes"</p><p>Select all that apply</p><p>☐ Disease disease</p><p>☐ Pest pest</p>
+<p>32. How many plant diseases are present in the plot? REQUIRED [trl_pd_disease_n]</p><p>Shown when "Disease" is ticked in trl_pd_type</p><p>Whole number</p><p>Check: 0-20, or -97 / -98 / -99</p>
+<h3>Disease ${pd_disease_no} [trl_pd_diseases]</h3>
+<p>Repeated if(trl_pd_disease_n &gt; 5, 5, trl_pd_disease_n) times.</p>
+<p>Shown when trl_pd_disease_n &gt; 0</p>
+<p>33. Disease ${pd_disease_no} REQUIRED [pd_disease]</p><p>Select one</p><p>○ Cassava mosaic disease (CMD) cmd</p><p>○ Cassava brown streak disease (CBSD) cbsd</p><p>○ Cassava bacterial blight (CBB) cbb</p><p>○ Cassava anthracnose disease anthracnose</p><p>○ Root rot root_rot</p><p>○ Other (specify) other</p>
+<p>34. Other (specify) REQUIRED [pd_disease_oth]</p><p>Shown when "Other (specify)" is ticked in pd_disease</p><p>Text</p>
+<p>35. Severity of this disease in the plot REQUIRED [pd_disease_level]</p><p>Select one</p><p>○ Very high 5</p><p>○ High 4</p><p>○ Moderate 3</p><p>○ Low 2</p><p>○ Very low 1</p><p>Rated by the observer in trl_rater.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>pd_disease_no = position(..)</code></li></ul></div>
+<p>36. How many plant pests are present in the plot? REQUIRED [trl_pd_pest_n]</p><p>Shown when "Pest" is ticked in trl_pd_type</p><p>Whole number</p><p>Check: 0-20, or -97 / -98 / -99</p>
+<h3>Pest ${pd_pest_no} [trl_pd_pests]</h3>
+<p>Repeated if(trl_pd_pest_n &gt; 5, 5, trl_pd_pest_n) times.</p>
+<p>Shown when trl_pd_pest_n &gt; 0</p>
+<p>37. Pest ${pd_pest_no} REQUIRED [pd_pest]</p><p>Select one</p><p>○ Whitefly whitefly</p><p>○ Cassava mealybug mealybug</p><p>○ Cassava green mite green_mite</p><p>○ Grasshoppers grasshopper</p><p>○ Termites termites</p><p>○ Rodents rodents</p><p>○ Other (specify) other</p>
+<p>38. Other (specify) REQUIRED [pd_pest_oth]</p><p>Shown when "Other (specify)" is ticked in pd_pest</p><p>Text</p>
+<p>39. Severity of this pest in the plot REQUIRED [pd_pest_level]</p><p>Select one</p><p>○ Very high 5</p><p>○ High 4</p><p>○ Moderate 3</p><p>○ Low 2</p><p>○ Very low 1</p><p>Rated by the observer in trl_rater.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>pd_pest_no = position(..)</code></li></ul></div>
+<p>40. Number of plants with shoots cut off by pests in this plot [trl_pd_shoots_cut_n]</p><p>Shown when "Pest" is ticked in trl_pd_type</p><p>Whole number</p><p>Check: 0-9999, or -97 / -98 / -99</p>
+<h3>Soil sampling [trl_soil]</h3>
+<p>Shown when "Soil sampling" is ticked in trl_measures</p>
+<p>Collect soil samples as per the protocol. Label each sample and send them to the soil lab.</p>
+<p>41. Soil sample date REQUIRED [trl_soil_date]</p><p>Date</p><p>Check: Cannot be in the future</p>
+<h3>Microbiological determinations [trl_micro]</h3>
+<p>Shown when "Microbiological determinations" is ticked in trl_measures</p>
+<p>Take a root sample in each plot, label it and send it to the microbial lab.</p>
+<p>42. Date of sampling for the microbial lab REQUIRED [trl_micro_date]</p><p>Date</p><p>Check: Cannot be in the future</p>
+<h2>Closing [cls]</h2>
+<p>43. Enumerator comments on this visit (optional) [cls_enum_comment]</p><p>Text</p>
+</main>
+</body>
+</html>

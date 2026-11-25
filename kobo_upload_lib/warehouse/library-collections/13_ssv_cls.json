@@ -1,0 +1,261 @@
+{
+ "name": "SSV v1.2 · 13 CLS — Closing",
+ "module": "CLS",
+ "order": 13,
+ "prefix": "cls_",
+ "description": "Standardized Survey Vocabulary v1.2, Module CLS (Closing). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/13_ssv_cls_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "cls_incentive_script · Read: Thank you for your time. As a token of appreciation you will re…",
+   "variables": [
+    "cls_incentive_script"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "cls_incentive_script",
+     "label::English (en)": "Read: Thank you for your time. As a token of appreciation you will receive [INCENTIVE] by [CHANNEL]."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_incentive_confirm · Respondent confirms the incentive details are understood",
+   "variables": [
+    "cls_incentive_confirm"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "cls_incentive_confirm",
+     "label::English (en)": "Respondent confirms the incentive details are understood",
+     "required": "yes"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cls_enum_comment · Enumerator observations about the interview (open text)",
+   "variables": [
+    "cls_enum_comment"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "cls_enum_comment",
+     "label::English (en)": "Enumerator observations about the interview (open text)",
+     "hint::English (en)": "Sources: AC, CB, EF1, EF2.",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_debrief · [DESIGN REQUIRED] Enumerator data-quality debrief (private): ease of intervie…",
+   "variables": [
+    "cls_debrief"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "cls_debrief_design",
+     "label::English (en)": "[DESIGN REQUIRED] cls_debrief: Enumerator data-quality debrief (private): ease of interview, rapport, respondent willingness, perceived truthfulness, answer credibility",
+     "hint::English (en)": "Response set: S32 family. Build this structure per study, keeping the 'cls_debrief' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_sup_date · Supervisor: date of inspection",
+   "variables": [
+    "cls_sup_date"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "date",
+     "name": "cls_sup_date",
+     "label::English (en)": "Supervisor: date of inspection"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_sup_checked · Supervisor: questionnaire checked and certified complete",
+   "variables": [
+    "cls_sup_checked"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "cls_sup_checked",
+     "label::English (en)": "Supervisor: questionnaire checked and certified complete"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cls_sup_comment · Supervisor: comments",
+   "variables": [
+    "cls_sup_comment"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "cls_sup_comment",
+     "label::English (en)": "Supervisor: comments",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_resp_comment · Respondent's own open comment (counterpart to the enumerator comment)",
+   "variables": [
+    "cls_resp_comment"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "cls_resp_comment",
+     "label::English (en)": "Respondent's own open comment (counterpart to the enumerator comment)",
+     "hint::English (en)": "Sources: RSR.",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "cls_recruit_partner · Would you be willing to partner with the project in future activities?",
+   "variables": [
+    "cls_recruit_partner"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "cls_recruit_partner",
+     "label::English (en)": "Would you be willing to partner with the project in future activities?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cls_recruit_train · Would you be willing to be trained for a role in the project (e.g. pr…",
+   "variables": [
+    "cls_recruit_train"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cls"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "cls_recruit_train",
+     "label::English (en)": "Would you be willing to be trained for a role in the project (e.g. promoter)?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

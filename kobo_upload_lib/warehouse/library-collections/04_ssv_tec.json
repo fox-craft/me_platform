@@ -1,0 +1,764 @@
+{
+ "name": "SSV v1.2 · 04 TEC — Technology access and assets",
+ "module": "TEC",
+ "order": 4,
+ "prefix": "tec_",
+ "description": "Standardized Survey Vocabulary v1.2, Module TEC (Technology access and assets). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/04_ssv_tec_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "tec_hh_devices · ICT devices present in the household (radio; TV; basic phone; feature…",
+   "variables": [
+    "tec_hh_devices"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple tec_hh_devices",
+     "name": "tec_hh_devices",
+     "label::English (en)": "ICT devices present in the household (radio; TV; basic phone; feature phone; smartphone; tablet; desktop; laptop; none)",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_hh_devices",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_hh_devices",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_hh_devices",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_dev_used_ever · Devices the respondent has ever used",
+   "variables": [
+    "tec_dev_used_ever"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple tec_dev_used_ever",
+     "name": "tec_dev_used_ever",
+     "label::English (en)": "Devices the respondent has ever used",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_dev_used_ever",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_dev_used_ever",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_dev_used_ever",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_dev_used_30d · Devices used in the last 30 days",
+   "variables": [
+    "tec_dev_used_30d"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple tec_dev_used_30d",
+     "name": "tec_dev_used_30d",
+     "label::English (en)": "Devices used in the last 30 days",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_dev_used_30d",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_dev_used_30d",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_dev_used_30d",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_phone_own · Owns a phone personally",
+   "variables": [
+    "tec_phone_own"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_phone_own",
+     "label::English (en)": "Owns a phone personally",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_phone_access · If not an owner: can access and use a phone when needed (household, n…",
+   "variables": [
+    "tec_phone_access"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_phone_access",
+     "label::English (en)": "If not an owner: can access and use a phone when needed (household, neighbors, elsewhere)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_phone_type · Type of phone owned or accessible (1 = basic; 2 = feature; 3 = smartp…",
+   "variables": [
+    "tec_phone_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one tec_phone_type",
+     "name": "tec_phone_type",
+     "label::English (en)": "Type of phone owned or accessible (1 = basic; 2 = feature; 3 = smartphone)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_phone_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_phone_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_phone_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_airtime_1w · Had airtime/credit on the phone in the last week",
+   "variables": [
+    "tec_airtime_1w"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_airtime_1w",
+     "label::English (en)": "Had airtime/credit on the phone in the last week",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_net_voice · Voice/SMS network quality at the respondent's plot or workplace",
+   "variables": [
+    "tec_net_voice"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one s11",
+     "name": "tec_net_voice",
+     "label::English (en)": "Voice/SMS network quality at the respondent's plot or workplace",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s11",
+     "name": "5",
+     "label::English (en)": "Very good, always works"
+    },
+    {
+     "list_name": "s11",
+     "name": "4",
+     "label::English (en)": "Good, mostly works"
+    },
+    {
+     "list_name": "s11",
+     "name": "3",
+     "label::English (en)": "Fair, sometimes fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "2",
+     "label::English (en)": "Poor, often fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "1",
+     "label::English (en)": "Very poor, almost never works"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "tec_net_data_use · Uses mobile internet; quality of data connectivity at the plot",
+   "variables": [
+    "tec_net_data_use",
+    "tec_net_data_use_quality"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_net_data_use",
+     "label::English (en)": "Uses mobile internet; quality of data connectivity at the plot",
+     "hint::English (en)": "Sources: EF2."
+    },
+    {
+     "type": "select_one s11",
+     "name": "tec_net_data_use_quality",
+     "label::English (en)": "Rate the quality",
+     "relevant": "${tec_net_data_use}='yes'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "s11",
+     "name": "5",
+     "label::English (en)": "Very good, always works"
+    },
+    {
+     "list_name": "s11",
+     "name": "4",
+     "label::English (en)": "Good, mostly works"
+    },
+    {
+     "list_name": "s11",
+     "name": "3",
+     "label::English (en)": "Fair, sometimes fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "2",
+     "label::English (en)": "Poor, often fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "1",
+     "label::English (en)": "Very poor, almost never works"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "tec_net_data · Uses mobile internet; quality of data connectivity at the plot",
+   "variables": [
+    "tec_net_data",
+    "tec_net_data_quality"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_net_data",
+     "label::English (en)": "Uses mobile internet; quality of data connectivity at the plot",
+     "hint::English (en)": "Sources: EF2."
+    },
+    {
+     "type": "select_one s11",
+     "name": "tec_net_data_quality",
+     "label::English (en)": "Rate the quality",
+     "relevant": "${tec_net_data}='yes'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "s11",
+     "name": "5",
+     "label::English (en)": "Very good, always works"
+    },
+    {
+     "list_name": "s11",
+     "name": "4",
+     "label::English (en)": "Good, mostly works"
+    },
+    {
+     "list_name": "s11",
+     "name": "3",
+     "label::English (en)": "Fair, sometimes fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "2",
+     "label::English (en)": "Poor, often fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "1",
+     "label::English (en)": "Very poor, almost never works"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_skill_self · Self-rated ability to use a smartphone",
+   "variables": [
+    "tec_skill_self"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one s26",
+     "name": "tec_skill_self",
+     "label::English (en)": "Self-rated ability to use a smartphone",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s26",
+     "name": "5",
+     "label::English (en)": "Very high"
+    },
+    {
+     "list_name": "s26",
+     "name": "4",
+     "label::English (en)": "High"
+    },
+    {
+     "list_name": "s26",
+     "name": "3",
+     "label::English (en)": "Moderate"
+    },
+    {
+     "list_name": "s26",
+     "name": "2",
+     "label::English (en)": "Low"
+    },
+    {
+     "list_name": "s26",
+     "name": "1",
+     "label::English (en)": "Very low"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_electricity · Household electricity: source (grid / solar / generator / none) and r…",
+   "variables": [
+    "tec_electricity"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one tec_electricity",
+     "name": "tec_electricity",
+     "label::English (en)": "Household electricity: source (grid / solar / generator / none) and reliability (S11)",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_electricity",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_electricity",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_electricity",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_electricity_rating · Rating",
+   "variables": [
+    "tec_electricity_rating"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one s11",
+     "name": "tec_electricity_rating",
+     "label::English (en)": "Rating"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s11",
+     "name": "5",
+     "label::English (en)": "Very good, always works"
+    },
+    {
+     "list_name": "s11",
+     "name": "4",
+     "label::English (en)": "Good, mostly works"
+    },
+    {
+     "list_name": "s11",
+     "name": "3",
+     "label::English (en)": "Fair, sometimes fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "2",
+     "label::English (en)": "Poor, often fails"
+    },
+    {
+     "list_name": "s11",
+     "name": "1",
+     "label::English (en)": "Very poor, almost never works"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_phone_brand · Phone brand; SIM ownership; mobile operator(s)",
+   "variables": [
+    "tec_phone_brand"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple tec_phone_brand",
+     "name": "tec_phone_brand",
+     "label::English (en)": "Phone brand; SIM ownership; mobile operator(s)",
+     "hint::English (en)": "Sources: FBL, FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_phone_brand",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_phone_brand",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_phone_brand",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_hh_phone_n · Number of phones in the household",
+   "variables": [
+    "tec_hh_phone_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "tec_hh_phone_n",
+     "label::English (en)": "Number of phones in the household",
+     "hint::English (en)": "Sources: FBL.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "tec_borrow_source · Access pathway for non-owners: from whom the phone is usually borrowed",
+   "variables": [
+    "tec_borrow_source",
+    "tec_borrow_source_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one tec_borrow_source",
+     "name": "tec_borrow_source",
+     "label::English (en)": "Access pathway for non-owners: from whom the phone is usually borrowed",
+     "hint::English (en)": "Sources: FBL."
+    },
+    {
+     "type": "text",
+     "name": "tec_borrow_source_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "${tec_borrow_source}='other'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_borrow_source",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_borrow_source",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_borrow_source",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_borrow_source",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_spend_month · Monthly airtime/data expenditure (local currency)",
+   "variables": [
+    "tec_spend_month"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "tec_spend_month",
+     "label::English (en)": "Monthly airtime/data expenditure (local currency)",
+     "hint::English (en)": "Sources: FBL, FPB. Local currency; 0 = none.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "tec_device_cond · Device-condition audit: storage overloaded, broken screen, outdated s…",
+   "variables": [
+    "tec_device_cond"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple tec_device_cond",
+     "name": "tec_device_cond",
+     "label::English (en)": "Device-condition audit: storage overloaded, broken screen, outdated software, lost/stolen, hardware damage, none, other",
+     "hint::English (en)": "Sources: NSC, SCF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "tec_device_cond",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_device_cond",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_device_cond",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "tec_device_cond",
+     "name": "none",
+     "label::English (en)": "None of these"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "tec_app_functional · Whether the deployed app is still installed and working on the device…",
+   "variables": [
+    "tec_app_functional"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-tec"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "tec_app_functional",
+     "label::English (en)": "Whether the deployed app is still installed and working on the device (verified where possible)",
+     "hint::English (en)": "Sources: PSF, NSC, SCF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

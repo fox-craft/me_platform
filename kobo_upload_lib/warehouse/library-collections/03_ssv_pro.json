@@ -1,0 +1,395 @@
+{
+ "name": "SSV v1.2 · 03 PRO — Professional and organizational profile",
+ "module": "PRO",
+ "order": 3,
+ "prefix": "pro_",
+ "description": "Standardized Survey Vocabulary v1.2, Module PRO (Professional and organizational profile). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/03_ssv_pro_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "pro_exp_years · Years of experience in the relevant field",
+   "variables": [
+    "pro_exp_years"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "pro_exp_years",
+     "label::English (en)": "Years of experience in the relevant field",
+     "hint::English (en)": "Sources: UG.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "pro_expert_cat · Expert qualification category (selection criteria met)",
+   "variables": [
+    "pro_expert_cat"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple pro_expert_cat",
+     "name": "pro_expert_cat",
+     "label::English (en)": "Expert qualification category (selection criteria met)",
+     "hint::English (en)": "Sources: UG."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "pro_expert_cat",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_expert_cat",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_expert_cat",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "pro_org_name · Name of respondent's organization",
+   "variables": [
+    "pro_org_name"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "pro_org_name",
+     "label::English (en)": "Name of respondent's organization",
+     "hint::English (en)": "Sources: UG."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "pro_org_years · Years the organization has been in operation",
+   "variables": [
+    "pro_org_years"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "pro_org_years",
+     "label::English (en)": "Years the organization has been in operation",
+     "hint::English (en)": "Sources: UG.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "pro_org_focus · Main focus of the organization",
+   "variables": [
+    "pro_org_focus"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_one pro_org_focus",
+     "name": "pro_org_focus",
+     "label::English (en)": "Main focus of the organization",
+     "hint::English (en)": "Sources: UG."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "pro_org_focus",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_org_focus",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_org_focus",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "pro_org_model · Whether the organization operates on a structured business model; if…",
+   "variables": [
+    "pro_org_model"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "pro_org_model",
+     "label::English (en)": "Whether the organization operates on a structured business model; if yes, which",
+     "hint::English (en)": "Sources: UG."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "pro_expertise_crop · Crops the respondent knows most about (multi from the standard crop l…",
+   "variables": [
+    "pro_expertise_crop"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple pro_expertise_crop",
+     "name": "pro_expertise_crop",
+     "label::English (en)": "Crops the respondent knows most about (multi from the standard crop list)",
+     "hint::English (en)": "Sources: FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "pro_expertise_crop",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_expertise_crop",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_expertise_crop",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "pro_given_training · Extension DELIVERY mirror: training/information given in recall windo…",
+   "variables": [
+    "pro_given_training"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_one pro_given_training",
+     "name": "pro_given_training",
+     "label::English (en)": "Extension DELIVERY mirror: training/information given in recall window — recipients, counts, recency (S20)",
+     "hint::English (en)": "Sources: FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "pro_given_training",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_given_training",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_given_training",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "pro_given_training_n · How many?",
+   "variables": [
+    "pro_given_training_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "pro_given_training_n",
+     "label::English (en)": "How many?",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "pro_given_training_recency · When most recently?",
+   "variables": [
+    "pro_given_training_recency"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_one s20",
+     "name": "pro_given_training_recency",
+     "label::English (en)": "When most recently?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s20",
+     "name": "5",
+     "label::English (en)": "Within the last month"
+    },
+    {
+     "list_name": "s20",
+     "name": "4",
+     "label::English (en)": "1 to under 3 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "3",
+     "label::English (en)": "3 to under 6 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "2",
+     "label::English (en)": "6 to under 12 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "1",
+     "label::English (en)": "12 months or more ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "pro_work_phone · Uses own phone for the professional role; channels used with clients…",
+   "variables": [
+    "pro_work_phone",
+    "pro_work_phone_why",
+    "pro_work_phone_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-pro"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "pro_work_phone",
+     "label::English (en)": "Uses own phone for the professional role; channels used with clients (call / SMS / WhatsApp / email / social media)",
+     "hint::English (en)": "Sources: FPB."
+    },
+    {
+     "type": "select_multiple pro_work_phone_why",
+     "name": "pro_work_phone_why",
+     "label::English (en)": "Why? (select all that apply)",
+     "relevant": "${pro_work_phone}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "pro_work_phone_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${pro_work_phone_why}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "pro_work_phone_why",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_work_phone_why",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_work_phone_why",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "pro_work_phone_why",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  }
+ ]
+}

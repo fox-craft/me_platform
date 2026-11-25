@@ -1,0 +1,892 @@
+{
+ "name": "SSV v1.2 · 08 PER — Perceptions and attitudes",
+ "module": "PER",
+ "order": 8,
+ "prefix": "per_",
+ "description": "Standardized Survey Vocabulary v1.2, Module PER (Perceptions and attitudes). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/08_ssv_per_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "per_useful_ext · Perceived usefulness of the tool/channel for [outcome domain] — one v…",
+   "variables": [
+    "per_useful_ext"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "per_useful_ext",
+     "label::English (en)": "Perceived usefulness of the tool/channel for [outcome domain] — one variable per domain (production; food availability; nutrition; other crops)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_ease · Overall ease-of-use rating of the tool",
+   "variables": [
+    "per_ease"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s8",
+     "name": "per_ease",
+     "label::English (en)": "Overall ease-of-use rating of the tool",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s8",
+     "name": "4",
+     "label::English (en)": "Very easy"
+    },
+    {
+     "list_name": "s8",
+     "name": "3",
+     "label::English (en)": "Somewhat easy"
+    },
+    {
+     "list_name": "s8",
+     "name": "2",
+     "label::English (en)": "Somewhat difficult"
+    },
+    {
+     "list_name": "s8",
+     "name": "1",
+     "label::English (en)": "Very difficult"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_benefit_item · [DESIGN REQUIRED] Benefit agreement battery, one statement per item: saves ti…",
+   "variables": [
+    "per_benefit_item"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "per_benefit_item_design",
+     "label::English (en)": "[DESIGN REQUIRED] per_benefit_*: Benefit agreement battery, one statement per item: saves time; saves money; improves farm work; eases learning; speeds access to information; strengthens social ties; improves extension access; eases risk awareness; eases knowledge sharing; increases autonomy; eases labor access",
+     "hint::English (en)": "Response set: S3 per item. One question per item in the study's battery, named per_benefit_<item>."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "per_conf_advice · Confidence to approach the advisor for advice on [SUBJECT]",
+   "variables": [
+    "per_conf_advice"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s13",
+     "name": "per_conf_advice",
+     "label::English (en)": "Confidence to approach the advisor for advice on [SUBJECT]",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s13",
+     "name": "5",
+     "label::English (en)": "Very confident"
+    },
+    {
+     "list_name": "s13",
+     "name": "4",
+     "label::English (en)": "Confident"
+    },
+    {
+     "list_name": "s13",
+     "name": "3",
+     "label::English (en)": "Somewhat confident"
+    },
+    {
+     "list_name": "s13",
+     "name": "2",
+     "label::English (en)": "Slightly confident"
+    },
+    {
+     "list_name": "s13",
+     "name": "1",
+     "label::English (en)": "Not at all confident"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_trust_change · Change in confidence in the advisor compared with before the tool",
+   "variables": [
+    "per_trust_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s7",
+     "name": "per_trust_change",
+     "label::English (en)": "Change in confidence in the advisor compared with before the tool",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s7",
+     "name": "5",
+     "label::English (en)": "Increased a lot"
+    },
+    {
+     "list_name": "s7",
+     "name": "4",
+     "label::English (en)": "Increased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s7",
+     "name": "2",
+     "label::English (en)": "Decreased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "1",
+     "label::English (en)": "Decreased a lot"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_trust_role · Contribution of the tool to trust in the advice received",
+   "variables": [
+    "per_trust_role"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s7",
+     "name": "per_trust_role",
+     "label::English (en)": "Contribution of the tool to trust in the advice received",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s7",
+     "name": "5",
+     "label::English (en)": "Increased a lot"
+    },
+    {
+     "list_name": "s7",
+     "name": "4",
+     "label::English (en)": "Increased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s7",
+     "name": "2",
+     "label::English (en)": "Decreased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "1",
+     "label::English (en)": "Decreased a lot"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_rel_change · Effect of the tool on the working relationship with advisors",
+   "variables": [
+    "per_rel_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s7",
+     "name": "per_rel_change",
+     "label::English (en)": "Effect of the tool on the working relationship with advisors",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s7",
+     "name": "5",
+     "label::English (en)": "Increased a lot"
+    },
+    {
+     "list_name": "s7",
+     "name": "4",
+     "label::English (en)": "Increased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s7",
+     "name": "2",
+     "label::English (en)": "Decreased somewhat"
+    },
+    {
+     "list_name": "s7",
+     "name": "1",
+     "label::English (en)": "Decreased a lot"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_info_sharing · Agreement that the tool makes farmer-to-farmer information exchange e…",
+   "variables": [
+    "per_info_sharing"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s3",
+     "name": "per_info_sharing",
+     "label::English (en)": "Agreement that the tool makes farmer-to-farmer information exchange easier",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s3",
+     "name": "5",
+     "label::English (en)": "Strongly agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "4",
+     "label::English (en)": "Agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "3",
+     "label::English (en)": "Neither"
+    },
+    {
+     "list_name": "s3",
+     "name": "2",
+     "label::English (en)": "Disagree"
+    },
+    {
+     "list_name": "s3",
+     "name": "1",
+     "label::English (en)": "Strongly disagree"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_channel_role · Agreement that the phone can play a role in delivering advisory servi…",
+   "variables": [
+    "per_channel_role"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s3",
+     "name": "per_channel_role",
+     "label::English (en)": "Agreement that the phone can play a role in delivering advisory services",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s3",
+     "name": "5",
+     "label::English (en)": "Strongly agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "4",
+     "label::English (en)": "Agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "3",
+     "label::English (en)": "Neither"
+    },
+    {
+     "list_name": "s3",
+     "name": "2",
+     "label::English (en)": "Disagree"
+    },
+    {
+     "list_name": "s3",
+     "name": "1",
+     "label::English (en)": "Strongly disagree"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_wtp · Would pay to access the information/service",
+   "variables": [
+    "per_wtp"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "per_wtp",
+     "label::English (en)": "Would pay to access the information/service",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_selfconf_explain · Self-rated confidence explaining the tool to peers (one per tool)",
+   "variables": [
+    "per_selfconf_explain"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "per_selfconf_explain",
+     "label::English (en)": "Self-rated confidence explaining the tool to peers (one per tool)",
+     "hint::English (en)": "Sources: EF1.",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 5)",
+     "constraint_message::English (en)": "0-5, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "per_knowledge_change · Self-assessed knowledge now vs before the program",
+   "variables": [
+    "per_knowledge_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "per_knowledge_change",
+     "label::English (en)": "Self-assessed knowledge now vs before the program",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_trust_level · Absolute trust in a source's advice (S7 remains for trust change)",
+   "variables": [
+    "per_trust_level"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s22",
+     "name": "per_trust_level",
+     "label::English (en)": "Absolute trust in a source's advice (S7 remains for trust change)",
+     "hint::English (en)": "Sources: SNS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s22",
+     "name": "5",
+     "label::English (en)": "Completely"
+    },
+    {
+     "list_name": "s22",
+     "name": "4",
+     "label::English (en)": "Mostly"
+    },
+    {
+     "list_name": "s22",
+     "name": "3",
+     "label::English (en)": "Moderately"
+    },
+    {
+     "list_name": "s22",
+     "name": "2",
+     "label::English (en)": "Slightly"
+    },
+    {
+     "list_name": "s22",
+     "name": "1",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_decision_right · Post-decision confirmation: 'I made the right decision by [not] adopt…",
+   "variables": [
+    "per_decision_right"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s3",
+     "name": "per_decision_right",
+     "label::English (en)": "Post-decision confirmation: 'I made the right decision by [not] adopting'",
+     "hint::English (en)": "Sources: SNS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s3",
+     "name": "5",
+     "label::English (en)": "Strongly agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "4",
+     "label::English (en)": "Agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "3",
+     "label::English (en)": "Neither"
+    },
+    {
+     "list_name": "s3",
+     "name": "2",
+     "label::English (en)": "Disagree"
+    },
+    {
+     "list_name": "s3",
+     "name": "1",
+     "label::English (en)": "Strongly disagree"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_future_adopt · Expectation that more community members will adopt [SUBJECT]",
+   "variables": [
+    "per_future_adopt"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s3",
+     "name": "per_future_adopt",
+     "label::English (en)": "Expectation that more community members will adopt [SUBJECT]",
+     "hint::English (en)": "Sources: SNS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s3",
+     "name": "5",
+     "label::English (en)": "Strongly agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "4",
+     "label::English (en)": "Agree"
+    },
+    {
+     "list_name": "s3",
+     "name": "3",
+     "label::English (en)": "Neither"
+    },
+    {
+     "list_name": "s3",
+     "name": "2",
+     "label::English (en)": "Disagree"
+    },
+    {
+     "list_name": "s3",
+     "name": "1",
+     "label::English (en)": "Strongly disagree"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_report_willing · Disease-surveillance willingness: report own case / alert neighbors /…",
+   "variables": [
+    "per_report_willing"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s29",
+     "name": "per_report_willing",
+     "label::English (en)": "Disease-surveillance willingness: report own case / alert neighbors / report others' cases (one item each)",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s29",
+     "name": "5",
+     "label::English (en)": "Very possible"
+    },
+    {
+     "list_name": "s29",
+     "name": "4",
+     "label::English (en)": "Possible"
+    },
+    {
+     "list_name": "s29",
+     "name": "3",
+     "label::English (en)": "Undecided"
+    },
+    {
+     "list_name": "s29",
+     "name": "2",
+     "label::English (en)": "Probably not possible"
+    },
+    {
+     "list_name": "s29",
+     "name": "1",
+     "label::English (en)": "Not possible"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_report_norm · Descriptive norm: how often others in the community report [SUBJECT p…",
+   "variables": [
+    "per_report_norm"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s21",
+     "name": "per_report_norm",
+     "label::English (en)": "Descriptive norm: how often others in the community report [SUBJECT problem]",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s21",
+     "name": "5",
+     "label::English (en)": "Daily or almost daily"
+    },
+    {
+     "list_name": "s21",
+     "name": "4",
+     "label::English (en)": "A few times a week"
+    },
+    {
+     "list_name": "s21",
+     "name": "3",
+     "label::English (en)": "About once a week"
+    },
+    {
+     "list_name": "s21",
+     "name": "2",
+     "label::English (en)": "About once a month"
+    },
+    {
+     "list_name": "s21",
+     "name": "1",
+     "label::English (en)": "Less than monthly"
+    },
+    {
+     "list_name": "s21",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_autonomy · Knowledge autonomy: dependence vs self-reliance for [SUBJECT domain]…",
+   "variables": [
+    "per_autonomy"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one s33",
+     "name": "per_autonomy",
+     "label::English (en)": "Knowledge autonomy: dependence vs self-reliance for [SUBJECT domain] knowledge",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s33",
+     "name": "5",
+     "label::English (en)": "Fully self-reliant"
+    },
+    {
+     "list_name": "s33",
+     "name": "4",
+     "label::English (en)": "Mostly self-reliant"
+    },
+    {
+     "list_name": "s33",
+     "name": "3",
+     "label::English (en)": "Equally self-reliant and dependent"
+    },
+    {
+     "list_name": "s33",
+     "name": "2",
+     "label::English (en)": "Mostly dependent on others"
+    },
+    {
+     "list_name": "s33",
+     "name": "1",
+     "label::English (en)": "Fully dependent on others"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_wtp_amount · Willingness-to-pay amount (open, local currency), following the yes/n…",
+   "variables": [
+    "per_wtp_amount"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "per_wtp_amount",
+     "label::English (en)": "Willingness-to-pay amount (open, local currency), following the yes/no gate",
+     "hint::English (en)": "Sources: FBL, FPB, TR2.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "per_price_fair · Perceived fairness of a price paid + counter-offer amount",
+   "variables": [
+    "per_price_fair",
+    "per_price_fair_amount"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "per_price_fair",
+     "label::English (en)": "Perceived fairness of a price paid + counter-offer amount",
+     "hint::English (en)": "Sources: TR2."
+    },
+    {
+     "type": "decimal",
+     "name": "per_price_fair_amount",
+     "label::English (en)": "Amount (local currency)",
+     "relevant": "${per_price_fair}='yes'",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "per_motiv_continue · Sustained motivation to continue a program role (the motivators wante…",
+   "variables": [
+    "per_motiv_continue"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-per"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "per_motiv_continue",
+     "label::English (en)": "Sustained motivation to continue a program role (the motivators wanted are recorded in nds_motivators)",
+     "hint::English (en)": "Sources: PSF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

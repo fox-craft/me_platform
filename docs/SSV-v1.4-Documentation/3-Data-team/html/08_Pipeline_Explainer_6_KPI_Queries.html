@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 6 KPI Queries</title>
+</head>
+<body>
+<main>
+<h1>KPI Queries</h1>
+<p>How respondent rows become a three-level, traffic-lit dashboard</p>
+<p>org.kpi · ssv.kpi_survey_base · GROUPING SETS · ssv.kpi_dashboard</p>
+<p><em>Pipeline explainer 6 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4: KPI years now come from interviewed_at (when the interview took place), "registered" also counts the named trainings of forms built from the Question Library, and section 3 explains why field measurements and event reports do not enter the survey KPIs.</p>
+</blockquote>
+<h2>1. The idea in one paragraph</h2>
+<p>A KPI value is a roll-up of respondent-level rows to one of three levels — project, program, institution — for one year. The pipeline computes every level <strong>from the rows</strong>, never from the level below, so that a person appearing in two projects counts once in the program and percentages are recomputed from counts rather than averaged. Survey-derived and admin-recorded KPIs are computed in two parallel views with the same output shape, unioned, joined to the registry and the targets, and given a status. The result is one view, <code>ssv.kpi_dashboard</code>, that the API and every dashboard screen read at the level they are showing. Nothing downstream ever does arithmetic on KPI values.</p>
+<aside><strong>Rule of thumb:</strong> Every level's number comes from the dashboard view at that level. If a query sums or averages values across entities or years, it is wrong by construction.</aside>
+<h2>2. The registry and the hierarchy</h2>
+<p>Three tables in the <code>org</code> schema frame every KPI query:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Table</strong></th>
+<th><strong>Holds</strong></th>
+<th><strong>Role in the queries</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.program / org.project</code></td>
+<td>Institution → Program → Project, with project start/end years.</td>
+<td>Forms link in through <code>kobo.asset.project_id</code>; a submission's project and program are one join away. Assets without a project (PoC test forms) are excluded from KPI views by the inner join.</td>
+</tr>
+<tr>
+<td><code>org.kpi</code></td>
+<td>The 20-KPI registry: name, category, unit, agg_rule, source, definition, sort_order.</td>
+<td><code>agg_rule</code> decides how admin values roll up; <code>source</code> says which value view serves the KPI; <code>sort_order</code> is the presentation order (kpi_id is text — 'KPI 10' sorts before 'KPI 2').</td>
+</tr>
+<tr>
+<td><code>org.kpi_target</code></td>
+<td>Target per KPI × level × entity × year; entity_id '*' for institution.</td>
+<td>Left-joined by the dashboard view to compute status.</td>
+</tr>
+<tr>
+<td><code>org.admin_metrics</code></td>
+<td>Admin-recorded KPI facts: one row per KPI × entity × year, numerator and (for percentages) denominator.</td>
+<td>The input to the admin value view. Program-owned rows have NULL project_id.</td>
+</tr>
+</tbody>
+</table>
+<p>The aggregation typology is the single most important column, because it is what makes a KPI value presentable or not:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>agg_rule</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>Never do</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count_distinct</code></td>
+<td>COUNT(DISTINCT person) recomputed from row level at every level.</td>
+<td>Sum project counts into a program; sum years into 'since 2020'.</td>
+</tr>
+<tr>
+<td><code>sum</code></td>
+<td>Plain additive count from admin registries (papers, varieties).</td>
+<td>— (additive by definition)</td>
+</tr>
+<tr>
+<td><code>percentage</code></td>
+<td>numerator / denominator recomputed at every level.</td>
+<td>Average percentages across entities or years.</td>
+</tr>
+<tr>
+<td><code>latest_status</code></td>
+<td>A current state (compliance rate); the most recent validated value.</td>
+<td>Sum or average across periods.</td>
+</tr>
+<tr>
+<td><code>average</code></td>
+<td>Weighted average from row level.</td>
+<td>Average the averages.</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Survey KPIs, step one: the respondent base</h2>
+<p><code>ssv.kpi_survey_base</code> is a flat, respondent-grain view: one row per consented submission, carrying the hierarchy keys, the year, the identity and sex from the spine, and the handful of canonical answers the survey KPIs need — extracted with the same helper expressions the module views use.</p>
+<blockquote>
+<pre><code>CREATE OR REPLACE VIEW ssv.kpi_survey_base AS
+SELECT p.program_id,
+       p.project_id,
+       extract(year FROM s.interviewed_at)::int AS year,   -- interview, not upload
+       s.rsp_key,
+       s.rsp_sex,
+       (coalesce(ssv.yn(s.data, 'exp/exp_registered'), false)
+        OR coalesce(array_length(array_remove(
+             ssv.multi(s.data, 'exp/exp_training_named'), 'none'), 1) &gt; 0,
+                    false))              AS registered,   -- KPI 6 / 6a
+       ssv.yn(s.data, 'use/use_ever_own') AS adopter,      -- KPI 12
+       coalesce(ssv.num(s.data, 'use/use_freq'),
+                ssv.num(s.data, 'use/use_frequency')) AS use_freq
+FROM kobo.submission s
+JOIN kobo.asset a USING (asset_uid)
+JOIN org.project p ON p.project_id = a.project_id
+WHERE s.consent IS DISTINCT FROM false
+  AND s.rsp_key IS NOT NULL;</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>Five decisions are embedded here, and each one is a pitfall avoided:</p>
+<ul>
+<li><p><code>consent IS DISTINCT FROM false</code> excludes refusals only; consent-waived forms (NULL) stay in.</p></li>
+<li><p><code>rsp_key IS NOT NULL</code> — a row with no identity cannot be deduplicated and would silently inflate distinct counts, so it is excluded from KPI computation (it still exists in the raw layer and shows up in quality checks).</p></li>
+<li><p>The year is the interview year (<code>interviewed_at</code>), not the upload year: forms are often uploaded weeks after the interview, and a December interview uploaded in January belongs to December's year. A panel member interviewed in five years contributes one row per year — which is exactly what the yearly distinct count wants, and exactly what a cumulative count must not sum.</p></li>
+<li><p>The <code>use_freq</code> expression carries the same legacy-path COALESCE as the generated view, so the remediation of TPL-B's defect flows into the KPIs without a second fix.</p></li>
+<li><p><code>registered</code> is true for either of two ways a form records training: <code>exp_registered</code> = yes (the original test forms), or any named project training in <code>exp_training_named</code> other than "none" (forms built from the Question Library). Both map to KPI 6 and 6a, so old and new forms count the same people.</p></li>
+</ul>
+<p>The base is deliberately narrow. Adding a survey KPI means adding one extraction column here and one line in the unpivot in the next step — two edits, both visible in one file.</p>
+<h3>Records that are not interviews</h3>
+<p>Field measurements (trial-plot visits, v1.3) and event reports (v1.4) have no respondent at submission level, so their <code>rsp_key</code> is NULL and the <code>rsp_key IS NOT NULL</code> filter leaves them out of the base. That is intended: a plot visit is not a person, and an event is not one. They are declared in each form's <code>ssv_exempt</code>, so they do not show up as core gaps either.</p>
+<p>Event participants are people, listed in the repeat <code>evt/evt_participants</code> with their own <code>rsp_sex</code> and <code>rsp_program_id</code>. They are queried from <code>ssv.v_evt_evt_participants</code> (one row per participant; join to <code>ssv.v_evt</code> on <code>asset_uid</code>, <code>sub_id</code>) and deduplicated on <code>rsp_program_id</code>. Which KPIs they feed, for example whether event participants count towards "people trained" (KPI 6), is still to be decided; until it is, no event data reaches <code>ssv.kpi_dashboard</code>. When it is decided, the participants become a second source unioned into the base (with the event's date as the year), so the GROUPING SETS step below needs no change.</p>
+<h2>4. Survey KPIs, step two: three levels in one pass</h2>
+<p><code>ssv.kpi_survey_values</code> aggregates the base with <code>GROUP BY GROUPING SETS</code>, which computes three groupings — (program, project, year), (program, year), (year) — in a single scan and labels each output row with its level via <code>GROUPING()</code>:</p>
+<blockquote>
+<pre><code>WITH agg AS (
+  SELECT
+    CASE WHEN GROUPING(project_id) = 0 THEN 'project'
+         WHEN GROUPING(program_id) = 0 THEN 'program'
+         ELSE 'institution' END                                   AS level,
+    program_id, project_id, year,
+    count(DISTINCT rsp_key) FILTER (WHERE registered)             AS n_registered,
+    count(DISTINCT rsp_key) FILTER (WHERE registered
+                                      AND rsp_sex = 'female')     AS n_registered_f,
+    count(DISTINCT rsp_key) FILTER (WHERE adopter)                AS n_adopters
+  FROM ssv.kpi_survey_base
+  GROUP BY GROUPING SETS ((program_id, project_id, year),
+                          (program_id, year),
+                          (year))
+)</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>The deduplication lives in <code>count(DISTINCT rsp_key)</code> evaluated <em>within each grouping set</em>. At project grain a person is counted once per project; at program grain the same expression runs over all the program's rows, so a person in two projects is counted once. No subtraction, no overlap table — the distinct count at the wider grain simply is the deduplicated figure. The <code>FILTER</code> clauses turn one scan into four KPI numerators.</p>
+<h3>Unpivoting into KPI rows</h3>
+<p>The four counts are then unpivoted into one row per KPI with a <code>LATERAL (VALUES …)</code> list, which is also where the registry's definitions become explicit — the numerator and, for percentages, the denominator:</p>
+<blockquote>
+<pre><code>SELECT level, program_id, project_id, year, k.kpi_id, v.numerator, v.denominator,
+       CASE WHEN v.denominator IS NULL THEN v.numerator
+            ELSE round(100.0 * v.numerator / nullif(v.denominator, 0), 1)
+       END AS value
+FROM agg,
+LATERAL (VALUES
+  ('KPI 6',   n_registered::numeric,   NULL::numeric),        -- delivery partners trained
+  ('KPI 6a',  n_registered_f::numeric, n_registered::numeric),-- % of them female
+  ('KPI 12',  n_adopters::numeric,     NULL::numeric)         -- innovations taken on
+) AS v(kpi_id, numerator, denominator)
+JOIN org.kpi k ON k.kpi_id = v.kpi_id;</code></pre>
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>A percentage KPI is therefore never stored as a percentage alone: every row carries <code>numerator</code> and <code>denominator</code>, and <code>value</code> is derived from them at the level of the row. That is what lets the API promise numerator/denominator on every percentage, and what makes averaging percentages unnecessary anywhere downstream.</p>
+<h3>The worked example, with real output</h3>
+<p>KPI 6 and 6a for the DEX program in 2023, from the demo database:</p>
+<blockquote>
+<pre><code>level       | project_id | kpi_id | numerator | denominator | value
+project     | DEX-01     | KPI 6  | 227       |             | 227
+project     | DEX-02     | KPI 6  | 161       |             | 161
+project     | DEX-04     | KPI 6  | 164       |             | 164
+project     | DEX-05     | KPI 6  |  82       |             |  82
+program     |            | KPI 6  | 632       |             | 632     &lt;- not 634
+project     | DEX-01     | KPI 6a | 103       | 227         | 45.4
+project     | DEX-02     | KPI 6a |  91       | 161         | 56.5
+project     | DEX-04     | KPI 6a |  92       | 164         | 56.1
+project     | DEX-05     | KPI 6a |  35       |  82         | 42.7
+program     |            | KPI 6a | 320       | 632         | 50.6    &lt;- not 50.2</code></pre>
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>The project counts sum to 634; the program row says 632, because two people — <code>DEX-X-00019</code> (DEX-01 and DEX-05) and <code>DEX-X-00284</code> (DEX-02 and DEX-04) — were trained in two projects and the program-grain distinct count sees each once. The four project percentages average to 50.2; the program row says 50.6, because it is 320 of 632, not a mean of four shares. Neither correction was coded: both fall out of computing at the right grain.</p>
+<aside><strong>The individuals are listable:</strong> Because the raw layer keeps every row, the two double-counted people can be named with a <code>GROUP BY rsp_key HAVING count(DISTINCT project_id) &gt; 1</code> — the RUNBOOK's "three-act" query. A deduplicated total that can be explained person by person is the standard the framework's drill-down asks for.</aside>
+<h2>5. Admin KPIs: the same shape, rolled up by rule</h2>
+<p>Sixteen of the twenty KPIs come from administrative registries rather than surveys — papers published, students enrolled, varieties released. Their facts sit in <code>org.admin_metrics</code> as one row per KPI × owning entity × year, and <code>ssv.kpi_admin_values</code> rolls them up with the same GROUPING SETS pattern, applying the registry's <code>agg_rule</code> to decide what the value is:</p>
+<blockquote>
+<pre><code>SELECT level, program_id, project_id, year, kpi_id, numerator, denominator,
+       CASE agg_rule
+         WHEN 'percentage'    THEN round(100.0 * numerator / nullif(denominator, 0), 1)
+         WHEN 'average'       THEN round(avg_numerator, 2)
+         WHEN 'latest_status' THEN latest_numerator     -- one record per entity-year
+         ELSE numerator                                 -- sum, count_distinct
+       END AS value
+FROM agg
+WHERE NOT (level = 'project' AND project_id IS NULL);</code></pre>
+
+
+
+
+
+
+
+
+</blockquote>
+<p>Two details. Percentages carry summed numerators and denominators up the hierarchy and divide at the end, so a program's "% female students" is female ÷ total across its projects, not a mean of project shares. And most admin facts are owned at program level (NULL project_id), so the project grain is suppressed for them — the dashboard shows "not applicable" rather than an invented zero.</p>
+<p>Both value views produce the same seven columns — <code>level, program_id, project_id, year, kpi_id, numerator, denominator, value</code> — which is what allows the next step to union them without caring where a number came from.</p>
+<h2>6. The dashboard view: registry, names, targets, status</h2>
+<p><code>ssv.kpi_dashboard</code> is the one query surface. It unions the two value views, joins the registry for names and presentation fields, the hierarchy for display names, and the targets for status:</p>
+<blockquote>
+<pre><code>CREATE VIEW ssv.kpi_dashboard AS
+SELECT k.sort_order, k.category, v.kpi_id, k.kpi_name, k.unit, k.source, k.agg_rule,
+       v.level,
+       coalesce(pr.name, v.program_id) AS program,
+       coalesce(pj.name, v.project_id) AS project,
+       v.program_id, v.project_id, v.year,
+       v.numerator, v.denominator, v.value,
+       t.target,
+       CASE WHEN t.target IS NULL THEN NULL
+            WHEN v.value &gt;= t.target       THEN 'on_track'
+            WHEN v.value &gt;= 0.8 * t.target THEN 'at_risk'
+            ELSE 'off_track' END AS status
+FROM (SELECT * FROM ssv.kpi_survey_values
+      UNION ALL
+      SELECT * FROM ssv.kpi_admin_values) v
+JOIN org.kpi k USING (kpi_id)
+LEFT JOIN org.program pr ON pr.program_id = v.program_id
+LEFT JOIN org.project pj ON pj.project_id = v.project_id
+LEFT JOIN org.kpi_target t
+       ON t.kpi_id = v.kpi_id AND t.year = v.year AND t.level = v.level
+      AND t.entity_id = coalesce(v.project_id, v.program_id, '*');</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>The target join is the subtle line: a target is addressed by <code>(kpi, level, entity, year)</code>, and the entity id is the project id at project level, the program id at program level, and <code>'*'</code> at institution level — one COALESCE expresses all three. Status is computed here and nowhere else; the 80% boundary is a single constant, which is why the API reports it from <code>/meta</code> rather than letting clients hard-code it.</p>
+<p>Reading the view for the institution in 2023 gives, for KPI 6: value 2,587 against a target of 2,700 — <code>at_risk</code>, at 95.8% of target. That is the row the institution screen's KPI list shows, and the number the status strip counts.</p>
+<h3>Why sort_order is in the view</h3>
+<p>KPI identifiers are text ('KPI 6', 'KPI 6a', 'KPI 10'), and text sorts lexicographically — 'KPI 10' before 'KPI 2'. The registry's <code>sort_order</code> is a gapped integer (10, 20, … with sub-indicators at 45, 55, 65, 75) and the view exposes it as its first column so that <code>ORDER BY sort_order</code> is the natural thing to write. Adding a KPI between two others is a number, not a renumbering.</p>
+<h2>7. Queries the view does not answer — and how to write them</h2>
+<h3>Cumulative reach</h3>
+<p>"People reached since 2020" is a distinct count over the whole window, which is a different grouping from the yearly one and is not in the dashboard view. It is one query against the base:</p>
+<blockquote>
+<pre><code>SELECT count(DISTINCT rsp_key)
+FROM ssv.kpi_survey_base
+WHERE program_id = 'DEX' AND registered;          -- add year &lt;= N for 'through year N'</code></pre>
+
+
+</blockquote>
+<p>For DEX the demo database gives 1,999 people since 2020, while summing the five yearly distinct counts gives 4,147 — more than double, because the panel returns every year. The API's <code>cumulative</code> object on a series is this query.</p>
+<h3>Disaggregation and comparison</h3>
+<p>A breakdown by sex, district or study arm is the same GROUPING SETS query with the attribute added to the grouping and <code>count(DISTINCT rsp_key)</code> as the group size — which is why the API can return <code>n</code> for every group and suppress small ones. Comparing projects within a program is a plain read of the view at project level; the honesty note ("projects do not sum to the program figure") is a statement about the view's construction, not a computation.</p>
+<h3>The results chain</h3>
+<p>Trained → taken on, for one population, is a self-join of the base on <code>rsp_key</code>: people with <code>registered</code> in the year, of whom those with <code>adopter</code><code></code>. The stage counts differ from the KPI headline totals precisely because the headline counts everyone at that stage, while the chain counts only those who were also at the previous one — the API returns both so the difference is visible.</p>
+<h2>8. Adding a KPI</h2>
+<h3>A survey-derived KPI</h3>
+<ol type="1">
+<li><p>Add the registry row to <code>org.kpi</code> — name, category, unit, <code>agg_rule</code>, <code>source = 'survey'</code>, definition (marked PROVISIONAL until validated), and a <code>sort_order</code> between its neighbors.</p></li>
+<li><p>Add the extraction column to <code>ssv.kpi_survey_base</code> using the canonical path (and any legacy paths via COALESCE).</p></li>
+<li><p>Add a <code>count(DISTINCT rsp_key) FILTER (WHERE …)</code> to the aggregation, and a line to the <code>LATERAL (VALUES …)</code> list — numerator only for counts, numerator and denominator for percentages.</p></li>
+<li><p>Record the mapping in <code>ssv.kpi_map</code> (which vocabulary variables feed it, with their relationship type) so the KPI passport can show it, and add targets to <code>org.kpi_target</code> if there are any.</p></li>
+<li><p>Re-apply <code>org_schema.sql</code> (it is idempotent apart from the dashboard view, which is dropped and recreated) and run <code>dashboard_queries.sql</code> to see the new rows at all three levels.</p></li>
+</ol>
+<h3>An admin-recorded KPI</h3>
+<p>Only the registry row and the facts are needed: insert into <code>org.kpi</code> with <code>source = 'admin'</code> and the right <code>agg_rule</code>, then load rows into <code>org.admin_metrics</code>. The admin value view picks it up with no SQL change.</p>
+<h3>Performance</h3>
+<p>The whole chain is views over the raw table. On the demo dataset the dashboard view answers a filtered query in well under a second; the GROUPING SETS scan is the cost, and it grows linearly with submissions. When it matters, materialize <code>ssv.kpi_survey_values</code> and <code>ssv.kpi_admin_values</code> and refresh them at the end of each sync — the dashboard view's definition is unchanged, and the API cannot tell the difference. Do not materialize the base: it is the thing ad-hoc analysis needs live.</p>
+<aside><strong>The chain in one line:</strong> <code>kobo.submission</code> (raw + spine) → <code>ssv.kpi_survey_base</code> (respondent rows) → <code>ssv.kpi_survey_values</code> / <code>ssv.kpi_admin_values</code> (three levels, one shape) → <code>ssv.kpi_dashboard</code> (names, targets, status) → API → screen.</aside>
+<aside><strong>Where to go next:</strong> Explainer 7 — <em>Testing and Demonstration Data</em> — shows how every number in this document was produced, and how to reproduce the whole chain from forms to dashboard.</aside>
+
+</main>
+</body>
+</html>

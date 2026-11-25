@@ -1,0 +1,15 @@
+/* IITA palette, as in the app's theme (frontend/src/lib/theme/theme.ts): navy #07162a, orange #f26522 */
+:root, [data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #07162a;
+  --md-primary-fg-color--light: #1b2f4b;
+  --md-primary-fg-color--dark: #040d19;
+  --md-accent-fg-color: #f26522;
+  --md-accent-fg-color--transparent: rgba(242, 101, 34, 0.1);
+  --md-typeset-a-color: #c94f14;
+}
+[data-md-color-scheme="slate"] { --md-typeset-a-color: #f58a52; }
+.md-header, .md-tabs { background-color: #07162a; }
+.md-header__button.md-logo img { height: 1.6rem; width: auto; }
+.md-typeset h1 { color: var(--md-primary-fg-color); font-weight: 700; }
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #fff; }
+.md-typeset .grid.cards > ul > li { border-top: 3px solid #f26522; }

@@ -1,0 +1,307 @@
+{
+ "name": "SSV v1.2 · 10 CMP — Comparative evaluation",
+ "module": "CMP",
+ "order": 10,
+ "prefix": "cmp_",
+ "description": "Standardized Survey Vocabulary v1.2, Module CMP (Comparative evaluation). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/10_ssv_cmp_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "cmp_most_important · Which of the tools encountered was most important",
+   "variables": [
+    "cmp_most_important"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_one cmp_most_important",
+     "name": "cmp_most_important",
+     "label::English (en)": "Which of the tools encountered was most important",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_most_important",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_most_important",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_most_important",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cmp_easiest · Which tool was easiest to use",
+   "variables": [
+    "cmp_easiest"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_one cmp_easiest",
+     "name": "cmp_easiest",
+     "label::English (en)": "Which tool was easiest to use",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_easiest",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_easiest",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_easiest",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cmp_most_communicable · Which tool is easiest to understand and explain to others",
+   "variables": [
+    "cmp_most_communicable"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_one cmp_most_communicable",
+     "name": "cmp_most_communicable",
+     "label::English (en)": "Which tool is easiest to understand and explain to others",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_most_communicable",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_most_communicable",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_most_communicable",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cmp_prefer_by_purpose · Preferred tool for [purpose] (one variable per purpose, e.g., diagnos…",
+   "variables": [
+    "cmp_prefer_by_purpose"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_one cmp_prefer_by_purpose",
+     "name": "cmp_prefer_by_purpose",
+     "label::English (en)": "Preferred tool for [purpose] (one variable per purpose, e.g., diagnosis vs information access)",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_prefer_by_purpose",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_prefer_by_purpose",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_prefer_by_purpose",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "cmp_advantages · Perceived advantages of tool A over tool B (picture quality; access;…",
+   "variables": [
+    "cmp_advantages",
+    "cmp_advantages_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple cmp_advantages",
+     "name": "cmp_advantages",
+     "label::English (en)": "Perceived advantages of tool A over tool B (picture quality; access; interactivity; stability; content clarity; none; other)",
+     "hint::English (en)": "Sources: CB."
+    },
+    {
+     "type": "text",
+     "name": "cmp_advantages_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${cmp_advantages}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_advantages",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_advantages",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_advantages",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_advantages",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "cmp_limitations · Major limitations experienced with the tool (training; malfunction; c…",
+   "variables": [
+    "cmp_limitations",
+    "cmp_limitations_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple cmp_limitations",
+     "name": "cmp_limitations",
+     "label::English (en)": "Major limitations experienced with the tool (training; malfunction; connectivity cost; missing features; none; other)",
+     "hint::English (en)": "Sources: CB."
+    },
+    {
+     "type": "text",
+     "name": "cmp_limitations_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${cmp_limitations}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "cmp_limitations",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_limitations",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_limitations",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "cmp_limitations",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "cmp_recommend · Willingness to recommend the tool to peers",
+   "variables": [
+    "cmp_recommend"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-cmp"
+   ],
+   "survey": [
+    {
+     "type": "select_one s18",
+     "name": "cmp_recommend",
+     "label::English (en)": "Willingness to recommend the tool to peers",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s18",
+     "name": "5",
+     "label::English (en)": "Would tell them immediately"
+    },
+    {
+     "list_name": "s18",
+     "name": "4",
+     "label::English (en)": "Would tell them"
+    },
+    {
+     "list_name": "s18",
+     "name": "3",
+     "label::English (en)": "Might or might not"
+    },
+    {
+     "list_name": "s18",
+     "name": "2",
+     "label::English (en)": "Probably not"
+    },
+    {
+     "list_name": "s18",
+     "name": "1",
+     "label::English (en)": "Could not"
+    },
+    {
+     "list_name": "s18",
+     "name": "0",
+     "label::English (en)": "Definitely not"
+    }
+   ]
+  }
+ ]
+}

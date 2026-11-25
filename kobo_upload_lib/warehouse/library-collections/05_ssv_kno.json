@@ -1,0 +1,593 @@
+{
+ "name": "SSV v1.2 · 05 KNO — Knowledge and awareness",
+ "module": "KNO",
+ "order": 5,
+ "prefix": "kno_",
+ "description": "Standardized Survey Vocabulary v1.2, Module KNO (Knowledge and awareness). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/05_ssv_kno_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "kno_problem_seen_12m · Whether [SUBJECT problem] was observed in the respondent's own farm/c…",
+   "variables": [
+    "kno_problem_seen_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_problem_seen_12m",
+     "label::English (en)": "Whether [SUBJECT problem] was observed in the respondent's own farm/context within the recall window",
+     "hint::English (en)": "Sources: EF1 (3y), EF2 (12m)."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_3y · Whether [SUBJECT problem] was observed in the respondent's own farm/c…",
+   "variables": [
+    "kno_3y"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_3y",
+     "label::English (en)": "Whether [SUBJECT problem] was observed in the respondent's own farm/context within the recall window",
+     "hint::English (en)": "Sources: EF1 (3y), EF2 (12m)."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "kno_symptoms · Symptoms/signs of [SUBJECT] the respondent can name — unprompted, mul…",
+   "variables": [
+    "kno_symptoms",
+    "kno_symptoms_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple kno_symptoms",
+     "name": "kno_symptoms",
+     "label::English (en)": "Symptoms/signs of [SUBJECT] the respondent can name — unprompted, multi-select against the technical list + other",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "kno_symptoms_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_symptoms}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_symptoms",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_symptoms",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_symptoms",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_symptoms",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "kno_tool_aware · Tools/services for [SUBJECT] the respondent knows (tool list + 'none'…",
+   "variables": [
+    "kno_tool_aware",
+    "kno_tool_aware_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple kno_tool_aware",
+     "name": "kno_tool_aware",
+     "label::English (en)": "Tools/services for [SUBJECT] the respondent knows (tool list + 'none' + other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "kno_tool_aware_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_tool_aware}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_tool_aware",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_aware",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_aware",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_aware",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "kno_tool_functions · Functions of a named tool the respondent can describe (registration;…",
+   "variables": [
+    "kno_tool_functions",
+    "kno_tool_functions_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple kno_tool_functions",
+     "name": "kno_tool_functions",
+     "label::English (en)": "Functions of a named tool the respondent can describe (registration; diagnosis; content; advice; training; alerts …)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "kno_tool_functions_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_tool_functions}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_tool_functions",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_functions",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_functions",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_tool_functions",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "kno_info_source · Where respondent heard about the tool/campaign (print; radio; TV; rad…",
+   "variables": [
+    "kno_info_source",
+    "kno_info_source_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple kno_info_source",
+     "name": "kno_info_source",
+     "label::English (en)": "Where respondent heard about the tool/campaign (print; radio; TV; radio drama; nowhere; other)",
+     "hint::English (en)": "Sources: EF1."
+    },
+    {
+     "type": "text",
+     "name": "kno_info_source_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_info_source}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_info_source",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_info_source",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_info_source",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_info_source",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_shared_symptoms_12m · Told anyone about the symptoms of [SUBJECT] within the recall window",
+   "variables": [
+    "kno_shared_symptoms_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_shared_symptoms_12m",
+     "label::English (en)": "Told anyone about the symptoms of [SUBJECT] within the recall window",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_shared_control_12m · Told anyone about controlling [SUBJECT] within the recall window",
+   "variables": [
+    "kno_shared_control_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_shared_control_12m",
+     "label::English (en)": "Told anyone about controlling [SUBJECT] within the recall window",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_self_level · Self-assessed knowledge stock of [SUBJECT domain] (distinct from perf…",
+   "variables": [
+    "kno_self_level"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one s26",
+     "name": "kno_self_level",
+     "label::English (en)": "Self-assessed knowledge stock of [SUBJECT domain] (distinct from performance self-rating S10)",
+     "hint::English (en)": "Sources: FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s26",
+     "name": "5",
+     "label::English (en)": "Very high"
+    },
+    {
+     "list_name": "s26",
+     "name": "4",
+     "label::English (en)": "High"
+    },
+    {
+     "list_name": "s26",
+     "name": "3",
+     "label::English (en)": "Moderate"
+    },
+    {
+     "list_name": "s26",
+     "name": "2",
+     "label::English (en)": "Low"
+    },
+    {
+     "list_name": "s26",
+     "name": "1",
+     "label::English (en)": "Very low"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_incidence · Epidemiological detail: current problem status (graded), episode coun…",
+   "variables": [
+    "kno_incidence"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one kno_incidence",
+     "name": "kno_incidence",
+     "label::English (en)": "Epidemiological detail: current problem status (graded), episode counts over recall windows, neighbors affected, other diseases present",
+     "hint::English (en)": "Sources: FBL, EF0, FIS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_incidence",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_incidence",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_incidence",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_incidence_n · How many?",
+   "variables": [
+    "kno_incidence_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "kno_incidence_n",
+     "label::English (en)": "How many?",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "kno_advice_content · Advice repertoire: which recommendations the respondent gives when [S…",
+   "variables": [
+    "kno_advice_content",
+    "kno_advice_content_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple kno_advice_content",
+     "name": "kno_advice_content",
+     "label::English (en)": "Advice repertoire: which recommendations the respondent gives when [SUBJECT problem] is found (practice list + other)",
+     "hint::English (en)": "Sources: FPB."
+    },
+    {
+     "type": "text",
+     "name": "kno_advice_content_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_advice_content}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "kno_advice_content",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_advice_content",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_advice_content",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_advice_content",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "kno_media · Media behavior: listens to radio, preferred station, heard the campai…",
+   "variables": [
+    "kno_media",
+    "kno_media_why",
+    "kno_media_oth",
+    "kno_media_txt"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_media",
+     "label::English (en)": "Media behavior: listens to radio, preferred station, heard the campaign broadcast, recalled message content (multi), other awareness channels",
+     "hint::English (en)": "Sources: TR2."
+    },
+    {
+     "type": "select_multiple kno_media_why",
+     "name": "kno_media_why",
+     "label::English (en)": "Why? (select all that apply)",
+     "relevant": "${kno_media}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "kno_media_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${kno_media_why}, 'other')"
+    },
+    {
+     "type": "text",
+     "name": "kno_media_txt",
+     "label::English (en)": "Details",
+     "relevant": "${kno_media}='yes'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "kno_media_why",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_media_why",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_media_why",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "kno_media_why",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "kno_event_aware · Awareness of an upcoming program event or service",
+   "variables": [
+    "kno_event_aware"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-kno"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "kno_event_aware",
+     "label::English (en)": "Awareness of an upcoming program event or service",
+     "hint::English (en)": "Sources: RSR."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

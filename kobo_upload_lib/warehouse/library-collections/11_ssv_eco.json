@@ -1,0 +1,513 @@
+{
+ "name": "SSV v1.2 · 11 ECO — Economics and livelihood",
+ "module": "ECO",
+ "order": 11,
+ "prefix": "eco_",
+ "description": "Standardized Survey Vocabulary v1.2, Module ECO (Economics and livelihood). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/11_ssv_eco_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "eco_rev_product_12m · Revenue from selling [product] in the last 12 months, local currency…",
+   "variables": [
+    "eco_rev_product_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "eco_rev_product_12m",
+     "label::English (en)": "Revenue from selling [product] in the last 12 months, local currency (repeat per product; 0 = never sold; −99 = doesn't recall)",
+     "hint::English (en)": "Sources: EF1.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eco_income_nonfarm · Household has income sources other than agriculture/livestock",
+   "variables": [
+    "eco_income_nonfarm"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "eco_income_nonfarm",
+     "label::English (en)": "Household has income sources other than agriculture/livestock",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "eco_income_sources · Non-farm income sources (farm labor for others; non-farm employment;…",
+   "variables": [
+    "eco_income_sources",
+    "eco_income_sources_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple eco_income_sources",
+     "name": "eco_income_sources",
+     "label::English (en)": "Non-farm income sources (farm labor for others; non-farm employment; local business work; own business; remittances; public sector; land rental; equipment/livestock rental; other)",
+     "hint::English (en)": "Sources: EF1."
+    },
+    {
+     "type": "text",
+     "name": "eco_income_sources_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${eco_income_sources}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "eco_income_sources",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_income_sources",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_income_sources",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_income_sources",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_share_ag_12m · Share of total household income from agriculture/livestock, last 12 m…",
+   "variables": [
+    "eco_share_ag_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one s17",
+     "name": "eco_share_ag_12m",
+     "label::English (en)": "Share of total household income from agriculture/livestock, last 12 months",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s17",
+     "name": "0",
+     "label::English (en)": "0%"
+    },
+    {
+     "list_name": "s17",
+     "name": "1",
+     "label::English (en)": "1-10%"
+    },
+    {
+     "list_name": "s17",
+     "name": "2",
+     "label::English (en)": "11-40%"
+    },
+    {
+     "list_name": "s17",
+     "name": "3",
+     "label::English (en)": "41-60%"
+    },
+    {
+     "list_name": "s17",
+     "name": "4",
+     "label::English (en)": "61-90%"
+    },
+    {
+     "list_name": "s17",
+     "name": "5",
+     "label::English (en)": "91-100%"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_share_nonag_12m · Share of total household income not from agriculture/livestock",
+   "variables": [
+    "eco_share_nonag_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one s17",
+     "name": "eco_share_nonag_12m",
+     "label::English (en)": "Share of total household income not from agriculture/livestock",
+     "hint::English (en)": "Sources: EF1."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s17",
+     "name": "0",
+     "label::English (en)": "0%"
+    },
+    {
+     "list_name": "s17",
+     "name": "1",
+     "label::English (en)": "1-10%"
+    },
+    {
+     "list_name": "s17",
+     "name": "2",
+     "label::English (en)": "11-40%"
+    },
+    {
+     "list_name": "s17",
+     "name": "3",
+     "label::English (en)": "41-60%"
+    },
+    {
+     "list_name": "s17",
+     "name": "4",
+     "label::English (en)": "61-90%"
+    },
+    {
+     "list_name": "s17",
+     "name": "5",
+     "label::English (en)": "91-100%"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_expenditure_1w · Household expenditure in one week, local currency",
+   "variables": [
+    "eco_expenditure_1w"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "eco_expenditure_1w",
+     "label::English (en)": "Household expenditure in one week, local currency",
+     "hint::English (en)": "Sources: EF1.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eco_income_main · Main household income source (coded)",
+   "variables": [
+    "eco_income_main"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one eco_income_main",
+     "name": "eco_income_main",
+     "label::English (en)": "Main household income source (coded)",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "eco_income_main",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_income_main",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_income_main",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_inc_seasonal · [DESIGN REQUIRED] On-farm and off-farm income amounts per named agricultural…",
+   "variables": [
+    "eco_inc_seasonal"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eco_inc_seasonal_design",
+     "label::English (en)": "[DESIGN REQUIRED] eco_inc_seasonal: On-farm and off-farm income amounts per named agricultural season (repeat per season)",
+     "hint::English (en)": "Response set: Currency per season. Build this structure per study, keeping the 'eco_inc_seasonal' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eco_incsrc_matrix · [DESIGN REQUIRED] Income-source matrix: sources engaged in window (multi), mo…",
+   "variables": [
+    "eco_incsrc_matrix"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eco_incsrc_matrix_design",
+     "label::English (en)": "[DESIGN REQUIRED] eco_incsrc_matrix: Income-source matrix: sources engaged in window (multi), months per year per source, amount per source per window, importance share per source (S17)",
+     "hint::English (en)": "Response set: Mixed grid. Build this structure per study, keeping the 'eco_incsrc_matrix' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eco_cost · [DESIGN REQUIRED] Cost of production: expenditure per input category (seeds,…",
+   "variables": [
+    "eco_cost"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eco_cost_design",
+     "label::English (en)": "[DESIGN REQUIRED] eco_cost: Cost of production: expenditure per input category (seeds, fertilizer, pesticides, labor, tools, veterinary) per enterprise; plus practice-episode labor accounting (household persons × days, hired workers × days × wage, community help, replanting)",
+     "hint::English (en)": "Response set: Currency grid. Build this structure per study, keeping the 'eco_cost' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eco_incuse · Use of income: top uses before vs after the program, intensity per ca…",
+   "variables": [
+    "eco_incuse"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple eco_incuse",
+     "name": "eco_incuse",
+     "label::English (en)": "Use of income: top uses before vs after the program, intensity per category (High/Medium/Low)",
+     "hint::English (en)": "Sources: TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "eco_incuse",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_incuse",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_incuse",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "eco_credit · Household credit: borrowed in window, source, reasons for not borrowi…",
+   "variables": [
+    "eco_credit",
+    "eco_credit_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "eco_credit",
+     "label::English (en)": "Household credit: borrowed in window, source, reasons for not borrowing",
+     "hint::English (en)": "Sources: FBL."
+    },
+    {
+     "type": "select_one eco_credit_type",
+     "name": "eco_credit_type",
+     "label::English (en)": "Type",
+     "relevant": "${eco_credit}='yes'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "eco_credit_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_credit_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_credit_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_credit_type",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_assets · Non-ICT asset ownership (transport and similar)",
+   "variables": [
+    "eco_assets"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple eco_assets",
+     "name": "eco_assets",
+     "label::English (en)": "Non-ICT asset ownership (transport and similar)",
+     "hint::English (en)": "Sources: FBL, FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "eco_assets",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_assets",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_assets",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "eco_farming_type · Farming orientation: subsistence / commercial / both",
+   "variables": [
+    "eco_farming_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eco"
+   ],
+   "survey": [
+    {
+     "type": "select_one eco_farming_type",
+     "name": "eco_farming_type",
+     "label::English (en)": "Farming orientation: subsistence / commercial / both",
+     "hint::English (en)": "Sources: GST, RDE."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "eco_farming_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_farming_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "eco_farming_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  }
+ ]
+}

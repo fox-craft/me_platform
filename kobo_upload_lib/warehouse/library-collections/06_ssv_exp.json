@@ -1,0 +1,579 @@
+{
+ "name": "SSV v1.2 · 06 EXP — Program exposure",
+ "module": "EXP",
+ "order": 6,
+ "prefix": "exp_",
+ "description": "Standardized Survey Vocabulary v1.2, Module EXP (Program exposure). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/06_ssv_exp_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "exp_registered · Respondent registered/enrolled in the program or tool",
+   "variables": [
+    "exp_registered"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "exp_registered",
+     "label::English (en)": "Respondent registered/enrolled in the program or tool",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "exp_reg_place · Where registration happened (by phone; at home; in the field; village…",
+   "variables": [
+    "exp_reg_place",
+    "exp_reg_place_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one exp_reg_place",
+     "name": "exp_reg_place",
+     "label::English (en)": "Where registration happened (by phone; at home; in the field; village meeting; elsewhere)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "exp_reg_place_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "${exp_reg_place}='other'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "exp_reg_place",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_reg_place",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_reg_place",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_reg_place",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_visited · Received a program/extension visit using the tool",
+   "variables": [
+    "exp_visited"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "exp_visited",
+     "label::English (en)": "Received a program/extension visit using the tool",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_visit_farms · Number of the respondent's fields covered during visits",
+   "variables": [
+    "exp_visit_farms"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "exp_visit_farms",
+     "label::English (en)": "Number of the respondent's fields covered during visits",
+     "hint::English (en)": "Sources: EF1, EF2.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_visit_times · Number of visits received",
+   "variables": [
+    "exp_visit_times"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "exp_visit_times",
+     "label::English (en)": "Number of visits received",
+     "hint::English (en)": "Sources: EF1, EF2.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_accompanied · A household member accompanied the visit",
+   "variables": [
+    "exp_accompanied"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "exp_accompanied",
+     "label::English (en)": "A household member accompanied the visit",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "exp_info_received · Information conveyed during the visit (project goal; tool purpose; sy…",
+   "variables": [
+    "exp_info_received",
+    "exp_info_received_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple exp_info_received",
+     "name": "exp_info_received",
+     "label::English (en)": "Information conveyed during the visit (project goal; tool purpose; symptoms; control; prevention; good practice; status notifications; other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "exp_info_received_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${exp_info_received}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "exp_info_received",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_info_received",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_info_received",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_info_received",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_video_shown · Instructional video shown during the visit",
+   "variables": [
+    "exp_video_shown"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "exp_video_shown",
+     "label::English (en)": "Instructional video shown during the visit",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "exp_session_problems · Problems experienced during the assisted session (screen too small; u…",
+   "variables": [
+    "exp_session_problems",
+    "exp_session_problems_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple exp_session_problems",
+     "name": "exp_session_problems",
+     "label::English (en)": "Problems experienced during the assisted session (screen too small; unclear photos/video; language; app froze; took too long; none; other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "exp_session_problems_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${exp_session_problems}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "exp_session_problems",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_session_problems",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_session_problems",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_session_problems",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    },
+    {
+     "list_name": "exp_session_problems",
+     "name": "none",
+     "label::English (en)": "None of these"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_materials_qty · [DESIGN REQUIRED] Materials received, by type and count (e.g., booklets, smal…",
+   "variables": [
+    "exp_materials_qty"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "exp_materials_qty_design",
+     "label::English (en)": "[DESIGN REQUIRED] exp_materials_qty: Materials received, by type and count (e.g., booklets, small posters, big posters)",
+     "hint::English (en)": "Response set: Integer per type. Build this structure per study, keeping the 'exp_materials_qty' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_receiver · Name/position and phone of the person receiving materials (distributi…",
+   "variables": [
+    "exp_receiver"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "exp_receiver",
+     "label::English (en)": "Name/position and phone of the person receiving materials (distribution surveys)",
+     "hint::English (en)": "Sources: AC."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_training · General extension exposure: training/advice received in recall window…",
+   "variables": [
+    "exp_training"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one exp_training",
+     "name": "exp_training",
+     "label::English (en)": "General extension exposure: training/advice received in recall window — provider (coded), number of times, recency (S20), delivery mode (in person / phone / remote)",
+     "hint::English (en)": "Sources: FBL, FPB, SNS, RED, TR2, PSF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "exp_training",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_training",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_training",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_training_n · How many?",
+   "variables": [
+    "exp_training_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "exp_training_n",
+     "label::English (en)": "How many?",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_training_recency · When most recently?",
+   "variables": [
+    "exp_training_recency"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one s20",
+     "name": "exp_training_recency",
+     "label::English (en)": "When most recently?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s20",
+     "name": "5",
+     "label::English (en)": "Within the last month"
+    },
+    {
+     "list_name": "s20",
+     "name": "4",
+     "label::English (en)": "1 to under 3 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "3",
+     "label::English (en)": "3 to under 6 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "2",
+     "label::English (en)": "6 to under 12 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "1",
+     "label::English (en)": "12 months or more ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_training_named · Attendance at named project trainings (study-specific list + none)",
+   "variables": [
+    "exp_training_named"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple exp_training_named",
+     "name": "exp_training_named",
+     "label::English (en)": "Attendance at named project trainings (study-specific list + none)",
+     "hint::English (en)": "Sources: TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "exp_training_named",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_training_named",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "exp_training_named",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "exp_demo · [DESIGN REQUIRED] Demonstration-plot exposure: access to a named demo, distan…",
+   "variables": [
+    "exp_demo"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "exp_demo_design",
+     "label::English (en)": "[DESIGN REQUIRED] exp_demo: Demonstration-plot exposure: access to a named demo, distance (km), last visit (S20); hosted a demo before; willing to host one",
+     "hint::English (en)": "Response set: Mixed. Build this structure per study, keeping the 'exp_demo' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "exp_support_12m · Post-program support: contacted by institutional staff for support wi…",
+   "variables": [
+    "exp_support_12m"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-exp"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "exp_support_12m",
+     "label::English (en)": "Post-program support: contacted by institutional staff for support within recall window",
+     "hint::English (en)": "Sources: PSF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

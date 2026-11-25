@@ -1,0 +1,433 @@
+{
+ "name": "SSV v1.2 · 01 ADM — Administration and metadata",
+ "module": "ADM",
+ "order": 1,
+ "prefix": "adm_",
+ "description": "Standardized Survey Vocabulary v1.2, Module ADM (Administration and metadata). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/01_ssv_adm_block.xlsx.",
+ "items": [
+  {
+   "kind": "block",
+   "name": "adm_enum_id · Enumerator: select your name",
+   "variables": [
+    "adm_enum_id",
+    "adm_enum_id_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-adm"
+   ],
+   "survey": [
+    {
+     "type": "select_one enumerators",
+     "name": "adm_enum_id",
+     "label::English (en)": "Enumerator: select your name",
+     "hint::English (en)": "From the project enumerator roster (replace the placeholder list in the choices sheet).",
+     "required": "yes"
+    },
+    {
+     "type": "text",
+     "name": "adm_enum_id_oth",
+     "label::English (en)": "Enumerator: specify your name",
+     "required": "yes",
+     "relevant": "${adm_enum_id}='other'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "enumerators",
+     "name": "enum_01",
+     "label::English (en)": "Enumerator 01"
+    },
+    {
+     "list_name": "enumerators",
+     "name": "enum_02",
+     "label::English (en)": "Enumerator 02"
+    },
+    {
+     "list_name": "enumerators",
+     "name": "enum_03",
+     "label::English (en)": "Enumerator 03"
+    },
+    {
+     "list_name": "enumerators",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "adm_mode · How is this interview administered?",
+   "variables": [
+    "adm_mode",
+    "adm_cati_time_ok",
+    "adm_cati_battery_ok",
+    "adm_anon",
+    "adm_anon_notice",
+    "adm_consent_script",
+    "adm_consent",
+    "adm_consent_undstd",
+    "adm_consent_reexplain",
+    "adm_consent_decline",
+    "adm_end_declined",
+    "adm_eligible",
+    "adm_eligible_end",
+    "adm_id_scan",
+    "adm_gps"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-adm"
+   ],
+   "survey": [
+    {
+     "type": "select_one mode",
+     "name": "adm_mode",
+     "label::English (en)": "How is this interview administered?",
+     "required": "yes"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "adm_cati_time_ok",
+     "label::English (en)": "Phone interview: does the respondent have about [DURATION] minutes available now?",
+     "hint::English (en)": "If no, arrange a call-back and end.",
+     "relevant": "${adm_mode}='phone'"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "adm_cati_battery_ok",
+     "label::English (en)": "Phone interview: is the respondent's phone sufficiently charged to complete the call?",
+     "relevant": "${adm_mode}='phone'"
+    },
+    {
+     "type": "calculate",
+     "name": "adm_anon",
+     "calculation": "'no'"
+    },
+    {
+     "type": "note",
+     "name": "adm_anon_notice",
+     "label::English (en)": "This survey is anonymous. No name, phone number, ID or location that could identify you is collected. By continuing you agree that your answers may be used in aggregate.",
+     "relevant": "${adm_anon}='yes'"
+    },
+    {
+     "type": "note",
+     "name": "adm_consent_script",
+     "label::English (en)": "Read to the respondent: My name is [ENUMERATOR] and I work with [PROJECT / ORGANISATION]. We are conducting a survey about [SUBJECT] to [PURPOSE]. The interview takes about [DURATION] minutes. Your answers will be kept confidential and reported only in combination with other people's answers. Participation is voluntary: you may skip any question or stop at any time, and this will not affect any service or benefit you receive. Do you have any questions for me before we begin?",
+     "hint::English (en)": "Replace the bracketed placeholders with the study's details before deployment.",
+     "relevant": "${adm_anon}!='yes' and ${adm_mode}!='monitoring'"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "adm_consent",
+     "label::English (en)": "Does the respondent agree to participate?",
+     "hint::English (en)": "Record the explicit answer. 'No' ends the interview after the next question.",
+     "required": "yes",
+     "relevant": "${adm_anon}!='yes' and ${adm_mode}!='monitoring'"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "adm_consent_undstd",
+     "label::English (en)": "Comprehension check: does the respondent confirm they understood what was explained?",
+     "relevant": "${adm_consent}='yes'"
+    },
+    {
+     "type": "note",
+     "name": "adm_consent_reexplain",
+     "label::English (en)": "Re-explain the purpose, duration, confidentiality and the right to stop, in the respondent's own words. Then update the comprehension check above; if the respondent still does not understand, do not continue.",
+     "relevant": "${adm_consent_undstd}='no'"
+    },
+    {
+     "type": "text",
+     "name": "adm_consent_decline",
+     "label::English (en)": "Reason given for declining (if any)",
+     "hint::English (en)": "Optional. Record briefly, then thank the respondent and end.",
+     "relevant": "${adm_consent}='no'",
+     "appearance": "multiline"
+    },
+    {
+     "type": "note",
+     "name": "adm_end_declined",
+     "label::English (en)": "Thank the respondent for their time. End the interview here — submit the form so the refusal is recorded.",
+     "relevant": "${adm_consent}='no'"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "adm_eligible",
+     "label::English (en)": "Is the respondent eligible for this survey?",
+     "hint::English (en)": "Criteria: [ELIGIBILITY CRITERIA, e.g. aged 16 or over; member of a participating household]. Set in the host form's instructions.",
+     "required": "yes",
+     "relevant": "${adm_consent}='yes'"
+    },
+    {
+     "type": "note",
+     "name": "adm_eligible_end",
+     "label::English (en)": "The respondent is not eligible. If the sampling protocol allows a replacement respondent, end this form and start a new one for the replacement; otherwise thank the respondent and end.",
+     "relevant": "${adm_eligible}='no'"
+    },
+    {
+     "type": "barcode",
+     "name": "adm_id_scan",
+     "label::English (en)": "Scan the respondent's program ID card (if available)",
+     "hint::English (en)": "Optional. Leave blank if the respondent has no card; RSP module records the ID manually.",
+     "relevant": "${adm_consent}='yes'"
+    },
+    {
+     "type": "geopoint",
+     "name": "adm_gps",
+     "label::English (en)": "Record the GPS location of the interview or site",
+     "hint::English (en)": "Wait for accuracy below 10 m where possible. Not collected for phone or online interviews.",
+     "relevant": "${adm_mode}='in_person' or ${adm_mode}='workshop'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "mode",
+     "name": "in_person",
+     "label::English (en)": "In person"
+    },
+    {
+     "list_name": "mode",
+     "name": "phone",
+     "label::English (en)": "Phone (CATI)"
+    },
+    {
+     "list_name": "mode",
+     "name": "online",
+     "label::English (en)": "Online, self-administered"
+    },
+    {
+     "list_name": "mode",
+     "name": "workshop",
+     "label::English (en)": "Workshop / group setting"
+    },
+    {
+     "list_name": "mode",
+     "name": "monitoring",
+     "label::English (en)": "Administrative monitoring (agent follow-up; consent waived)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "adm_adm1 · Administrative level 1 (province)",
+   "variables": [
+    "adm_adm1",
+    "adm_adm2",
+    "adm_adm3",
+    "adm_adm4"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-adm"
+   ],
+   "survey": [
+    {
+     "type": "select_one adm1",
+     "name": "adm_adm1",
+     "label::English (en)": "Administrative level 1 (province)",
+     "required": "yes"
+    },
+    {
+     "type": "select_one adm2",
+     "name": "adm_adm2",
+     "label::English (en)": "Administrative level 2 (district)",
+     "required": "yes",
+     "choice_filter": "adm1=${adm_adm1}"
+    },
+    {
+     "type": "select_one adm3",
+     "name": "adm_adm3",
+     "label::English (en)": "Administrative level 3 (sector)",
+     "choice_filter": "adm2=${adm_adm2}"
+    },
+    {
+     "type": "select_one adm4",
+     "name": "adm_adm4",
+     "label::English (en)": "Administrative level 4 (cell / village)",
+     "choice_filter": "adm3=${adm_adm3}"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "adm1",
+     "name": "north",
+     "label::English (en)": "Northern Province"
+    },
+    {
+     "list_name": "adm1",
+     "name": "south",
+     "label::English (en)": "Southern Province"
+    },
+    {
+     "list_name": "adm2",
+     "name": "musanze",
+     "label::English (en)": "Musanze",
+     "adm1": "north"
+    },
+    {
+     "list_name": "adm2",
+     "name": "burera",
+     "label::English (en)": "Burera",
+     "adm1": "north"
+    },
+    {
+     "list_name": "adm2",
+     "name": "huye",
+     "label::English (en)": "Huye",
+     "adm1": "south"
+    },
+    {
+     "list_name": "adm2",
+     "name": "nyanza",
+     "label::English (en)": "Nyanza",
+     "adm1": "south"
+    },
+    {
+     "list_name": "adm3",
+     "name": "musanze_s1",
+     "label::English (en)": "Sector A (placeholder)",
+     "adm2": "musanze"
+    },
+    {
+     "list_name": "adm3",
+     "name": "burera_s1",
+     "label::English (en)": "Sector B (placeholder)",
+     "adm2": "burera"
+    },
+    {
+     "list_name": "adm3",
+     "name": "huye_s1",
+     "label::English (en)": "Sector C (placeholder)",
+     "adm2": "huye"
+    },
+    {
+     "list_name": "adm3",
+     "name": "nyanza_s1",
+     "label::English (en)": "Sector D (placeholder)",
+     "adm2": "nyanza"
+    },
+    {
+     "list_name": "adm4",
+     "name": "musanze_s1_c1",
+     "label::English (en)": "Cell A1 (placeholder)",
+     "adm3": "musanze_s1"
+    },
+    {
+     "list_name": "adm4",
+     "name": "burera_s1_c1",
+     "label::English (en)": "Cell B1 (placeholder)",
+     "adm3": "burera_s1"
+    },
+    {
+     "list_name": "adm4",
+     "name": "huye_s1_c1",
+     "label::English (en)": "Cell C1 (placeholder)",
+     "adm3": "huye_s1"
+    },
+    {
+     "list_name": "adm4",
+     "name": "nyanza_s1_c1",
+     "label::English (en)": "Cell D1 (placeholder)",
+     "adm3": "nyanza_s1"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "adm_site_type · Where is the interview taking place?",
+   "variables": [
+    "adm_site_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-adm"
+   ],
+   "survey": [
+    {
+     "type": "select_one site_type",
+     "name": "adm_site_type",
+     "label::English (en)": "Where is the interview taking place?"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "site_type",
+     "name": "home",
+     "label::English (en)": "Respondent's home"
+    },
+    {
+     "list_name": "site_type",
+     "name": "field",
+     "label::English (en)": "Field / farm / plot"
+    },
+    {
+     "list_name": "site_type",
+     "name": "office",
+     "label::English (en)": "Office"
+    },
+    {
+     "list_name": "site_type",
+     "name": "workshop",
+     "label::English (en)": "Workshop venue"
+    },
+    {
+     "list_name": "site_type",
+     "name": "phone",
+     "label::English (en)": "Phone (no physical site)"
+    },
+    {
+     "list_name": "site_type",
+     "name": "other",
+     "label::English (en)": "Other"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "adm_study_arm · Study arm",
+   "variables": [
+    "adm_study_arm"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-adm"
+   ],
+   "survey": [
+    {
+     "type": "select_one arm",
+     "name": "adm_study_arm",
+     "label::English (en)": "Study arm",
+     "hint::English (en)": "From the sample list. Leave blank for studies without a control/intervention design."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "arm",
+     "name": "control",
+     "label::English (en)": "Control"
+    },
+    {
+     "list_name": "arm",
+     "name": "intervention",
+     "label::English (en)": "Intervention"
+    }
+   ]
+  }
+ ]
+}

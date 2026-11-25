@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 1 Forms and Deployment</title>
+</head>
+<body>
+<main>
+<h1>Forms and Deployment</h1>
+<p>From the Standardized Survey Vocabulary to a questionnaire running in KoboToolbox</p>
+<p>template · XLSForm · pyxform · Kobo asset · kobo.asset registration</p>
+<p><em>Pipeline explainer 1 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4: forms are now built in the KoboToolbox form builder from the SSV Question Library (26 blocks, collection SSV v1.4), as the guide Designing Forms with the SSV Library shows. This explainer still sets out what a form must look like for the pipeline, using the original scripted test build; the Library's blocks follow the same conventions.</p>
+</blockquote>
+<h2>The pipeline in seven stages</h2>
+<p>This series follows one submission's journey from a question on a tablet to a traffic-lit number on a screen. Each explainer covers one stage in enough depth to reason about it, with the actual code from the repository and worked examples from the test data.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>#</strong></th>
+<th><strong>Stage</strong></th>
+<th><strong>Explainer</strong></th>
+<th><strong>Artifacts</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A questionnaire is built from the vocabulary and deployed</td>
+<td><strong>Forms and Deployment</strong> (this document)</td>
+<td><code>Question Library blocks (library-blocks-v1.4/), kobo.asset</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Submissions are pulled from KoboToolbox and proven complete</td>
+<td>Extraction and Reconciliation</td>
+<td><code>kobo_sync.py, kobo.sync_state, kobo.reconcile_log</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Raw JSON becomes indexed, filterable columns</td>
+<td>The Spine</td>
+<td><code>schema.sql: helpers, kobo.submission</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The crosswalk becomes typed views by canonical name</td>
+<td>Canonical Views</td>
+<td><code>crosswalk_v1.4.csv, generate_views.py, views_v1.4.sql</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Drift and defects are detected and remediated</td>
+<td>Quality Checks and Remediation</td>
+<td><code>checks.sql, ssv.crosswalk, ssv.answers_long</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Respondent rows roll up to three-level KPIs with status</td>
+<td>KPI Queries</td>
+<td><code>org_schema.sql: org.*, ssv.kpi_*</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>The whole chain is exercised with test and demonstration data</td>
+<td>Testing and Demonstration Data</td>
+<td><code>submit_test_data.py, generate_dashboard_dataset.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Delivery to the dashboard — the API and the screens — is documented separately in the <em>KPI Dashboard API Guide</em> and the <em>Mockups Brief</em>.</p>
+<h2>1. The idea in one paragraph</h2>
+<p>A questionnaire is not designed from scratch; it is assembled from the Standardized Survey Vocabulary. Each vocabulary module (ADM, RSP, USE, PER, FRM, …) becomes a Kobo <em>group</em> of the same name, each canonical variable becomes a question of the same name inside it, and each scale in the scale library becomes a choice list. A project adds its own questions in its own groups. The result is an XLSForm — three spreadsheet tabs — that pyxform validates and KoboToolbox deploys as an <em>asset</em> with a UID. Registering that UID in <code>kobo.asset</code>, linked to a project, is what connects a form to the warehouse. Everything downstream depends on one property this stage guarantees: the answer to a canonical question always arrives at a predictable path, <code>&lt;module&gt;/&lt;variable&gt;</code>.</p>
+<aside><strong>Rule of thumb:</strong> Module = Kobo group, variable = question name, scale = choice list. Keep that, and the spine, the views and the KPIs work for a form nobody has seen before.</aside>
+<h2>2. The XLSForm: three tabs</h2>
+<p>XLSForm is the spreadsheet dialect KoboToolbox (and ODK) compiles into a form. Three tabs matter:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tab</strong></th>
+<th><strong>Holds</strong></th>
+<th><strong>Columns the template uses</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>survey</code></td>
+<td>One row per question, group boundary or repeat boundary, in order.</td>
+<td><code>type, name, label::English (en), hint, required, relevant, constraint, constraint_message::English (en), appearance, choice_filter, repeat_count, calculation</code></td>
+</tr>
+<tr>
+<td><code>choices</code></td>
+<td>The option lists: one row per option, keyed by list name.</td>
+<td><code>list_name, name, label, adm1 (for cascades)</code></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Form-level metadata.</td>
+<td><code>form_title, form_id, version, default_language, style</code></td>
+</tr>
+</tbody>
+</table>
+<p>The repository builds its forms with a small Python script (<code>build_test_forms_abc.py</code>) rather than by hand, so the conventions below are code, not guidance. The administration block every form starts with:</p>
+<blockquote>
+<pre><code>ADM_CORE = [
+    r("begin_group", "adm", "Administration"),
+    r("select_one enumerators", "adm_enum_id", "Enumerator: select your name", required="yes"),
+    r("select_one yes_no", "adm_consent", "Consent: ... Does the respondent agree to participate?", required="yes"),
+    r("select_one mode", "adm_mode", "How is this interview administered?", required="yes"),
+    r("select_one adm1", "adm_adm1", "Province", required="yes"),
+    r("select_one adm2", "adm_adm2", "District", required="yes", cfilter="adm1=${adm_adm1}"),
+    r("select_one arm", "adm_study_arm", "Study arm", hint="From the sample list."),
+    r("end_group"),
+]</code></pre>
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>Read the paths off it: the consent question is <code>adm/adm_consent</code>, the district is <code>adm/adm_adm2</code> — exactly the paths the spine's generated columns expect (explainer 3). The variable names repeat the module prefix (<code>adm_</code>) deliberately: a name is unambiguous even when seen without its group, in an export or a log.</p>
+<h2>3. The vocabulary's conventions, as XLSForm mechanics</h2>
+<p>Each convention in the vocabulary document corresponds to one XLSForm feature. Knowing the mapping is what lets a form designer honor the convention without memorizing it.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Convention</strong></th>
+<th><strong>XLSForm mechanism</strong></th>
+<th><strong>Example from the test forms</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consent gates the interview</td>
+<td><code>relevant</code> on every substantive group</td>
+<td><code>relevant="${adm_consent}='yes'"</code></td>
+</tr>
+<tr>
+<td>Reserved codes −97/−98/−99 are allowed answers</td>
+<td><code>constraint</code> that admits the codes beside the valid range, with a message</td>
+<td><code>. = -98 or . = -99 or (. &gt;= 16 and . &lt;= 120)</code></td>
+</tr>
+<tr>
+<td>Recall window in the name</td>
+<td>Naming only — the name carries the window so no one has to read the label</td>
+<td><code>eco_rev_product_12m, mon_reg_2w</code></td>
+</tr>
+<tr>
+<td>Counts as total + male + female</td>
+<td><code>constraint</code> enforcing the identity at capture time</td>
+<td><code>. + ${mon_reg_m} = ${mon_reg_total}</code></td>
+</tr>
+<tr>
+<td>Gazetteer cascade (province → district)</td>
+<td><code>choice_filter</code> against an attribute column on the choices tab</td>
+<td><code>choice_filter: adm1=${adm_adm1}</code></td>
+</tr>
+<tr>
+<td>Scales S1–S32 as choice lists</td>
+<td>One list per scale, option codes = scale points</td>
+<td><code>s9: 7 Daily … 5 Weekly … 0 Never</code></td>
+</tr>
+<tr>
+<td>Skip logic for follow-ups</td>
+<td><code>relevant</code> on the follow-up question</td>
+<td><code>relevant="${use_freq}='0' or … '2'" (non-use reasons only for rare users)</code></td>
+</tr>
+<tr>
+<td>Consent-waived administrative mode</td>
+<td><code>calculate</code> sets the mode; no consent question exists</td>
+<td><code>r("calculate", "adm_mode", calc="'monitoring'")</code></td>
+</tr>
+<tr>
+<td>Repeat groups sized by a gate integer</td>
+<td><code>repeat_count</code> bound to the preceding count question</td>
+<td><code>begin_repeat frm_livestock, rcount="${frm_livestock_n}"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Two of these deserve emphasis because the warehouse relies on them. The total + m + f constraint means <em>check #4</em> in the quality suite should always return zero rows — a violation there means a form bypassed the constraint. And the consent-waived mode is why <code>consent</code> is three-valued in the spine: a monitoring form never asks, so its records carry NULL, and the KPI queries keep them.</p>
+<h3>The repeat group, end to end</h3>
+<blockquote>
+<pre><code>r("integer",      "frm_livestock_n", "How many kinds of livestock do you keep?", constraint=". &gt;= 0 and . &lt;= 5"),
+r("begin_repeat", "frm_livestock",   "Livestock kept", rcount="${frm_livestock_n}"),
+r("select_one species", "lvstk_species", "Species", required="yes"),
+r("integer",      "lvstk_n",         "How many do you keep?", required="yes", constraint=". &gt;= 1 and . &lt;= 500"),
+r("end_repeat"),</code></pre>
+
+
+
+
+</blockquote>
+<p>The gate integer (<code>frm_livestock_n</code>) and the repeat are both canonical: the crosswalk maps the gate as an ordinary numeric variable and the repeat's questions with <code>repeat_group = frm/frm_livestock</code>. The API delivers the instances as an array under <code>frm/frm_livestock</code>, and explainer 4 shows how that becomes a child view.</p>
+<h2>4. Validation before deployment</h2>
+<p>Every generated form is validated with <code>pyxform</code> — the same compiler KoboToolbox runs on upload — before it goes anywhere:</p>
+<blockquote>
+<pre><code>python3 build_test_forms_abc.py            # writes ssv_tpl_a_adoption.xlsx, _b_, _c_
+xls2xform ssv_tpl_b_baseline.xlsx /tmp/b.xml   # pyxform: errors here are errors in Kobo</code></pre>
+
+</blockquote>
+<p>One lesson from the test build is worth recording: a <code>constraint_message</code> column without a language suffix compiles with warnings and can render inconsistently, so the template uses <code>constraint_message::English (en)</code> and <code>label::English (en)</code> throughout. The columns are language-tagged even for a monolingual form because the vocabulary treats English as canonical and other languages (Kinyarwanda in the Rwanda instruments) as translation columns added beside it.</p>
+<aside><strong>What validation does not catch:</strong> A question whose name deviates from the vocabulary compiles perfectly. TPL-B's planted defect — use_frequency instead of use_freq — is a valid form. Only the drift check after the first sync (explainer 5) sees it, which is why the pipeline treats naming drift as a data-quality event, not a form-design error.</aside>
+<h2>5. Deploying to KoboToolbox</h2>
+<ol type="1">
+<li><p>Upload the XLSForm in the KoboToolbox project view (New → Upload an XLSForm). Kobo compiles it and shows the questions.</p></li>
+<li><p>Deploy. From this point the form is an <em>asset</em> with a UID — the <code>aXXXXXXXXXXXXXXXXXXXXXX</code> string in its URL. Two identifiers now exist and must not be confused: the XLSForm's <code>form_id</code> (from the settings tab) and the asset UID. On hosted KoboToolbox everything the warehouse does — API extraction, programmatic submission — uses the <strong>asset UID</strong>.</p></li>
+<li><p>Note the version. The settings tab's <code>version</code> (e.g. <code>2026082801</code>) is stamped on every submission as <code>__version__</code> and lands in the spine as <code>version_uid</code>. Bump it on every redeployment; it is how a later analyst knows which deployment produced a record.</p></li>
+<li><p>Register the asset in the warehouse, linked to its project:</p></li>
+</ol>
+<blockquote>
+<pre><code>INSERT INTO kobo.asset (asset_uid, survey_code, title, vocab_version, project_id)
+VALUES ('aXXXXXXXXXXXXXXXXXXXXXX', 'TPL-B', 'Baseline household survey', '1.1', 'DEX-01');</code></pre>
+
+</blockquote>
+<p>The <code>project_id</code> link is not decoration: the KPI views join <code>kobo.asset → org.project → org.program</code>, so an asset without a project is extracted and viewable but contributes to no KPI. That is also how the PoC test forms are kept out of the dashboard while remaining in the warehouse.</p>
+<p>Forms built from the Library stamp every record with <code>adm_ssv_version</code> (since v1.3); set <code>vocab_version</code> in <code>kobo.asset</code> to the same value, for example '1.4'. Forms without a respondent (trial-plot visits, event reports) declare the core fields they leave out in a calculate named <code>ssv_exempt</code>, which the core-field check reads (explainer 5, check 8).</p>
+<h3>Redeployments and path changes</h3>
+<p>Editing a deployed form and redeploying keeps the asset UID and produces a new version. Renaming or moving a question changes its path for submissions from that version on; record the mapping in <code>kobo.asset_version.path_changes</code> and, if the old and new paths must be read as one variable, add both to the crosswalk (explainer 4, multi-path variables). Never edit the stored JSON to "fix" old submissions.</p>
+<h2>6. Core and extension: what a project may change</h2>
+<p>The template is a core plus extensions. The three test forms show the intended freedom:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Form</strong></th>
+<th><strong>Core modules</strong></th>
+<th><strong>Project extensions</strong></th>
+<th><strong>What it exercises</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TPL-A adoption follow-up</code></td>
+<td>ADM, RSP, USE, PER, OUT, CMP</td>
+<td>per_ease, cmp_prefer_by_purpose (added to the crosswalk); <code>use_voice_notes</code> (deliberately not)</td>
+<td>A genuinely new concept surfacing in the drift report as a v1.2 candidate</td>
+</tr>
+<tr>
+<td><code>TPL-B baseline household</code></td>
+<td>ADM, RSP, HHD, FRM, FSN, ECO, USE, PER</td>
+<td>frm_livestock repeat; planted defect <code>use_frequency</code></td>
+<td>Repeat-group child views; remediation via a crosswalk row</td>
+</tr>
+<tr>
+<td><code>TPL-C agent monitoring</code></td>
+<td>ADM (consent-waived), RSP (roster id), MON</td>
+<td>Sex-disaggregated counts with total = m + f</td>
+<td>Three-state consent; count integrity check</td>
+</tr>
+</tbody>
+</table>
+<p>The rules a project follows when extending:</p>
+<ul>
+<li><p>Keep the core modules' groups and question names exactly; add nothing inside them that is not in the vocabulary.</p></li>
+<li><p>Put study questions in the study's own group, named with the study's code (for example <code>abf_app_language</code>), never with a module prefix: the prefix tells the warehouse a question belongs to the vocabulary. A concept that recurs across projects is proposed for the next vocabulary version (part 6 of the guide).</p></li>
+<li><p>Expect new questions to appear in the drift report after the first sync. That is the intended route to the vocabulary: a data manager either maps them (a crosswalk row) or proposes them for the next vocabulary version.</p></li>
+<li><p>Do not reuse a canonical name for a different meaning, and do not rename a canonical question — both defeat cross-form comparison, which is the point of the vocabulary.</p></li>
+</ul>
+<aside><strong>Where to go next:</strong> Explainer 2 — <em>Extraction and Reconciliation</em> — follows the deployed form's submissions through the REST API into <code>kobo.submission</code>.</aside>
+
+</main>
+</body>
+</html>

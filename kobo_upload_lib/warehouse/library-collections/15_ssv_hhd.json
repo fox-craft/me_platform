@@ -1,0 +1,181 @@
+{
+ "name": "SSV v1.2 · 15 HHD — Household demography and composition",
+ "module": "HHD",
+ "order": 15,
+ "prefix": "hhd_",
+ "description": "Standardized Survey Vocabulary v1.2, Module HHD (Household demography and composition). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/15_ssv_hhd_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "hhd_head · Household headship: respondent is head (or joint head / spouse of hea…",
+   "variables": [
+    "hhd_head"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "hhd_head",
+     "label::English (en)": "Household headship: respondent is head (or joint head / spouse of head / other member); head's name, sex, age where the head is not the respondent",
+     "hint::English (en)": "Sources: FBL, AOS, RED, TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "hhd_type · Household type: adults live together / single–divorced–widowed / spou…",
+   "variables": [
+    "hhd_type"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd"
+   ],
+   "survey": [
+    {
+     "type": "select_one hhd_type",
+     "name": "hhd_type",
+     "label::English (en)": "Household type: adults live together / single–divorced–widowed / spouse works away / another adult in charge / child-headed",
+     "hint::English (en)": "Sources: RED, TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "hhd_type",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "hhd_type",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "hhd_type",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "hhd_size · How many people live in this household (sharing meals)?",
+   "variables": [
+    "hhd_size"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "hhd_size",
+     "label::English (en)": "How many people live in this household (sharing meals)?",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 1 and . <= 30)",
+     "constraint_message::English (en)": "1-30, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "hhd_comp · [DESIGN REQUIRED] Composition counts by sex × age band (bands fixed: <7, 7–14…",
+   "variables": [
+    "hhd_comp"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "hhd_comp_design",
+     "label::English (en)": "[DESIGN REQUIRED] hhd_comp: Composition counts by sex × age band (bands fixed: <7, 7–14, 15–24, 25–64, >64 or study equivalent)",
+     "hint::English (en)": "Response set: Integer grid. Build this structure per study, keeping the 'hhd_comp' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "hhd_migrant · Migrant-labor status: whether adult members work away from home > 3 m…",
+   "variables": [
+    "hhd_migrant"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd"
+   ],
+   "survey": [
+    {
+     "type": "select_one hhd_migrant",
+     "name": "hhd_migrant",
+     "label::English (en)": "Migrant-labor status: whether adult members work away from home > 3 months/year",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "hhd_migrant",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "hhd_migrant",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "hhd_migrant",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "hhd_max_educ · [DESIGN REQUIRED] Highest education attained by any household member",
+   "variables": [
+    "hhd_max_educ"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-hhd",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "hhd_max_educ_design",
+     "label::English (en)": "[DESIGN REQUIRED] hhd_max_educ: Highest education attained by any household member",
+     "hint::English (en)": "Response set: As rsp_educ. Build this structure per study, keeping the 'hhd_max_educ' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+adm,adm_adm4_oth,adm/adm_adm4_oth,,text,,n,Village not on the gazetteer (other/specify)
+adm,adm_adm5,adm/adm_adm5,,text,,n,Administrative unit level 5 (village) — Uganda per-country extension
+kn,kn_problem_seen_2y,kn/kn_problem_seen_2y,,yesno,S1,n,Problem observed in own context last 2 years (recall window in the name)
+tec,tec_skill_self,tec/tec_skill_self,,numeric,S13,n,Self-rated confidence using digital tools (S13 5-point)
+use,use_adherence,use/use_adherence,,yesno,S1,n,Followed the tool's recommended steps
+use,use_intent,use/use_intent,,numeric,S28,n,Intention to use / continue using (S28 4-point; S1 short form on the AC form)
+use,use_tool_main,use/use_tool_main,,text,,n,Tool used most (from the study's tool list)
+per,per_info_sharing,per/per_info_sharing,,numeric,S3,n,Agreement that the tool eases farmer-to-farmer information sharing (S3)
+per,per_knowledge_change,per/per_knowledge_change,,yesno,S1,n,Knowledge increased vs before (S1 short form of the 5-point scale)
+out,out_problem_status,out/out_problem_status,,text,,n,Current problem status: resolved / persisting / never
+out,out_change_incidence,out/out_change_incidence,,numeric,S19,n,Direction of change in problem incidence (S19)
+out,out_change_production,out/out_change_production,,numeric,S19,n,Direction of change in production (S19)
+out,out_change_income,out/out_change_income,,numeric,S19,n,Direction of change in household income (S19)
+out,out_attrib_knowledge,out/out_attrib_knowledge,,select_multiple,,n,Attribution of the knowledge change (multi)
+out,out_attrib_knowledge_oth,out/out_attrib_knowledge_oth,,text,,n,Other attribution (specify)
+out,out_attrib_incidence,out/out_attrib_incidence,,select_multiple,,n,Attribution of the incidence change (multi)
+out,out_attrib_incidence_oth,out/out_attrib_incidence_oth,,text,,n,Other attribution (specify)
+out,out_attrib_production,out/out_attrib_production,,select_multiple,,n,Attribution of the production change (multi)
+out,out_attrib_production_oth,out/out_attrib_production_oth,,text,,n,Other attribution (specify)
+out,out_attrib_income,out/out_attrib_income,,select_multiple,,n,Attribution of the income change (multi)
+out,out_attrib_income_oth,out/out_attrib_income_oth,,text,,n,Other attribution (specify)
+out,fis_food_impact_band,out/fis_food_impact_band,,numeric,,y,STUDY EXTENSION (FIS): net impact on food availability in the study's own bands; not S16; feeds no KPI
+rsp,rsp_role_oth,rsp/rsp_role_oth,,text,,n,Other respondent role (specify)
+rsp,rsp_group_member,rsp/rsp_group_member,,yesno,S1,n,Member of a producer organisation / group / cooperative
+rsp,rsp_group_type,rsp/rsp_group_type,,text,,n,Type of group (coded)
+rsp,rsp_group_name,rsp/rsp_group_name,,text,,n,Name of the group
+rsp,rsp_is_beneficiary,rsp/rsp_is_beneficiary,,yesno,S1,n,Respondent is the registered beneficiary (no = proxy; bnf_ mirror filled)
+rsp,bnf_name,rsp/bnf_name,,text,,n,Beneficiary name (proxy mirror)
+rsp,bnf_sex,rsp/bnf_sex,,text,,n,Beneficiary sex (proxy mirror; use for sex disaggregation when the respondent is a proxy)
+rsp,bnf_age,rsp/bnf_age,,numeric,,n,Beneficiary age (proxy mirror)
+rsp,bnf_marital,rsp/bnf_marital,,text,,n,Beneficiary marital status (proxy mirror)
+rsp,bnf_marital_oth,rsp/bnf_marital_oth,,text,,n,Other marital status (specify)
+rsp,bnf_educ_years,rsp/bnf_educ_years,,numeric,,n,Beneficiary completed years of schooling (proxy mirror)
+hhd,hhd_head_name,hhd/hhd_head_name,,text,,n,Name of the household head when the respondent is not the head
+exp,exp_receiver_present,exp/exp_receiver_present,,yesno,S1,n,Distribution: the intended receiver was available
+exp,exp_materials_qty_booklet,exp/exp_materials_qty_booklet,,numeric,,n,Distribution: booklets handed over
+exp,exp_materials_qty_poster_small,exp/exp_materials_qty_poster_small,,numeric,,n,Distribution: small posters handed over
+exp,exp_materials_qty_poster_large,exp/exp_materials_qty_poster_large,,numeric,,n,Distribution: big posters handed over
+exp,exp_materials_received,exp/exp_materials_received,,yesno,S1,n,Derived: any materials handed over (a KPI-map candidate for the inclusive reading of KPI 6; not exp_registered)
+nds,nds_useful,nds/nds_useful,,yesno,S1,n,Intervention/materials useful to the respondent and their constituency
+nds,nds_useful_why,nds/nds_useful_why,,select_multiple,,n,Why useful (multi)
+nds,nds_useful_oth,nds/nds_useful_oth,,text,,n,Other reason (specify)
+nds,nds_more,nds/nds_more,,yesno,S1,n,Wants more of the intervention
+nds,nds_freq_needed,nds/nds_freq_needed,,text,,n,How often the intervention would be useful (S9 codes plus one_time; kept as text because of the extra code)
+nds,nds_reach_est_farmers,nds/nds_reach_est_farmers,,numeric,,n,Estimated farmers to reach in the respondent's area
+nds,nds_reach_known_farms,nds/nds_reach_known_farms,,yesno,S1,n,Knows the number of farms in the area
+nds,nds_reach_est_farms,nds/nds_reach_est_farms,,numeric,,n,Estimated number of farms in the area
+nds,nds_reach_known_area,nds/nds_reach_known_area,,yesno,S1,n,Knows the total area of those farms
+nds,nds_reach_est_area,nds/nds_reach_est_area,,numeric,,n,Estimated total area of those farms (unit in nds_reach_area_unit)
+nds,nds_reach_area_unit,nds/nds_reach_area_unit,,text,,n,Unit of nds_reach_est_area (ha / acre)
+nds,nds_open,nds/nds_open,,text,,n,Other needs (open)
+frm,frm_land_owned,frm/frm_land_owned,,numeric,,n,Land owned (unit in frm_land_unit)
+frm,frm_land_leased_in,frm/frm_land_leased_in,,numeric,,n,Land leased in (unit in frm_land_unit)
+frm,frm_land_leased_out,frm/frm_land_leased_out,,numeric,,n,Land leased out (unit in frm_land_unit)
+frm,frm_land_other,frm/frm_land_other,,numeric,,n,Land in other uses (unit in frm_land_unit)
+frm,ay_crop,frm/frm_area_yield/ay_crop,frm/frm_area_yield,text,,n,Area/yield roster: crop (repeat)
+frm,ay_season,frm/frm_area_yield/ay_season,frm/frm_area_yield,text,,n,Area/yield roster: season code (repeat)
+frm,ay_area,frm/frm_area_yield/ay_area,frm/frm_area_yield,numeric,,n,Area/yield roster: area under the crop (repeat)
+frm,ay_area_unit,frm/frm_area_yield/ay_area_unit,frm/frm_area_yield,text,,n,Area/yield roster: unit (repeat)
+frm,ay_yield_kg,frm/frm_area_yield/ay_yield_kg,frm/frm_area_yield,numeric,,n,Area/yield roster: yield in kg (repeat)
+frm,prc_crop,frm/frm_practice/prc_crop,frm/frm_practice,text,,n,Practice roster: crop (repeat)
+frm,prc_season,frm/frm_practice/prc_season,frm/frm_practice,text,,n,Practice roster: season code (repeat)
+frm,prc_code,frm/frm_practice/prc_code,frm/frm_practice,text,,n,Practice roster: practice code from the canonical practice codelist (repeat)
+frm,prc_applied,frm/frm_practice/prc_applied,frm/frm_practice,yesno,S1,n,Practice roster: applied in this crop and season (repeat) — the KPI 12 variable for practice-adoption surveys
+frm,prc_area,frm/frm_practice/prc_area,frm/frm_practice,numeric,,n,Practice roster: area under the practice (repeat)
+frm,prc_area_unit,frm/frm_practice/prc_area_unit,frm/frm_practice,text,,n,Practice roster: unit (repeat)
+frm,prc_dm,frm/frm_practice/prc_dm,frm/frm_practice,text,,n,Practice roster: decision-maker (gen_decider companion; repeat)
+frm,prc_detail,frm/frm_practice/prc_detail,frm/frm_practice,text,,n,Practice roster: varieties / products / other practice (repeat)
+frm,tree_species,frm/frm_trees/tree_species,frm/frm_trees,text,,n,Tree roster: species (repeat)
+frm,tree_species_oth,frm/frm_trees/tree_species_oth,frm/frm_trees,text,,n,Tree roster: other species (specify)
+frm,tree_n,frm/frm_trees/tree_n,frm/frm_trees,numeric,,n,Tree roster: number of trees (repeat)
+eco,inc_season,eco/eco_inc_seasonal/inc_season,eco/eco_inc_seasonal,text,,n,Seasonal income: season code (repeat)
+eco,inc_source,eco/eco_inc_seasonal/inc_source,eco/eco_inc_seasonal,text,,n,Seasonal income: on_farm / off_farm (repeat)
+eco,inc_amount,eco/eco_inc_seasonal/inc_amount,eco/eco_inc_seasonal,numeric,,n,Seasonal income: amount in local currency (repeat)
+res,res_shock_12m,res/res_shock_12m,,select_multiple,,n,Shocks experienced in the last 12 months (standard 16-item list + none)
+res,res_severity,res/res_severity,,numeric,S24,n,Severity of shock impact on food consumption (S24)
+res,res_coping,res/res_coping,,text,,n,Coping measures (open)
+res,res_ability_now,res/res_ability_now,,numeric,S19,n,"Ability to meet food needs now vs before the shocks (S19, 3 points used)"
+res,res_ability_next,res/res_ability_next,,numeric,S19,n,"Expected ability to meet food needs next year (S19, 3 points used)"
+eco,eco_inc_seasonal_n,eco/eco_inc_seasonal_n,,numeric,,n,Derived: number of seasonal-income rows recorded

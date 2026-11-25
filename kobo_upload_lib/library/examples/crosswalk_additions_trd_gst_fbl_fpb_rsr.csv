@@ -1,0 +1,188 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+rsp,gst_demo_hosted,rsp/gst_demo_hosted,,yesno,S1,n,2.4 Has the farmer hosted a demo garden before? [GST]
+rsp,rsp_marital_oth,rsp/rsp_marital_oth,,text,,n,Other (specify) [GST]
+eco,eco_farming_type,eco/eco_farming_type,,text,,n,2.2 Type of farming involved in [GST]
+frm,frm_varieties,frm/frm_varieties,,select_multiple,,n,"3.6 Major coffee varieties planted [GST, FBL]"
+frm,frm_varieties_oth,frm/frm_varieties_oth,,text,,n,"Other (specify) [GST, FBL]"
+plt,plt_area,plt/plt_area,,numeric,,y,3.3 Total land under coffee the farmer is willing to offer for the coffee demo (acres) [GST]
+plt,plt_stand,plt/plt_stand,,numeric,,y,3.4 Total number of coffee bushes [GST]
+plt,plt_stand_value,plt/plt_stand_value,,numeric,,y,3.5 Estimated spacing between coffee stems (metres) [GST]
+plt,plt_age,plt/plt_age,,numeric,,y,3.7 Average age of the coffee bushes (years) [GST]
+plt,plt_intercrops,plt/plt_intercrops,,select_multiple,,n,3.8 Intercrops present in the coffee [GST]
+plt,plt_canopy,plt/plt_canopy,,numeric,S36,y,3.9 Assess canopy closure [GST]
+plt,plt_context_landuse,plt/plt_context_landuse,,select_multiple,,n,3.10 Land use around the plot [GST]
+plt,plt_context_landuse_oth,plt/plt_context_landuse_oth,,text,,n,Other land use (specify) [GST]
+plt,plt_mgmt,plt/plt_mgmt,,numeric,S37,y,3.11 General management status of the plot [GST]
+plt,plt_context_adjacent,plt/plt_context_adjacent,,yesno,S1,n,4.1 Does the farmer have a connecting plot which is not part of the demo plot? [GST]
+plt,plt_context_access,plt/plt_context_access,,yesno,S1,n,4.2 Is the plot accessible? [GST]
+plt,plt_observation,plt/plt_observation,,text,,n,4.3 General observation of the plot [GST]
+rsp,fbl_educ_level,rsp/fbl_educ_level,,text,,n,What level of schooling has the respondent completed? [FBL]
+rsp,rsp_lang,rsp/rsp_lang,,select_multiple,,n,"Which languages does the respondent speak? [FBL, FPB]"
+rsp,rsp_lang_oth,rsp/rsp_lang_oth,,text,,n,"Other language (specify) [FBL, FPB]"
+rsp,rsp_group_type_oth,rsp/rsp_group_type_oth,,text,,n,Other group (specify) [FBL]
+hhd,hhd_head_sex,hhd/hhd_head_sex,,text,,n,Is the household head male or female? [FBL]
+hhd,hhd_head_age,hhd/hhd_head_age,,numeric,,y,How old is the household head? [FBL]
+hhd,hhd_head_marital,hhd/hhd_head_marital,,text,,n,Is the household head married or single? [FBL]
+hhd,hhd_migrant,hhd/hhd_migrant,,text,,n,Does the household head or their spouse live and work away from home for more than 3 months a year? [FBL]
+hhd,hhd_f_u4,hhd/hhd_f_u4,,numeric,,y,How many girls or women aged 3 or under live in this household? [FBL]
+hhd,hhd_m_u4,hhd/hhd_m_u4,,numeric,,y,How many boys or men aged 3 or under live in this household? [FBL]
+hhd,hhd_f_4_15,hhd/hhd_f_4_15,,numeric,,y,How many girls or women aged 4 to 15 live in this household? [FBL]
+hhd,hhd_m_4_15,hhd/hhd_m_4_15,,numeric,,y,How many boys or men aged 4 to 15 live in this household? [FBL]
+hhd,hhd_f_16_30,hhd/hhd_f_16_30,,numeric,,y,How many girls or women aged 16 to 30 live in this household? [FBL]
+hhd,hhd_m_16_30,hhd/hhd_m_16_30,,numeric,,y,How many boys or men aged 16 to 30 live in this household? [FBL]
+hhd,hhd_f_31_60,hhd/hhd_f_31_60,,numeric,,y,How many girls or women aged 31 to 60 live in this household? [FBL]
+hhd,hhd_m_31_60,hhd/hhd_m_31_60,,numeric,,y,How many boys or men aged 31 to 60 live in this household? [FBL]
+hhd,hhd_f_61p,hhd/hhd_f_61p,,numeric,,y,How many girls or women over 60 live in this household? [FBL]
+hhd,hhd_m_61p,hhd/hhd_m_61p,,numeric,,y,How many boys or men over 60 live in this household? [FBL]
+eco,eco_credit,eco/eco_credit,,yesno,S1,n,"In the last 12 months, has anyone in this household borrowed money from another person or institution? [FBL]"
+eco,eco_credit_type,eco/eco_credit_type,,text,,n,"From whom? (if several, the main source) [FBL]"
+eco,eco_credit_noreason,eco/eco_credit_noreason,,text,,n,What is the main reason your household did not borrow? [FBL]
+eco,eco_assets,eco/eco_assets,,select_multiple,,n,"Does your household have any means of transport? [FBL, FPB]"
+frm,fbl_land_tenure,frm/fbl_land_tenure,,select_multiple,,n,"Does your household farm its own land, rented land, or communal land? [FBL]"
+frm,fbl_intercrops,frm/fbl_intercrops,,select_multiple,,n,Which crops did you intercrop with banana in the last 12 months? [FBL]
+frm,fbl_intercrops_oth,frm/fbl_intercrops_oth,,text,,n,Other (specify) [FBL]
+frm,fbl_seed_exchange,frm/fbl_seed_exchange,,yesno,S1,n,"In the past 24 months, have you received or given banana planting material? [FBL]"
+frm,frm_seed_system,frm/frm_seed_system,,select_multiple,,n,"Who gave you planting material, or to whom did you give it? [FBL]"
+frm,frm_inputs,frm/frm_inputs,,select_multiple,,n,Has your household used any inputs on its crops? Which ones? [FBL]
+frm,fbl_banana_tenure,frm/fbl_banana_tenure,,select_multiple,,n,"Does your household grow banana on its own land, rented land, or communal land? [FBL]"
+frm,fbl_banana_plots,frm/fbl_banana_plots,,numeric,,y,How many plots does your household grow banana on? [FBL]
+frm,fbl_banana_walk_near,frm/fbl_banana_walk_near,,numeric,,y,How long does it take to walk to your nearest banana plot (minutes)? [FBL]
+frm,fbl_banana_walk_far,frm/fbl_banana_walk_far,,numeric,,y,How long does it take to walk to your farthest banana plot (minutes)? [FBL]
+frm,frm_land_banana,frm/frm_land_banana,,numeric,,y,How much land does your household have under banana? [FBL]
+frm,fbl_banana_types,frm/fbl_banana_types,,select_multiple,,n,Which types of banana are grown on your land? [FBL]
+frm,frm_labor_src,frm/frm_labor_src,,select_multiple,,n,"Who works your land: only household members, or others too? Think of crops, animals and all farm work. [FBL]"
+gen,gen_land_owner,gen/gen_land_owner,,text,,n,Who in this household mainly owns the land under banana? [FBL]
+kno,fbl_bxw_ever,kno/fbl_bxw_ever,,yesno,S1,n,Have you had BXW problems in your banana? [FBL]
+kno,fbl_diseases,kno/fbl_diseases,,select_multiple,,n,Have you ever had any of these diseases or pests in your banana? [FBL]
+kno,fbl_diseases_oth,kno/fbl_diseases_oth,,text,,n,Other (specify) [FBL]
+kno,fbl_bxw_spread,kno/fbl_bxw_spread,,select_multiple,,n,Can you tell me what causes BXW to spread? [FBL]
+kno,fbl_bxw_spread_oth,kno/fbl_bxw_spread_oth,,text,,n,Other (specify) [FBL]
+kno,kno_incidence,kno/kno_incidence,,text,,n,"Recently, in the last 12 months, have you seen BXW in your banana? [FBL]"
+kno,kno_incidence_n,kno/kno_incidence_n,,numeric,,y,"In total, how many times did you see BXW in one or more of your banana plots in the past 2 years? [FBL]"
+kno,fbl_bxw_6y_n,kno/fbl_bxw_6y_n,,numeric,,y,"In total, how many times did you see BXW in one or more of your banana plots in the past 6 years? [FBL]"
+kno,fbl_nbr_bxw_24m,kno/fbl_nbr_bxw_24m,,yesno,S1,n,"As far as you remember, have any of your neighbours had BXW in their banana in the past 24 months? [FBL]"
+out,fbl_control_plan,out/fbl_control_plan,,select_multiple,,n,How do you plan to control the BXW in your banana now? [FBL]
+out,fbl_control_plan_oth,out/fbl_control_plan_oth,,text,,n,Other (specify) [FBL]
+out,fbl_prevent_known,out/fbl_prevent_known,,select_multiple,,n,Which other measures to prevent BXW do you know? [FBL]
+out,fbl_prevent_known_oth,out/fbl_prevent_known_oth,,text,,n,Other (specify) [FBL]
+out,fbl_ability_prevent,out/fbl_ability_prevent,,numeric,,y,"On a scale of 1 to 5, how would you rate your ability to prevent BXW in your household? [FBL]"
+out,fbl_barriers,out/fbl_barriers,,select_multiple,,n,What are the 3 main barriers you face in controlling and preventing BXW in your banana? [FBL]
+out,fbl_barriers_oth,out/fbl_barriers_oth,,text,,n,Other (specify) [FBL]
+out,fbl_control_known,out/fbl_control_known,,select_multiple,,n,Which methods of controlling BXW do you know? [FBL]
+out,fbl_control_known_oth,out/fbl_control_known_oth,,text,,n,Other (specify) [FBL]
+out,cc_method,out/fbl_control_cost/cc_method,out/fbl_control_cost,text,,n,Control method of this instance: sdsr / field / mat (repeat key) (repeat) [FBL]
+out,cc_label,out/fbl_control_cost/cc_label,out/fbl_control_cost,text,,n,Control method label (repeat) [FBL]
+out,cc_used,out/fbl_control_cost/cc_used,out/fbl_control_cost,yesno,S1,n,Have you ever controlled BXW in your banana by ${cc_label}? (repeat) [FBL]
+out,cc_times_6y,out/fbl_control_cost/cc_times_6y,out/fbl_control_cost,numeric,,y,How many times in the past 6 years did you have to do this? (repeat) [FBL]
+out,cc_plots,out/fbl_control_cost/cc_plots,out/fbl_control_cost,numeric,,y,"The last time, how many of your banana plots had BXW? (repeat) [FBL]"
+out,cc_stems,out/fbl_control_cost/cc_stems,out/fbl_control_cost,numeric,,y,"The last time, how many plants or mats did you uproot? (repeat) [FBL]"
+out,cc_hh_people,out/fbl_control_cost/cc_hh_people,out/fbl_control_cost,numeric,,y,How many household members took part in uprooting? (repeat) [FBL]
+out,cc_hh_days,out/fbl_control_cost/cc_hh_days,out/fbl_control_cost,numeric,,y,For how many days did they work on it? (repeat) [FBL]
+out,cc_hired,out/fbl_control_cost/cc_hired,out/fbl_control_cost,yesno,S1,n,Did you hire paid workers to uproot the diseased plants? (repeat) [FBL]
+out,cc_hired_n,out/fbl_control_cost/cc_hired_n,out/fbl_control_cost,numeric,,y,How many workers did you hire? (repeat) [FBL]
+out,cc_hired_days,out/fbl_control_cost/cc_hired_days,out/fbl_control_cost,numeric,,y,How many days did they work in total? (repeat) [FBL]
+out,cc_wage,out/fbl_control_cost/cc_wage,out/fbl_control_cost,numeric,,y,How much did you pay each worker per day (RWF)? (repeat) [FBL]
+out,cc_months_harvest,out/fbl_control_cost/cc_months_harvest,out/fbl_control_cost,numeric,,y,How many months after uprooting did you harvest a bunch again from the same mat or field? (repeat) [FBL]
+out,cc_replaced,out/fbl_control_cost/cc_replaced,out/fbl_control_cost,yesno,S1,n,"After uprooting the whole field, did you replace the banana with another crop? (repeat) [FBL]"
+out,cc_replaced_crop,out/fbl_control_cost/cc_replaced_crop,out/fbl_control_cost,text,,n,Which crop? (repeat) [FBL]
+out,fbl_ability_control,out/fbl_ability_control,,numeric,,y,"On a scale of 1 to 5, how would you rate your ability to control BXW in your household? [FBL]"
+per,per_report_willing,per/per_report_willing,,numeric,S29,y,Would you report BXW in your own banana to the ministry or district authorities? [FBL]
+per,per_report_willing_nbr,per/per_report_willing_nbr,,numeric,S29,y,Would you quickly tell your neighbours if you saw BXW in their banana? [FBL]
+per,per_report_willing_other,per/per_report_willing_other,,numeric,S29,y,Would you quickly tell the ministry or district authorities if you saw BXW in another farmer's banana? [FBL]
+per,per_report_norm,per/per_report_norm,,numeric,S21,y,"In your area, when other farmers see BXW in their banana, do they tell you? [FBL]"
+per,per_autonomy,per/per_autonomy,,numeric,S33,y,"On a scale of 1 to 5, how much do you depend on others for knowledge and information on banana farming? [FBL]"
+per,per_autonomy_control,per/per_autonomy_control,,numeric,S33,y,"On a scale of 1 to 5, how much do you depend on others for knowledge and information on controlling BXW? [FBL]"
+per,per_autonomy_prevent,per/per_autonomy_prevent,,numeric,S33,y,"On a scale of 1 to 5, how much do you depend on others for knowledge and information on preventing BXW? [FBL]"
+per,per_benefit_labour,per/per_benefit_labour,,numeric,S3,y,It makes it easier for me to find workers for my farm every day [FBL]
+per,per_benefit_time,per/per_benefit_time,,numeric,S3,y,It saves me time [FBL]
+per,per_benefit_money,per/per_benefit_money,,numeric,S3,y,It helps me not to lose money [FBL]
+per,per_benefit_efficient,per/per_benefit_efficient,,numeric,S3,y,It helps me do my farm work well [FBL]
+per,per_benefit_learning,per/per_benefit_learning,,numeric,S3,y,It makes learning modern farming easy and makes me more knowledgeable [FBL]
+per,per_benefit_info_fast,per/per_benefit_info_fast,,numeric,S3,y,It speeds up getting the latest agricultural information [FBL]
+per,per_benefit_social,per/per_benefit_social,,numeric,S3,y,It has improved my relations with others [FBL]
+per,per_benefit_extension,per/per_benefit_extension,,numeric,S3,y,It has brought extension closer to me [FBL]
+per,per_benefit_hazards,per/per_benefit_hazards,,numeric,S3,y,"It is easier to learn about hazards such as drought, pests and diseases [FBL]"
+per,per_benefit_sharing,per/per_benefit_sharing,,numeric,S3,y,It is easier to share knowledge and information with other farmers [FBL]
+per,per_benefit_autonomy,per/per_benefit_autonomy,,numeric,S3,y,I feel more independent in what I do as a farmer [FBL]
+exp,exp_training_n,exp/exp_training_n,,numeric,,y,"How many times? [FBL, FPB]"
+exp,fbl_ext_info,exp/fbl_ext_info,,text,,n,"In the past 2 years, have you received extension information on banana farming from the government or private sector? Who gave it to you? [FBL]"
+tec,tec_electricity,tec/tec_electricity,,text,,n,Does this household have electricity? [FBL]
+tec,tec_electricity_rating,tec/tec_electricity_rating,,numeric,S11,y,How reliable is the electricity? [FBL]
+tec,tec_dev_used_ever,tec/tec_dev_used_ever,,select_multiple,,n,"Which of these ICT devices have you ever used? [FBL, FPB]"
+tec,tec_hh_devices,tec/tec_hh_devices,,select_multiple,,n,"Which of these devices do you or another member of your household own? [FBL, FPB]"
+tec,tec_dev_used_30d,tec/tec_dev_used_30d,,select_multiple,,n,"Which of these ICT devices have you used in the last 30 days? [FBL, FPB]"
+tec,fbl_hh_other_phone,tec/fbl_hh_other_phone,,yesno,S1,n,Does anyone else in your household have a mobile phone? [FBL]
+tec,fbl_phone_used_3m,tec/fbl_phone_used_3m,,yesno,S1,n,Have you used a mobile phone in the past 3 months? [FBL]
+tec,tec_phone_brand,tec/tec_phone_brand,,select_multiple,,n,"Which phone brand do you (or your household) have? [FBL, FPB]"
+tec,tec_phone_brand_oth,tec/tec_phone_brand_oth,,text,,n,"Other brand (specify) [FBL, FPB]"
+tec,tec_sim_own,tec/tec_sim_own,,yesno,S1,n,"Do you have a SIM card? [FBL, FPB]"
+tec,tec_operator,tec/tec_operator,,select_multiple,,n,"Which network operator is your SIM card (or your household's) from? [FBL, FPB]"
+tec,tec_operator_oth,tec/tec_operator_oth,,text,,n,"Other operator (specify) [FBL, FPB]"
+tec,tec_hh_phone_n,tec/tec_hh_phone_n,,numeric,,y,How many mobile phones are there in your household? [FBL]
+tec,tec_borrow_source,tec/tec_borrow_source,,text,,n,"The last time you used a mobile phone, whose phone or SIM card was it? [FBL]"
+tec,tec_borrow_source_oth,tec/tec_borrow_source_oth,,text,,n,Other (specify) [FBL]
+tec,fbl_borrow_relative,tec/fbl_borrow_relative,,select_multiple,,n,Which friend or household member lent it to you? [FBL]
+tec,tec_airtime_1w,tec/tec_airtime_1w,,yesno,S1,n,"Did you have airtime on your phone last week? [FBL, FPB]"
+tec,tec_net_data_use,tec/tec_net_data_use,,yesno,S1,n,"Do you use the internet on your mobile phone? [FBL, FPB]"
+tec,tec_net_data_quality,tec/tec_net_data_quality,,numeric,S11,y,Does the internet work well on your farm (e.g. receiving WhatsApp messages or using Facebook)? [FBL]
+tec,tec_spend_month,tec/tec_spend_month,,numeric,,y,"On average, how much do you spend on calls per month (RWF)? [FBL, FPB]"
+tec,fbl_freq_call,tec/fbl_freq_call,,numeric,S21,y,Making calls [FBL]
+tec,fbl_freq_receive,tec/fbl_freq_receive,,numeric,S21,y,Receiving calls [FBL]
+tec,fbl_freq_missed,tec/fbl_freq_missed,,numeric,S21,y,Seeing missed calls [FBL]
+tec,fbl_freq_sms_send,tec/fbl_freq_sms_send,,numeric,S21,y,Sending text messages [FBL]
+tec,fbl_freq_sms_read,tec/fbl_freq_sms_read,,numeric,S21,y,Receiving text messages [FBL]
+tec,fbl_freq_internet,tec/fbl_freq_internet,,numeric,S21,y,Using the internet [FBL]
+tec,fbl_freq_im,tec/fbl_freq_im,,numeric,S21,y,Sending messages over the internet [FBL]
+tec,fbl_freq_facebook,tec/fbl_freq_facebook,,numeric,S21,y,Using Facebook [FBL]
+tec,fbl_freq_twitter,tec/fbl_freq_twitter,,numeric,S21,y,Using Twitter [FBL]
+tec,fbl_freq_momo_in,tec/fbl_freq_momo_in,,numeric,S21,y,Receiving money by mobile money [FBL]
+tec,fbl_freq_momo_out,tec/fbl_freq_momo_out,,numeric,S21,y,Sending money by mobile money [FBL]
+tec,fbl_freq_social,tec/fbl_freq_social,,numeric,S21,y,"Sharing messages, calls or photos with apps such as Skype, WhatsApp or Telegram [FBL]"
+tec,fbl_freq_radio,tec/fbl_freq_radio,,numeric,S21,y,Listening to the radio or music [FBL]
+tec,fbl_freq_photo,tec/fbl_freq_photo,,numeric,S21,y,Taking photos [FBL]
+tec,fbl_freq_games,tec/fbl_freq_games,,numeric,S21,y,Playing games [FBL]
+tec,fbl_apps_used,tec/fbl_apps_used,,select_multiple,,n,"Do you use any agricultural or other apps on your phone, or one you borrow? [FBL]"
+use,use_services_30d,use/use_services_30d,,select_multiple,,n,"In the last 30 days, have you used a mobile phone or tablet for any of these agricultural services? [FBL]"
+use,alter_name_adv,use/use_advised/alter_name_adv,use/use_advised,text,,n,Name of a person you advised about BXW in the last 3 months (repeat) [FBL]
+use,alter_role_adv,use/use_advised/alter_role_adv,use/use_advised,text,,n,Which kind of person is this? (repeat) [FBL]
+use,alter_role_adv_oth,use/use_advised/alter_role_adv_oth,use/use_advised,text,,n,Other (specify) (repeat) [FBL]
+nds,nds_ict_usecase,nds/nds_ict_usecase,,select_multiple,,n,"Can you think of ways ICT devices such as mobile phones could help you control and prevent BXW in your banana fields? [FBL, FPB]"
+nds,nds_ict_usecase_oth,nds/nds_ict_usecase_oth,,text,,n,"Other (specify) [FBL, FPB]"
+nds,fbl_pref_channel,nds/fbl_pref_channel,,select_multiple,,n,Which communication channel would you prefer for exchanging ideas and knowledge on banana diseases in your village? [FBL]
+nds,fbl_pref_channel_oth,nds/fbl_pref_channel_oth,,text,,n,Other (specify) [FBL]
+cls,cls_debrief_ease,cls/cls_debrief_ease,,numeric,,y,"How easy was it to complete the survey with this person? [FBL, FPB]"
+cls,cls_debrief_trust,cls/cls_debrief_trust,,numeric,,y,"How much do you trust the answers given? [FBL, FPB]"
+rsp,fpb_educ_level,rsp/fpb_educ_level,,text,,n,What level of schooling has the respondent completed? [FPB]
+pro,pro_expertise_crop,pro/pro_expertise_crop,,select_multiple,,n,Which crops do you know most about? [FPB]
+pro,pro_given_training,pro/pro_given_training,,text,,n,"In the past 2 years, have you given training or instructions on banana farming? To whom? [FPB]"
+pro,pro_given_training_n,pro/pro_given_training_n,,numeric,,y,How many times? [FPB]
+pro,pro_given_training_recency,pro/pro_given_training_recency,,numeric,S20,y,When did you last give a training on banana farming? [FPB]
+pro,pro_given_training_bxw,pro/pro_given_training_bxw,,text,,n,"In the past 2 years, have you given extension information on BXW to farmers? To whom? [FPB]"
+pro,pro_given_training_bxw_n,pro/pro_given_training_bxw_n,,numeric,,y,How many times? [FPB]
+pro,pro_given_training_bxw_recency,pro/pro_given_training_bxw_recency,,numeric,S20,y,When did you last give a training on BXW and its prevention? [FPB]
+pro,pro_work_phone,pro/pro_work_phone,,yesno,S1,n,"In your work as a farmer promoter, do you use your mobile phone to exchange information with farmers in your village? [FPB]"
+pro,pro_work_phone_why,pro/pro_work_phone_why,,select_multiple,,n,Which phone functions do you use to exchange information with farmers? [FPB]
+frm,frm_typology,frm/frm_typology,,text,,n,Are you a banana farmer? [FPB]
+kno,fpb_bxw_spread,kno/fpb_bxw_spread,,select_multiple,,n,Can you tell me all the ways you know that BXW spreads? [FPB]
+kno,fpb_bxw_spread_oth,kno/fpb_bxw_spread_oth,,text,,n,Other (specify) [FPB]
+kno,kno_self_level,kno/kno_self_level,,numeric,S26,y,How much do you know about banana farming? [FPB]
+kno,kno_self_level_bxw,kno/kno_self_level_bxw,,numeric,S26,y,How much do you know about BXW? [FPB]
+kno,fpb_detect_conf,kno/fpb_detect_conf,,numeric,,y,How confident are you that you could detect BXW if it were in a farmer's field? [FPB]
+kno,kno_advice_content,kno/kno_advice_content,,select_multiple,,n,"What advice do you give farmers when they tell you, or you see, that there is BXW in their field? [FPB]"
+kno,kno_advice_content_oth,kno/kno_advice_content_oth,,text,,n,Other (specify) [FPB]
+exp,exp_training_bxw,exp/exp_training_bxw,,text,,n,"In the past 2 years, have you received extension information on BXW from the government or private sector? Who gave it to you? [FPB]"
+exp,exp_training_bxw_n,exp/exp_training_bxw_n,,numeric,,y,How many times? [FPB]
+exp,exp_training_bxw_recency,exp/exp_training_bxw_recency,,numeric,S20,y,When did you last receive a training on BXW and its prevention? [FPB]
+tec,fpb_phone_used_3m,tec/fpb_phone_used_3m,,yesno,S1,n,Have you used a mobile phone in the past 3 months? [FPB]
+use,fpb_social_media,use/fpb_social_media,,select_multiple,,n,Which social media do you use at least once a month? [FPB]
+use,fpb_social_media_oth,use/fpb_social_media_oth,,text,,n,Other (specify) [FPB]
+use,fpb_apps_used,use/fpb_apps_used,,select_multiple,,n,"Do you use any agricultural or other apps on your phone, or one you borrow? [FPB]"
+use,fpb_advised_role,use/fpb_advised_role,,text,,n,"Which kind of person were they, mostly? [FPB]"
+nds,fpb_pref_channel,nds/fpb_pref_channel,,select_multiple,,n,"As a farmer promoter, which communication channel would you prefer for exchanging ideas and knowledge on banana diseases in your village? [FPB]"
+nds,fpb_pref_channel_oth,nds/fpb_pref_channel_oth,,text,,n,Other (specify) [FPB]
+cls,cls_recruit_partner,cls/cls_recruit_partner,,yesno,S1,n,"As a farmer promoter, would you be happy to join us in this project? [FPB]"
+cls,cls_recruit_train,cls/cls_recruit_train,,yesno,S1,n,"Would you be ready to be trained on modern mobile-phone technology to collect and share information, and to spend time encouraging farmers to show you everywhere there is BXW in your village? [FPB]"
+kno,kno_event_aware,kno/kno_event_aware,,yesno,S1,n,Are you aware of the upcoming Staff Retreat? [RSR]
+nds,nds_topic_ordinal,nds/nds_topic_ranked/nds_topic_ordinal,nds/nds_topic_ranked,text,,n,Topic ordinal (first/second/third) (repeat) [RSR]
+cls,rsr_icebreakers,cls/rsr_icebreakers,,select_multiple,,n,Select the icebreaker activities that you like the most [RSR]
+cls,rsr_icebreakers_oth,cls/rsr_icebreakers_oth,,text,,n,Kindly provide the other icebreaker activity you love the most [RSR]

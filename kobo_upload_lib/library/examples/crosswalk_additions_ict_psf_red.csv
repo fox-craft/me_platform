@@ -1,0 +1,212 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+adm,rsp_role,adm/rsp_role,,text,,n,Select the type of survey to be conducted [PSF]
+rsp,psf_champion,rsp/psf_champion,,text,,n,Select the scaling champion the enabler works with [PSF]
+rsp,psf_champion_oth,rsp/psf_champion_oth,,text,,n,Write the scaling champion's name [PSF]
+rsp,psf_champion_phone,rsp/psf_champion_phone,,text,,n,Primary phone number of the scaling champion [PSF]
+rsp,psf_champion_village,rsp/psf_champion_village,,text,,n,Village where the scaling champion lives [PSF]
+out,out_skills_applied,out/out_skills_applied,,yesno,S1,n,Did you use the skills that you acquired from the training to support banana farmers in your village? [PSF]
+use,use_supported_n_names,use/use_supported_n_names,,text,,n,Please provide their names and phone numbers so we can follow up [PSF]
+tec,psf_still_use,tec/psf_still_use,,yesno,S1,n,Do you still use the BXW App for BXW control in your farm or in other people's farms? [PSF]
+tec,psf_functions_used,tec/psf_functions_used,,select_multiple,,n,What are the functions of the BXW App that you used recently? [PSF]
+tec,psf_functions_used_oth,tec/psf_functions_used_oth,,text,,n,"Other, specify [PSF]"
+tec,use_last,tec/use_last,,numeric,S20,y,When was the last time that you used the BXW App? [PSF]
+tec,psf_challenges,tec/psf_challenges,,select_multiple,,n,What are the major challenges you encounter with the BXW App? [PSF]
+tec,psf_challenges_oth,tec/psf_challenges_oth,,text,,n,"Other, specify [PSF]"
+per,per_motiv_continue,per/per_motiv_continue,,yesno,S1,n,Are you still motivated to support banana farmers (for a champion: using digital tools)? [PSF]
+nds,nds_motivators,nds/nds_motivators,,select_multiple,,n,What do you think can motivate you to use the BXW App and support other farmers? [PSF]
+nds,nds_motivators_oth,nds/nds_motivators_oth,,text,,n,"Other, specify [PSF]"
+nds,exp_support_12m,nds/exp_support_12m,,yesno,S1,n,"In the past year, has any RAB technician contacted you to provide support on the use of digital tools for BXW management? [PSF]"
+adm,rsp_displaced,adm/rsp_displaced,,text,,n,2.2 Current status [RED]
+adm,rsp_displaced_camp,adm/rsp_displaced_camp,,text,,n,2.2.1 Refugee settlement (for a host: the settlement the community is affiliated to) [RED]
+adm,rsp_displaced_origin,adm/rsp_displaced_origin,,text,,n,2.2.2 Country of origin [RED]
+adm,rsp_displaced_origin_oth,adm/rsp_displaced_origin_oth,,text,,n,Other country (specify) [RED]
+adm,rsp_displaced_years,adm/rsp_displaced_years,,numeric,,y,2.2.3 Number of years stayed in Uganda [RED]
+adm,rsp_displaced_id,adm/rsp_displaced_id,,text,,n,2.2.4 Refugee biometric number or ID [RED]
+adm,rsp_displaced_zone,adm/rsp_displaced_zone,,text,,n,2.2.5 Zone [RED]
+rsp,rsp_religion,rsp/rsp_religion,,text,,n,2.9 Respondent religion [RED]
+rsp,rsp_religion_oth,rsp/rsp_religion_oth,,text,,n,"If others, please specify [RED]"
+rsp,rsp_group_types,rsp/rsp_group_types,,select_multiple,,n,"8.1.1 If yes, what type of groups are you involved in? [RED]"
+rsp,rsp_group_types_oth,rsp/rsp_group_types_oth,,text,,n,"If others, please specify [RED]"
+hhd,hhd_cohabit_band,hhd/hhd_cohabit_band,,text,,n,2.14 Number of people you stay with (eat and sleep under the same roof) [RED]
+frm,frm_land_hired,frm/frm_land_hired,,numeric,,y,3.2 Total land area hired [RED]
+frm,frm_veg_types,frm/frm_veg_types,,text,,n,What vegetables did you cultivate in the last season of 2024? [RED]
+frm,ay_crop_label,frm/frm_area_yield/ay_crop_label,frm/frm_area_yield,text,,n,Crop label (repeat) [RED]
+frm,frm_livestock_any,frm/frm_livestock_any,,yesno,S1,n,3.6 Do you rear animals? [RED]
+frm,frm_seed_system_oth,frm/frm_seed_system_oth,,text,,n,"If others, please specify [RED]"
+frm,frm_seasons,frm/frm_seasons,,numeric,,y,3.13 How many seasons are you cultivating? [RED]
+frm,frm_seed_business,frm/frm_seed_business,,text,,n,3.9 What local seed businesses exist in your community? [RED]
+frm,frm_system,frm/frm_system,,text,,n,3.11 Under what system are you cultivating your crops? [RED]
+frm,exp_demo_crops,frm/exp_demo_crops,,select_multiple,,n,3.10 Are you open to testing or hosting demos for any of the following crops? [RED]
+eco,inc_label,eco/eco_inc_seasonal/inc_label,eco/eco_inc_seasonal,text,,n,Season and source label (repeat) [RED]
+eco,eco_income_main,eco/eco_income_main,,text,,n,2.15 Main source of income for the household [RED]
+eco,eco_income_main_oth,eco/eco_income_main_oth,,text,,n,"If others, please specify [RED]"
+eco,eco_nonfarm_activities,eco/eco_nonfarm_activities,,text,,n,"3.7 Mention at most three major non-farm income activities you engage in, if any [RED]"
+env,env_trees_afforest_area,env/env_trees_afforest_area,,numeric,,y,Under afforestation [RED]
+env,env_trees_afforest_n,env/env_trees_afforest_n,,numeric,,y,4.1.1 How many trees are under afforestation? [RED]
+env,env_trees_afforest_species,env/env_trees_afforest_species,,text,,n,4.1.1.1 Tree / shrub species under afforestation [RED]
+env,env_trees_beehives,env/env_trees_beehives,,numeric,,y,4.1.2 How many beehives do you have? [RED]
+env,env_trees_bee_species,env/env_trees_bee_species,,text,,n,4.1.2.1 Specify the bee species [RED]
+env,env_trees_woodlot_area,env/env_trees_woodlot_area,,numeric,,y,4.1.3 Under woodlots [RED]
+env,env_trees_woodlot_species,env/env_trees_woodlot_species,,text,,n,4.1.3.1 Tree / shrub species under woodlots [RED]
+env,frm_improved_coffee,env/frm_improved_coffee,,numeric,,y,4.1.4 Under improved coffee varieties [RED]
+env,frm_varieties_coffee,env/frm_varieties_coffee,,text,,n,4.1.4.1 Specify the improved coffee varieties present [RED]
+env,frm_improved_beans,env/frm_improved_beans,,numeric,,y,4.1.5 Under iron-rich beans [RED]
+env,frm_varieties_beans,env/frm_varieties_beans,,text,,n,4.1.5.1 Specify the varieties of iron-rich beans [RED]
+env,frm_improved_ofsp,env/frm_improved_ofsp,,numeric,,y,4.1.6 Under orange-fleshed sweet potatoes [RED]
+env,frm_varieties_ofsp,env/frm_varieties_ofsp,,text,,n,4.1.6.1 Specify the varieties of orange-fleshed sweet potatoes [RED]
+env,env_land_status,env/env_land_status,,numeric,S35,y,4.2 How would you describe the current condition of land in your area? [RED]
+env,env_land_change_seen,env/env_land_change_seen,,yesno,S1,n,4.3 Have you noticed any changes in the land condition over the past five (5) years? [RED]
+env,env_land_change_type,env/env_land_change_type,,select_multiple,,n,4.3.1 How would you describe the changes in the land condition over the past 5 years? [RED]
+env,env_land_change_type_oth,env/env_land_change_type_oth,,text,,n,"If others, please specify [RED]"
+env,env_challenges,env/env_challenges,,select_multiple,,n,4.4 What are the main environmental challenges that you face? [RED]
+env,env_challenges_oth,env/env_challenges_oth,,text,,n,"If others, please specify [RED]"
+env,env_drivers,env/env_drivers,,select_multiple,,n,4.5 What are the primary causes of these challenges in your area? [RED]
+env,env_drivers_oth,env/env_drivers_oth,,text,,n,"If others, please specify [RED]"
+env,env_challenges_months,env/env_challenges_months,,numeric,,y,4.6 For how long have you been facing these challenges (months)? [RED]
+env,env_trees_integrated,env/env_trees_integrated,,yesno,S1,n,4.7 Do you have trees integrated in your crop gardens or plantations? [RED]
+env,env_trees_garden_species,env/env_trees_garden_species,,text,,n,4.7.1 What are the common tree species you integrate in your gardens? [RED]
+env,env_trees_mgmt,env/env_trees_mgmt,,select_multiple,,n,4.7.2 What form of management do you do to the trees in your garden? [RED]
+env,env_trees_mgmt_oth,env/env_trees_mgmt_oth,,text,,n,"If others, please specify [RED]"
+env,env_trees_noint,env/env_trees_noint,,select_multiple,,n,4.7.3 What could be the reasons for not integrating trees in your garden? [RED]
+env,env_trees_noint_oth,env/env_trees_noint_oth,,text,,n,"If others, please specify [RED]"
+env,env_soil_fertility,env/env_soil_fertility,,numeric,S19,y,5.1 How would you describe the fertility of the land you are cultivating over the past five years? [RED]
+env,env_soil_try_novel,env/env_soil_try_novel,,yesno,S1,n,5.1.1 Are you open to trying out novel soil regeneration practices to improve the fertility of your land? [RED]
+env,env_soil_amend,env/env_soil_amend,,select_multiple,,n,5.1.2 Are you applying any of the following soil amendments / fertilizers in your field? [RED]
+env,env_soil_none_why,env/env_soil_none_why,,text,,n,"If none, why? [RED]"
+env,env_soil_org_src,env/env_soil_org_src,,select_multiple,,n,5.1.3 What are the sources of the organic amendments / fertilizers? [RED]
+env,org_src,env/env_soil_org/org_src,env/env_soil_org,numeric,,y,Organic-material source of this instance (repeat key) (repeat) [RED]
+env,org_src_label,env/env_soil_org/org_src_label,env/env_soil_org,text,,n,Source label (repeat) [RED]
+env,org_mechanism,env/env_soil_org/org_mechanism,env/env_soil_org,text,,n,What is the quantifying mechanism for ${org_src_label}? (repeat) [RED]
+env,org_unit,env/env_soil_org/org_unit,env/env_soil_org,text,,n,What is the unit of measurement for ${org_src_label}? (repeat) [RED]
+env,org_kg,env/env_soil_org/org_kg,env/env_soil_org,numeric,,y,What is the estimated weight (kg) of ${org_src_label}? (repeat) [RED]
+env,org_price,env/env_soil_org/org_price,env/env_soil_org,numeric,,y,What is the purchase price for ${org_src} (UGX)? (repeat) [RED]
+env,env_soil_residues,env/env_soil_residues,,text,,n,"5.1.4 If using crop residues, which residues are most frequently used as organic amendments? [RED]"
+env,gen_labor_role_amend,env/gen_labor_role_amend,,text,,n,5.1.5 Who in the household is responsible for sourcing and applying the organic amendments? [RED]
+env,env_soil_org_chall,env/env_soil_org_chall,,text,,n,5.1.6 What challenges are you experiencing with the use of organic amendments? [RED]
+env,env_soil_inorg_txt,env/env_soil_inorg_txt,,text,,n,"5.1.7 Mention the type, quantity and purchase price of the inorganic fertilizers you use [RED]"
+env,env_soil_inorg_chall,env/env_soil_inorg_chall,,text,,n,5.1.8 What challenges are you experiencing with the use of inorganic fertilizers? [RED]
+env,env_forest,env/env_forest,,numeric,S19,y,5.2.1 How has the forest cover or vegetation around your community changed over the past five years? [RED]
+env,env_forest_why,env/env_forest_why,,select_multiple,,n,5.2.2 What are the main reasons for these changes? [RED]
+env,env_forest_oth,env/env_forest_oth,,text,,n,"If others, please specify [RED]"
+env,env_forest_use,env/env_forest_use,,select_multiple,,n,5.2.3 How do you use forest resources? [RED]
+env,env_forest_use_oth,env/env_forest_use_oth,,text,,n,"If others, please specify [RED]"
+env,env_energy,env/env_energy,,select_multiple,,n,5.3.1 What are the primary sources of energy for your household? [RED]
+env,env_energy_oth,env/env_energy_oth,,text,,n,"If others, please specify [RED]"
+env,env_energy_cost_firewood,env/env_energy_cost_firewood,,numeric,,y,What is the weekly average cost for firewood (UGX)? [RED]
+env,env_energy_cost_charcoal,env/env_energy_cost_charcoal,,numeric,,y,What is the weekly average cost for charcoal (UGX)? [RED]
+env,env_energy_cost_kerosene,env/env_energy_cost_kerosene,,numeric,,y,What is the weekly average cost for kerosene (UGX)? [RED]
+env,env_energy_cost_electricity,env/env_energy_cost_electricity,,numeric,,y,What is the weekly average cost for electricity (UGX)? [RED]
+env,env_energy_cost_biogas,env/env_energy_cost_biogas,,numeric,,y,What is the weekly average cost for biogas (UGX)? [RED]
+env,env_energy_cost_briquette,env/env_energy_cost_briquette,,numeric,,y,What is the weekly average cost for briquettes (UGX)? [RED]
+env,env_energy_cost_solar,env/env_energy_cost_solar,,numeric,,y,What is the weekly average cost for solar (UGX)? [RED]
+env,env_energy_cost_other,env/env_energy_cost_other,,numeric,,y,What is the weekly average cost for others (UGX)? [RED]
+env,env_energy_change,env/env_energy_change,,numeric,S19,y,5.3.3 How have the fuel consumption patterns changed over the past five years? [RED]
+env,gen_labor_role_fuel,env/gen_labor_role_fuel,,text,,n,"5.3.4 Who is responsible for collecting, gathering and buying the different fuel sources in the household / shelter? [RED]"
+env,env_energy_market,env/env_energy_market,,select_multiple,,n,5.3.5 Where do you get the main source of energy used in this community? [RED]
+env,env_energy_market_oth,env/env_energy_market_oth,,text,,n,"If others, please specify [RED]"
+env,env_drivers_human,env/env_drivers_human,,text,,n,6.1 What human activities do you think are contributing to environmental degradation in your community? [RED]
+env,env_drivers_natural,env/env_drivers_natural,,yesno,S1,n,"6.2 Are there any natural factors (e.g. drought, floods) contributing to environmental degradation in your area? [RED]"
+env,env_drivers_natural_txt,env/env_drivers_natural_txt,,text,,n,"If yes, please specify [RED]"
+env,env_drivers_change,env/env_drivers_change,,numeric,S19,y,6.3 How have the human activities stated in 6.1 affected your household income? [RED]
+env,env_impact_productivity,env/env_impact_productivity,,numeric,S19,y,6.4 Have you experienced any changes in agricultural productivity due to the human activities stated in 6.1? [RED]
+env,env_impact_access,env/env_impact_access,,numeric,S6,y,"6.5 How has access to natural resources (e.g. water, firewood) been affected by these activities? [RED]"
+env,env_impact_health,env/env_impact_health,,numeric,S6,y,6.6 How have these activities affected the health of your family members? [RED]
+env,env_impact_education,env/env_impact_education,,numeric,S6,y,6.7 How have these activities affected educational opportunities for children in your community? [RED]
+env,env_impact_infra,env/env_impact_infra,,select_multiple,,n,6.8 How have these activities affected your community's infrastructure? [RED]
+env,env_impact_infra_oth,env/env_impact_infra_oth,,text,,n,"If others, please specify [RED]"
+env,env_impact_livelihood,env/env_impact_livelihood,,numeric,S6,y,6.9 How have these activities affected your primary livelihood? [RED]
+env,env_vulnerab,env/env_vulnerab,,select_multiple,,n,6.9.1 What are the main vulnerabilities faced by your household / shelter due to environmental degradation? [RED]
+env,env_vulnerab_oth,env/env_vulnerab_oth,,text,,n,"If others, please specify [RED]"
+env,env_livelihood_changed,env/env_livelihood_changed,,yesno,S1,n,6.10 Have you had to change your livelihood due to environmental degradation? [RED]
+env,env_livelihood_new,env/env_livelihood_new,,text,,n,6.10.1 Please specify the new livelihood [RED]
+env,env_coping,env/env_coping,,select_multiple,,n,6.10.2 What coping mechanisms have you and your community adopted in response to environmental degradation? [RED]
+env,env_coping_oth,env/env_coping_oth,,text,,n,"If others, please specify [RED]"
+env,env_vulnerable_groups,env/env_vulnerable_groups,,select_multiple,,n,6.11 Which groups do you think are most vulnerable to environmental degradation in your community? [RED]
+env,env_vulnerable_groups_oth,env/env_vulnerable_groups_oth,,text,,n,"If others, please specify [RED]"
+env,env_response,env/env_response,,select_multiple,,n,6.12 What measures have been taken by local authorities to address environmental degradation in your area? [RED]
+env,env_response_oth,env/env_response_oth,,text,,n,"If others, please specify [RED]"
+env,env_response_effect,env/env_response_effect,,numeric,S27,y,6.12.1 How effective are these strategies? [RED]
+exp,exp_training_months,exp/exp_training_months,,numeric,,y,5.2.1 When did you receive the training(s)? (months ago) [RED]
+exp,exp_training_content,exp/exp_training_content,,text,,n,5.2.2 What was the training content about? [RED]
+exp,exp_capacity_any,exp/exp_capacity_any,,yesno,S1,n,8.2 Have you participated in any trainings or capacity-building activities related to agriculture or environmental conservation? [RED]
+use,use_csa_current,use/use_csa_current,,yesno,S1,n,7.1 Are you currently using any CSA technologies or practices to improve your resilience to climate change? [RED]
+use,use_csa_practices,use/use_csa_practices,,select_multiple,,n,"7.1.1 If yes, what CSA practices are you using? [RED]"
+use,use_csa_practices_oth,use/use_csa_practices_oth,,text,,n,"If others, please specify [RED]"
+use,csa_practice,use/use_csa_duration/csa_practice,use/use_csa_duration,numeric,,y,CSA practice of this instance (repeat key) (repeat) [RED]
+use,csa_practice_label,use/use_csa_duration/csa_practice_label,use/use_csa_duration,text,,n,Practice label (repeat) [RED]
+use,use_duration,use/use_csa_duration/use_duration,use/use_csa_duration,numeric,S31,y,How long have you been using: ${csa_practice_label}? (repeat) [RED]
+use,use_motivation,use/use_motivation,,select_multiple,,n,7.2 What motivated you to adopt the CSA technologies? [RED]
+use,use_motivation_oth,use/use_motivation_oth,,text,,n,"If others, please specify [RED]"
+use,use_csa_challenges,use/use_csa_challenges,,select_multiple,,n,7.3 What challenges have you faced in adopting CSA technologies / practices? [RED]
+use,use_csa_challenges_oth,use/use_csa_challenges_oth,,text,,n,"If others, please specify [RED]"
+use,use_csa_ease,use/use_csa_ease,,numeric,,y,7.4 How do you rate the ease of use of the CSA technologies / practices you have adopted? [RED]
+use,use_csa_recommend,use/use_csa_recommend,,yesno,S1,n,7.10.1 Would you recommend CSA technologies to other farmers / colleagues in your community? [RED]
+out,out_change,out/out_change,,numeric,S19,y,7.5 What changes have you noticed in your farm productivity since you adopted CSA technologies / practices? [RED]
+out,out_csa_env_changes,out/out_csa_env_changes,,select_multiple,,n,7.6 What environmental changes have you observed as a result of using CSA technologies / practices? [RED]
+out,out_csa_env_changes_oth,out/out_csa_env_changes_oth,,text,,n,"If others, please specify [RED]"
+out,out_csa_reverse,out/out_csa_reverse,,yesno,S1,n,7.7 Do you believe CSA technologies / practices have the potential to reverse environmental / resource degradation in your community? [RED]
+out,out_csa_reverse_txt,out/out_csa_reverse_txt,,text,,n,"If yes, which CSA practices / technologies contribute to reversing environmental degradation? [RED]"
+out,exp_csa_support,out/exp_csa_support,,yesno,S1,n,7.8 Have you received any training or support in implementing CSA technologies? [RED]
+out,exp_csa_provider,out/exp_csa_provider,,select_multiple,,n,"If yes, who provided the training / support? [RED]"
+out,exp_csa_provider_oth,out/exp_csa_provider_oth,,text,,n,"If others, please specify [RED]"
+nds,nds_improve,nds/nds_improve,,select_multiple,,n,7.9 What additional support or resources do you need to implement CSA technologies effectively? [RED]
+nds,nds_improve_oth,nds/nds_improve_oth,,text,,n,"If others, please specify [RED]"
+nds,nds_improve_open,nds/nds_improve_open,,text,,n,7.10.1.1 What recommendations do you have for improving the adoption and effectiveness of CSA technologies / practices in your community? [RED]
+nds,nds_support_adeq,nds/nds_support_adeq,,yesno,S1,n,8.3 Do you feel there is adequate support from local authorities or NGOs in addressing environmental and livelihood issues? [RED]
+fsn,fsn_mdd_mother,fsn/fsn_mdd_mother,,yesno,S1,n,Are you a mother with a child under 23 months of age? [RED]
+fsn,mdd_occasion,fsn/fsn_mdd_recall/mdd_occasion,fsn/fsn_mdd_recall,text,,n,Meal occasion (repeat key) (repeat) [RED]
+fsn,mdd_ate,fsn/fsn_mdd_recall/mdd_ate,fsn/fsn_mdd_recall,yesno,S1,n,Did you have anything to eat or drink ${mdd_occasion}? (repeat) [RED]
+fsn,mdd_items_m,fsn/fsn_mdd_recall/mdd_items_m,fsn/fsn_mdd_recall,text,,n,"If yes, what? Anything else? (mother) (repeat) [RED]"
+fsn,mdd_items_c,fsn/fsn_mdd_recall/mdd_items_c,fsn/fsn_mdd_recall,text,,n,"If yes, what about your child? List all (child) (repeat) [RED]"
+fsn,fsn_mdd_m_grains,fsn/fsn_mdd_m_grains,,yesno,S1,n,A. Foods made from grains — mother [RED]
+fsn,fsn_mdd_c_grains,fsn/fsn_mdd_c_grains,,yesno,S1,n,A. Foods made from grains — child [RED]
+fsn,fsn_mdd_m_roots,fsn/fsn_mdd_m_roots,,yesno,S1,n,B. White roots and tubers and plantains — mother [RED]
+fsn,fsn_mdd_c_roots,fsn/fsn_mdd_c_roots,,yesno,S1,n,B. White roots and tubers and plantains — child [RED]
+fsn,fsn_mdd_m_pulses,fsn/fsn_mdd_m_pulses,,yesno,S1,n,"C. Pulses (beans, peas and lentils) — mother [RED]"
+fsn,fsn_mdd_c_pulses,fsn/fsn_mdd_c_pulses,,yesno,S1,n,"C. Pulses (beans, peas and lentils) — child [RED]"
+fsn,fsn_mdd_m_nuts,fsn/fsn_mdd_m_nuts,,yesno,S1,n,D. Nuts and seeds — mother [RED]
+fsn,fsn_mdd_c_nuts,fsn/fsn_mdd_c_nuts,,yesno,S1,n,D. Nuts and seeds — child [RED]
+fsn,fsn_mdd_m_milk,fsn/fsn_mdd_m_milk,,yesno,S1,n,E. Milk and milk products — mother [RED]
+fsn,fsn_mdd_c_milk,fsn/fsn_mdd_c_milk,,yesno,S1,n,E. Milk and milk products — child [RED]
+fsn,fsn_mdd_m_organ,fsn/fsn_mdd_m_organ,,yesno,S1,n,F. Organ meat — mother [RED]
+fsn,fsn_mdd_c_organ,fsn/fsn_mdd_c_organ,,yesno,S1,n,F. Organ meat — child [RED]
+fsn,fsn_mdd_m_meat,fsn/fsn_mdd_m_meat,,yesno,S1,n,G. Meat and poultry — mother [RED]
+fsn,fsn_mdd_c_meat,fsn/fsn_mdd_c_meat,,yesno,S1,n,G. Meat and poultry — child [RED]
+fsn,fsn_mdd_m_fish,fsn/fsn_mdd_m_fish,,yesno,S1,n,H. Fish and seafood — mother [RED]
+fsn,fsn_mdd_c_fish,fsn/fsn_mdd_c_fish,,yesno,S1,n,H. Fish and seafood — child [RED]
+fsn,fsn_mdd_m_eggs,fsn/fsn_mdd_m_eggs,,yesno,S1,n,I. Eggs — mother [RED]
+fsn,fsn_mdd_c_eggs,fsn/fsn_mdd_c_eggs,,yesno,S1,n,I. Eggs — child [RED]
+fsn,fsn_mdd_m_dglv,fsn/fsn_mdd_m_dglv,,yesno,S1,n,J. Dark green leafy vegetables — mother [RED]
+fsn,fsn_mdd_c_dglv,fsn/fsn_mdd_c_dglv,,yesno,S1,n,J. Dark green leafy vegetables — child [RED]
+fsn,fsn_mdd_m_vita_veg,fsn/fsn_mdd_m_vita_veg,,yesno,S1,n,"K. Vitamin A-rich vegetables, roots and tubers — mother [RED]"
+fsn,fsn_mdd_c_vita_veg,fsn/fsn_mdd_c_vita_veg,,yesno,S1,n,"K. Vitamin A-rich vegetables, roots and tubers — child [RED]"
+fsn,fsn_mdd_m_vita_fruit,fsn/fsn_mdd_m_vita_fruit,,yesno,S1,n,L. Vitamin A-rich fruits — mother [RED]
+fsn,fsn_mdd_c_vita_fruit,fsn/fsn_mdd_c_vita_fruit,,yesno,S1,n,L. Vitamin A-rich fruits — child [RED]
+fsn,fsn_mdd_m_oth_veg,fsn/fsn_mdd_m_oth_veg,,yesno,S1,n,M. Other vegetables — mother [RED]
+fsn,fsn_mdd_c_oth_veg,fsn/fsn_mdd_c_oth_veg,,yesno,S1,n,M. Other vegetables — child [RED]
+fsn,fsn_mdd_m_oth_fruit,fsn/fsn_mdd_m_oth_fruit,,yesno,S1,n,N. Other fruits — mother [RED]
+fsn,fsn_mdd_c_oth_fruit,fsn/fsn_mdd_c_oth_fruit,,yesno,S1,n,N. Other fruits — child [RED]
+fsn,fsn_mdd_m_insects,fsn/fsn_mdd_m_insects,,yesno,S1,n,O. Insects and other small protein foods — mother [RED]
+fsn,fsn_mdd_c_insects,fsn/fsn_mdd_c_insects,,yesno,S1,n,O. Insects and other small protein foods — child [RED]
+fsn,fsn_mdd_m_palm_oil,fsn/fsn_mdd_m_palm_oil,,yesno,S1,n,P. Palm oil — mother [RED]
+fsn,fsn_mdd_c_palm_oil,fsn/fsn_mdd_c_palm_oil,,yesno,S1,n,P. Palm oil — child [RED]
+fsn,fsn_mdd_m_oils,fsn/fsn_mdd_m_oils,,yesno,S1,n,Q. Other oils and fats — mother [RED]
+fsn,fsn_mdd_c_oils,fsn/fsn_mdd_c_oils,,yesno,S1,n,Q. Other oils and fats — child [RED]
+fsn,fsn_mdd_m_snacks,fsn/fsn_mdd_m_snacks,,yesno,S1,n,R. Savoury and fried snacks — mother [RED]
+fsn,fsn_mdd_c_snacks,fsn/fsn_mdd_c_snacks,,yesno,S1,n,R. Savoury and fried snacks — child [RED]
+fsn,fsn_mdd_m_sweets,fsn/fsn_mdd_m_sweets,,yesno,S1,n,S. Sweets — mother [RED]
+fsn,fsn_mdd_c_sweets,fsn/fsn_mdd_c_sweets,,yesno,S1,n,S. Sweets — child [RED]
+fsn,fsn_mdd_m_ssb,fsn/fsn_mdd_m_ssb,,yesno,S1,n,T. Sugar-sweetened beverages — mother [RED]
+fsn,fsn_mdd_c_ssb,fsn/fsn_mdd_c_ssb,,yesno,S1,n,T. Sugar-sweetened beverages — child [RED]
+fsn,fsn_mdd_m_condiments,fsn/fsn_mdd_m_condiments,,yesno,S1,n,U. Condiments and seasonings — mother [RED]
+fsn,fsn_mdd_c_condiments,fsn/fsn_mdd_c_condiments,,yesno,S1,n,U. Condiments and seasonings — child [RED]
+fsn,fsn_mdd_m_oth_bev,fsn/fsn_mdd_m_oth_bev,,yesno,S1,n,V. Other beverages and foods — mother [RED]
+fsn,fsn_mdd_c_oth_bev,fsn/fsn_mdd_c_oth_bev,,yesno,S1,n,V. Other beverages and foods — child [RED]
+fsn,fsn_fies_worried,fsn/fsn_fies_worried,,numeric,FIES,y,9.3.1 You were worried you would not have enough food to eat? [RED]
+fsn,fsn_fies_healthy,fsn/fsn_fies_healthy,,numeric,FIES,y,9.3.2 You were unable to eat healthy and nutritious food? [RED]
+fsn,fsn_fies_fewfoods,fsn/fsn_fies_fewfoods,,numeric,FIES,y,9.3.3 You ate only a few kinds of foods? [RED]
+fsn,fsn_fies_skipped,fsn/fsn_fies_skipped,,numeric,FIES,y,9.3.4 You had to skip a meal? [RED]
+fsn,fsn_fies_ateless,fsn/fsn_fies_ateless,,numeric,FIES,y,9.3.5 You ate less than you thought you should? [RED]
+fsn,fsn_fies_ranout,fsn/fsn_fies_ranout,,numeric,FIES,y,9.3.6 Your household ran out of food? [RED]
+fsn,fsn_fies_hungry,fsn/fsn_fies_hungry,,numeric,FIES,y,9.3.7 You were hungry but did not eat? [RED]
+fsn,fsn_fies_wholeday,fsn/fsn_fies_wholeday,,numeric,FIES,y,9.3.8 You went without eating for a whole day? [RED]

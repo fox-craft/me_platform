@@ -51,22 +51,50 @@ Users may need a hard refresh to get the new JavaScript.
 - If Keycloak fails with `Failed to find LOGIN theme enterprise-theme` after a pull, recreate it:
   `docker compose up -d --force-recreate keycloak`.
 
+### Documentation site (`documentation/`, `docs/SSV-v1.4-Documentation/`)
+
+Rebuilt and redeployed with the platform: `docker compose up -d --build docs`. **The first time**, the new hostname
+it is served at `app.<domain>/guides/`, a path of the app's own hostname: no new DNS record, certificate or host-nginx
+block is needed (the host nginx already forwards everything for `app.`).
+
 ### Seed data
 
 The bootstrap and framework seeds run once per database (`app_seed_marker`), so a changed seed
 (KPIs, programs, targets) does not re-run on an existing production database. Make those changes
 from the platform's admin pages.
 
-### SSV library blocks (`kobo_ingest/`), e.g. the new PRG block
+### SSV library blocks and forms (`kobo_upload_lib/`)
 
-Load it into Kobo's library from the machine that has `kobo_ingest` and a Kobo API key:
+Run from `kobo_upload_lib/` on a machine that can reach the Kobo server, with `KOBO_URL`, `KC_URL` and the three
+tokens in `kobo_upload_lib/.env`. Always run the scripts through `./run.sh`, which loads that file. One copy of every
+script (`library/`); the versioned material is in `vocabulary/v<MAJOR.MINOR>/` and `forms/<project>/v<MAJOR.MINOR>/`,
+and a script is given the version (`1.2.0`).
+
+| Token | Account | Used for |
+|---|---|---|
+| `KOBO_TOKEN` | `super_admin` | loading and sharing the Library |
+| `KOBO_MANAGER_TOKEN` | a Data Manager / MEL staff user | deploying forms (`./run.sh --as manager`) |
+| `KOBO_SUBMIT_TOKEN` | an enumerator (regular, not a superuser) | sending data |
 
 ```sh
-cd kobo_ingest/1-vocabulary-v1.3/library
-python load_library_version.py load 1.3 --only PRG
+./run.sh check_server.py                                    # all three tokens, the SSV collection, OpenRosa
+
+L=library/load_library_version.py
+V=1.2.0                                                     # the SSV version being released
+./run.sh $L load $V --dry-run                               # lists what will be loaded; changes nothing
+./run.sh $L load $V                                         # skips blocks already there
+./run.sh $L load $V --only PRG --replace                    # one block, e.g. a changed PRG (new projects or KPI links)
+./run.sh $L share $V --all                                  # give every account access (Add from Library)
 ```
 
-Run it with `--dry-run` first if the loader supports it for your version.
+- Rerun `share $V --all` after new accounts are created; it skips those that already have access.
+- Forms and data are separate steps of one script per project: `library/deploy_cas_pvam.py` and `library/deploy_sev.py`,
+  `--only deploy` / `--only media` with `./run.sh --as manager`, `--only submit` with the enumerator's token;
+  `--ssv-version` picks the form. See `kobo_upload_lib/README.md` and
+  [the runbook](kobo_upload_lib/forms/cassava-trial-CAS/reference/CAS_PVAM_UPLOAD_RUNBOOK.md).
+- The PRG block's KPI, program and project options come from `vocabulary/v1.2/prg_options/*.csv`, exported from the
+  platform by `library/export_prg_options.py`; then `library/build_prg_block.py` and `load $V --only PRG --replace`.
+  Forms already built keep their copy of the old options; only new forms get the new ones.
 
 ### Changed secrets
 

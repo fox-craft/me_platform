@@ -1,0 +1,106 @@
+# IITA Data Collection and M&E Platform: documentation site (built by Zensical, which reads this file).
+# Preview:  cd documentation && ./sync-ssv.sh && zensical serve      Build:  zensical build
+site_name: IITA M&E Platform Documentation
+site_description: Guides for dashboard users, platform administrators, data collection teams and IT administrators
+copyright: International Institute of Tropical Agriculture (IITA)
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Switch to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Switch to light mode}
+
+extra_css:
+  - stylesheets/iita.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed: {alternate_style: true}
+
+nav:
+  - Home: index.md
+  - Dashboard guides:
+      - dashboards/index.md
+      - Signing in and your home page: dashboards/signing-in.md
+      - Institutional overview: dashboards/institutional-overview.md
+      - KPIs: dashboards/kpis.md
+      - Programs and projects: dashboards/programs-and-projects.md
+      - Filters: dashboards/filters.md
+      - Compare: dashboards/compare.md
+      - GIS map: dashboards/gis-map.md
+      - Data: dashboards/data.md
+      - Understanding KPI status: dashboards/kpi-status.md
+      - What you can see and why: dashboards/access-and-privacy.md
+  - Dashboard administration:
+      - dashboard-admin/index.md
+      - M&E framework:
+          - dashboard-admin/framework/index.md
+          - KPIs: dashboard-admin/framework/kpis.md
+          - Programs: dashboard-admin/framework/programs.md
+          - Projects and activities: dashboard-admin/framework/projects.md
+          - Forms and data collectors: dashboard-admin/framework/forms.md
+          - Indicators from forms (ProjectKPIs): dashboard-admin/framework/project-kpis.md
+          - Reviewing outcomes and data logs: dashboard-admin/framework/outcomes.md
+      - Identity and access:
+          - dashboard-admin/iam/index.md
+          - Users: dashboard-admin/iam/users.md
+          - Roles and permissions: dashboard-admin/iam/roles.md
+          - Entities (organisations): dashboard-admin/iam/entities.md
+          - Data scope and privacy: dashboard-admin/iam/scope-and-privacy.md
+  - Data collection:
+      - data-collection/index.md
+      - Enumerators (filling in forms): data-collection/enumerators.md
+      - Form designers (building forms): data-collection/form-designers.md
+      - The Standardized Survey Vocabulary:
+          - data-collection/ssv/index.md
+          - Overview: data-collection/ssv/overview.md
+          - Form designers' track: data-collection/ssv/form-designers.md
+          - Reference: data-collection/ssv/reference.md
+          - Data team's track: data-collection/ssv/data-team.md
+      - From Kobo to the dashboards (pipeline): data-collection/pipeline.md
+      - Loading the SSV library and forms: data-collection/loading-the-library.md
+  - IT administration:
+      - it-admin/index.md
+      - Platform architecture: it-admin/architecture.md
+      - Deployment architecture: it-admin/deployment-architecture.md
+      - Deploying to a server: it-admin/deploying.md
+      - Updating and rolling back: it-admin/updating.md
+      - Monitoring: it-admin/monitoring.md
+      - Restarting and recovering: it-admin/restart-and-recovery.md
+      - Backups and restore: it-admin/backups.md
+      - Secrets and credentials: it-admin/secrets.md
+      - Single sign-on (Microsoft Entra): it-admin/sso.md
+      - KoboToolbox operations: it-admin/kobo-operations.md
+      - Troubleshooting: it-admin/troubleshooting.md
+      - Local development: it-admin/local-development.md
+      - Documentation site: it-admin/documentation-site.md

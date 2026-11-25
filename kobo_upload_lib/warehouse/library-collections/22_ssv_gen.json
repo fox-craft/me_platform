@@ -1,0 +1,142 @@
+{
+ "name": "SSV v1.2 · 22 GEN — Gender and intra-household decision-making",
+ "module": "GEN",
+ "order": 22,
+ "prefix": "gen_",
+ "description": "Standardized Survey Vocabulary v1.2, Module GEN (Gender and intra-household decision-making). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/22_ssv_gen_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "gen_decider · Decision-maker for [practice/resource] — attach as a _dm companion to…",
+   "variables": [
+    "gen_decider"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-gen"
+   ],
+   "survey": [
+    {
+     "type": "select_one gen_decider",
+     "name": "gen_decider",
+     "label::English (en)": "Decision-maker for [practice/resource] — attach as a _dm companion to any practice or asset variable",
+     "hint::English (en)": "Sources: AOS, ICT."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "gen_decider",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_decider",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_decider",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "gen_labor_role · Who in the household performs [task] (sourcing, applying, collecting…",
+   "variables": [
+    "gen_labor_role"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-gen"
+   ],
+   "survey": [
+    {
+     "type": "select_one gen_labor_role",
+     "name": "gen_labor_role",
+     "label::English (en)": "Who in the household performs [task] (sourcing, applying, collecting fuel…)",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "gen_labor_role",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_labor_role",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_labor_role",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "gen_land_owner · Intra-household ownership of [asset/land] by sex and age category",
+   "variables": [
+    "gen_land_owner"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-gen"
+   ],
+   "survey": [
+    {
+     "type": "select_one gen_land_owner",
+     "name": "gen_land_owner",
+     "label::English (en)": "Intra-household ownership of [asset/land] by sex and age category",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "gen_land_owner",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_land_owner",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "gen_land_owner",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "gen_sexdisagg · [DESIGN REQUIRED] Convention carrier: sex-disaggregated counts follow the tot…",
+   "variables": [
+    "gen_sexdisagg"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-gen",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "gen_sexdisagg_design",
+     "label::English (en)": "[DESIGN REQUIRED] gen_sexdisagg: Convention carrier: sex-disaggregated counts follow the total + _m + _f pattern (§3.4)",
+     "hint::English (en)": "Response set: Pattern. Build this structure per study, keeping the 'gen_sexdisagg' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

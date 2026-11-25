@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling event report (SSV v1.4)</title>
+</head>
+<body>
+<main>
+<h1>Scaling event report (SSV v1.4)</h1>
+<p>Event report rebuilt from the SSV v1.4 blocks 01 ADM, 25 EVT, 26 INV and 13 CLS, used by AID-I GLR (Burundi), AID-I Mozambique and RUNRES Phase II (Rwanda). One record per event, filled in by its organiser; the participants are a list inside the record. Each project's copy defaults the project question to its own code. Form ID <code>sev_event_report_ssv14</code>, version <code>2026112401</code>.</p>
+<p><b>How to read this copy.</b> Questions are numbered in form order; the variable name is in brackets. REQUIRED marks questions that must be answered. <i>Shown when …</i> gives the condition for a question or section to appear. Dashed boxes list the values the form computes itself. The form also records <code>start</code>, <code>end</code>, <code>today</code> automatically.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>ssv_exempt = 'adm_adm1 adm_consent'</code></li></ul></div>
+<h2>Reporter [adm]</h2>
+<p>1. Who is reporting this event? REQUIRED [adm_enum_id]</p><p>Select one</p><p>○ AID-I GLR focal point glr_focal</p><p>○ AID-I Mozambique focal point moz_focal</p><p>○ RUNRES Phase II focal point runres_focal</p><p>○ Other (specify) other</p>
+<p>2. Enumerator: specify your name REQUIRED [adm_enum_id_oth]</p><p>Shown when adm_enum_id = "Other (specify)"</p><p>Text</p>
+<p>3. Date of this report REQUIRED [adm_date]</p><p>Date · default <code>today()</code></p><p>Defaults to today.</p><p>Check: Cannot be in the future</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>adm_mode = 'event_report'</code></li><li><code>adm_ssv_version = '1.4'</code></li></ul></div>
+<h2>Event [evt]</h2>
+<p>Event ID: <b>${evt_id}</b></p>
+<p>4. Which project organised or funded this event? REQUIRED [evt_project]</p><p>Select one</p><p>○ AID-I GLR (Great Lakes Region) aid_i_glr</p><p>○ IITA Accelerated Innovation Delivery Initiative (AID-I) for Mozambique aid_i_moz</p><p>○ RUNRES Phase II (City Regions Food Systems, rural-urban nexus) runres_ii</p>
+<p>5. How would you classify this event? REQUIRED [evt_class]</p><p>Select one</p><p>○ Scaling / piloting event scaling_piloting</p><p>○ Capacity development event capacity_development</p><p>○ Dissemination or outreach event dissemination</p><p>○ Other (specify) other</p>
+<p>6. Other (specify) REQUIRED [evt_class_oth]</p><p>Shown when evt_class = "Other (specify)"</p><p>Text</p>
+<p>7. What type of event was it? REQUIRED [evt_type]</p><p>Select one</p><p>○ Training training</p><p>○ Field day field_day</p><p>○ Demonstration field demonstration_field</p><p>○ Input distribution input_distribution</p><p>○ Stakeholder meeting (e.g. service providers, traders, researchers) stakeholder_meeting</p><p>○ Workshop or conference workshop</p><p>○ Exhibition, show or fair exhibition</p><p>○ Media or radio campaign media_campaign</p><p>○ Other (specify) other</p>
+<p>8. Other (specify) REQUIRED [evt_type_oth]</p><p>Shown when evt_type = "Other (specify)"</p><p>Text</p>
+<p>9. Title of the event [evt_title]</p><p>Text</p>
+<p>10. Start date of the event REQUIRED [evt_start]</p><p>Date</p><p>Check: Cannot be in the future</p>
+<p>11. End date of the event REQUIRED [evt_end]</p><p>Date · default <code>${evt_start}</code></p><p>Same as the start date for a one-day event.</p><p>Check: On or after the start date, and not in the future</p>
+<p>12. How was the event delivered? REQUIRED [evt_delivery]</p><p>Select one</p><p>○ In person in_person</p><p>○ Virtual virtual</p><p>○ Blended (in person and virtual) blended</p>
+<p>13. What was the focus of the event? REQUIRED [evt_focus]</p><p>Select one</p><p>○ Advisory recommendation advisory_recommendation</p><p>○ Digital tool digital_tool</p><p>○ Product or input product_input</p><p>○ Practice or technique practice</p><p>○ None (the event covers no content or tool) none</p><p>○ Other (specify) other</p>
+<p>14. Other (specify) REQUIRED [evt_focus_oth]</p><p>Shown when evt_focus = "Other (specify)"</p><p>Text</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>evt_id = once(concat('EVT-', substr(uuid(), 0, 8)))</code></li></ul></div>
+<h3>Organiser and collaborators [evt_org]</h3>
+<p>15. Which partner organised the event? REQUIRED [evt_partner]</p><p>Select one</p><p>○ International Institute of Tropical Agriculture (IITA) iita</p><p>○ Instituto de Investigação Agrária de Moçambique (IIAM) iiam</p><p>○ Confédération des Associations des Producteurs Agricoles pour le Développement (CAPAD) capad</p><p>○ Other (specify) other</p>
+<p>16. Name of the organising partner REQUIRED [evt_partner_oth]</p><p>Shown when evt_partner = "Other (specify)"</p><p>Text</p>
+<p>17. What type of organization is the organiser? REQUIRED [evt_partner_type]</p><p>Select one</p><p>○ CGIAR centre cgiar</p><p>○ National agricultural research system (NARS) nars</p><p>○ Government (other than NARS) government</p><p>○ Non-governmental organization (NGO) ngo</p><p>○ Private sector private</p><p>○ Farmer organization or cooperative farmer_org</p><p>○ University or academic institution academic</p><p>○ Other other</p>
+<p>18. Did the organiser work with other organizations on this event? REQUIRED [evt_collab]</p><p>Select one</p><p>○ Yes yes</p><p>○ No no</p>
+<p>19. Names of the collaborating organizations REQUIRED [evt_collab_orgs]</p><p>Shown when evt_collab = "Yes"</p><p>Text</p><p>Separate names with semicolons.</p>
+<p>20. Contact persons at the collaborating organizations [evt_collab_contacts]</p><p>Shown when evt_collab = "Yes"</p><p>Text</p><p>Optional. Personal data: export and share only under the project's data-protection rules.</p>
+<h3>Event location [evt_loc]</h3>
+<p>21. Country where the event took place REQUIRED [evt_country]</p><p>Select one</p><p>○ Burundi bdi</p><p>○ Mozambique moz</p><p>○ Rwanda rwa</p><p>○ Other other</p>
+<p>22. Administrative level 1 (province / region) REQUIRED [evt_adm1]</p><p>Select one · filtered by <code>country=${evt_country}</code></p><p>○ Ruyigi ruyigi</p><p>○ Zambezia zambezia</p><p>○ Kigali kigali</p>
+<p>23. Administrative level 2 (district) [evt_adm2]</p><p>Select one · filtered by <code>adm1=${evt_adm1}</code></p><p>○ Gasabo gasabo</p>
+<p>24. Town or village where the event took place [evt_place]</p><p>Text</p>
+<p>25. Venue of the event [evt_venue]</p><p>Text</p><p>For example the school, farm or hall.</p>
+<p>26. How is the venue's GPS location being recorded? REQUIRED [evt_gps_source]</p><p>Select one</p><p>○ Recording now with this device device</p><p>○ Entering a reading taken earlier with another device manual</p><p>○ Not available none</p>
+<p>27. Record the GPS location of the venue REQUIRED [evt_gps]</p><p>Shown when evt_gps_source = "Recording now with this device"</p><p>GPS point</p>
+<p>28. Enter the venue's GPS location REQUIRED [evt_gps_manual]</p><p>Shown when evt_gps_source = "Entering a reading taken earlier with another device"</p><p>Text</p><p>Latitude and longitude in decimal degrees, separated by a space, e.g. -3.4264 30.2489</p><p>Check: Two decimal numbers: latitude longitude</p>
+<h3>Materials [evt_content]</h3>
+<p>29. Which formats or supporting materials were used? REQUIRED [evt_materials]</p><p>Select all that apply</p><p>☐ Slide presentation presentation</p><p>☐ Paper (leaflet, flyer, manual, brochure) paper</p><p>☐ Video video</p><p>☐ Audio or radio audio</p><p>☐ Demonstration plot demo_plot</p><p>☐ Digital tool or app digital_tool</p><p>☐ Samples or inputs samples</p><p>☐ None none</p><p>☐ Other (specify) other</p><p>Check: 'None' cannot be combined with other answers</p>
+<p>30. Other (specify) REQUIRED [evt_materials_oth]</p><p>Shown when "Other (specify)" is ticked in evt_materials</p><p>Text</p>
+<p>31. Take a picture of the event showing the setup and participation [evt_photo]</p><p>Photo</p><p>Avoid close-ups of faces unless the participants agreed to photos.</p>
+<h3>Participants [evt_part]</h3>
+<p>32. How many people attended the event in total? [evt_attendance_n]</p><p>Whole number</p><p>Including anyone who is not on the participant list. Leave blank if unknown.</p><p>Check: 0-100000, or -97 / -98 / -99</p>
+<p>33. How many participants are on the participant list? REQUIRED [evt_listed_n]</p><p>Whole number</p><p>Enter 0 if no list was kept. Each listed participant is entered below.</p><p>Check: 0-300, and not more than the total attendance</p>
+<p>34. Did the participants on the list agree to their details being recorded for the project? REQUIRED [evt_list_consent]</p><p>Shown when evt_listed_n &gt; 0</p><p>Select one</p><p>○ Yes yes</p><p>○ No no</p><p>If no, the participants are not entered; the event still counts with its attendance figure.</p>
+<h3>Participant ${evt_part_no} [evt_participants]</h3>
+<p>Repeated evt_listed_n times.</p>
+<p>Shown when evt_list_consent = "Yes"</p>
+<p>35. Participant's full name [rsp_name]</p><p>Text</p><p>Personal data: export and share only under the project's data-protection rules.</p>
+<p>36. Sex REQUIRED [rsp_sex]</p><p>Select one</p><p>○ Female female</p><p>○ Male male</p>
+<p>37. Age band REQUIRED [rsp_age_band]</p><p>Select one</p><p>○ 15–24 1</p><p>○ 25–34 2</p><p>○ 35–44 3</p><p>○ 45–54 4</p><p>○ 55–64 5</p><p>○ 65 and over 6</p>
+<p>38. Organization [pro_org_name]</p><p>Text</p>
+<p>39. Job title or position in the organization [pro_job_title]</p><p>Text</p>
+<p>40. Primary phone number [rsp_phone1]</p><p>Text</p><p>Digits only, with country code where used. Personal data: export and share only under the project's data-protection rules.</p><p>Check: 9-13 digits, optional leading +</p>
+<p>41. Participant ID REQUIRED [rsp_program_id]</p><p>Text</p><p>The ID from the project register. If the person is on no register, record their primary phone number, starting with 0. Used to count each person once across events.</p>
+<div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>evt_part_no = position(..)</code></li></ul></div>
+<h2>Innovation [inv]</h2>
+<p>42. Which innovation was promoted or discussed? REQUIRED [inv_name]</p><p>Select one</p><p>○ Seed (improved variety) seed</p><p>○ High-Quality Cassava Peel Flour (HQCPF) for animal feed hqcpf_feed</p><p>○ Other (specify) other</p>
+<p>43. Name of the innovation REQUIRED [inv_name_oth]</p><p>Shown when inv_name = "Other (specify)"</p><p>Text</p>
+<p>44. What type of innovation is it? REQUIRED [inv_type]</p><p>Select one</p><p>○ Technological innovation technological</p><p>○ Capacity development innovation capacity_development</p><p>○ Policy, organizational or institutional innovation policy_institutional</p><p>○ Other other</p>
+<p>45. What is the innovation's readiness level? REQUIRED [inv_readiness]</p><p>Select one</p><p>○ 0 – Idea 0</p><p>○ 1 – Basic research 1</p><p>○ 2 – Formulation 2</p><p>○ 3 – Proof of concept 3</p><p>○ 4 – Controlled testing 4</p><p>○ 5 – Model / early prototype 5</p><p>○ 6 – Semi-controlled testing 6</p><p>○ 7 – Prototype 7</p><p>○ 8 – Uncontrolled testing 8</p><p>○ 9 – Proven innovation 9</p><p>As assessed by the innovation's team on the 0–9 scale. If unsure, ask the contact point; do not estimate.</p>
+<p>46. Which crop does the innovation concern? REQUIRED [inv_crop]</p><p>Select one</p><p>○ Cassava cassava</p><p>○ Maize maize</p><p>○ Not crop-based not_crop</p><p>○ Other (specify) other</p>
+<p>47. Other crop (specify) REQUIRED [inv_crop_oth]</p><p>Shown when inv_crop = "Other (specify)"</p><p>Text</p>
+<p>48. Is it a new or an existing variety? [inv_variety_status]</p><p>Shown when inv_crop ≠ "Not crop-based" and inv_crop ≠ ""</p><p>Select one</p><p>○ New variety new</p><p>○ Existing variety existing</p><p>○ Not a variety not_applicable</p>
+<p>49. Name of the variety [inv_variety_name]</p><p>Shown when inv_variety_status = "New variety" or inv_variety_status = "Existing variety"</p><p>Text</p>
+<p>50. Innovation contact point (name or email) [inv_contact]</p><p>Text</p><p>Personal data: export and share only under the project's data-protection rules.</p>
+<h2>Closing [cls]</h2>
+<p>51. Comments on this event (optional) [cls_enum_comment]</p><p>Text</p>
+</main>
+</body>
+</html>

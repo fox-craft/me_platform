@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercises A and B: Building a Form from a Brief · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#what-you-will-do"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>What you will do</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#exercise-a-a-household-baseline"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Exercise A: A household baseline</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#exercise-b-a-field-trial-with-no-respondent"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Exercise B: A field trial with no respondent</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#next"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Next</span></a></div></li>
+</ul>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Exercise</div><h1>Exercises A and B: Building a Form from a Brief</h1>
+<p class="abstract">Two short exercises that practise the walkthrough of <a href="guide.html"><em>Designing Forms with the SSV Library</em></a> (Part 4) on your own: you get a brief, choose the blocks and build the form. Do them after Part 5 of the guide, before Exercises C, D and E.</p>
+<div class="hero-meta"><span>Nov 24, 2026</span><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="what-you-will-do">What you will do</h2>
+<div class="tbl"><table><thead><tr><th>Exercise</th><th>The brief</th><th>Time</th></tr></thead><tbody><tr><td>A</td><td>A household baseline survey, with a respondent</td><td>45 min</td></tr><tr><td>B</td><td>A field trial with no respondent</td><td>45 min</td></tr></tbody></table></div>
+<p>Build each form in a new practice project, then run the <strong>Check yourself</strong> list under it. Open the <a href="exercise-ab-answer-key.html">answer key</a> only after you have built the form.</p>
+<h2 id="exercise-a-a-household-baseline">Exercise A: A household baseline</h2>
+<blockquote class="aside">
+<p>Before a nutrition-sensitive agriculture project starts, we need a baseline of farming households: who heads the household and how many people live in it, by sex and age group; what crops they grow (the study works with maize, cassava and beans) and on how much land; how often they went hungry in the last year and what shocks they faced; and who decides on the use of crop income. Respondents are household heads from the project's sample list, interviewed in person.</p>
+</blockquote>
+<p><strong>Check yourself:</strong> all four core fields present and required; <code>hhd_comp</code> built under its own name with no note left behind; no placeholder crop names.</p>
+<h2 id="exercise-b-a-field-trial-with-no-respondent">Exercise B: A field trial with no respondent</h2>
+<blockquote class="aside">
+<p>Enumerators visit the plots of a cassava variety trial every few weeks. At each visit they scan the plot's barcode and record the measurements due that week: plant height on the 9 centre plants, stem and leaf counts on 5 of them, SPAD, pests and diseases with their severity, and at harvest the fresh mass of each biomass fraction. There is no interview and no consent. The trial's plot list (plot ID, treatment, replicate) is held in a spreadsheet.</p>
+</blockquote>
+<p>This brief breaks Rule 4: there is no respondent, so no consent, no sex and no respondent ID. The vocabulary handles that openly rather than by leaving the fields out silently.</p>
+<p><strong>Check yourself:</strong> the preview opens without "Can't find plots.csv"; entering plot ID 001 fills in the plot details; choosing "Plant height" asks how many plants are measured and then repeats the plant questions that many times.</p>
+<h2 id="next">Next</h2>
+<p>Go on to <a href="exercise-c.html">Exercise C</a>, which starts from an existing questionnaire instead of a brief.</p><nav class="pager" aria-label="Pages"><a class="pg prev" href="guide.html"><span class="pg-k">Previous</span><span class="pg-t">Designing Forms with the SSV Library</span></a><a class="pg next" href="exercise-c.html"><span class="pg-k">Next</span><span class="pg-t">Exercise C: Chatbot user survey</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

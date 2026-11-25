@@ -1,0 +1,103 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+adm,adm_enum_entry,adm/adm_enum_entry,,text,,n,How will you enter the enumerator ID?
+adm,adm_enum_scan,adm/adm_enum_scan,,text,,n,Scan the enumerator barcode
+adm,adm_enum_typed,adm/adm_enum_typed,,text,,n,Enter the enumerator ID
+adm,adm_date,adm/adm_date,,text,,n,Date: Data collection date
+adm,adm_study_rep,adm/adm_study_rep,,numeric,,n,Trial replicate; looked up from the plot register (companion of adm_study_arm = treatment)
+plt,plt_id_entry,plt/plt_id/plt_id_entry,,text,,n,How will you enter the plot ID?
+plt,plt_id_scan,plt/plt_id/plt_id_scan,,text,,n,Scan the plot barcode
+plt,plt_id_typed,plt/plt_id/plt_id_typed,,text,,n,Enter the plot ID
+plt,plt_plot_id,plt/plt_id/plt_plot_id,,text,,n,Plot ID (scanned or typed; 3 digits); the unit of observation of the trial form
+plt,plt_country,plt/plt_id/plt_country,,text,,n,Plot register: country
+plt,plt_year,plt/plt_id/plt_year,,text,,n,Plot register: year
+plt,plt_season,plt/plt_id/plt_season,,text,,n,Plot register: season
+plt,plt_crop,plt/plt_id/plt_crop,,text,,n,Plot register: crop
+plt,plt_plot_number,plt/plt_id/plt_plot_number,,text,,n,Plot register: plot number
+plt,plt_unique_id,plt/plt_id/plt_unique_id,,text,,n,Plot register: unique plot ID
+plt,plt_rater,plt/plt_rater,,text,,n,Rater of the observed items (enumerator)
+plt,plt_wap,plt/plt_wap,,numeric,,y,Weeks after planting (WAP)
+plt,plt_measures,plt/plt_measures,,select_multiple,,n,What data will you collect today?
+plt,plt_observation_date,plt/plt_obs/plt_observation_date,,text,,n,Date: Date of the unexpected event in the plot
+plt,plt_plant_date,plt/plt_dates/plt_plant_date,,text,,n,Date: What day was the cassava planted?
+plt,plt_replant_date,plt/plt_dates/plt_replant_date,,text,,n,Date: Replanting date
+plt,plt_replant_plants,plt/plt_dates/plt_replant_plants,,select_multiple,,n,Select all plants that have been replanted in this plot
+plt,plant_no,plt/plt_per_plant/plt_plants/plant_no,plt/plt_per_plant/plt_plants,numeric,,n,Per-plant roster: plant number 1-9 (repeat)
+plt,plant_height_cm,plt/plt_per_plant/plt_plants/plant_height_cm,plt/plt_per_plant/plt_plants,numeric,,y,Per-plant roster: plant height in cm; 0 = dead (repeat)
+plt,plant_stems_n,plt/plt_per_plant/plt_plants/plant_stems_n,plt/plt_per_plant/plt_plants,numeric,,y,Per-plant roster: number of stems (repeat; plants 1-5)
+plt,plant_leaves_n,plt/plt_per_plant/plt_plants/plant_leaves_n,plt/plt_per_plant/plt_plants,numeric,,y,Per-plant roster: living leaves (repeat; plants 1-5)
+plt,plt_spad,plt/plt_spad,,numeric,,y,Leaf chlorophyll concentration (SPAD)
+plt,plt_hv_date,plt/plt_hv/plt_hv_date,,text,,n,Date: Harvest date in plot
+plt,plt_hv_rot,plt/plt_hv/plt_hv_rot,,yesno,S1,n,Presence of roots with rot
+plt,plt_hv_pest_roots_n,plt/plt_hv/plt_hv_pest_roots_n,,numeric,,y,Number of roots affected by pests
+plt,hv_fraction,plt/plt_hv/plt_hv_fractions/hv_fraction,plt/plt_hv/plt_hv_fractions,text,,n,Harvest roster: biomass fraction code (leaves; green_stem; lign_stem; stakes; feeder_roots; roots_mkt; roots_small; roots_rot)
+plt,hv_count,plt/plt_hv/plt_hv_fractions/hv_count,plt/plt_hv/plt_hv_fractions,numeric,,y,Harvest roster: number in plot (root fractions)
+plt,hv_mass,plt/plt_hv/plt_hv_fractions/hv_mass,plt/plt_hv/plt_hv_fractions,numeric,,y,Harvest roster: fresh mass in plot (value)
+plt,hv_mass_unit,plt/plt_hv/plt_hv_fractions/hv_mass_unit,plt/plt_hv/plt_hv_fractions,text,,n,Harvest roster: unit of the fresh mass (kg / g)
+plt,hv_sample_mass_g,plt/plt_hv/plt_hv_fractions/hv_sample_mass_g,plt/plt_hv/plt_hv_fractions,numeric,,y,Harvest roster: fresh mass of the lab sample in g
+plt,plt_hv_sample_date,plt/plt_hv/plt_hv_sample_date,,text,,n,Date: Harvest sampling date
+plt,plt_pd_any,plt/plt_pd/plt_pd_any,,yesno,S1,n,Are the plants in this plot suffering from any problem?
+plt,plt_pd_type,plt/plt_pd/plt_pd_type,,select_multiple,,n,What are the plants suffering from?
+plt,plt_pd_disease_n,plt/plt_pd/plt_pd_disease_n,,numeric,,y,How many plant diseases are present in the plot?
+plt,pd_disease_no,plt/plt_pd/plt_pd_diseases/pd_disease_no,plt/plt_pd/plt_pd_diseases,numeric,,n,Disease roster: position (repeat)
+plt,pd_disease,plt/plt_pd/plt_pd_diseases/pd_disease,plt/plt_pd/plt_pd_diseases,text,,n,Disease
+plt,pd_disease_oth,plt/plt_pd/plt_pd_diseases/pd_disease_oth,plt/plt_pd/plt_pd_diseases,text,,n,Other (specify)
+plt,pd_disease_level,plt/plt_pd/plt_pd_diseases/pd_disease_level,plt/plt_pd/plt_pd_diseases,text,S26,n,Severity of this disease in the plot (rated by the enumerator)
+plt,plt_pd_pest_n,plt/plt_pd/plt_pd_pest_n,,numeric,,y,How many plant pests are present in the plot?
+plt,pd_pest_no,plt/plt_pd/plt_pd_pests/pd_pest_no,plt/plt_pd/plt_pd_pests,numeric,,n,Pest roster: position (repeat)
+plt,pd_pest,plt/plt_pd/plt_pd_pests/pd_pest,plt/plt_pd/plt_pd_pests,text,,n,Pest
+plt,pd_pest_oth,plt/plt_pd/plt_pd_pests/pd_pest_oth,plt/plt_pd/plt_pd_pests,text,,n,Other (specify)
+plt,pd_pest_level,plt/plt_pd/plt_pd_pests/pd_pest_level,plt/plt_pd/plt_pd_pests,text,S26,n,Severity of this pest in the plot (rated by the enumerator)
+plt,plt_pd_shoots_cut_n,plt/plt_pd/plt_pd_shoots_cut_n,,numeric,,y,Number of plants with shoots cut off by pests in this plot
+plt,plt_soil_date,plt/plt_soil/plt_soil_date,,text,,n,Date: Soil sample date
+plt,plt_micro_date,plt/plt_micro/plt_micro_date,,text,,n,Date: Date of sampling for the microbial lab
+adm,adm_consent_record,adm/adm_consent_record,,yesno,S1,n,Does the respondent agree to the interview being audio-recorded?
+rsp,rsp_group_size,rsp/rsp_group_size,,numeric,,y,Number of participants in the group discussion
+pro,pro_org_desc_rec,pro/pro_org_desc_rec,,text,,n,Audio: description of the informant's organisation; operations or role (prompt varies by rsp_role)
+pro,frm_varieties_txt,pro/frm_varieties_txt,,text,,n,What maize varieties do you currently produce and market (including pVAM and non-pVAM)?
+pro,pro_seed_sold_t_2024,pro/pro_seed_sold_t_2024,,numeric,,y,What quantity of maize seed did the company sell in 2024; pVAM and non-pVAM together (metric tonnes)?
+pro,pro_seed_sold_t_2025,pro/pro_seed_sold_t_2025,,numeric,,y,What quantity of maize seed did the company sell in 2025; pVAM and non-pVAM together (metric tonnes)?
+pro,pro_pvam_share_pct,pro/pro_pvam_share_pct,,numeric,,y,What percentage of total sales was pro-vitamin A (pVAM) maize?
+pro,pro_sales_channel_rec,pro/pro_sales_channel_rec,,text,,n,Audio recording: Do you sell directly to farmers or to input dealers?
+pro,pro_pvam_varieties_rec,pro/pro_pvam_varieties_rec,,text,,n,Audio recording: Could you specify the pVAM maize varieties you produce and their respective quantities?
+pro,pro_buyer_db_rec,pro/pro_buyer_db_rec,,text,,n,Audio recording: Do you maintain a database of your major buyers or distributors? If yes; can you describe the type of buyers and average pu
+pro,pro_referral_ok,pro/pro_referral_ok,,yesno,S1,n,Can you link us up with your five major clients?
+pro,pro_sales_peak_rec,pro/pro_sales_peak_rec,,text,,n,Audio recording: What are your peak sales periods and patterns of recurrent purchases?
+pro,nds_challenge_prod_rec,pro/nds_challenge_prod_rec,,text,,n,Audio recording: What challenges is the company facing with regard to production and sales of pVAM maize seed?
+pro,pro_processors_rec,pro/pro_processors_rec,,text,,n,Audio recording: What do you know about pVAM maize processors in Kaduna — scale; location and product types?
+pro,pro_members_n,pro/pro_members_n,,numeric,,y,How many members do you currently have in your chapter or association?
+frm,frm_land,frm/frm_land,,numeric,,y,What is the average farm size of maize growers in your group?
+frm,frm_varieties_rec,frm/frm_varieties_rec,,text,,n,Audio: maize varieties grown (prompt varies by rsp_role)
+frm,frm_areas_rec,frm/frm_areas_rec,,text,,n,Audio recording: Where are the major maize-growing areas among your members (locations; LGAs)?
+frm,frm_area_pvam_rec,frm/frm_area_pvam_rec,,text,,n,Audio: land area under pVAM relative to non-pVAM maize
+frm,frm_seed_system_rec,frm/frm_seed_system_rec,,text,,n,Audio: sources of seed / grain (prompt varies by rsp_role)
+frm,frm_storage_rec,frm/frm_storage_rec,,text,,n,Audio: post-harvest storage and preservation practices (prompt varies by rsp_role)
+kno,kno_adapt_rec,kno/kno_adapt_rec,,text,,n,Audio recording: How well have pVAM maize varieties adapted to the agro-ecological zones in Northern Nigeria?
+kno,kno_findings_rec,kno/kno_findings_rec,,text,,n,Audio recording: What research findings exist regarding yield performance; pest resistance or soil suitability?
+kno,kno_trials_rec,kno/kno_trials_rec,,text,,n,Audio recording: What ongoing or completed trials exist for pVAM varieties in the region?
+kno,kno_dissem_rec,kno/kno_dissem_rec,,text,,n,Audio recording: How are findings shared with seed companies; extension agents or farmers?
+kno,kno_data_rec,kno/kno_data_rec,,text,,n,Audio recording: Could you share available data or findings from recent surveys or annual reports on pVAM production and adoption in Kaduna?
+kno,kno_farmer_aware,kno/kno_farmer_aware,,text,S26,n,What level of awareness do farmers have about pVAM maize varieties?
+kno,kno_farmer_aware_rec,kno/kno_farmer_aware_rec,,text,,n,Audio recording: Tell us more about farmers' awareness of pVAM varieties (well-informed or not).
+kno,kno_pvam_aware,kno/kno_pvam_aware,,yesno,S1,n,Have you heard of; or consumed; pro-vitamin A maize before?
+kno,kno_pvam_aware_rec,kno/kno_pvam_aware_rec,,text,,n,Audio recording: Tell us how you came to know of pro-vitamin A maize.
+kno,kno_local_name_rec,kno/kno_local_name_rec,,text,,n,Audio recording: If yes; what do you call it locally?
+kno,kno_health_benefit,kno/kno_health_benefit,,yesno,S1,n,Are you aware of any health benefits associated with pro-vitamin A maize?
+kno,kno_health_benefit_rec,kno/kno_health_benefit_rec,,text,,n,Audio recording: Which health benefits are you aware of?
+use,use_var_pref_rec,use/use_var_pref_rec,,text,,n,Audio: varieties preferred or performing best (prompt varies by rsp_role)
+use,use_motivation_rec,use/use_motivation_rec,,text,,n,Audio: factors driving adoption or variety choice (prompt varies by rsp_role)
+use,use_pvam_share,use/use_pvam_share,,text,S17,n,What proportion of farmers in your group currently plant pVAM maize?
+use,use_pvam_share_rec,use/use_pvam_share_rec,,text,,n,Audio recording: Tell us more about how many of your farmers plant pVAM maize.
+use,out_adopt_trend_rec,use/out_adopt_trend_rec,,text,,n,Audio recording: How has pVAM adoption evolved over recent years in your experience?
+use,use_adopt_rate_pct,use/use_adopt_rate_pct,,numeric,,y,What is the estimated pVAM adoption rate in your area (percentage of maize farmers)?
+use,exp_interventions_rec,use/exp_interventions_rec,,text,,n,Audio recording: Are there any value-chain interventions or partnerships that have influenced adoption or awareness?
+per,per_accept_rec,per/per_accept_rec,,text,,n,Audio: acceptance or perception of pVAM compared with white maize (prompt varies by rsp_role)
+per,per_pref_type,per/per_pref_type,,text,,n,What type of maize do you prefer?
+per,per_pref_why_rec,per/per_pref_why_rec,,text,,n,Audio recording: Why do you prefer that type of maize?
+cmp,cmp_pvam_quality_rec,cmp/cmp_pvam_quality_rec,,text,,n,Audio: pVAM compared with conventional maize; inputs or quality (prompt varies by rsp_role)
+fsn,fsn_maize_freq,fsn/fsn_maize_freq,,text,S21,n,How often do you consume maize and maize-based products?
+fsn,fsn_maize_forms_rec,fsn/fsn_maize_forms_rec,,text,,n,Audio recording: In what form do you consume maize (products mainly eaten)?
+nds,nds_challenge_adopt_rec,nds/nds_challenge_adopt_rec,,text,,n,Audio recording: What challenges is the company facing with regard to adoption and acceptability of pVAM maize?
+nds,nds_challenge_store_rec,nds/nds_challenge_store_rec,,text,,n,Audio recording: Are there storage or quality challenges specific to pVAM maize?
+nds,nds_challenge_rec,nds/nds_challenge_rec,,text,,n,Audio: main challenges (prompt varies by rsp_role)
+nds,nds_improve_rec,nds/nds_improve_rec,,text,,n,Audio: recommendations (prompt varies by rsp_role)
+nds,pvm_notes_txt,nds/pvm_notes_txt,,text,,n,Key points of the interview; by question (recording declined)

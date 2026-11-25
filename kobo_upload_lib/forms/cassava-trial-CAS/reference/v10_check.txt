@@ -1,0 +1,5 @@
+visit columns: 48; not in the v1.3 form: none
+cas_plants.csv: 9520 rows into trl/trl_per_plant/trl_plants; columns not in the repeat: none
+cas_harvest_fractions.csv: 1120 rows into trl/trl_hv/trl_hv_fractions; columns not in the repeat: none
+plots.csv: 140 plots
+RESULT: OK

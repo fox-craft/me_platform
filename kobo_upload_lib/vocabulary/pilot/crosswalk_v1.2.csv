@@ -1,0 +1,136 @@
+module,variable,kobo_path,repeat_group,pg_type,scale,keep_code,description
+adm,adm_enum_id,adm/adm_enum_id,,text,,n,Enumerator identity
+adm,adm_consent,adm/adm_consent,,yesno,S1,n,Consent agreement recorded
+adm,adm_mode,adm/adm_mode,,text,,n,Administration mode (in person / phone / online / workshop)
+adm,adm_adm1,adm/adm_adm1,,text,,n,Administrative unit level 1 (province)
+adm,adm_adm2,adm/adm_adm2,,text,,n,Administrative unit level 2 (district)
+adm,adm_adm3,adm/adm_adm3,,text,,n,Administrative unit level 3 (sector)
+adm,adm_study_arm,adm/adm_study_arm,,text,,n,Control / intervention arm
+adm,adm_enum_id_oth,adm/adm_enum_id_oth,,text,,n,Enumerator name when not on the roster (other/specify)
+adm,adm_cati_time_ok,adm/adm_cati_time_ok,,yesno,S1,n,CATI readiness: respondent has time available (phone mode only)
+adm,adm_cati_battery_ok,adm/adm_cati_battery_ok,,yesno,S1,n,CATI readiness: phone sufficiently charged (phone mode only)
+adm,adm_anon,adm/adm_anon,,yesno,S1,n,Anonymous-mode flag (internal surveys; consent block skipped)
+adm,adm_consent_undstd,adm/adm_consent_undstd,,yesno,S1,n,Comprehension check after the consent script
+adm,adm_consent_decline,adm/adm_consent_decline,,text,,n,Reason given for declining consent (open)
+adm,adm_eligible,adm/adm_eligible,,yesno,S1,n,Eligibility screen result
+adm,adm_id_scan,adm/adm_id_scan,,text,,n,Barcode/QR scan of the program ID card (optional)
+adm,adm_adm4,adm/adm_adm4,,text,,n,Administrative unit level 4 (cell / village)
+adm,adm_site_type,adm/adm_site_type,,text,,n,Setting of the interview (home / field / office / workshop / phone)
+adm,adm_gps,adm/adm_gps,,text,,n,Geopoint 'lat lon alt acc' as text until the geopoint type lands (design notes issue 2)
+rsp,rsp_roster_id,rsp/rsp_roster_id,,text,,n,Respondent roster ID
+rsp,rsp_program_id,rsp/rsp_program_id,,text,,n,Program/beneficiary linking ID
+rsp,rsp_sex,rsp/rsp_sex,,text,,n,Sex of respondent
+rsp,rsp_age,rsp/rsp_age,,numeric,,y,Age in completed years
+rsp,rsp_educ_years,rsp/rsp_educ_years,,numeric,,y,Completed years of schooling
+rsp,rsp_role,rsp/rsp_role,,text,,n,Respondent category/role
+tec,tec_phone_own,tec/tec_phone_own,,yesno,S1,n,Owns a phone personally
+tec,tec_phone_type,tec/tec_phone_type,,text,,n,Type of phone (basic/feature/smartphone)
+tec,tec_net_voice,tec/tec_net_voice,,numeric,S11,y,Voice/SMS network quality at plot
+kno,kno_problem_seen_12m,kno/kno_problem_seen_12m,,yesno,S1,n,Problem observed in own context last 12 months
+kno,kno_symptoms,kno/kno_symptoms,,select_multiple,,n,Symptoms known (unprompted)
+kno,kno_tool_aware,kno/kno_tool_aware,,select_multiple,,n,Tools/services known
+exp,exp_registered,exp/exp_registered,,yesno,S1,n,Registered in program/tool
+exp,exp_visit_times,exp/exp_visit_times,,numeric,,y,Number of visits received
+use,use_ever_own,use/use_ever_own,,yesno,S1,n,Ever used tool in own context
+use,use_freq,use/use_freq,,numeric,S9,y,Frequency of use (S9 8-point)
+use,use_nonuse_reason,use/use_nonuse_reason,,select_multiple,,n,Reasons for no/rare use
+per,per_useful_ext,per/per_useful_ext,,numeric,S4,y,Perceived usefulness (S4 extent)
+per,per_conf_advice,per/per_conf_advice,,numeric,S13,y,Confidence to ask advisor (S13)
+per,per_wtp,per/per_wtp,,yesno,S1,n,Willing to pay for service
+per,per_wtp_amount,per/per_wtp_amount,,numeric,,y,WTP amount (local currency)
+out,out_impact_production,out/out_impact_production,,numeric,S4,y,Perceived impact on production (S4)
+out,out_practice_prevent,out/out_practice_prevent,,select_multiple,,n,Prevention practices adopted
+out,out_contrib_pct,out/out_contrib_pct,,numeric,S16,y,Attributed contribution band (S16)
+eco,eco_rev_product_12m,eco/eco_rev_product_12m,,numeric,,y,Revenue from product last 12m (local currency)
+eco,eco_share_ag_12m,eco/eco_share_ag_12m,,numeric,S17,y,Share of income from agriculture (S17)
+net,net_gen_n,net/net_gen_n,,numeric,,y,Number of people discussed with (name generator)
+net,alter_name,net/net_alters/alter_name,net/net_alters,text,,n,Alter name or identifier
+net,alter_sex,net/net_alters/alter_sex,net/net_alters,text,,n,Alter sex
+net,alter_role,net/net_alters/alter_role,net/net_alters,text,,n,Alter role category
+net,alter_freq,net/net_alters/alter_freq,net/net_alters,numeric,S21,y,Discussion frequency (S21)
+net,alter_trust,net/net_alters/alter_trust,net/net_alters,numeric,S22,y,Trust in alter's advice (S22)
+cls,cls_enum_comment,cls/cls_enum_comment,,text,,n,Enumerator observations
+per,per_ease,per/per_ease,,numeric,S8,y,Overall ease of use (S8)
+cmp,cmp_prefer_by_purpose,cmp/cmp_prefer_by_purpose,,text,,n,Preferred tool for diagnosis
+hhd,hhd_head,hhd/hhd_head,,yesno,S1,n,Respondent is household head
+hhd,hhd_size,hhd/hhd_size,,numeric,,y,Household size (resident 3+ months/yr)
+frm,frm_land_cultivated,frm/frm_land_cultivated,,numeric,,y,Area cultivated last 12m (ha)
+frm,frm_crops,frm/frm_crops,,select_multiple,,n,Crop portfolio
+frm,frm_livestock_n,frm/frm_livestock_n,,numeric,,y,Number of livestock kinds kept
+frm,lvstk_species,frm/frm_livestock/lvstk_species,frm/frm_livestock,text,,n,Livestock species (repeat)
+frm,lvstk_n,frm/frm_livestock/lvstk_n,frm/frm_livestock,numeric,,y,Head count for species (repeat)
+fsn,fsn_hunger_months,fsn/fsn_hunger_months,,select_multiple,,n,Months with reduced food availability
+tec,tec_app_functional,tec/tec_app_functional,,yesno,S1,n,App installed and working on device
+mon,mon_tool_status,mon/mon_tool_status,,text,,n,Open description of any tool issue (working status is tec_app_functional)
+mon,mon_reg_2w,mon/mon_reg_2w,,yesno,S1,n,Any farmers registered last 2 weeks (dashboard-checked)
+mon,mon_reg_total,mon/mon_reg_total,,numeric,,y,Farmers registered last 2 weeks (total)
+mon,mon_reg_m,mon/mon_reg_m,,numeric,,y,Farmers registered last 2 weeks (male)
+mon,mon_reg_f,mon/mon_reg_f,,numeric,,y,Farmers registered last 2 weeks (female)
+mon,mon_rated_ability,mon/mon_rated_ability,,numeric,S26,y,Observer-rated agent competency (rater=enumerator)
+mon,mon_issue_open,mon/mon_issue_open,,yesno,S1,n,Agent has unresolved challenge
+mon,mon_action_taken,mon/mon_action_taken,,select_multiple,,n,Corrective actions taken
+use,use_freq,use/use_frequency,,numeric,S9,y,LEGACY PATH map for TPL-B defect
+rsp,rsp_name,rsp/rsp_name,,text,,n,Respondent full name
+rsp,rsp_marital,rsp/rsp_marital,,text,,n,Marital status (coded)
+rsp,rsp_phone1,rsp/rsp_phone1,,text,,n,Primary phone number
+rsp,rsp_farmer_type,rsp/rsp_farmer_type,,text,,n,Program segmentation typology (e.g. A-D)
+rsp,rsp_recontact,rsp/rsp_recontact,,yesno,S1,n,Recontact permission: call-back consent
+rsp,rsp_recontact_sms,rsp/rsp_recontact_sms,,yesno,S1,n,Recontact permission: SMS opt-in
+rsp,rsp_recontact_number,rsp/rsp_recontact_number,,text,,n,Recontact permission: preferred number
+hhd,hhd_type,hhd/hhd_type,,text,,n,Household type (coded)
+hhd,hhd_max_educ,hhd/hhd_max_educ,,text,,n,Highest education in household (coded level)
+frm,frm_land_cultivated,frm/frm_land,,numeric,,y,SECOND PATH: library-block name for area cultivated (unit in frm_land_unit)
+frm,frm_land_unit,frm/frm_land_unit,,text,,n,Unit of frm_land (acre / ha)
+eco,eco_income_sources,eco/eco_income_sources,,select_multiple,,n,Household cash income sources (multi)
+eco,eco_share_nonag_12m,eco/eco_share_nonag_12m,,numeric,S17,y,Share of income not from agriculture (S17)
+eco,eco_expenditure_1w,eco/eco_expenditure_1w,,numeric,,y,Household expenditure in one week (local currency)
+eco,eco_incuse,eco/eco_incuse,,select_multiple,,n,Top uses of income (multi)
+exp,exp_training_named,exp/exp_training_named,,select_multiple,,n,Attendance at named project trainings (multi + none)
+out,out_impact_income,out/out_impact_income,,numeric,S4,y,Perceived impact on household income (S4)
+out,out_impact_food,out/out_impact_food,,numeric,S4,y,Perceived impact on food availability (S4)
+kno,kno_info_source,kno/kno_info_source,,select_multiple,,n,Where respondent heard about the tool/campaign (multi)
+kno,kno_media,kno/kno_media,,yesno,S1,n,Media behaviour: listens to radio
+use,use_paid_service,use/use_paid_service,,select_multiple,,n,Fee-for-service: services contracted (multi)
+use,use_paid_service_amount,use/use_paid_service_amount,,numeric,,y,Fee-for-service: total amount paid (local currency)
+fsn,fsn_hdds,fsn/fsn_hdds_score,,numeric,,y,Household Dietary Diversity Score (0-12; form calculates from 12 S1 items)
+cls,cls_resp_comment,cls/cls_resp_comment,,text,,n,Respondent's own open comment
+cls,cls_sup_date,cls/cls_sup_date,,text,,n,Supervisor QA: inspection date
+cls,cls_sup_checked,cls/cls_sup_checked,,yesno,S1,n,Supervisor QA: questionnaire certified complete
+cls,cls_sup_comment,cls/cls_sup_comment,,text,,n,Supervisor QA: comments
+rsp,rsp_prior_contact,rsp/rsp_prior_contact,,yesno,S1,n,Interviewed (or household member) in a named earlier study
+rsp,rsp_phone2,rsp/rsp_phone2,,text,,n,Alternate / trusted phone number (incentive delivery)
+kno,kno_symptoms_oth,kno/kno_symptoms_oth,,text,,n,Other symptom (specify)
+kno,kno_tool_aware_oth,kno/kno_tool_aware_oth,,text,,n,Other tool (specify)
+kno,kno_tool_functions,kno/kno_tool_functions,,select_multiple,,n,Functions of the named tool the respondent can describe (multi)
+kno,kno_tool_functions_oth,kno/kno_tool_functions_oth,,text,,n,Other function (specify)
+kno,kno_shared_symptoms_12m,kno/kno_shared_symptoms_12m,,yesno,S1,n,Told anyone about symptoms within recall window
+kno,kno_shared_control_12m,kno/kno_shared_control_12m,,yesno,S1,n,Told anyone about control within recall window
+exp,exp_reg_place,exp/exp_reg_place,,text,,n,Where registration happened (coded)
+exp,exp_reg_place_oth,exp/exp_reg_place_oth,,text,,n,Other registration place (specify)
+exp,exp_visited,exp/exp_visited,,yesno,S1,n,Received a program/extension visit using the tool
+exp,exp_visit_farms,exp/exp_visit_farms,,numeric,,y,Number of the respondent's fields covered during visits
+exp,exp_accompanied,exp/exp_accompanied,,yesno,S1,n,A household member accompanied the visit
+exp,exp_info_received,exp/exp_info_received,,select_multiple,,n,Information conveyed during the visit (multi)
+exp,exp_info_received_oth,exp/exp_info_received_oth,,text,,n,Other information (specify)
+exp,exp_video_shown,exp/exp_video_shown,,yesno,S1,n,Instructional video shown during the visit
+exp,exp_session_problems,exp/exp_session_problems,,select_multiple,,n,Problems experienced during the assisted session (multi)
+exp,exp_session_problems_oth,exp/exp_session_problems_oth,,text,,n,Other problem (specify)
+out,out_ability_change,out/out_ability_change,,numeric,S6,y,Change in ability to identify/do the task since using the tool (S6)
+out,out_timeliness,out/out_timeliness,,numeric,S5,y,Whether the tool improved timeliness (S5)
+out,out_new_learned,out/out_new_learned,,select_multiple,,n,New practices learned during assisted tool use (multi)
+out,out_new_learned_oth,out/out_new_learned_oth,,text,,n,Other practice learned (specify)
+out,out_practice_control,out/out_practice_control,,select_multiple,,n,Control practices adopted since the intervention (multi)
+out,out_practice_control_oth,out/out_practice_control_oth,,text,,n,Other control practice (specify)
+out,out_practice_prevent_oth,out/out_practice_prevent_oth,,text,,n,Other prevention practice (specify)
+out,out_impact_nutrition,out/out_impact_nutrition,,numeric,S4,y,Perceived impact on household nutrition (S4)
+per,per_trust_change,per/per_trust_change,,numeric,S7,y,Change in confidence in the advisor compared with before the tool (S7)
+per,per_trust_role,per/per_trust_role,,numeric,S7,y,Contribution of the tool to trust in the advice (S7)
+per,per_rel_change,per/per_rel_change,,numeric,S7,y,Effect of the tool on the working relationship with advisors (S7)
+use,use_pathway,use/use_pathway,,text,,n,Use pathway: self / intermediary / both (coded)
+use,use_ever_others,use/use_ever_others,,yesno,S1,n,Used the tool in other people's farms/context
+use,use_count_band,use/use_count_band,,numeric,S14,y,Total times used since deployment (S14 band)
+use,use_barrier_service,use/use_barrier_service,,select_multiple,,n,Barriers to using the service/tool (multi)
+use,use_barrier_service_oth,use/use_barrier_service_oth,,text,,n,Other barrier (specify)
+cls,cls_incentive_confirm,cls/cls_incentive_confirm,,yesno,S1,n,Respondent confirms incentive details understood
+nds,nds_topic,nds/nds_topic_ranked/nds_topic,nds/nds_topic_ranked,text,,n,Topic or need named by the respondent (one per repeat instance)
+nds,nds_topic_rank,nds/nds_topic_ranked/nds_topic_rank,nds/nds_topic_ranked,numeric,,n,Rank of the topic (1 = most important; the instance position)

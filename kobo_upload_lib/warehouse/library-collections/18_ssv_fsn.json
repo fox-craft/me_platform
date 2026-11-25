@@ -1,0 +1,232 @@
+{
+ "name": "SSV v1.2 · 18 FSN — Food security and nutrition",
+ "module": "FSN",
+ "order": 18,
+ "prefix": "fsn_",
+ "description": "Standardized Survey Vocabulary v1.2, Module FSN (Food security and nutrition). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/18_ssv_fsn_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "fsn_hunger_months · Months of the year the household experienced reduced food availabilit…",
+   "variables": [
+    "fsn_hunger_months"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple fsn_hunger_months",
+     "name": "fsn_hunger_months",
+     "label::English (en)": "Months of the year the household experienced reduced food availability (multi of 12 + none); lean-season existence and length",
+     "hint::English (en)": "Sources: FBL, TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "fsn_hunger_months",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_hunger_months",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_hunger_months",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "fsn_hdds · [DESIGN REQUIRED] Household Dietary Diversity Score: 12 food groups eaten by…",
+   "variables": [
+    "fsn_hdds"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "fsn_hdds_design",
+     "label::English (en)": "[DESIGN REQUIRED] fsn_hdds: Household Dietary Diversity Score: 12 food groups eaten by anyone in household, last 24h",
+     "hint::English (en)": "Response set: S1 × 12. Build this structure per study, keeping the 'fsn_hdds' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "fsn_fcs · WFP Food Consumption Score: days each food item eaten in last 7 days…",
+   "variables": [
+    "fsn_fcs"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "fsn_fcs",
+     "label::English (en)": "WFP Food Consumption Score: days each food item eaten in last 7 days + up to two sources per item",
+     "hint::English (en)": "Sources: TR2.",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 7)",
+     "constraint_message::English (en)": "0-7, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "fsn_mdd · [DESIGN REQUIRED] Individual dietary diversity (mother / child < 23m): 24h me…",
+   "variables": [
+    "fsn_mdd"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "fsn_mdd_design",
+     "label::English (en)": "[DESIGN REQUIRED] fsn_mdd: Individual dietary diversity (mother / child < 23m): 24h meal-occasion recall plus food-group checklist",
+     "hint::English (en)": "Response set: Recall + S1 grid. Build this structure per study, keeping the 'fsn_mdd' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "fsn_fies · FIES 8-item experiential food-insecurity battery, 12m recall",
+   "variables": [
+    "fsn_fies"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn"
+   ],
+   "survey": [
+    {
+     "type": "select_one fsn_fies",
+     "name": "fsn_fies",
+     "label::English (en)": "FIES 8-item experiential food-insecurity battery, 12m recall",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "fsn_fies",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_fies",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_fies",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "fsn_hfias · HFIAS-type 9-item experience battery with frequency responses",
+   "variables": [
+    "fsn_hfias"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn"
+   ],
+   "survey": [
+    {
+     "type": "select_one fsn_hfias",
+     "name": "fsn_hfias",
+     "label::English (en)": "HFIAS-type 9-item experience battery with frequency responses",
+     "hint::English (en)": "Sources: TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "fsn_hfias",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_hfias",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "fsn_hfias",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "fsn_meals · Meals eaten yesterday by adults and by children 6–13",
+   "variables": [
+    "fsn_meals"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "fsn_meals",
+     "label::English (en)": "Meals eaten yesterday by adults and by children 6–13",
+     "hint::English (en)": "Sources: TR2.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "fsn_food_env · [DESIGN REQUIRED] Food environment: foods locally available, acquisition sour…",
+   "variables": [
+    "fsn_food_env"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-fsn",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "fsn_food_env_design",
+     "label::English (en)": "[DESIGN REQUIRED] fsn_food_env: Food environment: foods locally available, acquisition source, transport, spend on food (daily meal / weekly)",
+     "hint::English (en)": "Response set: Mixed. Build this structure per study, keeping the 'fsn_food_env' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

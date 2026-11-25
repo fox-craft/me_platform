@@ -1,0 +1,5 @@
+# Python dependencies for the SSV warehouse scripts (Python 3.9+)
+requests>=2.31          # kobo_sync.py, submit_test_data.py
+psycopg[binary]>=3.1    # kobo_sync.py, generate_dashboard_dataset.py
+openpyxl>=3.1           # library/: block and form builders
+pyxform>=2.0            # xls2xform validation of blocks and forms

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise E: Translating a Scaling-Event Form into the SSV · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#what-you-will-do"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>What you will do</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#the-source-form"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>The source form</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#the-rwanda-export"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>The Rwanda export</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-1-mapping-worksheet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 1 — Mapping worksheet</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-2-build-it-in-kobotoolbox"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 2 — Build it in KoboToolbox</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-3-enter-the-rwanda-event"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 3 — Enter the Rwanda event</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-4-how-many-events"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 4 — How many events?</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-5-check-it"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 5 — Check it</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#questions-to-think-about"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Questions to think about</span></a></div></li>
+</ul>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Exercise</div><h1>Exercise E: Translating a Scaling-Event Form into the SSV</h1>
+<p class="abstract">Rebuild a scaling-event report from the SSV v1.4 Library: a form that records an event, the innovation it promoted and the people who took part. Do <a href="exercise-c.html">Exercise C</a> first. The <a href="exercise-e-answer-key.html">answer key</a> is on its own page.</p>
+<div class="hero-meta"><span>Nov 24, 2026</span><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="what-you-will-do">What you will do</h2>
+<p>The same steps as Exercises C and D (map, build, check), plus entering one real event and sorting a small export into events.</p>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>What you do</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1. Map</td><td>Decide, for every source question, which SSV question it is, and whether it describes the event, the innovation or a participant</td><td>30 min</td></tr>
+<tr><td>2. Build</td><td>Build the form in KoboToolbox from the SSV v1.4 blocks</td><td>40 min</td></tr>
+<tr><td>3. Enter</td><td>Enter the Rwanda event from its export as one record</td><td>20 min</td></tr>
+<tr><td>4. Group</td><td>Decide how many events a 7-row export holds</td><td>10 min</td></tr>
+<tr><td>5. Check</td><td>Test the preview; compare with the answer key</td><td>15 min</td></tr>
+</tbody></table></div>
+<p><strong>Who it is for:</strong> designers of forms that report trainings, field days, demonstrations, input distributions and stakeholder meetings. You need the <strong>SSV v1.4</strong> collection in the Library.</p>
+<p><strong>The form</strong> is the scaling-event report used by AID-I (Burundi, Mozambique) and RUNRES Phase II (Rwanda). An organiser fills it in after an event. It differs from an interview in four ways that matter for the vocabulary:</p>
+<ul>
+<li><strong>The record is an event, not a person.</strong> Nobody is interviewed. The facts are about a meeting: its type, dates, venue, organiser and the innovation it promoted.</li>
+<li><strong>The people are a list.</strong> Participants are listed with their sex, age, organisation and job title. In the vocabulary they are instances of a repeat inside the event.</li>
+<li><strong>The innovation is described once.</strong> Name, type and readiness belong to the innovation, not to each participant.</li>
+<li><strong>The export is shaped wrong.</strong> The original form saved one submission per participant, copying the event's details onto every row. Counting events from it means guessing which rows belong together.</li>
+</ul>
+<blockquote class="aside"><p class="aside-k">The event record in v1.4</p>
+<p>An event report sets <code>adm_mode</code> to <code>event_report</code>. Two core fields do not apply and are declared in <code>ssv_exempt</code>: <code>adm_consent</code> (there is no interview) and <code>adm_adm1</code> (the place is the venue, recorded in <code>evt_adm1</code>). The other two core fields move into the participant list: each participant has <code>rsp_sex</code> and <code>rsp_program_id</code> inside the repeat <code>evt_participants</code>. Instead of interview consent, <code>evt_list_consent</code> records whether the people on the list agreed to their details being kept; without it, no participant is entered.</p></blockquote>
+
+<h2 id="the-source-form">The source form</h2>
+<p>The questions as written in the deployed Kobo form, in order. The original XLSForm is not available, so the answer options are those found in the data; slips are kept as in the original.</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Question as written</th><th>Answer options (seen in the data)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Country where scaling event is/was organized.</td><td>Burundi; Mozambique; Rwanda</td></tr>
+<tr><td>2</td><td>Farmer_Name</td><td>text</td></tr>
+<tr><td></td><td><strong>respondent</strong></td><td></td></tr>
+<tr><td>3</td><td>Select your sex</td><td>Female; Male</td></tr>
+<tr><td>4</td><td>Participant age.</td><td>25-34; 35-44; 45-54; 55-64</td></tr>
+<tr><td>5</td><td>Participant organization</td><td>text</td></tr>
+<tr><td>6</td><td>Participant title/position in the organization</td><td>text</td></tr>
+<tr><td>7</td><td>Please enter your primary phone number.</td><td>text</td></tr>
+<tr><td>8</td><td>How would you classify this event?</td><td>Scaling/Piloting Event</td></tr>
+<tr><td>9</td><td>Select your Project (Projects are listed in alphabetical order)</td><td>AID-I GLR; IITA Accelerated Innovation Delivery Initiative (AID-I) for Mozambique; City Regions Food Systems, RUNRES … Phase II</td></tr>
+<tr><td></td><td><strong>trainingDetails</strong></td><td></td></tr>
+<tr><td>10</td><td>Select type of the event that was organized.</td><td>Input Distribution; Demonstration field; Stakeholder meetings (e.g service provider, trader, researcher, Meeting with policy makers, lobbying)</td></tr>
+<tr><td>11</td><td>Specify Other type of Event</td><td>text</td></tr>
+<tr><td>12</td><td>Select the partner that organized the event.</td><td>list of partners</td></tr>
+<tr><td>13</td><td>Select the partner type that organized the event.</td><td>Non Governmental Organisation (NGO); Government (Other than NARS)</td></tr>
+<tr><td>14</td><td>Are you collaborating with anyone for this event?</td><td>yes; no</td></tr>
+<tr><td>15</td><td>Name of the collaborator(s)</td><td>text</td></tr>
+<tr><td>16</td><td>Name of the collaborator(s) organization</td><td>text</td></tr>
+<tr><td>17</td><td>Name of the first administrative level division of where event is/was organised</td><td>list</td></tr>
+<tr><td>18</td><td>Name of the second administrative level division of where event is/was organised</td><td>list</td></tr>
+<tr><td>19</td><td>Specify the city or town or village where the event took place.</td><td>text</td></tr>
+<tr><td>20</td><td>Specify the venue at which the ${event_data} took place.</td><td>text</td></tr>
+<tr><td>21</td><td>Are you recording the GPS with your device currently or it was previously recorded using another device and is being entered manually?</td><td>device; manually</td></tr>
+<tr><td>22</td><td>Record the GPS location of the venue of the ${event_data}.</td><td>GPS</td></tr>
+<tr><td>23</td><td>Enter GPS location if it was manually collected</td><td>text</td></tr>
+<tr><td>24</td><td>Select the start date of the event</td><td>date</td></tr>
+<tr><td>25</td><td>Select the end date of the event</td><td>date</td></tr>
+<tr><td>26</td><td>Please enter the title of this ${event_data}.</td><td>text</td></tr>
+<tr><td>27</td><td>Select event delivery method</td><td>In-Person; Blended (In-person and Virtual)</td></tr>
+<tr><td>28</td><td>Select or choose the focus of the event</td><td>Advisory Recommendation; None (Event does not cover content nor tool)</td></tr>
+<tr><td>29</td><td>Select the innovation discussed</td><td>Seed; High-Quality Cassava Peel Flour (HQCPF) for animal feed</td></tr>
+<tr><td>30</td><td>Select type of Innovation</td><td>Technological Innovation; Capacity Development Innovation</td></tr>
+<tr><td>31</td><td>Select the innovation readiness of your innovation</td><td>integer</td></tr>
+<tr><td>32</td><td>Select Innovation contact point</td><td>text</td></tr>
+<tr><td>33</td><td>Which formats/supporting materials was/were used during the ${event_data}?</td><td>Power Point Presentation; Paper based (leaflet, flyer, manual, brochure, papers)</td></tr>
+<tr><td>34</td><td>Other Specify</td><td>text</td></tr>
+<tr><td>35</td><td>Please take a picture of the ${event_data} to illustrate the setup and participation.</td><td>photo</td></tr>
+<tr><td></td><td><em>(end of trainingDetails)</em></td><td></td></tr>
+<tr><td>36</td><td>Select the crop under study</td><td>Cassava; Maize; Non_Crop_Based</td></tr>
+<tr><td>37</td><td>Specify other type of Crop</td><td>text</td></tr>
+<tr><td>38</td><td>Is it a new or existing variety</td><td>Existing</td></tr>
+<tr><td>39</td><td>what is the name of the variety</td><td>text</td></tr>
+<tr><td>40</td><td>How many participants have provided their details on the participant list?</td><td>integer</td></tr>
+</tbody></table></div>
+
+<h2 id="the-rwanda-export">The Rwanda export</h2>
+<p>Nine rows, one per participant, from a single meeting. Names and phone numbers were removed before the data was shared, and the participants' organisations are replaced with descriptions for this exercise.</p>
+<p><strong>The same on all nine rows:</strong></p>
+<div class="tbl"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Country · Project</td><td>Rwanda · City Regions Food Systems, RUNRES (…) Phase II</td></tr>
+<tr><td>Classification · Event type</td><td>Scaling/Piloting Event · Stakeholder meetings (e.g service provider, trader, researcher, …)</td></tr>
+<tr><td>Partner · Partner type</td><td>International Institute of Tropical Agriculture · Non Governmental Organisation (NGO)</td></tr>
+<tr><td>Admin 1 · Admin 2 · Town · Venue</td><td>Kigali · Gasabo · Kacyiru · IITA Rwanda office</td></tr>
+<tr><td>Start · End</td><td>2026-09-15 · 2026-09-15</td></tr>
+<tr><td>Title</td><td>Review meeting on HQCP production SOPs and business case</td></tr>
+<tr><td>Delivery · Focus</td><td>Blended (In-person and Virtual) · Advisory Recommendation</td></tr>
+<tr><td>Innovation · Innovation type</td><td>High-Quality Cassava Peel Flour (HQCPF) for animal feed · Capacity Development Innovation</td></tr>
+<tr><td>Format · Crop</td><td>Power Point Presentation · Non_Crop_Based</td></tr>
+</tbody></table></div>
+<p><strong>Different on each row:</strong></p>
+<div class="tbl"><table>
+<thead><tr><th>Row</th><th>Sex</th><th>Participant age</th><th>Participant organization</th><th>Participant title</th><th>Innovation readiness</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Female</td><td>45-54</td><td>Environmental research NGO</td><td>Researcher</td><td>9</td></tr>
+<tr><td>2</td><td>Male</td><td>25-34</td><td>Feed processor A Ltd</td><td>Production manager</td><td>10</td></tr>
+<tr><td>3</td><td>Female</td><td>25-34</td><td>Feed processor A Ltd</td><td>Chief Executive Officer (CEO)</td><td>11</td></tr>
+<tr><td>4</td><td>Male</td><td>35-44</td><td>Research centre (organiser)</td><td>Research Associate</td><td>12</td></tr>
+<tr><td>5</td><td>Male</td><td>25-34</td><td>Farmer business group B</td><td>Chief Executive Officer (CEO)</td><td>13</td></tr>
+<tr><td>6</td><td>Female</td><td>55-64</td><td>Feed processor C Ltd</td><td>Advisor</td><td>14</td></tr>
+<tr><td>7</td><td>Male</td><td>45-54</td><td>Research centre (organiser)</td><td>Researcher</td><td>15</td></tr>
+<tr><td>8</td><td>Male</td><td>25-34</td><td>Feed processor A Ltd</td><td>Chief marketing office</td><td>16</td></tr>
+<tr><td>9</td><td>Male</td><td>25-34</td><td>Feed processor D Ltd</td><td>Production manager</td><td>17</td></tr>
+</tbody></table></div>
+<p>Two values in this export are wrong, and noticing them is part of the job.</p>
+
+<h2 id="step-1-mapping-worksheet">Step 1 — Mapping worksheet</h2>
+<p>Work as in Exercise C: one row per source question, in your own copy. One extra column matters here:</p>
+<ul>
+<li><strong>Level:</strong> does the question describe the <em>event</em>, the <em>innovation</em> or a <em>participant</em>? The level decides the block (EVT, INV, or the participant repeat inside EVT).</li>
+</ul>
+<p>Read the EVT and INV blocks in the Library before you begin. Participant questions reuse RSP and PRO names.</p>
+<div class="tbl"><table class="worksheet">
+<thead><tr><th>#</th><th>Source question (short)</th><th>SSV question</th><th>Block</th><th>Level</th><th>Answer options</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Country</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>Farmer_Name</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>Sex</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>Participant age</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5–6</td><td>Participant organisation, title</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td>Phone number</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td>Classification</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>9</td><td>Project</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>10–11</td><td>Event type, other</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>12–13</td><td>Partner, partner type</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>14–16</td><td>Collaboration, names, organisations</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>17–20</td><td>Admin 1, admin 2, town, venue</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>21–23</td><td>GPS source, GPS, typed GPS</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>24–25</td><td>Start and end date</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>26</td><td>Title</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>27–28</td><td>Delivery method, focus</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>29–32</td><td>Innovation, type, readiness, contact point</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>33–35</td><td>Formats, other, photo</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>36–39</td><td>Crop, other crop, variety, variety name</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>40</td><td>Participants on the list</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Core fields and questions the source does not ask.</strong> For each core field, decide: ask it, fill it in, move it, or exempt it. Then list any vocabulary question you would add.</p>
+<div class="tbl"><table class="worksheet">
+<thead><tr><th>Core field or added question</th><th>Decision</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>adm_consent</code></td><td></td><td></td></tr>
+<tr><td><code>adm_adm1</code></td><td></td><td></td></tr>
+<tr><td><code>rsp_sex</code></td><td></td><td></td></tr>
+<tr><td><code>rsp_program_id</code> / <code>rsp_roster_id</code></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="step-2-build-it-in-kobotoolbox">Step 2 — Build it in KoboToolbox</h2>
+<ol>
+<li>Create a practice project, "Practice — Scaling event report".</li>
+<li>Insert ADM, EVT, INV and CLS from the SSV v1.4 collection, in that order.</li>
+<li>In ADM, keep the enumerator (here: who reports the event), <code>adm_mode</code>, <code>adm_date</code> and <code>adm_ssv_version</code>. Delete everything else, starting with the consent questions and every question whose skip logic refers to them, as in Exercise B; otherwise the preview fails.</li>
+<li>Turn <code>adm_mode</code> into a <strong>Calculate</strong> with the value <code>'event_report'</code>: delete the question, add a Calculate in its place whose label box reads <code>'event_report'</code>, and name it <code>adm_mode</code> in Settings → Data Column Name.</li>
+<li>Add a <strong>Calculate</strong> named <code>ssv_exempt</code> at the top of the form, outside any group, with the value <code>'adm_adm1 adm_consent'</code>.</li>
+<li>Replace the placeholder lists for this practice: the project list with RUNRES Phase II, the partner list with IITA (keep Other), the innovation list with HQCPF for animal feed (keep Other), the crop list with cassava (keep "Not crop-based" and Other), and the location lists with Rwanda → Kigali → Gasabo.</li>
+<li><strong>Do not edit</strong> the event class, type and focus lists. They are vocabulary lists: answers that do not fit go to Other (specify).</li>
+<li>Delete the two <code>[PATTERN]</code> notes (separate participant form; several innovations).</li>
+<li>In CLS, keep <code>cls_enum_comment</code> only, as in Exercise B. The other closing questions are for interviews, and one of them (the incentive confirmation) is required: left in, it would stop the report from being submitted.</li>
+</ol>
+
+<h2 id="step-3-enter-the-rwanda-event">Step 3 — Enter the Rwanda event</h2>
+<p>Open the form (Form → Open) and enter the Rwanda meeting as <strong>one</strong> record, from the export above. Do not submit it; close the form when you have checked your entries against the answer key.</p>
+<ul>
+<li>The export has no participant IDs. Enter <code>P01</code> to <code>P09</code> for this practice, and write down what a real report should have put there.</li>
+<li>The export does not say whether the participants agreed to their details being recorded. Answer Yes for this practice, and note the problem.</li>
+<li>The export has no answer for collaboration and no GPS reading. The form requires both questions: answer No and "Not available", and note what the organiser should be asked.</li>
+<li>Decide what to enter for the innovation's readiness and for the organiser's type. The export gives you more than one answer for one and the wrong answer for the other.</li>
+</ul>
+
+<h2 id="step-4-how-many-events">Step 4 — How many events?</h2>
+<p>The Burundi export has seven rows. On every row the project (AID-I GLR), event type (Input Distribution), partner (CAPAD, NGO), place (Ruyigi), delivery (In-Person), focus (None), innovation (Seed, cassava variety Tz_130, readiness 9) and format (PowerPoint) are the same. No venue, town or title was recorded.</p>
+<div class="tbl"><table>
+<thead><tr><th>Row</th><th>Start date</th><th>End date</th><th>Sex</th><th>Participant age</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2025-01-06</td><td>2025-01-06</td><td>Female</td><td>25-34</td></tr>
+<tr><td>2</td><td>2025-01-09</td><td>2025-01-09</td><td>Male</td><td>25-34</td></tr>
+<tr><td>3</td><td>2025-01-10</td><td>2025-01-10</td><td>Female</td><td>35-44</td></tr>
+<tr><td>4</td><td>2025-01-08</td><td>2025-01-08</td><td>Female</td><td>25-34</td></tr>
+<tr><td>5</td><td>2025-01-08</td><td>2025-01-08</td><td>Male</td><td>55-64</td></tr>
+<tr><td>6</td><td>2025-01-29</td><td>2025-01-29</td><td>Male</td><td>25-34</td></tr>
+<tr><td>7</td><td>2025-01-30</td><td>2025-01-30</td><td>Female</td><td>25-34</td></tr>
+</tbody></table></div>
+<p>How many event records would you create, with how many participants each? What are you assuming, and what would you ask the project to confirm?</p>
+
+<h2 id="step-5-check-it">Step 5 — Check it</h2>
+<ul class="tasks">
+<li><input type="checkbox" aria-label="done"><span>No consent question appears, and no question asks where the "interview" takes place.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Enter 0 participants on the list: the consent question and the participant list do not appear.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Enter 9 participants and answer No to the list consent: no participant questions appear.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Enter an end date before the start date: the form refuses it.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Try to record readiness 12: the form does not allow it.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Compare your worksheet and your entered record with the <a href="exercise-e-answer-key.html"><strong>Answer key</strong></a>.</span></li>
+</ul>
+
+<h2 id="questions-to-think-about">Questions to think about</h2>
+<ol>
+<li><strong>One record per event.</strong> The original saved one submission per participant. How many events does a dashboard count from the Burundi export if it counts submissions? What would it need to count them correctly?</li>
+<li><strong>Whose fact is it?</strong> Readiness went 9, 10, 11 … 17 down the Rwanda rows. Why could that not happen in the v1.4 form, even before the 0–9 limit?</li>
+<li><strong>Age in bands (Q4).</strong> In Exercise C the answer was to ask age in years. Here the vocabulary offers <code>rsp_age_band</code>. What is different about a participant list filled in at an event, and what is lost by using bands?</li>
+<li><strong>Typed partner types (Q13).</strong> The organiser's type was typed on every row, and IITA came out as an NGO. Where should a partner's type come from, so that it cannot be wrong on one form and right on another?</li>
+<li><strong>Labels, not codes.</strong> The export holds "In-Person" and "Female", not codes. What has to happen before such data can sit in the warehouse beside data from vocabulary forms?</li>
+<li><strong>Consent for a list.</strong> Nobody is interviewed, yet the form keeps names, phones and job titles. Who should agree to that, and when? Why does the form hide the participant list when the answer is No?</li>
+<li><strong>Counting people once.</strong> The same person can attend several events. What does <code>rsp_program_id</code> make possible, and what happens to "people reached" when it is blank?</li>
+<li><strong>Which KPI?</strong> Input distributions, demonstrations and stakeholder meetings are all events. Which of them should count towards "people trained" (KPI 6), and which towards innovations taken on (KPI 12)?</li>
+</ol>
+<p><strong>Answer key, with the mapping, the record as entered and the Burundi events:</strong> <a href="exercise-e-answer-key.html">open the answer key</a></p><nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-d.html"><span class="pg-k">Previous</span><span class="pg-t">Exercise D: Cassava field-trial form</span></a><a class="pg next" href="exercise-ab-answer-key.html"><span class="pg-k">Next</span><span class="pg-t">Exercises A and B: Answer key</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

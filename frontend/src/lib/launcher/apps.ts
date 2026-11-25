@@ -28,6 +28,8 @@ export interface LauncherEnv {
   accountUrl?: string | null;
   /** KoboToolbox's FormBuilder (KPI), once it is connected. */
   koboUrl?: string | null;
+  /** The documentation site, at app.<domain>/guides/ (user guides, administration, IT, SSV documents). */
+  docsUrl?: string | null;
 }
 
 export function launcherApps(env: LauncherEnv): LauncherApp[] {
@@ -98,6 +100,18 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       color: "#7a4fa0",
       // granted to SUPER_ADMIN, ADMIN, DATA_MANAGER and MEL_STAFF by default, and per user
       permission: "formbuilder:access",
+    });
+  }
+  if (env.docsUrl) {
+    apps.push({
+      id: "docs",
+      label: "Documentation",
+      description: "User guides, administration and IT guides",
+      href: env.docsUrl,
+      external: true,
+      icon: "MenuBook",
+      color: "#2f7d7a",
+      // for everyone: the guides are organised by role. A separate static site, so a full page load: opens in a new tab
     });
   }
   if (env.accountUrl) {

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintaining the SSV: Extending and Adding Blocks · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#who-this-is-for"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Who this is for</span></a></div></li>
+<li class="has"><div class="row"><button class="disc" aria-expanded="false" aria-label="Show subsections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a href="#part-1-decide"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Part 1 — Decide</span></a></div><ul>
+<li><a href="#the-version-rule"><span>The version rule</span></a></li>
+<li><a href="#the-evidence"><span>The evidence</span></a></li>
+<li><a href="#extend-or-add"><span>Extend or add?</span></a></li>
+</ul></li>
+<li class="has"><div class="row"><button class="disc" aria-expanded="false" aria-label="Show subsections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a href="#part-2-worked-example-extending-a-block"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Part 2 — Worked example: extending a block</span></a></div><ul>
+<li><a href="#1-the-evidence"><span>1. The evidence</span></a></li>
+<li><a href="#2-the-decision"><span>2. The decision</span></a></li>
+<li><a href="#3-the-vocabulary-and-the-block"><span>3. The vocabulary and the block</span></a></li>
+<li><a href="#4-the-crosswalk"><span>4. The crosswalk</span></a></li>
+<li><a href="#5-record-it"><span>5. Record it</span></a></li>
+</ul></li>
+<li class="has"><div class="row"><button class="disc" aria-expanded="false" aria-label="Show subsections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a href="#part-3-worked-example-adding-a-block"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Part 3 — Worked example: adding a block</span></a></div><ul>
+<li><a href="#1-the-evidence-and-the-new-record-type"><span>1. The evidence, and the new record type</span></a></li>
+<li><a href="#2-the-module-entries"><span>2. The module entries</span></a></li>
+<li><a href="#3-the-design-decisions"><span>3. The design decisions</span></a></li>
+<li><a href="#4-build-crosswalk-views"><span>4. Build, crosswalk, views</span></a></li>
+<li><a href="#5-the-old-data"><span>5. The old data</span></a></li>
+</ul></li>
+<li class="has"><div class="row"><button class="disc" aria-expanded="false" aria-label="Show subsections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a href="#part-4-release"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Part 4 — Release</span></a></div><ul>
+<li><a href="#maintainer-checklist"><span>Maintainer checklist</span></a></li>
+</ul></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#next"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Next</span></a></div></li>
+</ul>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Maintainer guide</div><h1>Maintaining the SSV: Extending and Adding Blocks</h1>
+<p class="abstract">For the data team that owns the Standardized Survey Vocabulary: how a proposal becomes part of the next version, shown on the two kinds of change in v1.4. Designers propose (<a href="guide.html#part-6-when-the-vocabulary-doesnt-have-your-question">guide, Part 6</a>); maintainers decide, build and release.</p>
+<div class="hero-meta"><span>Nov 24, 2026</span><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="who-this-is-for">Who this is for</h2>
+<p>You maintain the vocabulary: you decide what goes into the next version, build its blocks, map old data and load it into KoboToolbox. You need:</p>
+<ul>
+<li>The <code>ssv-warehouse</code> repository and a Python environment with its <code>requirements.txt</code> installed (openpyxl and pyxform for the blocks).</li>
+<li>The Library owner's KoboToolbox API token (<code>library/KOBO_RUNBOOK.md</code>).</li>
+<li>Access to the warehouse (<code>PG_DSN</code>) to run the drift report and apply views.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Part</th><th>What you do</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1. Decide</td><td>Read: the rule, the evidence, extend or add</td><td>15 min</td></tr>
+<tr><td>2. Worked example: extend</td><td>Follow how <code>rsp_age_band</code> joined RSP in v1.4</td><td>20 min</td></tr>
+<tr><td>3. Worked example: add</td><td>Follow how EVT and INV were added in v1.4</td><td>30 min</td></tr>
+<tr><td>4. Release</td><td>The steps from source to KoboToolbox</td><td>15 min</td></tr>
+<tr><td>Then: Exercises F and G</td><td>Extend a block, add a block, from realistic data</td><td>90 min to 2 h each</td></tr>
+</tbody></table></div>
+
+<h2 id="part-1-decide">Part 1 — Decide</h2>
+<h3 id="the-version-rule">The version rule</h3>
+<ul>
+<li><strong>Minor versions (1.x) only add:</strong> new variables, new answer codes, new modules. Nothing is renamed, removed or re-scaled, so every form built on an earlier 1.x stays valid and its data keep their columns.</li>
+<li><strong>Version 2.0 is for everything else:</strong> renames, removals, re-scaling. Each needs alias rows in the crosswalk and a migration note.</li>
+</ul>
+<p>The rule makes every addition permanent for the life of 1.x. A name or code chosen in haste (for example <code>nds_scaleup_rec</code>, where <code>_rec</code> means "recommendation" against Rule 2) stays until 2.0. That is why each change is checked against evidence before it is built.</p>
+<h3 id="the-evidence">The evidence</h3>
+<p>Changes start from two sources:</p>
+<ul>
+<li><strong>Proposals</strong> from designers (guide, Part 6).</li>
+<li><strong>The drift report</strong>: query 1 of <code>checks.sql</code>, which lists every path that forms submitted and the crosswalk does not know, with the number of submissions and an example value. Study questions appear there by design; the same concept under several study codes is the signal you look for.</li>
+</ul>
+<p>Before adding a concept, check:</p>
+<ul class="tasks">
+<li><input type="checkbox" aria-label="done"><span><strong>It recurs.</strong> It is asked in at least two projects, or it feeds a KPI or a donor report. One study's need stays a study question.</span></li>
+<li><input type="checkbox" aria-label="done"><span><strong>It is missing.</strong> No variable measures the same thing. Compare recall window, unit and who answers, not the wording.</span></li>
+<li><input type="checkbox" aria-label="done"><span><strong>It is one concept.</strong> Two surveys asking "used in the past month" and "ever been paid by" are two concepts, even if both mention mobile money.</span></li>
+<li><input type="checkbox" aria-label="done"><span><strong>Its old data can be mapped or converted.</strong> Note what each existing form stored.</span></li>
+</ul>
+<h3 id="extend-or-add">Extend or add?</h3>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Extend an existing block</th><th>Add a new block</th></tr></thead>
+<tbody>
+<tr><td>When</td><td>The concept fits a module's topic: a respondent's age band (RSP), a job title (PRO), a phone service (TEC)</td><td>Several related concepts form a topic no module covers, usually asked together, often repeated per item: an event and its participants (EVT), sales per product</td></tr>
+<tr><td>Name</td><td>The module's prefix: <code>rsp_age_band</code></td><td>A new three-letter code and prefix that clashes with none: <code>evt_</code>; the next number (25, 26, then 27)</td></tr>
+<tr><td>Core fields</td><td>Unchanged</td><td>Decide how the record type meets Rule 4: ask them, move them, or declare them in <code>ssv_exempt</code></td></tr>
+<tr><td>Size of the change</td><td>A few rows in the vocabulary, the block and the crosswalk</td><td>A module entry, a block builder, crosswalk rows and new views, often an example form and a migration</td></tr>
+</tbody></table></div>
+<blockquote class="aside"><p class="aside-k">Answer lists: vocabulary or study?</p><p>Every list in a new question is one of two kinds. A <strong>vocabulary list</strong> has fixed codes that all studies share (event types, buyer types); studies never edit it, and answers that do not fit go to Other. A <strong>study list</strong> is a placeholder that each study replaces (its partners, its products, its enumerators), marked "(replace with the study's list)". Decide which each list is before naming any codes. Reuse a scale from the scale library where one fits; add a numbered scale (S41, S42 …) only for a rating or banding that will be reused.</p></blockquote>
+
+<h2 id="part-2-worked-example-extending-a-block">Part 2 — Worked example: extending a block</h2>
+<p>In v1.4, the RSP block gained <code>rsp_age_band</code>. This is the whole change, step by step.</p>
+<h3 id="1-the-evidence">1. The evidence</h3>
+<p>The scaling-event forms of AID-I GLR (Burundi), AID-I Mozambique and RUNRES Phase II (Rwanda) recorded participants' age in bands (25-34, 35-44 …), not years. The vocabulary had <code>rsp_age</code> in years, with S15 as the analysis band derived from it. Neither could hold a band collected as a band: S15's boundaries (18–25, 26–35 …) differ from the forms' (25–34, 35–44 …).</p>
+<h3 id="2-the-decision">2. The decision</h3>
+<ul>
+<li><strong>Extend, not add:</strong> age is a respondent attribute, so the home is RSP.</li>
+<li><strong>A new variable, not a new meaning:</strong> <code>rsp_age</code> stays canonical. <code>rsp_age_band</code> is only for forms that cannot ask years, and a form never asks both.</li>
+<li><strong>A new scale:</strong> S39, Age band, 10-year (1 = 15–24 … 6 = 65 and over), matching the data rather than forcing it into S15.</li>
+</ul>
+<h3 id="3-the-vocabulary-and-the-block">3. The vocabulary and the block</h3>
+<p>Each version has its own builder, <code>library/build_blocks_v1_N.py</code>, that starts from the previous version and adds. In <code>build_blocks_v1_4.py</code> the new variable is one entry in the vocabulary, inserted after <code>rsp_age</code>:</p>
+<pre><code>NEW_VARS = {   # module code -> (insert after this vocabulary name, [entries])
+    "RSP": ("rsp_age", [
+        ["rsp_age_band", "Age band, for forms that record bands instead of years (10-year bands). "
+                         "Never collected where rsp_age is asked; S15 stays the analysis band derived "
+                         "from rsp_age", "S39", "SEV"]]),</code></pre>
+<p>and one question in the block, with its hint for designers:</p>
+<pre><code>V14_OVERRIDES = {
+    "rsp_age_band": [r("select_one s39", "rsp_age_band", "Age band",
+                       hint="Only where the form cannot ask age in years (rsp_age). Never ask both.")],</code></pre>
+<p>The scale is added once, as S39, to the vocabulary's scale list and as a choice list (<code>s39</code>) that every block can use.</p>
+<h3 id="4-the-crosswalk">4. The crosswalk</h3>
+<p>One row tells the warehouse where the variable lives. <code>build_crosswalk_v1_4.py</code> copies the v1.3 crosswalk and appends:</p>
+<pre><code>rsp,rsp_age_band,rsp/rsp_age_band,,numeric,S39,y,"Age band, 10-year (S39)"</code></pre>
+<p>Then <code>generate_views.py</code> adds the column to <code>ssv.v_rsp</code>. Old forms are not affected: they never carried the path.</p>
+<h3 id="5-record-it">5. Record it</h3>
+<p>A row in <code>library-blocks-v1.4/CHANGELOG.md</code> (what changed, and why), and the scale in the vocabulary file. The total cost: two entries in the builder, one scale, one crosswalk row, one changelog row.</p>
+
+<h2 id="part-3-worked-example-adding-a-block">Part 3 — Worked example: adding a block</h2>
+<p>v1.4 also added two blocks, 25 EVT (events and participants) and 26 INV (innovations), because the scaling-event reports did not fit the vocabulary's one record type: an interview with one respondent.</p>
+<h3 id="1-the-evidence-and-the-new-record-type">1. The evidence, and the new record type</h3>
+<p>Three projects reported events with the same form. Its facts belonged to an event (type, dates, venue, organiser), to an innovation (name, type, readiness) and to each participant (sex, age band, organisation). No module described an event, and the source form saved one submission per participant, copying the event onto every row. The decision was a new record type: <strong>the event is the record and the participants are a repeat inside it</strong>.</p>
+<h3 id="2-the-module-entries">2. The module entries</h3>
+<p>A new block is a module in the vocabulary, with the next number, a code and a prefix that clash with none:</p>
+<pre><code>EVT_MODULE = {"order": 25, "code": "EVT", "title": "Events and participants", "prefix": "evt_", "vars": EVT_VARS}
+INV_MODULE = {"order": 26, "code": "INV", "title": "Innovations", "prefix": "inv_", "vars": INV_VARS}</code></pre>
+<p>Each <code>EVT_VARS</code> entry is a variable: name, definition, response type, source surveys. Why two blocks and not one: an innovation is described the same way wherever it appears (in an event, a trial, a survey), so INV can be reused without EVT.</p>
+<h3 id="3-the-design-decisions">3. The design decisions</h3>
+<div class="tbl"><table>
+<thead><tr><th>Question</th><th>Decision in v1.4</th></tr></thead>
+<tbody>
+<tr><td>How do people inside the record meet Rule 4?</td><td><code>rsp_sex</code> and <code>rsp_program_id</code> sit in the repeat <code>evt_participants</code>; the core check accepts them there (<code>CORE_ALT_GROUPS</code> in <code>ssvlib.py</code>).</td></tr>
+<tr><td>What about consent and location?</td><td><code>adm_mode</code> gains <code>event_report</code>, which skips interview consent; <code>evt_list_consent</code> covers the participant list. The form declares <code>ssv_exempt = 'adm_adm1 adm_consent'</code>; the venue's place is <code>evt_adm1</code>.</td></tr>
+<tr><td>Reuse or new names inside the repeat?</td><td>Reuse: a participant's sex is <code>rsp_sex</code>, their organisation <code>pro_org_name</code>. Only genuinely new concepts get the new prefix. That is why <code>pro_job_title</code> was added to PRO, not to EVT.</td></tr>
+<tr><td>Vocabulary or study lists?</td><td>Event class, type and focus are vocabulary lists (fixed codes, Other for the rest). Projects, partners and innovations are study lists (placeholders replaced per study).</td></tr>
+<tr><td>A record ID?</td><td><code>evt_id</code> is generated in the form (<code>EVT-</code> + 8 characters), so participants entered elsewhere can be linked later.</td></tr>
+<tr><td>New scales?</td><td>S40, innovation readiness 0–9, with the CGIAR labels. As a select list it cannot hold impossible values (the source data had 10–17).</td></tr>
+</tbody></table></div>
+<h3 id="4-build-crosswalk-views">4. Build, crosswalk, views</h3>
+<ul>
+<li><strong>Block builders:</strong> <code>evt_block()</code> and <code>inv_block()</code> in <code>build_blocks_v1_4.py</code> write <code>25_ssv_evt_block.xlsx</code> and <code>26_ssv_inv_block.xlsx</code> with the same machinery as the other blocks, including the [PATTERN] notes for variants (a separate sign-in form; several innovations per record).</li>
+<li><strong>Crosswalk:</strong> <code>block_rows()</code> in <code>build_crosswalk_v1_4.py</code> reads every question from the built blocks, so the crosswalk cannot drift from them. The repeat's rows carry <code>repeat_group = evt/evt_participants</code>.</li>
+<li><strong>Views:</strong> <code>generate_views.py</code> then makes <code>ssv.v_evt</code> (one row per event), <code>ssv.v_evt_evt_participants</code> (one row per participant) and <code>ssv.v_inv</code>. Module views return only the submissions that use the module.</li>
+<li><strong>Example form:</strong> <code>library/examples/build_sev_form_v14.py</code> assembles ADM + EVT + INV + CLS, which proves the blocks build into a valid form and passes the core check.</li>
+</ul>
+<h3 id="5-the-old-data">5. The old data</h3>
+<p>There are two ways to bring data collected before the change under the new names:</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Alias rows</th><th>Migration</th></tr></thead>
+<tbody>
+<tr><td>What</td><td>A crosswalk row mapping the old path to the new variable</td><td>A script that rewrites the old records into the new structure and codes, then loads them into a project built from the new blocks</td></tr>
+<tr><td>When</td><td>The old question stored <strong>the same codes</strong> with the same meaning</td><td>Codes, labels or structure differ. The crosswalk renames columns; it cannot recode answers</td></tr>
+<tr><td>In v1.4</td><td>Not possible: the event forms stored labels, and one participant per submission</td><td><code>migrate_sev_v14.py</code> grouped 23 rows into 8 events, recoded labels to codes and loaded them as v1.4 records</td></tr>
+</tbody></table></div>
+
+<h2 id="part-4-release">Part 4 — Release</h2>
+<p>The full commands are in <code>LIBRARY_VERSIONING.md</code>. In order:</p>
+<ol>
+<li><strong>Build and validate.</strong> Run the version's block builder and check every block with <code>xls2xform</code>. Rebuild the example forms: they must still pass validation and the core-field check.</li>
+<li><strong>Crosswalk and views.</strong> Build the version's crosswalk, regenerate the views and apply them to the warehouse. Run the drift report again: the concept's paths should be gone from it.</li>
+<li><strong>Record.</strong> Changelog (blocks, scales, conventions, decisions), the versioning table, and a version-stamp check: ADM stamps <code>adm_ssv_version</code> with the new number.</li>
+<li><strong>Commit and tag</strong> the version's files on their own: <code>git tag -a ssv-v1.N</code>.</li>
+<li><strong>Load into KoboToolbox</strong> with <code>load_library_version.py</code>: <code>load</code> the full set into "SSV v1.N", then <code>supersede</code> the previous collection. Keep superseded collections while forms built from them are in the field.</li>
+<li><strong>Tell designers.</strong> Update the guide (module table, version references, screenshots) and add an exercise when a new kind of form becomes possible, as Exercise E did for events.</li>
+</ol>
+<h3 id="maintainer-checklist">Maintainer checklist</h3>
+<ul class="tasks">
+<li><input type="checkbox" aria-label="done"><span>Evidence: the concept recurs or feeds a KPI; drift-report rows or proposals on file</span></li>
+<li><input type="checkbox" aria-label="done"><span>Nothing renamed, removed or re-scaled (Rule: minor versions only add)</span></li>
+<li><input type="checkbox" aria-label="done"><span>Names follow Rules 1–2; new prefix (if any) clashes with none; module number is the next one</span></li>
+<li><input type="checkbox" aria-label="done"><span>Each list marked vocabulary or study; scales reused where they fit</span></li>
+<li><input type="checkbox" aria-label="done"><span>Core fields: kept, moved or exemptable for any new record type</span></li>
+<li><input type="checkbox" aria-label="done"><span>Blocks and example forms validate; core-field check passes</span></li>
+<li><input type="checkbox" aria-label="done"><span>Crosswalk rows added; views regenerated and applied; drift report clean for the concept</span></li>
+<li><input type="checkbox" aria-label="done"><span>Old data aliased (same codes) or migrated (different codes)</span></li>
+<li><input type="checkbox" aria-label="done"><span>Changelog, versioning table, tag; Library loaded and previous version superseded</span></li>
+<li><input type="checkbox" aria-label="done"><span>Guide and exercises updated</span></li>
+</ul>
+<h2 id="next">Next</h2>
+<p>Practise on realistic data: <a href="exercise-f.html">Exercise F</a> (extend a block) and <a href="exercise-g.html">Exercise G</a> (add a block).</p>
+<nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-e-answer-key.html"><span class="pg-k">Previous</span><span class="pg-t">Exercise E: Answer key</span></a><a class="pg next" href="exercise-f.html"><span class="pg-k">Next</span><span class="pg-t">Exercise F: Extend a block</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

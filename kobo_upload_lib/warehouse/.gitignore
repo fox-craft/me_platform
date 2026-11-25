@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Excel and LibreOffice lock files, which appear whenever a template is open
+~$*.xlsx
+.~lock.*#
+
+# macOS
+.DS_Store
+
+# Anything pulled down from KoBoToolbox. Submissions are respondent data and do not belong in
+# a repository shared with anybody, so the default is to exclude them and add back by name if
+# a fixture is ever genuinely needed. CSV is excluded wholesale because an export written to
+# the repository root would otherwise slip past the exports/ and submissions/ rules.
+exports/
+submissions/
+*.csv
+*.csv.gz
+
+# The crosswalks are vocabulary rather than data, and have to stay tracked.
+!crosswalk.csv
+!crosswalk_v*.csv
+!crosswalk_additions*.csv
+# The CAS plot register is form media (trial design), not submissions.
+!library/examples/revised_questionnaires_cas_pvam/plots.csv
+
+# Kobo exports kept beside migration scripts are submissions too: local only.
+library/examples/sev_legacy/*.json
+library/examples/sev_legacy/migrated/
+library/examples/revised_questionnaires_cas_pvam/legacy_migration/*_export.xlsx
+
+# Dry-run output of the deploy scripts: submissions as XML, local only.
+deploy_out/

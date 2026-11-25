@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 2 Extraction and Reconciliation</title>
+</head>
+<body>
+<main>
+<h1>Extraction and Reconciliation</h1>
+<p>How submissions move from KoboToolbox into the warehouse, and how we know none were missed</p>
+<p>kobo_sync.py · REST API v2 · id-paged upsert · --full · --reconcile</p>
+<p><em>Pipeline explainer 2 of 7</em></p>
+<p>Survey Standardization Project — September 2026</p>
+<h2>1. The idea in one paragraph</h2>
+<p><code>kobo_sync.py</code> asks the KoboToolbox API, for each registered form, for every submission newer than the last one it stored, and upserts them as raw JSON into <code>kobo.submission</code>. Because the table is keyed on the submission's own identity, running the script is idempotent: nothing can be duplicated, however often or however overlapping the runs. Omissions are handled by three mechanisms — a bookmark advanced only after rows are committed, a full re-pull for edited records, and a reconciliation mode that compares the source's count with the warehouse's and refuses to stay quiet about a difference. The script is deliberately small (about 250 lines) so that every guarantee it makes can be read.</p>
+<aside><strong>Rule of thumb:</strong> Idempotent write + reconciled count = complete. Whenever a run is in doubt, run again; it cannot hurt.</aside>
+<h2>2. The API the script talks to</h2>
+<p>KoboToolbox's v2 API exposes a form's submissions at one endpoint, authenticated with a per-user token:</p>
+<blockquote>
+<pre><code>GET {KOBO_URL}/api/v2/assets/{asset_uid}/data.json
+Authorization: Token &lt;API key&gt;
+?query={"_id":{"$gt":0}}&amp;sort={"_id":1}&amp;limit=1000</code></pre>
+
+
+</blockquote>
+<p>The response is a page of submissions under <code>results</code>, with a <code>count</code> of the total. Each submission is a flat JSON object — slash-keyed answers, metadata keys beginning with an underscore (<code>_id</code>, <code>_uuid</code>, <code>_submission_time</code>), repeat groups as arrays — and it is stored exactly as received.</p>
+<p>Three facts about the hosted server were established the hard way during the proof of concept and are baked into the scripts:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Finding</strong></th>
+<th><strong>Consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The legacy KoBoCAT domain and <code>/api/v1</code> endpoints are retired (HTTP 410 Gone).</td>
+<td>Extraction uses v2 on <code>kf.kobotoolbox.org</code>; the OpenRosa submission endpoint also lives there now. A stale <code>KOBO_KC_URL</code> in the environment produced 410s until unset.</td>
+</tr>
+<tr>
+<td>Deployed forms are registered under the asset UID, not the XLSForm form_id.</td>
+<td>The sync addresses forms by UID; programmatic submissions must carry the UID as their root element id or get 404.</td>
+</tr>
+<tr>
+<td>Token authentication works on both the data and the submission endpoints.</td>
+<td>One credential for extraction and for the test submitter.</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Incremental extraction: paging by id, not by offset</h2>
+<blockquote>
+<pre><code>def fetch_pages(session, asset_uid, since_id):
+    url = f"{KOBO_URL}/api/v2/assets/{asset_uid}/data.json"
+    params = {"query": json.dumps({"_id": {"$gt": since_id}}),
+              "sort":  json.dumps({"_id": 1}), "limit": PAGE_SIZE, "start": 0}
+    while True:
+        payload = session.get(url, params=params, timeout=120).json()
+        results = payload.get("results", [])
+        if not results:
+            return
+        yield from results
+        if len(results) &lt; PAGE_SIZE:
+            return
+        # advance by id (robust against concurrent inserts, unlike offset paging)
+        params["query"] = json.dumps({"_id": {"$gt": results[-1]["_id"]}})</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>Kobo assigns <code>_id</code> monotonically, so "everything with an id greater than the last one I saw" is a complete and stable definition of "new". Paging by <em>offset</em> would not be: a submission arriving mid-run shifts every later offset and a record is skipped or repeated. Paging by id, each page's last id becomes the next page's floor, and the script's bookmark is simply the highest id it has committed.</p>
+<h3>The upsert and the bookmark</h3>
+<blockquote>
+<pre><code>INSERT INTO kobo.submission (asset_uid, sub_id, data)
+VALUES (%(asset_uid)s, %(sub_id)s, %(data)s)
+ON CONFLICT (asset_uid, sub_id)
+DO UPDATE SET data = EXCLUDED.data, fetched_at = now()</code></pre>
+
+
+
+</blockquote>
+<p>Rows are written in batches of 500 inside one transaction per asset, and the bookmark in <code>kobo.sync_state</code> is updated in that same transaction, <em>after</em> the rows. A crash anywhere before the commit leaves both the rows and the bookmark as they were; the next run re-fetches from the old bookmark. There is no window in which the bookmark says "done" for rows that were not stored.</p>
+<p>The primary key <code>(asset_uid, sub_id)</code> is what makes the upsert idempotent. Re-syncing a submission already present rewrites its <code>data</code> — which is a no-op for unchanged records and exactly the right thing for edited ones.</p>
+<h2>4. The three ways to miss data, and the answer to each</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>Failure mode</strong></th>
+<th><strong>Why it can happen</strong></th>
+<th><strong>Answer</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missed new submissions</td>
+<td>A crash or a paging fault skips records.</td>
+<td>Id paging plus the transactional bookmark: a crash re-fetches, never skips.</td>
+</tr>
+<tr>
+<td>Missed edits</td>
+<td>Editing a submission in Kobo (Enketo edit links) keeps its <code>_id</code>, so incremental extraction never revisits it.</td>
+<td><code>--full</code> re-walks every submission from id 0 and upserts; edits overwrite in place. Schedule it periodically.</td>
+</tr>
+<tr>
+<td>Deletions at the source</td>
+<td>The warehouse keeps rows Kobo has deleted — the raw layer is immutable by design.</td>
+<td>Reconciliation shows warehouse &gt; source; deciding whether to mirror deletions is an explicit policy choice, not a default.</td>
+</tr>
+</tbody>
+</table>
+<p>Two things are deliberately <em>not</em> extracted. Media attachments (photos, audio) are referenced in the JSON but not downloaded — the warehouse is a data store, not a file store. And submissions of assets not registered in <code>kobo.asset</code> are never fetched: registration is the allow-list.</p>
+<h2>5. Reconciliation: proving completeness</h2>
+<p>A pipeline should be able to prove it is complete rather than be trusted to be. <code>--reconcile</code> does the cheapest decisive check: for each asset it asks Kobo for the submission count without transferring data (<code>?limit=1</code> returns <code>count</code>), compares it with <code>count(*)</code> in the warehouse, logs the pair, and exits with status 2 if any asset differs:</p>
+<blockquote>
+<pre><code>def source_count(session, asset_uid) -&gt; int:
+    resp = session.get(f"{KOBO_URL}/api/v2/assets/{asset_uid}/data.json",
+                       params={"limit": 1}, timeout=60)
+    return int(resp.json()["count"])
+ 
+def reconcile_asset(conn, session, asset_uid):
+    src = source_count(session, asset_uid)
+    wh  = one_value(conn, "SELECT count(*) FROM kobo.submission WHERE asset_uid = %s", asset_uid)
+    conn.execute("INSERT INTO kobo.reconcile_log (asset_uid, source_count, warehouse_count) VALUES (%s,%s,%s)",
+                 (asset_uid, src, wh))
+    return src, wh</code></pre>
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p>Equal counts, combined with an idempotent write path, mean no omissions and no duplicates. A mismatch names the asset. <code>--fix</code> then runs a <code>--full</code> pass for the mismatched assets only and re-checks. The log table keeps every check, and the view <code>kobo.reconcile_status</code> shows the latest per asset — the row the dashboard's Data status screen and the API's <code>/sync/status</code> read.</p>
+<p>The behavior was verified against a stub of the endpoint with a planted two-record gap:</p>
+<blockquote>
+<pre><code>$ python3 kobo_sync.py --reconcile
+aSYNDEX01: source=1499 warehouse=1497 MISMATCH: 2 missing in warehouse
+RECONCILE FAILED for 1 asset(s): aSYNDEX01          (exit status 2)
+ 
+$ python3 kobo_sync.py --reconcile --fix --asset aSYNDEX01
+aSYNDEX01: source=1499 warehouse=1497 MISMATCH: 2 missing in warehouse
+aSYNDEX01: --full upserted 2; re-check source=1499 warehouse=1499 OK
+RECONCILE OK: all assets match</code></pre>
+
+
+
+
+
+
+
+</blockquote>
+<aside><strong>The stricter check, when needed:</strong> Counts cannot see a deletion paired with an insertion. If that ever matters, the same structure supports an id-set comparison (fetch only <code>_id</code> values and diff them against the warehouse); it costs a data transfer proportional to the form's size, so it is a periodic audit, not the weekly check.</aside>
+<h2>6. Running it in production</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>When</strong></th>
+<th><strong>Command</strong></th>
+<th><strong>Why</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly (or per reporting cycle)</td>
+<td><code>kobo_sync.py &amp;&amp; kobo_sync.py --reconcile</code></td>
+<td>Pull new data, then prove it is complete. A non-zero exit is the alert.</td>
+</tr>
+<tr>
+<td>Monthly, or after an editing campaign</td>
+<td><code>kobo_sync.py --full</code></td>
+<td>Pick up edited submissions. Always safe.</td>
+</tr>
+<tr>
+<td>On a reconcile failure</td>
+<td><code>kobo_sync.py --reconcile --fix</code></td>
+<td>Re-pull only the mismatched assets and re-check.</td>
+</tr>
+</tbody>
+</table>
+<p>Configuration is three environment variables, which keeps the script portable between the hosted server, the EU server and a self-hosted instance:</p>
+<blockquote>
+<pre><code>export KOBO_URL=https://kf.kobotoolbox.org
+export KOBO_TOKEN=...                        # Account settings → Security → API key
+export PG_DSN=postgresql://user:pass@host:5432/warehouse
+# cron: every Monday 05:00, log kept, non-zero exit mailed by cron
+0 5 * * 1  cd /opt/ssv-warehouse &amp;&amp; python3 kobo_sync.py &amp;&amp; python3 kobo_sync.py --reconcile &gt;&gt; /var/log/ssv-sync.log 2&gt;&amp;1</code></pre>
+
+
+
+
+</blockquote>
+<p>Every run prints one line per asset with the number of rows upserted, so the log is an audit trail: <code>aXXXX: upserted 10 submission(s)</code>. A freshly deployed form correctly reports zero — nothing has been submitted yet — which is worth knowing before anyone declares the pipeline broken.</p>
+<h3>What arrives in the warehouse</h3>
+<p>At the end of a run, <code>kobo.submission</code> holds one row per submission with its raw JSON — and, computed the instant each row was written, the spine columns that make it findable. That is where explainer 3 picks up.</p>
+<aside><strong>Where to go next:</strong> Explainer 3 — <em>The Spine</em> — shows how PostgreSQL turns each stored JSON document into indexed, typed columns without any further processing step.</aside>
+
+</main>
+</body>
+</html>

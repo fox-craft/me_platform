@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise C: Answer key · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#source-questions"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Source questions</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#questions-to-add"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Questions to add</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#blocks-in-order"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Blocks, in order</span></a></div></li>
+</ul>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Answer key</div><h1>Exercise C: Answer key</h1>
+<p class="abstract">For checking your work after Step 3. Several rows are judgement calls, marked <strong>(decision)</strong>: a different, well-argued choice is not wrong, and those rows are the ones worth thinking through.</p>
+<div class="hero-meta"><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="source-questions">Source questions</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction script</td>
+<td><code>adm_consent_script</code>, then <code>adm_consent</code></td>
+<td>01 ADM</td>
+<td>The source reads a script but never records agreement; add <code>adm_consent</code>. "Confirm time and battery" is <code>adm_cati_time_ok</code> and <code>adm_cati_battery_ok</code>, shown when <code>adm_mode</code> is <code>phone</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td><code>adm_enum_id</code></td>
+<td>01 ADM</td>
+<td>Replace the placeholder roster with the 4 enumerators (the source does not give their names: use Enumerator 01–04); keep <code>other</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td><code>adm_enum_id_oth</code></td>
+<td>01 ADM</td>
+<td>same</td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td><code>adm_adm2</code></td>
+<td>01 ADM</td>
+<td>Rwanda's 30 districts, each filtered by its province (the builder cannot set a district's province: fill the <code>adm1</code> column in the XLS choices sheet and use Replace form) in <code>adm_adm1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td><code>rsp_program_id</code> + <code>rsp_name</code> <strong>(decision)</strong></td>
+<td>02 RSP</td>
+<td>A name picked from a list is not a reliable ID (two people can share a name; lists change). Record the project register ID in <code>rsp_program_id</code> (core) and the name in <code>rsp_name</code>. If the register is pre-loaded, <code>rsp_roster_id</code> is the alternative.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td><code>rsp_sex</code></td>
+<td>02 RSP</td>
+<td>same (<code>female</code>, <code>male</code>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number</td>
+<td><code>rsp_phone2</code></td>
+<td>02 RSP</td>
+<td>The vocabulary's number for incentive delivery. <code>rsp_phone1</code> is the number called.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Age range</td>
+<td><code>rsp_age</code> <strong>(decision)</strong></td>
+<td>02 RSP</td>
+<td>Cannot be mapped: bands cannot become years. Ask completed years; bands are computed later. Fix the "rears" slip.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Used chatbot on own farm</td>
+<td><code>use_ever_own</code></td>
+<td>07 USE</td>
+<td>same (yes / no)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Used chatbot on other farms</td>
+<td><code>use_ever_others</code></td>
+<td>07 USE</td>
+<td>same</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Times used, in total</td>
+<td><code>use_count_band</code></td>
+<td>07 USE</td>
+<td>same bands (S14): 0–5 = 1, 6–10 = 2, 11–20 = 3, &gt;20 = 4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Improved timeliness</td>
+<td><code>out_timeliness</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>S5: not at all → 0; a little → 1; very much → 2; moderate → 1 or 2, choose one and record it. The source's 4 levels do not survive.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Change in ability</td>
+<td><code>out_ability_change</code></td>
+<td>09 OUT</td>
+<td>S6, different codes: better 1 → 2; worse 2 → 0; same 3 → 1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Overall experience</td>
+<td><code>per_ease</code></td>
+<td>08 PER</td>
+<td>S8, reversed codes: 1 → 4; 2 → 3; 3 → 2; 4 → 1</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Changes in prevention</td>
+<td><code>out_practice_prevent</code></td>
+<td>09 OUT</td>
+<td>Replace the placeholder list with the 4 practices (fixing "Desinfecting", "grazzing", "planation", "Plant health"); add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Other, specify</td>
+<td><code>out_practice_prevent_oth</code></td>
+<td>09 OUT</td>
+<td>same</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Changes in control</td>
+<td><code>out_practice_control</code></td>
+<td>09 OUT</td>
+<td>Replace the placeholder list with the 5 practices; add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Other, specify</td>
+<td><code>out_practice_control_oth</code></td>
+<td>09 OUT</td>
+<td>same</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Can support nutrition</td>
+<td><code>out_impact_nutrition</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>S4 (extent, 0–5): in no way → 0; slightly → 2; significantly → 4. S4 has no don't-know option: leave unanswered and say so in the hint.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Can increase production</td>
+<td><code>out_impact_production</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>as Q19 (greatly → 4)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Can increase income</td>
+<td><code>out_impact_income</code> <strong>(decision)</strong></td>
+<td>09 OUT</td>
+<td>as Q19</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Advantages over App</td>
+<td><code>cmp_advantages</code></td>
+<td>10 CMP</td>
+<td>Replace the placeholder list with the 5 advantages; <code>Others</code> → <code>other</code> (+ <code>cmp_advantages_oth</code>); add <code>none</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Major limitations</td>
+<td><code>use_barrier_service</code> <strong>(decision)</strong></td>
+<td>07 USE</td>
+<td>The question is about obstacles to using a digital service, which is <code>use_barrier_service</code>; <code>cmp_limitations</code> is for a tool judged against another. Replace the list with the 4 limitations (fixing "stoped"); add <code>none</code>; keep <code>other</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Other, specify</td>
+<td><code>use_barrier_service_oth</code></td>
+<td>07 USE</td>
+<td>same</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Preferred tool, diagnosis</td>
+<td><code>cmp_prefer_diagnosis</code></td>
+<td>10 CMP</td>
+<td>Built from <code>cmp_prefer_by_purpose</code>, one question per purpose (in Kobo: duplicate it with the copy icon, then rename each in Settings → Data Column Name); options <code>bxw_app</code>, <code>chatbot</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Preferred tool, control information</td>
+<td><code>cmp_prefer_control_info</code></td>
+<td>10 CMP</td>
+<td>as Q25</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Recommendations</td>
+<td><code>nds_improve</code></td>
+<td>12 NDS</td>
+<td>Replace the placeholder list with the 5 recommendations; keep <code>other</code></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Other, specify</td>
+<td><code>nds_improve_oth</code></td>
+<td>12 NDS</td>
+<td>same</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Thank-you and voucher</td>
+<td><code>cls_incentive_script</code> + <code>cls_incentive_confirm</code></td>
+<td>13 CLS</td>
+<td>Replace <code>[INCENTIVE]</code> with "a 500 RWF airtime voucher" and <code>[CHANNEL]</code> with the MTN number</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment</td>
+<td><code>cls_enum_comment</code></td>
+<td>13 CLS</td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>New questions:</strong> none. Every concept in this survey is already in the vocabulary; a <code>cb_</code> question means a vocabulary question was missed.</p>
+<h2 id="questions-to-add">Questions to add</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>SSV question</th>
+<th>Block</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adm_consent</code></td>
+<td>01 ADM</td>
+<td>Core field: refused interviews must be recorded and excluded</td>
+</tr>
+<tr>
+<td><code>adm_adm1</code></td>
+<td>01 ADM</td>
+<td>Core field: the province, which also filters the districts</td>
+</tr>
+<tr>
+<td><code>adm_mode</code> = <code>phone</code></td>
+<td>01 ADM</td>
+<td>Turns on the phone checks for time and battery</td>
+</tr>
+<tr>
+<td><code>rsp_program_id</code></td>
+<td>02 RSP</td>
+<td>Core field: KPIs count distinct people</td>
+</tr>
+<tr>
+<td><code>exp_training_named</code></td>
+<td>06 EXP</td>
+<td>Which trainings the respondent received (chatbot, BXW App, none): feeds KPI 6 and 6a</td>
+</tr>
+<tr>
+<td><code>use_freq</code></td>
+<td>07 USE</td>
+<td>How often the chatbot is used now (S9); Q11 only gives a lifetime total</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blocks-in-order">Blocks, in order</h2>
+<p>01 ADM · 02 RSP · 06 EXP · 07 USE · 09 OUT · 08 PER · 10 CMP · 12 NDS · 13 CLS</p>
+<p>The worked-dataset build of this survey, <code>cb_from_blocks.xlsx</code> (ssv-warehouse, <code>library/examples/</code>), is the reference for Q1–21, Q23–24 and Q29–30. It predates v1.3 and leaves out Q22 and Q25–28, which this key maps.</p><nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-ab-answer-key.html"><span class="pg-k">Previous</span><span class="pg-t">Exercises A and B: Answer key</span></a><a class="pg next" href="exercise-d-answer-key.html"><span class="pg-k">Next</span><span class="pg-t">Exercise D: Answer key</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

@@ -1,0 +1,861 @@
+{
+ "name": "SSV v1.2 · 09 OUT — Outcomes and behavior change",
+ "module": "OUT",
+ "order": 9,
+ "prefix": "out_",
+ "description": "Standardized Survey Vocabulary v1.2, Module OUT (Outcomes and behavior change). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/09_ssv_out_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "out_ability_change · Change in ability to identify/do [SUBJECT task] since using the tool",
+   "variables": [
+    "out_ability_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s6",
+     "name": "out_ability_change",
+     "label::English (en)": "Change in ability to identify/do [SUBJECT task] since using the tool",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s6",
+     "name": "2",
+     "label::English (en)": "Got better"
+    },
+    {
+     "list_name": "s6",
+     "name": "1",
+     "label::English (en)": "Stayed the same"
+    },
+    {
+     "list_name": "s6",
+     "name": "0",
+     "label::English (en)": "Got worse"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_timeliness · Whether the tool improved timeliness of diagnosis/action",
+   "variables": [
+    "out_timeliness"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s5",
+     "name": "out_timeliness",
+     "label::English (en)": "Whether the tool improved timeliness of diagnosis/action",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s5",
+     "name": "2",
+     "label::English (en)": "Improved significantly"
+    },
+    {
+     "list_name": "s5",
+     "name": "1",
+     "label::English (en)": "Improved slightly"
+    },
+    {
+     "list_name": "s5",
+     "name": "0",
+     "label::English (en)": "No improvement"
+    },
+    {
+     "list_name": "s5",
+     "name": "-99",
+     "label::English (en)": "Don't know"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "out_practice_prevent · Prevention practices adopted since the intervention (study list + non…",
+   "variables": [
+    "out_practice_prevent",
+    "out_practice_prevent_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple out_practice_prevent",
+     "name": "out_practice_prevent",
+     "label::English (en)": "Prevention practices adopted since the intervention (study list + none + other)",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "out_practice_prevent_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${out_practice_prevent}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_practice_prevent",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_prevent",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_prevent",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_prevent",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "out_practice_control · Control practices adopted since the intervention (study list + none +…",
+   "variables": [
+    "out_practice_control",
+    "out_practice_control_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple out_practice_control",
+     "name": "out_practice_control",
+     "label::English (en)": "Control practices adopted since the intervention (study list + none + other)",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "out_practice_control_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${out_practice_control}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_practice_control",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_control",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_control",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_practice_control",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "out_new_learned · New practices learned during assisted tool use",
+   "variables": [
+    "out_new_learned",
+    "out_new_learned_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple out_new_learned",
+     "name": "out_new_learned",
+     "label::English (en)": "New practices learned during assisted tool use",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "out_new_learned_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${out_new_learned}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_new_learned",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_new_learned",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_new_learned",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_new_learned",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_new_applied · [DESIGN REQUIRED] Which of the newly learned practices were applied in own fa…",
+   "variables": [
+    "out_new_applied"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "out_new_applied_design",
+     "label::English (en)": "[DESIGN REQUIRED] out_new_applied: Which of the newly learned practices were applied in own farm",
+     "hint::English (en)": "Response set: Multi (subset). Build this structure per study, keeping the 'out_new_applied' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "out_impact_production · Perceived impact of the tool on [SUBJECT] production",
+   "variables": [
+    "out_impact_production"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "out_impact_production",
+     "label::English (en)": "Perceived impact of the tool on [SUBJECT] production",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_impact_nutrition · Perceived impact on household nutrition/diet diversity",
+   "variables": [
+    "out_impact_nutrition"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "out_impact_nutrition",
+     "label::English (en)": "Perceived impact on household nutrition/diet diversity",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_impact_income · Perceived impact on household income",
+   "variables": [
+    "out_impact_income"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "out_impact_income",
+     "label::English (en)": "Perceived impact on household income",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_impact_food · Perceived impact on household food availability",
+   "variables": [
+    "out_impact_food"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "out_impact_food",
+     "label::English (en)": "Perceived impact on household food availability",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_impact_othercrops · Impact of [SUBJECT] control on other crops (skip if none grown)",
+   "variables": [
+    "out_impact_othercrops"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s4",
+     "name": "out_impact_othercrops",
+     "label::English (en)": "Impact of [SUBJECT] control on other crops (skip if none grown)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s4",
+     "name": "5",
+     "label::English (en)": "Very high extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "4",
+     "label::English (en)": "High extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "3",
+     "label::English (en)": "Moderate extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "2",
+     "label::English (en)": "Low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "1",
+     "label::English (en)": "Very low extent"
+    },
+    {
+     "list_name": "s4",
+     "name": "0",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_contrib_pct · Attributed contribution of the tool to [domain], as a percentage band…",
+   "variables": [
+    "out_contrib_pct"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s16",
+     "name": "out_contrib_pct",
+     "label::English (en)": "Attributed contribution of the tool to [domain], as a percentage band — one per domain claimed above",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s16",
+     "name": "4",
+     "label::English (en)": "81–100%"
+    },
+    {
+     "list_name": "s16",
+     "name": "3",
+     "label::English (en)": "51–80%"
+    },
+    {
+     "list_name": "s16",
+     "name": "2",
+     "label::English (en)": "50%"
+    },
+    {
+     "list_name": "s16",
+     "name": "1",
+     "label::English (en)": "1–49%"
+    },
+    {
+     "list_name": "s16",
+     "name": "0",
+     "label::English (en)": "0%"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_adopt_year · Year the practice was first adopted (integer year)",
+   "variables": [
+    "out_adopt_year"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "out_adopt_year",
+     "label::English (en)": "Year the practice was first adopted (integer year)",
+     "hint::English (en)": "Sources: SNS.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "out_adopt_extent · Extent of adoption: area under practice, trees/count treated, applica…",
+   "variables": [
+    "out_adopt_extent"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "out_adopt_extent",
+     "label::English (en)": "Extent of adoption: area under practice, trees/count treated, applications per year",
+     "hint::English (en)": "Sources: SNS, AOS, ICT.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "out_adopt_extent_unit · Unit",
+   "variables": [
+    "out_adopt_extent_unit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one out_adopt_extent_unit",
+     "name": "out_adopt_extent_unit",
+     "label::English (en)": "Unit"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_adopt_extent_unit",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_adopt_extent_unit",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_adopt_extent_unit",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_adopt_extent_unit",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_yield_change · Recall-based quantitative yield before vs after adoption, per product…",
+   "variables": [
+    "out_yield_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "out_yield_change",
+     "label::English (en)": "Recall-based quantitative yield before vs after adoption, per product form (kg/year), with reason for any reduction",
+     "hint::English (en)": "Sources: SNS.",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 999)",
+     "constraint_message::English (en)": "0-999, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "out_change · Directional change in [domain] (income, production, incidence) — one…",
+   "variables": [
+    "out_change"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one s19",
+     "name": "out_change",
+     "label::English (en)": "Directional change in [domain] (income, production, incidence) — one per domain",
+     "hint::English (en)": "Sources: FIS, AOS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s19",
+     "name": "5",
+     "label::English (en)": "Greatly increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "4",
+     "label::English (en)": "Somewhat increased"
+    },
+    {
+     "list_name": "s19",
+     "name": "3",
+     "label::English (en)": "No change"
+    },
+    {
+     "list_name": "s19",
+     "name": "2",
+     "label::English (en)": "Somewhat decreased"
+    },
+    {
+     "list_name": "s19",
+     "name": "1",
+     "label::English (en)": "Greatly decreased"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "out_attrib · Source attribution of a reported change: multi-select of plausible ca…",
+   "variables": [
+    "out_attrib",
+    "out_attrib_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple out_attrib",
+     "name": "out_attrib",
+     "label::English (en)": "Source attribution of a reported change: multi-select of plausible causes including the tool/program (one per changed domain)",
+     "hint::English (en)": "Sources: FIS."
+    },
+    {
+     "type": "text",
+     "name": "out_attrib_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${out_attrib}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_attrib",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_attrib",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_attrib",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_attrib",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_problem_status · Current problem status: resolved / persisting / never had it",
+   "variables": [
+    "out_problem_status"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one out_problem_status",
+     "name": "out_problem_status",
+     "label::English (en)": "Current problem status: resolved / persisting / never had it",
+     "hint::English (en)": "Sources: FIS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "out_problem_status",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_problem_status",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "out_problem_status",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "out_practice_audit · [DESIGN REQUIRED] Probed practice-verification battery: enumerator asks/obser…",
+   "variables": [
+    "out_practice_audit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "out_practice_audit_design",
+     "label::English (en)": "[DESIGN REQUIRED] out_practice_audit: Probed practice-verification battery: enumerator asks/observes each named practice (yes/no), grouped under criteria (e.g., post-harvest, agrochemical stewardship, water, soil, biodiversity, diversification)",
+     "hint::English (en)": "Response set: S1 battery. Build this structure per study, keeping the 'out_practice_audit' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "out_skills_applied · Applied skills from training to support third parties",
+   "variables": [
+    "out_skills_applied"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-out"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "out_skills_applied",
+     "label::English (en)": "Applied skills from training to support third parties",
+     "hint::English (en)": "Sources: PSF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

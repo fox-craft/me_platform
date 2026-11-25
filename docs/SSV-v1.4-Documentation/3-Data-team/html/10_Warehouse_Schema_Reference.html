@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse Schema Reference</title>
+</head>
+<body>
+<main>
+<p><strong>Database Schema Reference</strong></p>
+<p>The Kobo → PostgreSQL warehouse (schema.sql) in detail</p>
+<p><em>Companion to the SSV Warehouse README and the System Overview</em></p>
+<p>Survey Standardization Project — August 2026 · updated 24 November 2026 for SSV v1.4 — describes schema.sql as validated on PostgreSQL 16</p>
+<h1>1. Overview and design principles</h1>
+<p>The warehouse created by <code>schema.sql</code> is deliberately small: two schemas, seven tables, six helper functions and three built-in views (<code>ssv.answers_long</code>, <code>ssv.core_gaps</code>, <code>kobo.reconcile_status</code>), with the rest of the query surface generated from the crosswalk (see <code>generate_views.py</code>). <code>org_schema.sql</code>, applied after it, adds the program hierarchy and the KPI views. Requires PostgreSQL 12 or later for generated columns; validated on PostgreSQL 16.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Schema</strong></th>
+<th><strong>Role</strong></th>
+<th><strong>Contents</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kobo</code></td>
+<td>Raw landing layer — mirrors what KoboToolbox delivered</td>
+<td>asset, asset_version, submission, sync_state, reconcile_log, reconcile_status</td>
+</tr>
+<tr>
+<td><code>ssv</code></td>
+<td>Standardized Survey Vocabulary layer — interpretation and analysis</td>
+<td>helper functions, crosswalk, kpi_map, answers_long, core_gaps, and all generated views (v_adm, v_use, v_evt, …)</td>
+</tr>
+</tbody>
+</table>
+<p>Four design principles govern everything below:</p>
+<ul>
+<li><p><strong>The raw layer is immutable.</strong> Submissions land as unmodified API JSON and are never edited — the audit trail the KPI Framework's drill-down requires. Every interpretation (type casts, code handling, array splitting) happens in functions and views that read the JSON; a correction is a view change, never a data change.</p></li>
+<li><p><strong>Generated columns for the spine only.</strong> A small fixed set of universally useful fields is materialized as STORED generated columns for indexing and filtering. Everything else stays in views, so vocabulary growth never rewrites the table.</p></li>
+<li><p><strong>One physical table for all questionnaires.</strong> Every form's submissions share kobo.submission, discriminated by asset_uid; per-questionnaire and per-module shapes are views. Onboarding a new form is one registry row, no DDL.</p></li>
+<li><p><strong>The crosswalk is executable.</strong> The mapping from Kobo paths to canonical variables lives in a CSV (crosswalk_v1.4.csv for SSV v1.4), is loaded into ssv.crosswalk for SQL checks, and generates the typed views — a single source of truth for structure.</p></li>
+</ul>
+<h2>1.1 Data flow at a glance</h2>
+<blockquote>
+<pre><code>KoboToolbox REST API
+      │  kobo_sync.py (incremental, id-paged, upsert)
+      ▼
+kobo.submission (raw jsonb) ──── generated columns ──▶ spine fields + indexes
+      │                                                (consent, adm1/2, rsp_key,
+      │  ssv helper functions                           rsp_sex, submitted_at, …)
+      ▼
+ssv.v_&lt;module&gt; views (typed canonical columns, from ssv.crosswalk)
+ssv.v_&lt;module&gt;_&lt;repeat&gt; views (one row per repeat instance)
+ssv.answers_long (generic long format)
+      │
+      ▼
+KPI queries via ssv.kpi_map  ──▶  drill-down back to kobo.submission.data</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<p><em>Every layer below the raw table is derived; every figure above it traces back to a submission's JSON.</em></p>
+<h1>2. Helper functions (schema ssv)</h1>
+<p>Six SQL functions do all JSON interpretation. All are declared <code>IMMUTABLE PARALLEL SAFE</code> — a requirement for use in generated columns and expression indexes, and a promise each function keeps by depending only on its inputs.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Function</strong></th>
+<th><strong>Returns</strong></th>
+<th><strong>Behavior</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssv.txt(data, path)</code></td>
+<td>text</td>
+<td>Extracts a value at a 'group/variable' path. Tries the FLAT key first (the Kobo v2 API returns keys that literally contain slashes), then the nested path — so both API-shaped and converted JSON work.</td>
+</tr>
+<tr>
+<td><code>ssv.num(data, path)</code></td>
+<td>numeric</td>
+<td>Numeric extraction with the reserved-code contract: −97 (N/A), −98 (refused), −99 (don't know) → NULL; non-numeric garbage → NULL rather than an error.</td>
+</tr>
+<tr>
+<td><code>ssv.code(data, path)</code></td>
+<td>int</td>
+<td>The companion: returns the reserved code (−97/−98/−99) if one is present, else NULL. Together with ssv.num, an answer is never both a value and a code.</td>
+</tr>
+<tr>
+<td><code>ssv.multi(data, path)</code></td>
+<td>text[]</td>
+<td>Splits Kobo's space-separated select_multiple encoding ('opt_a opt_b') into an array; empty → NULL.</td>
+</tr>
+<tr>
+<td><code>ssv.yn(data, path)</code></td>
+<td>boolean</td>
+<td>Harmonizes yes/no, 1/0, true/false (any case) → boolean; anything else → NULL.</td>
+</tr>
+<tr>
+<td><code>ssv.ts_utc(text)</code></td>
+<td>timestamptz</td>
+<td>Timestamp wrapper. A plain text::timestamptz cast is only STABLE (it depends on the session TimeZone) and therefore illegal in a generated column; this function anchors zoneless ISO-8601 values to UTC explicitly, making the expression deterministic and safely IMMUTABLE.</td>
+</tr>
+</tbody>
+</table>
+<h1>3. Tables</h1>
+<h2>3.1 kobo.asset — form registry</h2>
+<p>One row per Kobo form (asset) synced into the warehouse. Registering an asset is the only step needed to onboard a questionnaire.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asset_uid</code></td>
+<td>text, PK</td>
+<td>Kobo asset UID (aXXXX…). The discriminator every other kobo table carries, and — on hosted KoboToolbox — also the identifier submissions carry in their XML.</td>
+</tr>
+<tr>
+<td><code>survey_code</code></td>
+<td>text, NOT NULL</td>
+<td>Vocabulary source code (TST, TPL-A, EF2, FBL, …). The label cross-study queries group by — set it deliberately.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>text</td>
+<td>Human-readable form title; keep aligned with the Kobo project name.</td>
+</tr>
+<tr>
+<td><code>vocab_version</code></td>
+<td>text</td>
+<td>Vocabulary version the form was built from (e.g. '1.1') — ties datasets to definitions.</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>text</td>
+<td>Free-form registry notes.</td>
+</tr>
+<tr>
+<td><code>project_id</code></td>
+<td>text, FK → org.project</td>
+<td>Added by org_schema.sql. Links the form to its project, and through it to its program; forms without a project are left out of the KPI views.</td>
+</tr>
+</tbody>
+</table>
+<h2>3.2 kobo.asset_version — form-version map</h2>
+<p>Kobo assigns a version UID per deployment. Redeployments can rename groups or fields; this table records when that happened and what moved, so the crosswalk can be updated deliberately rather than discovered by broken queries.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asset_uid</code></td>
+<td>text, FK → kobo.asset</td>
+<td>The form this version belongs to. Composite PK with version_uid.</td>
+</tr>
+<tr>
+<td><code>version_uid</code></td>
+<td>text</td>
+<td>Kobo __version__ value as it appears on submissions.</td>
+</tr>
+<tr>
+<td><code>deployed_at</code></td>
+<td>timestamptz</td>
+<td>When this version was deployed.</td>
+</tr>
+<tr>
+<td><code>path_changes</code></td>
+<td>jsonb</td>
+<td>Optional map of renamed paths, e.g. {"old/path": "new/path"} — the input for coalesced legacy-path rows in the crosswalk.</td>
+</tr>
+</tbody>
+</table>
+<h2>3.3 kobo.submission — the raw landing table</h2>
+<p>The heart of the warehouse: one row per submission, the API JSON untouched in <code>data</code>. Three regular columns are written by the sync; every other column is <code>GENERATED ALWAYS AS … STORED</code> — computed from the JSON on insert, physically stored, and indexable. The primary key is <code>(asset_uid, sub_id)</code>; sub_id is inserted by the sync rather than generated because key columns must be plain columns, and because the sync's upsert conflicts on it.</p>
+<p><strong>Written by the sync:</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asset_uid</code></td>
+<td>text, FK → kobo.asset</td>
+<td>Which form this submission belongs to. Part of the PK.</td>
+</tr>
+<tr>
+<td><code>sub_id</code></td>
+<td>bigint</td>
+<td>Kobo _id — stable per asset, the increment bookmark and upsert conflict target. Part of the PK.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>jsonb, NOT NULL</td>
+<td>The submission exactly as the API returned it: flat slash-keys ('rsp/rsp_sex'), repeat groups as arrays of objects, select_multiples as space-separated strings, Kobo metadata keys (_uuid, _submission_time, __version__, _status).</td>
+</tr>
+<tr>
+<td><code>fetched_at</code></td>
+<td>timestamptz, default now()</td>
+<td>When the sync landed (or last re-upserted) this row.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Generated — universal Kobo metadata:</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub_uuid</code></td>
+<td>text</td>
+<td>data-&gt;&gt;'_uuid' — the submission's instance UUID.</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>timestamptz</td>
+<td>ssv.ts_utc(data-&gt;&gt;'_submission_time') — when the record reached the server, anchored to UTC. Used for sync ordering, not for KPI years.</td>
+</tr>
+<tr>
+<td><code>interviewed_at</code></td>
+<td>timestamptz</td>
+<td>coalesce(ts_utc(data-&gt;&gt;'start'), ts_utc(data-&gt;&gt;'today'), ts_utc(data-&gt;&gt;'_submission_time')) — when the interview or visit took place. KPI years come from this column. Added after the first release by an ALTER TABLE … ADD COLUMN IF NOT EXISTS in schema.sql.</td>
+</tr>
+<tr>
+<td><code>version_uid</code></td>
+<td>text</td>
+<td>data-&gt;&gt;'__version__' — which form deployment produced this record; joins to kobo.asset_version.</td>
+</tr>
+<tr>
+<td><code>sub_status</code></td>
+<td>text</td>
+<td>data-&gt;&gt;'_status' (e.g. submitted_via_web).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Generated — the template-core spine</strong> (paths fixed by the template convention module = Kobo group; legacy forms with different paths are served by crosswalk views instead and simply leave these NULL):</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enum_id</code></td>
+<td>text</td>
+<td>ssv.txt(data, 'adm/adm_enum_id') — enumerator identity.</td>
+</tr>
+<tr>
+<td><code>consent</code></td>
+<td>boolean</td>
+<td>ssv.yn(data, 'adm/adm_consent'). Three-state by design: true / false / NULL, where NULL means the form asked no consent question (consent-waived administrative mode) — distinct from a refusal.</td>
+</tr>
+<tr>
+<td><code>adm1, adm2</code></td>
+<td>text</td>
+<td>Administrative location levels 1 and 2 (province, district).</td>
+</tr>
+<tr>
+<td><code>study_arm</code></td>
+<td>text</td>
+<td>Sampled design arm (control / intervention), where the study has one.</td>
+</tr>
+<tr>
+<td><code>rsp_key</code></td>
+<td>text</td>
+<td>coalesce(rsp_program_id, rsp_roster_id) — the respondent identity used for COUNT DISTINCT deduplication in KPI queries and for cross-study joins. NULL on field measurements and event reports, which have no respondent; those forms declare it in ssv_exempt.</td>
+</tr>
+<tr>
+<td><code>rsp_sex</code></td>
+<td>text</td>
+<td>Respondent sex — the disaggregator for the '% female' KPI family.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Indexes:</strong> btree on <code>submitted_at</code>, interviewed_at, <code>rsp_key</code>, and <code>adm2</code> (the common filter/join columns), plus a GIN index on <code>data</code> with <code>jsonb_path_ops</code> for containment queries into the raw JSON. At survey-data volumes these are generous; the design scales far beyond them (declarative partitioning by asset_uid is the escape hatch if a table ever becomes genuinely large).</p>
+<h2>3.4 kobo.sync_state — incremental bookmark</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asset_uid</code></td>
+<td>text, PK, FK → kobo.asset</td>
+<td>One bookmark per form.</td>
+</tr>
+<tr>
+<td><code>last_sub_id</code></td>
+<td>bigint, default 0</td>
+<td>Highest Kobo _id pulled so far; the next incremental run queries _id &gt; last_sub_id. Updated with GREATEST() so a --full re-pull can never move it backwards.</td>
+</tr>
+<tr>
+<td><code>last_run_at / last_run_n</code></td>
+<td>timestamptz / int</td>
+<td>When the last sync ran and how many rows it upserted — the operational health check.</td>
+</tr>
+</tbody>
+</table>
+<p>Beside it, <code>kobo.reconcile_log</code> keeps one row per check made by <code>kobo_sync.py --reconcile</code>: <code>asset_uid</code>, <code>checked_at</code>, <code>source_count</code> (submissions in Kobo), <code>warehouse_count</code> (rows in <code>kobo.submission</code>) and a generated <code>ok</code>. The view <code>kobo.reconcile_status</code> shows the latest check per form, which is what a status panel reads. The sync exits non-zero on any mismatch, so a scheduled run raises its own alert; <code>--fix</code> re-pulls only the forms that disagree.</p>
+<h2>3.5 ssv.crosswalk — the crosswalk as data</h2>
+<p>A queryable copy of <code>crosswalk_v1.4.csv</code>, loaded with <code>\copy</code> (truncate-and-reload after every CSV change). It exists so structural checks run as SQL — the unmapped-path report in checks.sql joins the live answers_long paths against it, which is how the TPL-B naming defect was caught. Columns mirror the CSV: module, variable, kobo_path, repeat_group, pg_type, scale, keep_code, description; PK (variable, kobo_path) — deliberately allowing several paths per variable, which is how legacy-path remediation is expressed.</p>
+<h2>3.6 ssv.kpi_map — the KPI–Vocabulary Crosswalk as data</h2>
+<p>One row per (KPI, canonical variable) link, carrying the relationship type. This is the bridge that makes KPI queries joins rather than bespoke scripts, and the drill-down path from a dashboard figure to source records. It is a mapping table precisely because the relationship is many-to-many — KPIs are not labels on questions.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kpi_id / kpi_name</code></td>
+<td>text</td>
+<td>The Program KPI, e.g. 'KPI 6', 'Delivery partners trained'. Composite PK (kpi_id, variable).</td>
+</tr>
+<tr>
+<td><code>relationship</code></td>
+<td>text, CHECK</td>
+<td>One of direct_source, disaggregator, contributing_evidence — enforced by a CHECK constraint. 'Not survey-derived' KPIs simply have no rows.</td>
+</tr>
+<tr>
+<td><code>module / variable</code></td>
+<td>text</td>
+<td>The canonical vocabulary variable evidencing the KPI; joins to ssv.crosswalk on variable to reach live data.</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>text</td>
+<td>Caveats per link (e.g. 'dedupe by rsp_program_id — COUNT DISTINCT').</td>
+</tr>
+</tbody>
+</table>
+<p>The schema seeds 26 links for the survey-relevant KPIs with <code>ON CONFLICT … DO UPDATE</code>, so re-running schema.sql refreshes the seed without duplicating rows — the file is idempotent end to end (<code>IF NOT EXISTS</code> / <code>OR REPLACE</code> throughout).</p>
+<h1>4. The view layer</h1>
+<h2>4.1 ssv.answers_long (defined in schema.sql)</h2>
+<p>The generic long format: one row per submission per top-level answer — asset_uid, survey_code, sub_id, rsp_key, submitted_at, kobo_path, raw_value — produced with <code>jsonb_each_text</code>, with Kobo metadata keys filtered out. It is the diagnostic surface: 'everything respondent X answered', the raw keys a form actually delivered, and the input to the unmapped-path coverage check. Repeat groups appear here as a single row whose value is the JSON array; the typed child views are the analytical surface for repeats.</p>
+<p><code>answers_long</code> also leaves out the Kobo meta questions (<code>start</code>, <code>end</code>, <code>today</code>, <code>deviceid</code>, …) and <code>ssv_exempt</code>, so the drift report lists only real questions.</p>
+<h2>4.1a ssv.core_gaps (defined in schema.sql)</h2>
+<p>One row per form: how many submissions lack each core field — <code>no_respondent_id</code>, <code>no_region</code>, <code>no_sex</code>, <code>no_consent</code> — and so drop out of the respondent counts or their breakdowns. Fields a form names in its <code>ssv_exempt</code> calculate are not counted (a trial-plot or event form has no respondent on purpose), nor are interviews where consent was refused. The <code>exempt</code> column shows what each form declared.</p>
+<h2>4.2 Generated module views (from generate_views.py, not schema.sql)</h2>
+<p>One view per module that has crosswalk rows (22 in v1.4) — <code>ssv.v_adm</code>, <code>ssv.v_rsp</code>, <code>ssv.v_use</code>, … <code>ssv.v_evt</code>, <code>ssv.v_inv</code> — each carrying the uniform spine (<code>asset_uid</code>, <code>survey_code</code>, <code>sub_id</code>, <code>rsp_key</code>, <code>submitted_at</code>, <code>interviewed_at</code>) plus one typed column per canonical variable, built from the crosswalk row's <code>pg_type</code>. Variables with <code>keep_code</code> = y gain a <code>&lt;variable&gt;_code</code> companion. A variable mapped from several paths (a legacy or defective spelling) becomes one COALESCE column:</p>
+<blockquote>
+<pre><code>coalesce(ssv.num(s.data, 'use/use_freq'),
+         ssv.num(s.data, 'use/use_frequency')) AS use_freq</code></pre>
+
+</blockquote>
+<p><em>A module view returns one row per submission that uses the module: a generated</em> <code>WHERE num_nonnulls(…) &gt; 0</code> <em>clause keeps only submissions holding at least one of the module's paths. A form that uses the module but skipped a question shows NULL for it; forms without the module are not in the view at all, so</em> <code>count(*)</code> <em>on</em> <code>ssv.v_evt</code> <em>counts event reports. (Until 24 November 2026 the views were sparse: one row for every submission of every form.)</em></p>
+<h2>4.3 Generated repeat-group child views</h2>
+<p>One view per repeat group (12 in v1.4) — e.g. <code>ssv.v_net_net_alters</code>, <code>ssv.v_frm_frm_livestock</code>, <code>ssv.v_trl_trl_plants</code>, <code>ssv.v_evt_evt_participants</code> — exploding the JSON array with <code>jsonb_array_elements … WITH ORDINALITY</code> into one row per instance: the spine, a 1-based <code>repeat_index</code>, and the instance's typed columns (element keys keep their full path prefix, e.g. 'net/net_alters/alter_name'). Child rows join to their parent record on (<code>asset_uid</code>, <code>sub_id</code>). In <code>ssv.v_evt_evt_participants</code> each row is a person at an event, with their own <code>rsp_sex</code> and <code>rsp_program_id</code>.</p>
+<h2>4.4 Regeneration lifecycle</h2>
+<ul>
+<li><p>Edit the crosswalk (<code>crosswalk_v1.4.csv</code>: new variable, new module, new repeat group, or a legacy-path mapping).</p></li>
+<li><p>Run <code>python3 generate_views.py crosswalk_v1.4.csv &gt; views_v1.4.sql</code> and apply with <code>psql -f views_v1.4.sql</code>. Each view is dropped and created again, so columns can be added, removed or reordered; no table is rewritten.</p></li>
+<li><p>Reload <code>ssv.crosswalk</code> (truncate + \copy) so the SQL checks see the same truth as the views.</p></li>
+</ul>
+<h1>5. Operational notes</h1>
+<ul>
+<li><p><strong>Idempotency:</strong> schema.sql can be re-applied at any time — tables use IF NOT EXISTS, functions and views OR REPLACE, and the kpi_map seed upserts. Applying it is the upgrade path as well as the install path.</p></li>
+<li><p><strong>What is NOT in schema.sql</strong>: the module and repeat views (generated from the crosswalk into <code>views_v1.4.sql</code>), the program hierarchy and KPI views (<code>org_schema.sql</code>) and the registration of specific forms (INSERTs into <code>kobo.asset</code>). Install order: <code>schema.sql</code>, then <code>views_v1.4.sql</code>, then <code>org_schema.sql</code>, then the <code>\copy</code> of the crosswalk into <code>ssv.crosswalk</code>.</p></li>
+<li><p><strong>Timezones:</strong> all timestamps are stored UTC; psql displays them in the session timezone (e.g. +03), which is presentation only.</p></li>
+<li><p><strong>Permissions pattern:</strong> the sync's role needs INSERT/UPDATE on kobo.submission and kobo.sync_state only; analysts can be granted SELECT on schema ssv alone, which exposes typed views but also — via the raw layer — nothing an analyst should not see once real PII arrives. When production data replaces test data, consider a separate views-only role and keep direct kobo.submission access to the pipeline and administrators, since the JSON contains names and phone numbers.</p></li>
+<li><p><strong>Adding spine columns:</strong> possible (ALTER TABLE … ADD COLUMN … GENERATED), but each addition rewrites the table — reserve the spine for fields that earn an index, and let everything else live in views.</p></li>
+<li><p><strong>Deleting test data:</strong> DELETE FROM kobo.submission WHERE asset_uid = …, plus resetting that asset's kobo.sync_state row, returns a form to a clean slate.</p></li>
+</ul>
+<p><em>This reference describes schema.sql as validated on 28 August 2026 against PostgreSQL 16 with live KoboToolbox data (see the PoC Validation Report). The authoritative definition is the file itself in the ssv-warehouse repository; this document explains it.</em></p>
+<p><em>Updated on 24 November 2026 to match</em> <code>schema.sql</code> <em>as of SSV v1.4 (repository tag</em> <code>ssv-v1.4</code><em>):</em> <code>interviewed_at</code><em>,</em> <code>reconcile_log</code> <em>and</em> <code>reconcile_status</code><em>,</em> <code>core_gaps</code><em>,</em> <code>project_id</code><em>, and the module-view filter.</em></p>
+
+</main>
+</body>
+</html>

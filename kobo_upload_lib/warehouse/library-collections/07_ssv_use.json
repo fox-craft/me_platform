@@ -1,0 +1,796 @@
+{
+ "name": "SSV v1.2 · 07 USE — Usage and adoption",
+ "module": "USE",
+ "order": 7,
+ "prefix": "use_",
+ "description": "Standardized Survey Vocabulary v1.2, Module USE (Usage and adoption). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/07_ssv_use_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "use_ever_own · Successfully used the tool in own farm/context",
+   "variables": [
+    "use_ever_own"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "use_ever_own",
+     "label::English (en)": "Successfully used the tool in own farm/context",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_ever_others · Used the tool in other people's farms/context",
+   "variables": [
+    "use_ever_others"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "use_ever_others",
+     "label::English (en)": "Used the tool in other people's farms/context",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_count_band · Total times used since deployment",
+   "variables": [
+    "use_count_band"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one s14",
+     "name": "use_count_band",
+     "label::English (en)": "Total times used since deployment",
+     "hint::English (en)": "Sources: CB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s14",
+     "name": "1",
+     "label::English (en)": "0–5"
+    },
+    {
+     "list_name": "s14",
+     "name": "2",
+     "label::English (en)": "6–10"
+    },
+    {
+     "list_name": "s14",
+     "name": "3",
+     "label::English (en)": "11–20"
+    },
+    {
+     "list_name": "s14",
+     "name": "4",
+     "label::English (en)": ">20 times"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_freq · Frequency of use since becoming aware",
+   "variables": [
+    "use_freq"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one s9",
+     "name": "use_freq",
+     "label::English (en)": "Frequency of use since becoming aware",
+     "hint::English (en)": "Sources: EF1, EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s9",
+     "name": "7",
+     "label::English (en)": "Daily"
+    },
+    {
+     "list_name": "s9",
+     "name": "6",
+     "label::English (en)": "At least 3 days a week"
+    },
+    {
+     "list_name": "s9",
+     "name": "5",
+     "label::English (en)": "Weekly"
+    },
+    {
+     "list_name": "s9",
+     "name": "4",
+     "label::English (en)": "Every two weeks"
+    },
+    {
+     "list_name": "s9",
+     "name": "3",
+     "label::English (en)": "Monthly"
+    },
+    {
+     "list_name": "s9",
+     "name": "2",
+     "label::English (en)": "Rarely"
+    },
+    {
+     "list_name": "s9",
+     "name": "1",
+     "label::English (en)": "Very rarely"
+    },
+    {
+     "list_name": "s9",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "use_purpose_field · What the phone/tool is used for while in the field (call advisor; cal…",
+   "variables": [
+    "use_purpose_field",
+    "use_purpose_field_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_purpose_field",
+     "name": "use_purpose_field",
+     "label::English (en)": "What the phone/tool is used for while in the field (call advisor; call agronomist; order inputs; diagnose; market information; alert neighbors; helpline; none; other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "use_purpose_field_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${use_purpose_field}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_purpose_field",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_field",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_field",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_field",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "use_purpose_general · General smartphone uses (calls; SMS; WhatsApp; Facebook; internet; pr…",
+   "variables": [
+    "use_purpose_general",
+    "use_purpose_general_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_purpose_general",
+     "name": "use_purpose_general",
+     "label::English (en)": "General smartphone uses (calls; SMS; WhatsApp; Facebook; internet; project app; radio; video; helpline; other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "use_purpose_general_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${use_purpose_general}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_purpose_general",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_general",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_general",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_purpose_general",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_services_30d · Mobile ag services accessed in the last 30 days (weather; market pric…",
+   "variables": [
+    "use_services_30d"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_services_30d",
+     "name": "use_services_30d",
+     "label::English (en)": "Mobile ag services accessed in the last 30 days (weather; market prices; agronomy; buying/selling; targeted notifications; pest/disease alerts; other; none)",
+     "hint::English (en)": "Sources: EF2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_services_30d",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_services_30d",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_services_30d",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "use_nonuse_reason · Reasons for never/rarely using (skill; time; illness; device dead/sto…",
+   "variables": [
+    "use_nonuse_reason",
+    "use_nonuse_reason_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_nonuse_reason",
+     "name": "use_nonuse_reason",
+     "label::English (en)": "Reasons for never/rarely using (skill; time; illness; device dead/stolen/absent; battery; app malfunction; airtime cost; connectivity; age; support; incentives; distance; acceptance; other)",
+     "hint::English (en)": "Sources: EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "use_nonuse_reason_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${use_nonuse_reason}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_nonuse_reason",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_nonuse_reason",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_nonuse_reason",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_nonuse_reason",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_barrier_device · Most serious barriers to using the device itself (limit 3: language;…",
+   "variables": [
+    "use_barrier_device"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_barrier_device",
+     "name": "use_barrier_device",
+     "label::English (en)": "Most serious barriers to using the device itself (limit 3: language; font size; app navigation; fear of damage; repair cost; freezes; none; other)",
+     "hint::English (en)": "Sources: EF1.",
+     "constraint": "count-selected(.) <= 3",
+     "constraint_message::English (en)": "Select at most 3"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_barrier_device",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_barrier_device",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_barrier_device",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "use_barrier_service · Barriers to using digital ag services (unaware; unavailable locally;…",
+   "variables": [
+    "use_barrier_service",
+    "use_barrier_service_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_barrier_service",
+     "name": "use_barrier_service",
+     "label::English (en)": "Barriers to using digital ag services (unaware; unavailable locally; skills; other sources preferred; time; language; irrelevant content; literacy; cost; not the decision-maker; other)",
+     "hint::English (en)": "Sources: EF2."
+    },
+    {
+     "type": "text",
+     "name": "use_barrier_service_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${use_barrier_service}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_barrier_service",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_barrier_service",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_barrier_service",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_barrier_service",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_last · Recency of last use of the tool",
+   "variables": [
+    "use_last"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one s20",
+     "name": "use_last",
+     "label::English (en)": "Recency of last use of the tool",
+     "hint::English (en)": "Sources: PSF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s20",
+     "name": "5",
+     "label::English (en)": "Within the last month"
+    },
+    {
+     "list_name": "s20",
+     "name": "4",
+     "label::English (en)": "1 to under 3 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "3",
+     "label::English (en)": "3 to under 6 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "2",
+     "label::English (en)": "6 to under 12 months ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "1",
+     "label::English (en)": "12 months or more ago"
+    },
+    {
+     "list_name": "s20",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_pathway · Use pathway: used by self / used through an intermediary (e.g., promo…",
+   "variables": [
+    "use_pathway"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one use_pathway",
+     "name": "use_pathway",
+     "label::English (en)": "Use pathway: used by self / used through an intermediary (e.g., promoter used it on my farm) / never used",
+     "hint::English (en)": "Sources: FIS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_pathway",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_pathway",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_pathway",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_intent · Intention to use / continue using the tool (kept separate from curren…",
+   "variables": [
+    "use_intent"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "use_intent",
+     "label::English (en)": "Intention to use / continue using the tool (kept separate from current use)",
+     "hint::English (en)": "Sources: EF0, FIS, RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_duration · How long the practice/tool has been in use",
+   "variables": [
+    "use_duration"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one s31",
+     "name": "use_duration",
+     "label::English (en)": "How long the practice/tool has been in use",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s31",
+     "name": "1",
+     "label::English (en)": "Less than 1 year"
+    },
+    {
+     "list_name": "s31",
+     "name": "2",
+     "label::English (en)": "1–2 years"
+    },
+    {
+     "list_name": "s31",
+     "name": "3",
+     "label::English (en)": "3–5 years"
+    },
+    {
+     "list_name": "s31",
+     "name": "4",
+     "label::English (en)": "More than 5 years"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "use_motivation · Motivations for adopting (yield, soil, water, training, peer influenc…",
+   "variables": [
+    "use_motivation",
+    "use_motivation_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_motivation",
+     "name": "use_motivation",
+     "label::English (en)": "Motivations for adopting (yield, soil, water, training, peer influence, conservation, other)",
+     "hint::English (en)": "Sources: RED."
+    },
+    {
+     "type": "text",
+     "name": "use_motivation_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${use_motivation}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_motivation",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_motivation",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_motivation",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_motivation",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_adherence · Followed the tool's recommended protocol/steps",
+   "variables": [
+    "use_adherence"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "use_adherence",
+     "label::English (en)": "Followed the tool's recommended protocol/steps",
+     "hint::English (en)": "Sources: FIS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_paid_service · Fee-for-service usage: services contracted (list), amount paid per se…",
+   "variables": [
+    "use_paid_service"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple use_paid_service",
+     "name": "use_paid_service",
+     "label::English (en)": "Fee-for-service usage: services contracted (list), amount paid per service",
+     "hint::English (en)": "Sources: TR2."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "use_paid_service",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_paid_service",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "use_paid_service",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "use_paid_service_amount · Amount paid (local currency)",
+   "variables": [
+    "use_paid_service_amount"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "use_paid_service_amount",
+     "label::English (en)": "Amount paid (local currency)",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "use_supported_n · Dissemination reach: people supported in recall window (integer) with…",
+   "variables": [
+    "use_supported_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "use_supported_n",
+     "label::English (en)": "Dissemination reach: people supported in recall window (integer) with optional referral roster (name + phone repeat group, consent required)",
+     "hint::English (en)": "Sources: PSF, EF0.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "use_supported_n_names · Names or IDs of the people (optional referral roster)",
+   "variables": [
+    "use_supported_n_names"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-use"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "use_supported_n_names",
+     "label::English (en)": "Names or IDs of the people (optional referral roster)",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

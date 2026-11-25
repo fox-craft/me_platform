@@ -10,7 +10,9 @@ Multi-stack Monitoring & Evaluation (M&E) platform for IITA. A Spring Boot API m
 | `backend/` | Spring Boot 4, Java 21, Maven wrapper, PostGIS 18 | Active |
 | `frontend/` | Next.js 16 (App Router), React 19, MUI 9, NextAuth v5 beta. **No Tailwind.** | Active (Keycloak sign-in, all data from the API) |
 | `data_ingester/app/` | Python 3.11+, psycopg 3, plain SQL migrations | Reference implementation of the pipeline, runs on synthetic data |
+| `documentation/` | Zensical (MkDocs) static site, built in `documentation/Dockerfile`, served by the `docs` Compose service at `app.<BASE_DOMAIN>/guides/` (gateway path) | User, admin, data-collection and IT guides, plus the generated SSV documents (`docs/SSV-v1.4-Documentation`) |
 | `kobo_pipeline/` | Python 3.11+, pandas, psycopg 3, `.venv` | Production Kobo → corev2 pipeline (dump to `data_log`, extract to `kpi_outcome`) |
+| `kobo_upload_lib/` | Python 3.11+ scripts, `.venv`, `run.sh` | Loads the SSV library and the project forms into KoboToolbox: one copy of every script (`library/`), versioned material in `vocabulary/v<MAJOR.MINOR>/` and `forms/<project>/v<MAJOR.MINOR>/`, optional `warehouse/` (`kobo_upload_lib/README.md`) |
 | `me_data/` + `kobo/` | KoboToolbox 2.026.37 (kobo-docker submodule, fork) + the platform's integration | KPI/Enketo behind the gateway with Keycloak SSO (`kobo/README.md`) |
 
 Each sub-project is built and run independently from its own directory; there is no root build.

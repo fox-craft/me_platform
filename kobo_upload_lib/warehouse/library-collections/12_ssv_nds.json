@@ -1,0 +1,567 @@
+{
+ "name": "SSV v1.2 · 12 NDS — Needs and recommendations",
+ "module": "NDS",
+ "order": 12,
+ "prefix": "nds_",
+ "description": "Standardized Survey Vocabulary v1.2, Module NDS (Needs and recommendations). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/12_ssv_nds_block.xlsx.",
+ "items": [
+  {
+   "kind": "block",
+   "name": "nds_useful · Whether the intervention/materials are useful to the respondent and t…",
+   "variables": [
+    "nds_useful",
+    "nds_useful_why",
+    "nds_useful_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "nds_useful",
+     "label::English (en)": "Whether the intervention/materials are useful to the respondent and their constituency",
+     "hint::English (en)": "Sources: AC."
+    },
+    {
+     "type": "select_multiple nds_useful_why",
+     "name": "nds_useful_why",
+     "label::English (en)": "Why? (select all that apply)",
+     "relevant": "${nds_useful}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "nds_useful_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${nds_useful_why}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "nds_useful_why",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_useful_why",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_useful_why",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_useful_why",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_more · Wants to receive more of the intervention in future",
+   "variables": [
+    "nds_more"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "nds_more",
+     "label::English (en)": "Wants to receive more of the intervention in future",
+     "hint::English (en)": "Sources: AC."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_freq_needed · How often the intervention would be useful (map onto S9 categories pl…",
+   "variables": [
+    "nds_freq_needed"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one s9",
+     "name": "nds_freq_needed",
+     "label::English (en)": "How often the intervention would be useful (map onto S9 categories plus 'one time')",
+     "hint::English (en)": "Sources: AC."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s9",
+     "name": "7",
+     "label::English (en)": "Daily"
+    },
+    {
+     "list_name": "s9",
+     "name": "6",
+     "label::English (en)": "At least 3 days a week"
+    },
+    {
+     "list_name": "s9",
+     "name": "5",
+     "label::English (en)": "Weekly"
+    },
+    {
+     "list_name": "s9",
+     "name": "4",
+     "label::English (en)": "Every two weeks"
+    },
+    {
+     "list_name": "s9",
+     "name": "3",
+     "label::English (en)": "Monthly"
+    },
+    {
+     "list_name": "s9",
+     "name": "2",
+     "label::English (en)": "Rarely"
+    },
+    {
+     "list_name": "s9",
+     "name": "1",
+     "label::English (en)": "Very rarely"
+    },
+    {
+     "list_name": "s9",
+     "name": "0",
+     "label::English (en)": "Never"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_qty_needed · [DESIGN REQUIRED] Quantities needed by material type",
+   "variables": [
+    "nds_qty_needed"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "nds_qty_needed_design",
+     "label::English (en)": "[DESIGN REQUIRED] nds_qty_needed: Quantities needed by material type",
+     "hint::English (en)": "Response set: Integer per type. Build this structure per study, keeping the 'nds_qty_needed' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "nds_reach_known · Whether the respondent knows the target population size (farms, area,…",
+   "variables": [
+    "nds_reach_known",
+    "nds_reach_known_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "nds_reach_known",
+     "label::English (en)": "Whether the respondent knows the target population size (farms, area, farmers) + estimate",
+     "hint::English (en)": "Sources: AC."
+    },
+    {
+     "type": "integer",
+     "name": "nds_reach_known_n",
+     "label::English (en)": "How many?",
+     "relevant": "${nds_reach_known}='yes'",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "nds_reach_est · Whether the respondent knows the target population size (farms, area,…",
+   "variables": [
+    "nds_reach_est",
+    "nds_reach_est_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "nds_reach_est",
+     "label::English (en)": "Whether the respondent knows the target population size (farms, area, farmers) + estimate",
+     "hint::English (en)": "Sources: AC."
+    },
+    {
+     "type": "integer",
+     "name": "nds_reach_est_n",
+     "label::English (en)": "How many?",
+     "relevant": "${nds_reach_est}='yes'",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "nds_improve · Recommendations to improve usage/adoption (training; maintenance; con…",
+   "variables": [
+    "nds_improve",
+    "nds_improve_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple nds_improve",
+     "name": "nds_improve",
+     "label::English (en)": "Recommendations to improve usage/adoption (training; maintenance; connectivity; more champions; devices; supervision; equipment; other)",
+     "hint::English (en)": "Sources: CB, EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "nds_improve_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${nds_improve}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "nds_improve",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_improve",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_improve",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_improve",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_improve_open · Anything else? (open)",
+   "variables": [
+    "nds_improve_open"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "nds_improve_open",
+     "label::English (en)": "Anything else? (open)",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "nds_open · Any other needs (open text)",
+   "variables": [
+    "nds_open"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "nds_open",
+     "label::English (en)": "Any other needs (open text)",
+     "hint::English (en)": "Sources: AC."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "nds_topic · Topic or need",
+   "variables": [
+    "nds_topic_ranked",
+    "nds_topic",
+    "nds_topic_rank"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "begin_repeat",
+     "name": "nds_topic_ranked",
+     "label::English (en)": "Topics or needs, most important first",
+     "hint::English (en)": "Add one entry per topic, in order of importance; stop when the respondent has no more."
+    },
+    {
+     "type": "text",
+     "name": "nds_topic",
+     "label::English (en)": "Topic or need"
+    },
+    {
+     "type": "calculate",
+     "name": "nds_topic_rank",
+     "calculation": "position(..)"
+    },
+    {
+     "type": "end_repeat"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "nds_motivators · Desired motivators/incentives to sustain a role or behavior (multi +…",
+   "variables": [
+    "nds_motivators",
+    "nds_motivators_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple nds_motivators",
+     "name": "nds_motivators",
+     "label::English (en)": "Desired motivators/incentives to sustain a role or behavior (multi + other)",
+     "hint::English (en)": "Sources: PSF."
+    },
+    {
+     "type": "text",
+     "name": "nds_motivators_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${nds_motivators}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "nds_motivators",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_motivators",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_motivators",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_motivators",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "nds_scaleup_rec · Closed recommendation list for scaling the intervention (training, de…",
+   "variables": [
+    "nds_scaleup_rec",
+    "nds_scaleup_rec_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple nds_scaleup_rec",
+     "name": "nds_scaleup_rec",
+     "label::English (en)": "Closed recommendation list for scaling the intervention (training, devices, support, transport, stability…) + open other",
+     "hint::English (en)": "Sources: EF0, EF1, EF2."
+    },
+    {
+     "type": "text",
+     "name": "nds_scaleup_rec_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${nds_scaleup_rec}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "nds_scaleup_rec",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_scaleup_rec",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_scaleup_rec",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_scaleup_rec",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_ict_usecase · Anticipated use cases for a future ICT service (alerting, prevention…",
+   "variables": [
+    "nds_ict_usecase"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple nds_ict_usecase",
+     "name": "nds_ict_usecase",
+     "label::English (en)": "Anticipated use cases for a future ICT service (alerting, prevention info, peer contact, record-keeping…)",
+     "hint::English (en)": "Sources: FBL, FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "nds_ict_usecase",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_ict_usecase",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "nds_ict_usecase",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "nds_support_adeq · Perceived adequacy of institutional support received",
+   "variables": [
+    "nds_support_adeq"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-nds"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "nds_support_adeq",
+     "label::English (en)": "Perceived adequacy of institutional support received",
+     "hint::English (en)": "Sources: RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  }
+ ]
+}

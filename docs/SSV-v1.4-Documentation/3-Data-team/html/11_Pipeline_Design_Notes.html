@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Design Notes</title>
+</head>
+<body>
+<main>
+<p><strong>Pipeline Design Notes</strong></p>
+<p>Two open issues and their proposed resolutions:</p>
+<p>sync integrity in periodic extraction, and the geospatial component</p>
+<p><em>Design note — for discussion before production scheduling</em></p>
+<p>Survey Standardization Project — August 2026 — Draft</p>
+<h1>Purpose of this note</h1>
+<p>The SSV Warehouse proof of concept validated the path from a KoboToolbox form to a KPI figure. Before the pipeline runs unattended on a schedule, two design questions need agreed answers. This note records both issues, what the current design already guarantees, where the genuine gaps are, and the proposed resolutions — so the team can review the reasoning, not just the conclusion. Neither issue blocks the PoC; both must be settled before production use.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>#</strong></th>
+<th><strong>Issue</strong></th>
+<th><strong>One-line resolution</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How do we know a scheduled sync neither duplicates nor omits data?</td>
+<td>Idempotent upsert makes duplicates impossible; a reconciliation check makes omissions detectable; a periodic full pass makes edits recoverable.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Should the geospatial component be a separate pipeline, and does spatial presentation face the same pitfalls as the KPIs?</td>
+<td>One pipeline, one warehouse, geometry as another typed view; yes — maps inherit every KPI pitfall and add their own.</td>
+</tr>
+</tbody>
+</table>
+<h1>Issue 1 — Sync integrity under periodic extraction</h1>
+<h2>The setting</h2>
+<p>In production, projects collect data continuously and a scheduled job (for example a weekly <code>cron</code> entry running <code>kobo_sync.py</code>) pulls new submissions from the KoboToolbox REST API into PostgreSQL. The question: how can we be <em>sure</em> that nothing is duplicated and nothing is missed — not by trusting the scheduler, but by construction and by verification?</p>
+<h2>Duplication: structurally impossible, not procedurally avoided</h2>
+<p>The warehouse makes duplicates impossible at the schema level rather than relying on careful scheduling. <code>kobo.submission</code> carries a primary key on <code>(asset_uid, sub_id)</code> — the asset identifier plus KoboToolbox's own immutable submission id — and <code>kobo_sync.py</code> writes with an upsert (<code>INSERT … ON CONFLICT DO UPDATE</code>). The sync is therefore idempotent: run it twice, overlap two runs' windows, crash halfway and re-run — the worst possible outcome is rewriting a row with identical content. No schedule discipline is required, and idempotency doubles as the recovery procedure: whenever a run is in doubt, the safe response is simply to run again.</p>
+<h2>Omission: three distinct failure modes</h2>
+<p>Missing data is the harder half because it has three different causes, each needing its own answer.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Failure mode</strong></th>
+<th><strong>Why it can happen</strong></th>
+<th><strong>Answer in the design</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missed new submissions</td>
+<td>A crash mid-run, or a paging error, could skip records.</td>
+<td>Kobo assigns <code>_id</code> monotonically; the sync pages by id and advances the <code>sync_state</code> bookmark only after the fetched rows are safely upserted. A crash re-fetches rather than skips.</td>
+</tr>
+<tr>
+<td>Missed edits</td>
+<td>Editing a submission in Kobo does not change its <code>_id</code>, so a bookmark-based incremental pass never revisits it.</td>
+<td>The <code>--full</code> mode re-walks every submission and upserts; edits overwrite in place. Schedule it periodically (e.g. monthly, or after any known editing campaign) alongside the frequent incremental pass.</td>
+</tr>
+<tr>
+<td>Deletions in Kobo</td>
+<td>The warehouse deliberately keeps rows Kobo has deleted — the raw layer is immutable by design.</td>
+<td>Accepted behavior, not a defect. If mirroring deletions ever matters, only a full reconciliation of id sets can detect them; that decision should be explicit.</td>
+</tr>
+</tbody>
+</table>
+<h2>Verification: reconciliation, not hope</h2>
+<p>A pipeline should prove it is complete, not merely be believed to be. The cheap, decisive check is a reconciliation pass: for each registered asset, ask the Kobo API for its submission count (a <code>?limit=1</code> request returns <code>count</code> without transferring data) and compare it against <code>SELECT count(*) … GROUP BY asset_uid</code> in the warehouse. Equal counts, combined with the idempotent upsert path, mean no omissions and no duplicates; a mismatch names exactly which asset needs a <code>--full</code> pass. A stricter variant diffs the actual <code>_id</code> sets, which additionally detects deletions.</p>
+<p>This is now implemented: <code>kobo_sync.py --reconcile</code> performs the count comparison per asset, logs each check to <code>kobo.reconcile_log</code>, and exits non-zero on any mismatch, so the scheduled job itself raises the alert; <code>--fix</code> re-pulls only the mismatched assets and re-checks. The production schedule then reads:</p>
+<ul>
+<li><p>Weekly: <code>kobo_sync.py</code> (incremental) followed by <code>kobo_sync.py --reconcile</code>.</p></li>
+<li><p>Monthly, and after any editing campaign: <code>kobo_sync.py --full</code>.</p></li>
+<li><p>On any reconcile failure or doubt: re-run <code>--full</code> for the flagged asset — idempotency guarantees this is always safe.</p></li>
+<li><p>Every run logs its upserted count, so the job history itself is an audit trail.</p></li>
+</ul>
+<h1>Issue 2 — The geospatial component</h1>
+<h2>The setting</h2>
+<p>Most instruments carry a geospatial element — a <code>geopoint</code> captured at the interview — and a second application will present survey information spatially (maps rather than KPI tables). Two questions follow: should the spatial data travel through its own pipeline, and does spatial presentation face the same pitfalls documented for the KPIs?</p>
+<h2>One pipeline, not two</h2>
+<p>The geopoint arrives inside the same JSON submission as everything else — KoboToolbox encodes it as a space-separated <code>"lat lon altitude accuracy"</code> string. A second pipeline would mean two extraction paths from one source, two bookmarks, two sets of failure modes — and the day they disagree, the map and the KPI dashboard would show different realities drawn from the "same" data. The recommendation is the opposite: land every submission once in <code>kobo.submission</code>, and treat geometry as just another typed projection of the raw layer, exactly as the module views already treat text, numeric, and coded answers.</p>
+<p>Concretely:</p>
+<ul>
+<li><p>Add a <code>geopoint</code> type to <code>crosswalk.csv</code> so the view generator emits parsed latitude/longitude (and accuracy) columns for any variable declared with it.</p></li>
+<li><p>Expose a dedicated view — e.g. <code>ssv.v_geo</code> — joining coordinates to the respondent spine (project, program, year, consent). If the mapping application needs real spatial queries, the view can produce a PostGIS <code>geometry(Point, 4326)</code> via <code>ST_SetSRID(ST_MakePoint(lon, lat), 4326)</code>; PostGIS is an extension in the same database, not a second system.</p></li>
+<li><p>The mapping application reads that view and nothing else — the same single-surface rule the KPI dashboard follows with <code>ssv.kpi_dashboard</code>.</p></li>
+</ul>
+<p>Separate application, shared warehouse. The spatial layer then inherits deduplication, legacy-path remediation, and drift detection for free, because there is only one place data lives.</p>
+<h2>Presentation pitfalls: everything carries over, and maps add their own</h2>
+<p>Maps are arguably <em>more</em> exposed than tables, because they hide their errors better: a table shows its NULLs and its double counts if you look; a map simply draws fewer or more dots and looks equally authoritative either way. Every pitfall in the Data Presentation Pitfalls catalogue applies directly — plot interview locations without deduplicating and 530 panel households render as 1,442 dots of apparent reach; join a repeat group before mapping and the points fan out; shade districts by an averaged percentage and the choropleth is quietly wrong. On top of those, the spatial layer adds its own family:</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Pitfall</strong></th>
+<th><strong>What goes wrong</strong></th>
+<th><strong>Resolution</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing coordinates vanish silently</td>
+<td>A map does not draw the rows it lacks coordinates for. If 30% of submissions have no GPS, coverage looks complete — and missingness is rarely random (remote areas, indoor interviews, older devices), so the map is biased exactly where it is most trusted.</td>
+<td>Always report the mapped share alongside the map ("showing 1,240 of 1,780 records with coordinates"); investigate the geography of the missing share before publishing.</td>
+</tr>
+<tr>
+<td>Null Island and sentinels</td>
+<td>A reserved code or empty geopoint that survives parsing becomes (0,0) — a dot in the Atlantic — or a plausible-looking wrong place.</td>
+<td>The <code>geopoint</code> parser must map empties and reserved codes (−97/−98/−99) to NULL, never to zero; add a bounds sanity check to the quality suite.</td>
+</tr>
+<tr>
+<td>What the point actually is</td>
+<td>GPS is captured where the interview happened — not necessarily the farm or plot being described. Presenting enumerator positions as farm locations misstates the data.</td>
+<td>Label the layer honestly ("interview locations"); collect a separate plot geopoint where plot-level mapping is a requirement.</td>
+</tr>
+<tr>
+<td>Gazetteer vs GPS disagreement</td>
+<td>The respondent's selected district (<code>adm1/adm2</code>) and where the point falls will not always match.</td>
+<td>Treat as a data-quality signal to review, not something to silently "correct" in either direction — a natural additional check in checks.sql.</td>
+</tr>
+<tr>
+<td>Counts vs rates on choropleths</td>
+<td>Coloring districts by raw submission counts makes heavily-surveyed districts look like high-performing ones.</td>
+<td>Shade by rates recomputed from numerator and denominator at the district level — the same discipline the KPI views enforce; never shade by sample size without saying so.</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>A household's geopoint is identifying information; a published dot map of respondents can be a disclosure.</td>
+<td>Publish aggregated to admin units, or jitter/round coordinates; raw coordinates stay inside the warehouse, and the consent flag travels with the geo view.</td>
+</tr>
+</tbody>
+</table>
+<h1>Summary of changes</h1>
+<p>Issue 1 is implemented (September 2026): <code>kobo_sync.py --reconcile</code> compares source and warehouse counts per asset, logs every check to <code>kobo.reconcile_log</code> (latest per asset in <code>kobo.reconcile_status</code>), exits with status 2 on any mismatch, and <code>--fix</code> re-pulls only the mismatched assets and re-checks. Verified against a stubbed Kobo endpoint: a planted two-record gap was detected, repaired, and re-checked clean. Issue 2's changes remain queued for after team review.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Change</strong></th>
+<th><strong>Artifact affected</strong></th>
+<th><strong>Issue</strong></th>
+<th><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--reconcile</code> / <code>--fix</code> modes; <code>kobo.reconcile_log</code> table and status view</td>
+<td><code>kobo_sync.py</code>, <code>schema.sql</code></td>
+<td>1</td>
+<td><strong>done</strong></td>
+</tr>
+<tr>
+<td>Documented production schedule: weekly incremental + reconcile, monthly full pass</td>
+<td><code>README.md</code></td>
+<td>1</td>
+<td><strong>done</strong></td>
+</tr>
+<tr>
+<td><code>geopoint</code> type with lat/lon/accuracy parsing (empties and reserved codes → NULL)</td>
+<td><code>crosswalk.csv</code>, <code>generate_views.py</code></td>
+<td>2</td>
+<td>queued</td>
+</tr>
+<tr>
+<td><code>ssv.v_geo</code> view on the respondent spine (optionally PostGIS geometry)</td>
+<td><code>org_schema.sql</code> or generated views</td>
+<td>2</td>
+<td>queued</td>
+</tr>
+<tr>
+<td>Gazetteer-vs-GPS mismatch check and coordinate bounds check</td>
+<td><code>checks.sql</code></td>
+<td>2</td>
+<td>queued</td>
+</tr>
+<tr>
+<td>"When the data becomes a map" section covering the spatial pitfalls</td>
+<td><code>Data_Presentation_Pitfalls.docx</code></td>
+<td>2</td>
+<td>queued</td>
+</tr>
+</tbody>
+</table>
+<p>Comments on either issue can go on this document or directly into the artifacts; both live in the shared <code>IITA-Program-KPI-Dashboard</code> project folder (<code>docs/</code> for the documents, <code>ssv-warehouse/</code> for the code).</p>
+
+</main>
+</body>
+</html>

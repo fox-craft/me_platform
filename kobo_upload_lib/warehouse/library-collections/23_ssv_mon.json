@@ -1,0 +1,394 @@
+{
+ "name": "SSV v1.2 · 23 MON — Monitoring and supervision",
+ "module": "MON",
+ "order": 23,
+ "prefix": "mon_",
+ "description": "Standardized Survey Vocabulary v1.2, Module MON (Monitoring and supervision). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/23_ssv_mon_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "mon_tool_status · Describe any problem with the tool on the agent's device",
+   "variables": [
+    "mon_tool_status"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "mon_tool_status",
+     "label::English (en)": "Describe any problem with the tool on the agent's device",
+     "hint::English (en)": "Whether the tool works is recorded once, in tec_app_functional (TEC block, verified on the device).",
+     "appearance": "multiline"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "mon_reg_2w · In the last two weeks, did you register any farmers for the service?",
+   "variables": [
+    "mon_reg_2w",
+    "mon_reg_total",
+    "mon_reg_m",
+    "mon_reg_f"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "mon_reg_2w",
+     "label::English (en)": "In the last two weeks, did you register any farmers for the service?",
+     "required": "yes"
+    },
+    {
+     "type": "integer",
+     "name": "mon_reg_total",
+     "label::English (en)": "How many farmers did you register in the last two weeks?",
+     "required": "yes",
+     "relevant": "${mon_reg_2w}='yes'",
+     "constraint": ". >= 0 and . <= 500",
+     "constraint_message::English (en)": "0-500"
+    },
+    {
+     "type": "integer",
+     "name": "mon_reg_m",
+     "label::English (en)": "... of whom male",
+     "required": "yes",
+     "relevant": "${mon_reg_2w}='yes'",
+     "constraint": ". >= 0 and . <= ${mon_reg_total}",
+     "constraint_message::English (en)": "cannot exceed the total"
+    },
+    {
+     "type": "integer",
+     "name": "mon_reg_f",
+     "label::English (en)": "... of whom female",
+     "required": "yes",
+     "relevant": "${mon_reg_2w}='yes'",
+     "constraint": ". + ${mon_reg_m} = ${mon_reg_total}",
+     "constraint_message::English (en)": "male + female must equal the total"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "mon_activity_note · [PATTERN] Repeat the gate + total + _m + _f block for each activity i…",
+   "variables": [
+    "mon_activity_note"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "mon_activity_note",
+     "label::English (en)": "[PATTERN] Repeat the gate + total + _m + _f block for each activity in the study's recall window (_2w), e.g. mon_visit_*, mon_demo_*. Keep total = m + f as a constraint."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "mon_cascade · Supervision cascade: follow-up of assigned junior agents (count suppo…",
+   "variables": [
+    "mon_cascade",
+    "mon_cascade_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "mon_cascade",
+     "label::English (en)": "Supervision cascade: follow-up of assigned junior agents (count supported), and triangulation from the counterpart's side",
+     "hint::English (en)": "Sources: SCF."
+    },
+    {
+     "type": "integer",
+     "name": "mon_cascade_n",
+     "label::English (en)": "How many?",
+     "relevant": "${mon_cascade}='yes'",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "mon_peer_share · Peer knowledge-sharing: shared tool knowledge with peer agents (count…",
+   "variables": [
+    "mon_peer_share",
+    "mon_peer_share_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "mon_peer_share",
+     "label::English (en)": "Peer knowledge-sharing: shared tool knowledge with peer agents (count, _m/_f)",
+     "hint::English (en)": "Sources: NSC, SCF."
+    },
+    {
+     "type": "integer",
+     "name": "mon_peer_share_n",
+     "label::English (en)": "How many?",
+     "relevant": "${mon_peer_share}='yes'",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "mon_device_audit · Device-condition audit (uses tec_device_cond codelist)",
+   "variables": [
+    "mon_device_audit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple mon_device_audit",
+     "name": "mon_device_audit",
+     "label::English (en)": "Device-condition audit (uses tec_device_cond codelist)",
+     "hint::English (en)": "Sources: NSC, SCF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "mon_device_audit",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "mon_device_audit",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "mon_device_audit",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "mon_app_audit · App-issue audit: connectivity, forgotten skills, navigation confusion…",
+   "variables": [
+    "mon_app_audit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple mon_app_audit",
+     "name": "mon_app_audit",
+     "label::English (en)": "App-issue audit: connectivity, forgotten skills, navigation confusion, outdated version, partial functionality, freezing",
+     "hint::English (en)": "Sources: NSC, SCF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "mon_app_audit",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "mon_app_audit",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "mon_app_audit",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "mon_app_audit",
+     "name": "none",
+     "label::English (en)": "None of these"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "mon_rated_ability · Observer-rated competency of the agent with the tool (rater = enumera…",
+   "variables": [
+    "mon_rated_ability"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_one s26",
+     "name": "mon_rated_ability",
+     "label::English (en)": "Observer-rated competency of the agent with the tool (rater = enumerator)",
+     "hint::English (en)": "Sources: NSC, SCF."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s26",
+     "name": "5",
+     "label::English (en)": "Very high"
+    },
+    {
+     "list_name": "s26",
+     "name": "4",
+     "label::English (en)": "High"
+    },
+    {
+     "list_name": "s26",
+     "name": "3",
+     "label::English (en)": "Moderate"
+    },
+    {
+     "list_name": "s26",
+     "name": "2",
+     "label::English (en)": "Low"
+    },
+    {
+     "list_name": "s26",
+     "name": "1",
+     "label::English (en)": "Very low"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "mon_issue_open · Did the agent report a challenge with the tool or the work?",
+   "variables": [
+    "mon_issue_open",
+    "mon_issue_resolved",
+    "mon_action_taken",
+    "mon_action_taken_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-mon"
+   ],
+   "survey": [
+    {
+     "type": "select_one yes_no",
+     "name": "mon_issue_open",
+     "label::English (en)": "Did the agent report a challenge with the tool or the work?",
+     "required": "yes"
+    },
+    {
+     "type": "select_one yes_no",
+     "name": "mon_issue_resolved",
+     "label::English (en)": "Was it resolved on the spot?",
+     "relevant": "${mon_issue_open}='yes'"
+    },
+    {
+     "type": "select_multiple mon_action_taken",
+     "name": "mon_action_taken",
+     "label::English (en)": "Corrective actions taken",
+     "relevant": "${mon_issue_open}='yes'"
+    },
+    {
+     "type": "text",
+     "name": "mon_action_taken_oth",
+     "label::English (en)": "Other action (specify)",
+     "relevant": "selected(${mon_action_taken}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "yes_no",
+     "name": "yes",
+     "label::English (en)": "Yes"
+    },
+    {
+     "list_name": "yes_no",
+     "name": "no",
+     "label::English (en)": "No"
+    },
+    {
+     "list_name": "mon_action_taken",
+     "name": "retrained",
+     "label::English (en)": "Re-trained on the tool"
+    },
+    {
+     "list_name": "mon_action_taken",
+     "name": "replaced_device",
+     "label::English (en)": "Device repaired or replaced"
+    },
+    {
+     "list_name": "mon_action_taken",
+     "name": "escalated",
+     "label::English (en)": "Escalated to supervisor"
+    },
+    {
+     "list_name": "mon_action_taken",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  }
+ ]
+}

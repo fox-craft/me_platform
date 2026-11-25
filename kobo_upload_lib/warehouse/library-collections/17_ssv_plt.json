@@ -1,0 +1,295 @@
+{
+ "name": "SSV v1.2 · 17 PLT — Plot characterization",
+ "module": "PLT",
+ "order": 17,
+ "prefix": "plt_",
+ "description": "Standardized Survey Vocabulary v1.2, Module PLT (Plot characterization). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/17_ssv_plt_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "plt_area · Plot area, area offered for the demo/trial (value + unit)",
+   "variables": [
+    "plt_area"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "plt_area",
+     "label::English (en)": "Plot area, area offered for the demo/trial (value + unit)",
+     "hint::English (en)": "Sources: GST, RDE.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "plt_area_unit · Unit",
+   "variables": [
+    "plt_area_unit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "select_one plt_area_unit",
+     "name": "plt_area_unit",
+     "label::English (en)": "Unit"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "plt_area_unit",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "plt_area_unit",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "plt_area_unit",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "plt_area_unit",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "plt_stand · Stand density: total bushes/mats/trees (count), spacing (m)",
+   "variables": [
+    "plt_stand"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "plt_stand",
+     "label::English (en)": "Stand density: total bushes/mats/trees (count), spacing (m)",
+     "hint::English (en)": "Sources: GST, RDE.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "plt_stand_value · Value",
+   "variables": [
+    "plt_stand_value"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "plt_stand_value",
+     "label::English (en)": "Value",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "plt_age · Average stand age (bounded numeric)",
+   "variables": [
+    "plt_age"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "plt_age",
+     "label::English (en)": "Average stand age (bounded numeric)",
+     "hint::English (en)": "Sources: GST, RDE.",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 30)",
+     "constraint_message::English (en)": "0-30, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "plt_intercrops · Intercrops present on the plot (multi + none + other)",
+   "variables": [
+    "plt_intercrops"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple plt_intercrops",
+     "name": "plt_intercrops",
+     "label::English (en)": "Intercrops present on the plot (multi + none + other)",
+     "hint::English (en)": "Sources: GST, RDE."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "plt_intercrops",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "plt_intercrops",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "plt_intercrops",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "plt_canopy · Canopy closure (observed)",
+   "variables": [
+    "plt_canopy"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "select_one s36",
+     "name": "plt_canopy",
+     "label::English (en)": "Canopy closure (observed)",
+     "hint::English (en)": "Sources: GST, RDE."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s36",
+     "name": "3",
+     "label::English (en)": "Heavy"
+    },
+    {
+     "list_name": "s36",
+     "name": "2",
+     "label::English (en)": "Intermediate"
+    },
+    {
+     "list_name": "s36",
+     "name": "1",
+     "label::English (en)": "Low"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "plt_mgmt · Management status (observed)",
+   "variables": [
+    "plt_mgmt"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "select_one s37",
+     "name": "plt_mgmt",
+     "label::English (en)": "Management status (observed)",
+     "hint::English (en)": "Sources: GST, RDE."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s37",
+     "name": "3",
+     "label::English (en)": "Good"
+    },
+    {
+     "list_name": "s37",
+     "name": "2",
+     "label::English (en)": "Fair"
+    },
+    {
+     "list_name": "s37",
+     "name": "1",
+     "label::English (en)": "Poor"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "plt_context · [DESIGN REQUIRED] Surrounding land use; adjacent connecting plot; plot access…",
+   "variables": [
+    "plt_context"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "plt_context_design",
+     "label::English (en)": "[DESIGN REQUIRED] plt_context: Surrounding land use; adjacent connecting plot; plot accessibility",
+     "hint::English (en)": "Response set: Multi + S1 ×2. Build this structure per study, keeping the 'plt_context' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "plt_observation · General plot observation (open, enumerator)",
+   "variables": [
+    "plt_observation"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-plt"
+   ],
+   "survey": [
+    {
+     "type": "text",
+     "name": "plt_observation",
+     "label::English (en)": "General plot observation (open, enumerator)",
+     "hint::English (en)": "Sources: GST, RDE."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

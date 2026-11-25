@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 3 The Spine</title>
+</head>
+<body>
+<main>
+<h1>The Spine</h1>
+<p>How a raw KoboToolbox submission becomes indexed, filterable columns</p>
+<p>kobo.submission · generated columns · helper functions</p>
+<p><em>Pipeline explainer 3 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4: the spine gains interviewed_at, the date KPIs are counted by, and section 4 now covers the two kinds of record that have no respondent: field measurements (v1.3) and event reports (v1.4).</p>
+</blockquote>
+<h2>1. The idea in one paragraph</h2>
+<p>Every submission lands in <code>kobo.submission</code> exactly as the KoboToolbox API returned it — one <code>jsonb</code> document per interview, never edited. The warehouse then extracts a small, fixed set of fields from that JSON into ordinary typed columns that PostgreSQL computes and stores automatically: the <strong>spine</strong>. These are the fields every query needs to filter, join or deduplicate on — who was interviewed, when, where, under what consent — and they are the same for every questionnaire built from the template. Everything else stays in the JSON and is exposed through views (explainer 4). The split is deliberate: the spine is the part of the data whose meaning is stable across forms; the views are the part that grows with the vocabulary.</p>
+<aside><strong>Rule of thumb:</strong> If a column is needed to find, filter, join or deduplicate a submission, it belongs in the spine. If it is an answer to a question, it belongs in a view.</aside>
+<h2>2. What the API actually delivers</h2>
+<p>The spine's design follows from three facts about KoboToolbox's v2 JSON API, all verified against the live hosted server:</p>
+<ul>
+<li><p><strong>Keys are flat and contain slashes.</strong> A question <code>adm_consent</code> inside group <code>adm</code> arrives as one key <code>"adm/adm_consent"</code>, not as nested objects. (Data converted from other sources may be nested; the helpers accept both.)</p></li>
+<li><p><strong>Everything is a string.</strong> Numbers, dates and yes/no answers all arrive as text: <code>"rsp/rsp_age": "62"</code>, <code>"adm/adm_consent": "yes"</code>. Typing is the warehouse's job.</p></li>
+<li><p><strong>Repeat groups are arrays; select-multiple answers are space-separated.</strong> <code>"frm/frm_livestock": [ {...}, {...} ]</code> and <code>"frm/frm_crops": "cassava beans coffee"</code>.</p></li>
+</ul>
+<p>Here is the submission used as the worked example throughout this document — a TPL-B baseline record from the three-form test, lightly abridged:</p>
+<blockquote>
+<pre><code>{
+  "_id": 1031,
+  "_uuid": "u-1031",
+  "_submission_time": "2026-08-25T08:15:00",
+  "__version__": "2026082801",
+  "adm/adm_enum_id": "enum_01",
+  "adm/adm_consent": "yes",
+  "adm/adm_adm1": "north",
+  "adm/adm_adm2": "burera",
+  "adm/adm_study_arm": "intervention",
+  "rsp/rsp_roster_id": "R-0459",
+  "rsp/rsp_program_id": "FP-0143",
+  "rsp/rsp_sex": "female",
+  "rsp/rsp_age": "62",
+  "rsp/rsp_educ_years": "-98",
+  "use/use_ever_own": "no",
+  "use/use_frequency": "3",
+  "frm/frm_crops": "cassava beans coffee",
+  "frm/frm_livestock": [
+    { "frm/frm_livestock/lvstk_species": "goats",  "frm/frm_livestock/lvstk_n": "21" },
+    { "frm/frm_livestock/lvstk_species": "cattle", "frm/frm_livestock/lvstk_n": "35" },
+    { "frm/frm_livestock/lvstk_species": "rabbits","frm/frm_livestock/lvstk_n": "12" }
+  ],
+  "eco/eco_rev_product_12m": "281500"
+}</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</blockquote>
+<h2>3. The helper functions: one place where interpretation happens</h2>
+<p>Six small SQL functions in the <code>ssv</code> schema do all extraction and typing. They are the only code that knows how Kobo encodes things, so a change in encoding is a change in one function, not in hundreds of expressions.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Function</strong></th>
+<th><strong>Returns</strong></th>
+<th><strong>What it does</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssv.txt(data, path)</code></td>
+<td>text</td>
+<td>Reads a value by flat key first (<code>data -&gt;&gt; 'adm/adm_adm2'</code>), then by nested path (<code>data #&gt;&gt; '{adm,adm_adm2}'</code>). Every other helper is built on it.</td>
+</tr>
+<tr>
+<td><code>ssv.num(data, path)</code></td>
+<td>numeric</td>
+<td>Numeric if the text looks like a number; NULL for anything else and for the reserved codes −97/−98/−99. Garbage never raises an error.</td>
+</tr>
+<tr>
+<td><code>ssv.code(data, path)</code></td>
+<td>int</td>
+<td>The reserved code at the path, if one is present (−97 not applicable, −98 refused, −99 don't know); otherwise NULL. The companion to num().</td>
+</tr>
+<tr>
+<td><code>ssv.yn(data, path)</code></td>
+<td>boolean</td>
+<td>Harmonizes yes/no, 1/0, true/false in any case to a boolean; anything else (including absence) is NULL.</td>
+</tr>
+<tr>
+<td><code>ssv.multi(data, path)</code></td>
+<td>text[]</td>
+<td>Splits a select_multiple string on spaces into an array; empty becomes NULL.</td>
+</tr>
+<tr>
+<td><code>ssv.ts_utc(text)</code></td>
+<td>timestamptz</td>
+<td>Parses an ISO-8601 timestamp, anchoring zoneless values to UTC explicitly.</td>
+</tr>
+</tbody>
+</table>
+<h3>Why every helper is declared IMMUTABLE</h3>
+<p>A STORED generated column may only use expressions PostgreSQL can prove deterministic — the same input must always give the same output — because the value is computed once at write time and never recomputed. All six helpers are declared <code>IMMUTABLE PARALLEL SAFE</code> for that reason, and one of them exists <em>only</em> for that reason: <code>text::timestamptz</code> is merely STABLE (its result depends on the session's TimeZone setting), so it cannot be used in a generated column at all. <code>ssv.ts_utc()</code> appends an explicit <code>+00</code> to zoneless values, which makes the cast deterministic and lets the function be honestly declared immutable.</p>
+<aside><strong>Consequence:</strong> Never change a helper's behavior in a way that would give different results for existing data without rebuilding the generated columns — the stored values would silently disagree with the function. Adding acceptance of a new encoding is safe; changing the meaning of an existing one is a migration.</aside>
+<h2>4. The spine columns</h2>
+<p>The table has three ordinary columns — <code>asset_uid</code>, <code>sub_id</code> (Kobo's <code>_id</code>, which together form the primary key), and <code>data</code> — plus <code>fetched_at</code>. Everything else is <code>GENERATED ALWAYS AS (…) STORED</code>: PostgreSQL computes it on insert or update, stores it physically, and refuses any attempt to write it directly.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Column</strong></th>
+<th><strong>Expression</strong></th>
+<th><strong>Why it is in the spine</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub_uuid</code></td>
+<td><code>data-&gt;&gt;'_uuid'</code></td>
+<td>Kobo's instance UUID — the cross-system identity of a submission (Enketo edits, exports).</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td><code>ssv.ts_utc(data-&gt;&gt;'_submission_time')</code></td>
+<td>When the record reached the server: sync ordering and the reconcile counts. Not the year of a KPI: forms are often uploaded long after the interview.</td>
+</tr>
+<tr>
+<td><code>interviewed_at</code></td>
+<td><code>coalesce(ts_utc(data-&gt;&gt;'start'), ts_utc(data-&gt;&gt;'today'), ts_utc(data-&gt;&gt;'_submission_time'))</code></td>
+<td>When the interview or visit took place: the time axis for every KPI year and window. Falls back to the upload time only for forms without start or today. Indexed.</td>
+</tr>
+<tr>
+<td><code>version_uid</code></td>
+<td><code>data-&gt;&gt;'__version__'</code></td>
+<td>Which deployment of the form produced the record — the key into kobo.asset_version when paths change.</td>
+</tr>
+<tr>
+<td><code>sub_status</code></td>
+<td><code>data-&gt;&gt;'_status'</code></td>
+<td>Kobo's own status (submitted_via_web, …).</td>
+</tr>
+<tr>
+<td><code>enum_id</code></td>
+<td><code>ssv.txt(data,'adm/adm_enum_id')</code></td>
+<td>Enumerator — quality checks and effect analysis.</td>
+</tr>
+<tr>
+<td><code>consent</code></td>
+<td><code>ssv.yn(data,'adm/adm_consent')</code></td>
+<td>Three-state: true / false / NULL (never asked). The single most important filter in the warehouse.</td>
+</tr>
+<tr>
+<td><code>adm1, adm2</code></td>
+<td><code>ssv.txt(data,'adm/adm_adm1'), …adm2</code></td>
+<td>Where — the geography every disaggregation and map needs; adm2 is indexed.</td>
+</tr>
+<tr>
+<td><code>study_arm</code></td>
+<td><code>ssv.txt(data,'adm/adm_study_arm')</code></td>
+<td>Control vs intervention — an evaluation disaggregator.</td>
+</tr>
+<tr>
+<td><code>rsp_key</code></td>
+<td><code>coalesce(txt(…'rsp/rsp_program_id'), txt(…'rsp/rsp_roster_id'))</code></td>
+<td>Who — the deduplication key across forms, projects and years. Indexed.</td>
+</tr>
+<tr>
+<td><code>rsp_sex</code></td>
+<td><code>ssv.txt(data,'rsp/rsp_sex')</code></td>
+<td>The one demographic every gender-disaggregated KPI needs.</td>
+</tr>
+</tbody>
+</table>
+<p>For the worked-example submission the generated row reads:</p>
+<blockquote>
+<pre><code>sub_id | submitted_at           | version_uid | enum_id | consent | adm1  | adm2   | study_arm    | rsp_key | rsp_sex
+1031   | 2026-08-25 08:15:00+00 | 2026082801  | enum_01 | t       | north | burera | intervention | FP-0143 | female</code></pre>
+
+</blockquote>
+<p>Note what happened to <code>rsp_key</code>: the record carries both a roster id (R-0459) and a program id (FP-0143), and the program id won, because the <code>coalesce</code> prefers it. That preference is the vocabulary's rule — the program/beneficiary id is the identity that persists across projects, the roster id is local to one study — and it is applied identically to every form, which is what makes cross-form deduplication possible at all.</p>
+<h3>Records without a respondent</h3>
+<p>Since v1.3 not every record is an interview. A field measurement (adm_mode = <code>field_measurement</code>, one visit to a trial plot) and an event report (adm_mode = <code>event_report</code>, v1.4, one event with its participants in a repeat) have no RSP block, so <code>rsp_key</code> and <code>rsp_sex</code> are NULL on the spine. That is correct, not a gap: each such form names the core fields it leaves out on purpose in a calculate called <code>ssv_exempt</code> (for example <code>adm_consent adm_adm1</code> on an event report, whose location is the venue in <code>evt_adm1</code>). The spine stores nothing from it; <code>ssv.core_gaps</code> reads it from the JSON and does not count exempt fields as missing, and <code>ssv.answers_long</code> leaves it out.</p>
+<p>Because KPI queries require <code>rsp_key</code>, field measurements and event reports never enter the respondent counts by accident. Event participants are people, but they sit inside the event's repeat (<code>evt/evt_participants</code>), each with their own <code>rsp_program_id</code>; they are counted from <code>ssv.v_evt_evt_participants</code>, not from the spine. Which KPIs events feed is still to be decided (explainer 6).</p>
+<h3>The path convention that makes the spine possible</h3>
+<p>Each expression names a fixed Kobo path such as <code>adm/adm_consent</code>. That works because the template enforces <strong>module = Kobo group</strong>: every form built from it puts consent at exactly that path. A legacy form that stored consent somewhere else gets a NULL spine value — not an error — and is served entirely through crosswalk views, which can point at any path. The spine is a convention the template guarantees, not an assumption the warehouse makes about the world. Today that template is the SSV Question Library: every block is a Kobo group named after its module.</p>
+<h3>Indexes</h3>
+<p>Five indexes cover the spine's access patterns: b-tree on <code>submitted_at</code> and <code>interviewed_at</code> (time windows), <code>rsp_key</code> (dedup and panel joins) and <code>adm2</code> (geography), and a GIN index on <code>data</code> with <code>jsonb_path_ops</code> for containment queries against fields that are not in the spine. The primary key on (<code>asset_uid</code>, <code>sub_id</code>) is also what makes the sync idempotent: an upsert on it can never create a duplicate.</p>
+<h2>5. Three details that carry the presentation rules</h2>
+<h3>Consent is three-valued</h3>
+<p>The <code>consent</code> column is <code>true</code> when the respondent agreed, <code>false</code> when they refused, and <code>NULL</code> when the form never asked — the consent-waived administrative mode used by monitoring forms such as TPL-C. Every KPI query therefore filters with <code>consent IS DISTINCT FROM false</code>, which removes refusals and keeps both agreements and never-asked records. The tempting <code>WHERE consent</code> silently drops an entire questionnaire's worth of data.</p>
+<h3>Reserved codes become NULL, and the code is kept beside them</h3>
+<p>In the example, <code>rsp/rsp_educ_years</code> is <code>"-98"</code> — refused. <code>ssv.num()</code> returns NULL for it, so no average is ever polluted by a code masquerading as a value; and where the crosswalk says <code>keep_code=y</code>, the view carries a companion <code>rsp_educ_years_code = -98</code> so the analyst can still count refusals or reason about them. Zero, by contrast, is a real value and passes through untouched.</p>
+<h3>The raw layer is immutable</h3>
+<p>Nothing in the pipeline ever updates <code>data</code> except a re-sync replacing a submission with its edited version from Kobo. There are no clean-up scripts, no in-place corrections. When a form ships a wrong path (TPL-B's <code>use/use_frequency</code> instead of <code>use/use_freq</code>), the fix is a crosswalk row, not a data edit — the JSON keeps the record of what was actually submitted, which is the audit trail the KPI framework's drill-down requires.</p>
+<h2>6. Working with the spine</h2>
+<h3>Adding a spine column</h3>
+<p>Adding a generated column is a table rewrite: PostgreSQL computes the new column for every existing row when the ALTER runs. On the demo dataset (16,000 rows) that is instant; on millions of rows it takes a lock for the duration. The bar for adding one is therefore "every query needs it" — a new disaggregator used by one analysis belongs in a view instead.</p>
+<p><code>interviewed_at</code> was added this way after the first release; <code>schema.sql</code> carries an <code>ALTER TABLE … ADD COLUMN IF NOT EXISTS</code> for it, so applying the current schema to an older database adds the column and computes it for every stored submission.</p>
+<blockquote>
+<pre><code>ALTER TABLE kobo.submission
+  ADD COLUMN rsp_age_band text
+  GENERATED ALWAYS AS (
+    CASE WHEN ssv.num(data,'rsp/rsp_age') &lt; 35 THEN 'youth'
+         WHEN ssv.num(data,'rsp/rsp_age') IS NOT NULL THEN 'adult' END
+  ) STORED;</code></pre>
+
+
+
+
+
+</blockquote>
+<h3>Generated columns cannot be written</h3>
+<p>The sync script inserts only <code>asset_uid</code>, <code>sub_id</code> and <code>data</code>; everything else derives. An <code>INSERT</code> or <code>UPDATE</code> that names a generated column is rejected by PostgreSQL — which is a feature: the spine can never drift from the JSON it was computed from.</p>
+<h3>What the spine is not</h3>
+<p>It is not the query surface for answers. Analysts and the API read the module views (<code>ssv.v_use</code>, <code>ssv.v_frm_frm_livestock</code>, …) and the KPI views, which carry the spine's columns forward and add typed answers on top. Querying <code>kobo.submission</code> directly is for the pipeline, the quality checks, and the occasional forensic look at a record.</p>
+<aside><strong>Where to go next:</strong> Explainer 4 — <em>Canonical Views</em> — covers how <code>crosswalk_v1.4.csv</code> turns into the typed views, including repeat groups and legacy-path remediation. Explainer 6 — <em>KPI Queries</em> — covers the roll-up from respondent rows to <code>ssv.kpi_dashboard</code>.</aside>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+ "name": "SSV v1.2 · 14 ELI — Expert elicitation",
+ "module": "ELI",
+ "order": 14,
+ "prefix": "eli_",
+ "description": "Standardized Survey Vocabulary v1.2, Module ELI (Expert elicitation). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/14_ssv_eli_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "eli_rank_item · Importance of each framework element (repeat over elements, e.g., the…",
+   "variables": [
+    "eli_rank_item"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "eli_rank_item",
+     "label::English (en)": "Importance of each framework element (repeat over elements, e.g., the nine business-model canvas elements)",
+     "hint::English (en)": "Sources: UG.",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 1 and . <= 9)",
+     "constraint_message::English (en)": "1-9, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_item_validate · [DESIGN REQUIRED] For each element: select/reject/add sub-items from a propos…",
+   "variables": [
+    "eli_item_validate"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_item_validate_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_item_validate: For each element: select/reject/add sub-items from a proposed composition list (Delphi round)",
+     "hint::English (en)": "Response set: Multi + repeat 'add'. Build this structure per study, keeping the 'eli_item_validate' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_swot_s · [DESIGN REQUIRED] Elicited strengths, weaknesses, opportunities, threats for…",
+   "variables": [
+    "eli_swot_s"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_swot_s_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_swot_s: Elicited strengths, weaknesses, opportunities, threats for the focal decision",
+     "hint::English (en)": "Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_s' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_swot_w · [DESIGN REQUIRED] Elicited strengths, weaknesses, opportunities, threats for…",
+   "variables": [
+    "eli_swot_w"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_swot_w_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_swot_w: Elicited strengths, weaknesses, opportunities, threats for the focal decision",
+     "hint::English (en)": "Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_w' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_swot_o · [DESIGN REQUIRED] Elicited strengths, weaknesses, opportunities, threats for…",
+   "variables": [
+    "eli_swot_o"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_swot_o_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_swot_o: Elicited strengths, weaknesses, opportunities, threats for the focal decision",
+     "hint::English (en)": "Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_o' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_swot_t · [DESIGN REQUIRED] Elicited strengths, weaknesses, opportunities, threats for…",
+   "variables": [
+    "eli_swot_t"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_swot_t_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_swot_t: Elicited strengths, weaknesses, opportunities, threats for the focal decision",
+     "hint::English (en)": "Response set: Repeat text/coded. Build this structure per study, keeping the 'eli_swot_t' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "eli_model_complete · [DESIGN REQUIRED] Guided completion of the framework (e.g., a farmer business…",
+   "variables": [
+    "eli_model_complete"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-eli",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "eli_model_complete_design",
+     "label::English (en)": "[DESIGN REQUIRED] eli_model_complete: Guided completion of the framework (e.g., a farmer business model canvas) using validated sub-items",
+     "hint::English (en)": "Response set: Structured group. Build this structure per study, keeping the 'eli_model_complete' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

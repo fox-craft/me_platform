@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSV Tutorial — Exercises A-E</title>
+</head>
+<body>
+<main>
+<article id="exercise-ab">
+<section id="exercise-ab-top">
+<p>Exercise</p><h1>Exercises A and B: Building a Form from a Brief</h1>
+<p>Two short exercises that practise the walkthrough of <a href="01_Designing_Forms_with_the_SSV_Library.html"><em>Designing Forms with the SSV Library</em></a> (Part 4) on your own: you get a brief, choose the blocks and build the form. Do them after Part 5 of the guide, before Exercises C, D and E.</p>
+<p>Nov 24, 2026 SSV v1.4</p>
+</section><article><h2 id="exercise-ab-what-you-will-do">What you will do</h2>
+<table><thead><tr><th>Exercise</th><th>The brief</th><th>Time</th></tr></thead><tbody><tr><td>A</td><td>A household baseline survey, with a respondent</td><td>45 min</td></tr><tr><td>B</td><td>A field trial with no respondent</td><td>45 min</td></tr></tbody></table>
+<p>Build each form in a new practice project, then run the <strong>Check yourself</strong> list under it. Open the <a href="03_Answer_Keys_A-E.html#exercise-ab-answer-key">answer key</a> only after you have built the form.</p>
+<h2 id="exercise-ab-exercise-a-a-household-baseline">Exercise A: A household baseline</h2>
+<blockquote>
+<p>Before a nutrition-sensitive agriculture project starts, we need a baseline of farming households: who heads the household and how many people live in it, by sex and age group; what crops they grow (the study works with maize, cassava and beans) and on how much land; how often they went hungry in the last year and what shocks they faced; and who decides on the use of crop income. Respondents are household heads from the project's sample list, interviewed in person.</p>
+</blockquote>
+<p><strong>Check yourself:</strong> all four core fields present and required; <code>hhd_comp</code> built under its own name with no note left behind; no placeholder crop names.</p>
+<h2 id="exercise-ab-exercise-b-a-field-trial-with-no-respondent">Exercise B: A field trial with no respondent</h2>
+<blockquote>
+<p>Enumerators visit the plots of a cassava variety trial every few weeks. At each visit they scan the plot's barcode and record the measurements due that week: plant height on the 9 centre plants, stem and leaf counts on 5 of them, SPAD, pests and diseases with their severity, and at harvest the fresh mass of each biomass fraction. There is no interview and no consent. The trial's plot list (plot ID, treatment, replicate) is held in a spreadsheet.</p>
+</blockquote>
+<p>This brief breaks Rule 4: there is no respondent, so no consent, no sex and no respondent ID. The vocabulary handles that openly rather than by leaving the fields out silently.</p>
+<p><strong>Check yourself:</strong> the preview opens without "Can't find plots.csv"; entering plot ID 001 fills in the plot details; choosing "Plant height" asks how many plants are measured and then repeats the plant questions that many times.</p>
+<h2 id="exercise-ab-next">Next</h2>
+<p>Go on to <a href="#exercise-c">Exercise C</a>, which starts from an existing questionnaire instead of a brief.</p></article>
+</article>
+<article id="exercise-c">
+<section id="exercise-c-top">
+<p>Exercise</p><h1>Exercise C: Translating a Questionnaire into the SSV</h1>
+<p>In this exercise you take a real questionnaire, written in its own words, and rebuild it from the SSV v1.4 Library: deciding for each question which vocabulary question it is, or whether it is new. It follows Parts 1–5 of <a href="01_Designing_Forms_with_the_SSV_Library.html"><em>Designing Forms with the SSV Library</em></a>. The <a href="03_Answer_Keys_A-E.html#exercise-c-answer-key">answer key</a> is on its own page, for checking your work afterwards.</p>
+<p>Nov 24, 2026 SSV v1.4</p>
+</section><article><h2 id="exercise-c-what-you-will-do">What you will do</h2>
+<p>Form designers are rarely given a blank page: someone hands over a questionnaire in Word, on paper or as an old Kobo form. This exercise practises turning such a questionnaire into a vocabulary form.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Map</td>
+<td>Read every source question and decide, on the worksheet: which SSV question is it, which block, or is it new?</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>2. Build</td>
+<td>Build the form in KoboToolbox from the SSV v1.4 blocks, following your worksheet</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>3. Check</td>
+<td>Compare your worksheet and form with the answer key</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The questionnaire</strong> is the ICT4BXW <strong>WhatsApp Chatbot User Survey</strong> (Rwanda): a phone interview with scaling champions and farmer promoters who use a WhatsApp chatbot to diagnose banana Xanthomonas wilt (BXW). It was written before the vocabulary existed, so its wording, answer scales and structure are its own.</p>
+<p><strong>Most of the learning is in Step 1.</strong> Take your time over it; the build is mostly mechanics from Part 4 of the guide.</p>
+<p><strong>Rules of thumb while mapping:</strong></p>
+<ul>
+<li>Look for the concept, not the words. "Did you successfully use the chatbot on your own farm?" is <code>use_ever_own</code>, whatever the wording.</li>
+<li>Check the answer options as well as the question. If the source's options differ from the vocabulary's scale, note how each source option would be recoded, or that it cannot be.</li>
+<li>Mark a question <strong>new</strong> only when no vocabulary question carries its concept.</li>
+<li>Some vocabulary questions the form needs are missing from the source (the core fields, for instance). Add them to the worksheet too.</li>
+</ul>
+<h2 id="exercise-c-the-source-questionnaire">The source questionnaire</h2>
+<p>The questions as written in the original Kobo form, in order. Typing slips are kept as in the original: noticing them is part of the job. Long name lists are shortened here.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question as written</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Enumerator: Please explain to the respondent that you are calling on behalf of ICT4BXW project to carry out a study and will ask a few questions that should take not more than 20 minutes of his/her time (confirm that he/she has sufficient time and battery life to complete the survey). Responses will be treated with utmost confidentiality … the respondent is free to ask any questions about this survey at any time.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td>4 enumerators' names; other</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td>Rwanda's 30 districts (Bugesera … Rwamagana)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td>List of about 140 scaling champions' names</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td>Female; Male</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number of Scaling Champion. <em>Please fill again correct MTN phone number of respondent as much as possible in oder to allow us for incentive provision at the end of interview</em></td>
+<td>text</td>
+</tr>
+<tr>
+<td>8</td>
+<td>What's your age range? <em>(read options)</em></td>
+<td>18–25 rears; 26–35; 36–45; 46–55; Over 55 years</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Did you successfully use the WhatsApp chatbot to diagnose the presence of BXW in your farm?</td>
+<td>yes; no</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Did you use WhatsApp Chatbot to conduct BXW diagnosis in Other Farms within your Village?</td>
+<td>yes; no</td>
+</tr>
+<tr>
+<td>11</td>
+<td>As a total estimate, how many times did you use the Chatbot in your farm or other farmers' banana farms since it was deployed?</td>
+<td>0–5 times; 6–10; 11–20; &gt;20 times</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Did the BXW diagnostic tool on Chatbot improve the timeliness of the diagnosis and control of BXW in your Farm? <em>(read options)</em></td>
+<td>1 No, not at all; 2 Yes, a little; 3 Yes, moderate; 4 Yes, very much</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Based on your use of Whatsapp BXW Diagnostic tool, has there been a change to your ability to identify BXW-infected Banana? <em>(read options)</em></td>
+<td>1 It got better; 2 It got worse; 3 It stayed the same</td>
+</tr>
+<tr>
+<td>14</td>
+<td>What is your rating of the overall experience with the WhatsApp chatbot? <em>(read options)</em></td>
+<td>1 very easy to use; 2 somewhat easy; 3 somewhat difficult to use; 4 Very difficult to use</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Please describe any changes you've made to how you prevent BXW since completing the Whatsapp training.</td>
+<td>I start debudding as a result of using Chatbot; Desinfecting cutting tools; Plant health banana suckers; Avoid grazzing animal in banana planation; Other</td>
+</tr>
+<tr>
+<td>16</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Please describe any changes that you've made regarding your approach for controlling BXW since completing the Whatsapp training.</td>
+<td>Single disease stem removal; Complete mat uprooting; Burying infected residues; Sterilizing farm tools; I start debudding as a result of using Chatbot; Other</td>
+</tr>
+<tr>
+<td>18</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>19</td>
+<td>To what extent do you think that the information in the Chatbot can support your household nutrition? <em>(read options)</em></td>
+<td>1 I don't think it can improve our household nutrition in any way; 2 It will slightly improve …; 3 It will significantly improve …; 4 I really don't know</td>
+</tr>
+<tr>
+<td>20</td>
+<td>To what extent do you think that the information in the Chatbot can help to increase your banana production?</td>
+<td>1 … in any way; 2 slightly; 3 greatly; 4 I really don't know</td>
+</tr>
+<tr>
+<td>21</td>
+<td>To what extent do you think that the information in the Chatbot can increase your household income? <em>(read options)</em></td>
+<td>1 … in any way; 2 slightly; 3 greatly; 4 I really don't know</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Considering that you have used both tools (i.e. App and Chatbot), what do you consider as major advantages of using the chatbot compared to BXW App?</td>
+<td>Quality of pictures and videos; Ease of access; Interactiveness with stepwise questions/guide; Stability i.e. not crashing; Detailed and easy to understand content; Others; None</td>
+</tr>
+<tr>
+<td>23</td>
+<td>What are the major limitations to your usage of the Chatbot?</td>
+<td>Limited training on Chatbot use; Chatbot stoped working at some stage of diagnosis; Internet bundles at everytime; Chatbot did not show up list of registered farmers; None; Other</td>
+</tr>
+<tr>
+<td>24</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>25</td>
+<td>In your role as a Farmer/Farmer promoter, If you have access to both BXW App and WhatsAppChatbot, which of the tools would you prefer to use for diagnosis of BXW?</td>
+<td>BXW App; WhatsApp Chatbot</td>
+</tr>
+<tr>
+<td>26</td>
+<td>… which of the tools would you prefer to use to access information about control of BXW?</td>
+<td>BXW App; WhatsApp Chatbot</td>
+</tr>
+<tr>
+<td>27</td>
+<td>In few words, state any recommendations that you think can improve usage/adoption of the Chatbot among farmer promoters</td>
+<td>Training on Chatbot use; Good working condition of Chatbot; Increase internet bundles; Engage more scaling Champions; Capable smartphone with good working condition; Other</td>
+</tr>
+<tr>
+<td>28</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>29</td>
+<td><em>Thank you for your time. We will like to show our appreciation with a this 500RWF Voucher.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment. <em>If Any comment, write it below</em></td>
+<td>text</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercise-c-step-1-mapping-worksheet">Step 1 — Mapping worksheet</h2>
+<p>Copy this table into your own document or spreadsheet and fill in one row per source question.</p>
+<ul>
+<li><strong>SSV question:</strong> the vocabulary name, for example <code>use_ever_own</code>. Use the Library blocks and Part 2 of the guide to find it.</li>
+<li><strong>Block:</strong> the module, for example <code>07 USE</code>.</li>
+<li><strong>New?</strong> Yes only if no vocabulary question carries the concept. Give it the study code <code>cb_</code> and a name.</li>
+<li><strong>Answer options:</strong> "same", or how the source's options map onto the vocabulary's codes, or "cannot be mapped" and why.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question (short)</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>New?</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction script</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Age range</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Used chatbot on own farm</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Used chatbot on other farms</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Times used, in total</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Improved timeliness</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Change in ability to identify BXW</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Overall experience rating</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Changes in prevention</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Other, specify (prevention)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Changes in control</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Other, specify (control)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Can support household nutrition</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Can increase banana production</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Can increase household income</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Advantages of chatbot over App</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Major limitations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Other, specify (limitations)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Preferred tool for diagnosis</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Preferred tool for control information</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Recommendations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Other, specify (recommendations)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>Thank-you and voucher</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Questions the form needs that the source does not ask.</strong> List any vocabulary question you would add, and why.</p>
+<table>
+<thead>
+<tr>
+<th>SSV question</th>
+<th>Block</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercise-c-step-2-build-it-in-kobotoolbox">Step 2 — Build it in KoboToolbox</h2>
+<p>Follow Part 4 of the guide, using your worksheet as the brief.</p>
+<ol>
+<li>Create a practice project, "Practice — Chatbot user survey".</li>
+<li>Insert, in this order, every block your worksheet names. Start with ADM and RSP; end with CLS.</li>
+<li>Delete every question your worksheet does not use. Expect about 110 deletions: collapse each group when you finish it, and delete a whole group with Delete everything when the form needs none of it.</li>
+<li>Reword labels to match the source where the meaning is the same; never change a name or an answer code.</li>
+<li>Replace the placeholder lists: the enumerators, the districts (with their provinces, for <code>adm_adm1</code>), and each multi-choice list you mapped (prevention and control practices, advantages, limitations, recommendations). The source gives no enumerator names, so use Enumerator 01–04. The builder cannot fill the districts' province column: download the form as XLS, fill <code>adm1</code> for each district in the choices sheet, then use Replace form (guide, Troubleshooting). Replace bracketed words in labels too, such as [DURATION] in the phone check (20 minutes here).</li>
+<li>Where a source scale differs from the vocabulary's, keep the vocabulary's options and codes. Write the recoding on your worksheet; do not edit the scale to look like the source.</li>
+<li>Add the questions you marked new, named with <code>cb_</code>.</li>
+<li>Set the skip logic: the use questions, practices and ratings only for respondents who used the chatbot; each Other (specify) only when Other is chosen. Quickest: put <code>${use_ever_own}='yes' or ${use_ever_others}='yes'</code> on the Outcomes and Perceptions groups (the group's settings → Skip Logic) and on <code>use_count_band</code>, <code>use_freq</code> and <code>use_barrier_service</code>; the blocks already set each Other (specify).</li>
+<li>Set this phone interview's mode: give <code>adm_mode</code> the default response <code>phone</code>, so the time and battery checks appear.</li>
+</ol>
+<h2 id="exercise-c-step-3-check-it">Step 3 — Check it</h2>
+<ul>
+<li><input type="checkbox"/> Preview the form as a respondent who used the chatbot and as one who did not.</li>
+<li><input type="checkbox"/> Run the designer checklist in the guide's Reference section.</li>
+<li><input type="checkbox"/> Compare your worksheet, row by row, with the <a href="03_Answer_Keys_A-E.html#exercise-c-answer-key"><strong>Answer key</strong></a>. Note each difference and whether you can defend your choice.</li>
+<li><input type="checkbox"/> Download your form as XLS and compare its question names with the answer key's.</li>
+</ul>
+<h2 id="exercise-c-discussion-points-for-the-live-session">Questions to think about</h2>
+<p>These are the decisions where careful designers most often choose differently. Think each one through before you compare your work with the answer key.</p>
+<ol>
+<li><strong>Age bands or years (Q8)?</strong> The source asks for age bands; the vocabulary records age in completed years (<code>rsp_age</code>). Bands can be computed from years, never the other way round. Was asking for years acceptable to this survey's respondents?</li>
+<li><strong>A scale that does not fit (Q12).</strong> The source has four levels of improvement (not at all, a little, moderate, very much); the vocabulary's S5 has three (no improvement, slightly, significantly) plus don't know. Where do "moderate" and "very much" go? What is lost by merging them?</li>
+<li><strong>"I really don't know" as an answer option (Q19–21).</strong> The vocabulary's extent scale (S4) has no don't-know option. How should an enumerator record it?</li>
+<li><strong>Reversed codes (Q14).</strong> The source codes "very easy" as 1; the vocabulary (S8) codes it as 4. If the data were joined without recoding, what would the dashboard show?</li>
+<li><strong>Limitations of what (Q23)?</strong> "Major limitations to your usage of the Chatbot" could be <code>use_barrier_service</code> (barriers to using a digital service) or <code>cmp_limitations</code> (limitations of a tool being compared). Which reading did you choose, and why does it matter for comparisons with other surveys?</li>
+<li><strong>One question per purpose (Q25–26).</strong> The vocabulary's <code>cmp_prefer_by_purpose</code> is one question per purpose. How did you name the two?</li>
+<li><strong>What the source never asked.</strong> The source has no consent question, no respondent ID and no training question. Which did you add, and which KPI would be lost without each (Part 2, Rule 4; KPI 6)?</li>
+<li><strong>The list of champions (Q5).</strong> Is a list of 140 names a respondent question, an ID, or both? What is the risk of identifying respondents only by a name chosen from a list?</li>
+</ol>
+<p><strong>Answer key, with the recodings and the questions to add:</strong> <a href="03_Answer_Keys_A-E.html#exercise-c-answer-key">open the answer key</a></p></article>
+</article>
+<article id="exercise-d">
+<section id="exercise-d-top">
+<p>Exercise</p><h1>Exercise D: Translating a Field-Trial Form into the SSV</h1>
+<p>An advanced exercise for designers of trial and measurement forms: rebuild the BioSSA cassava field-trial form, written in its own words, from the SSV v1.4 Library. Do <a href="#exercise-c">Exercise C</a> first. The <a href="03_Answer_Keys_A-E.html#exercise-d-answer-key">answer key</a> is on its own page.</p>
+<p>Nov 24, 2026 SSV v1.4</p>
+</section><article><h2 id="exercise-d-what-you-will-do">What you will do</h2>
+<p>The same three steps as Exercise C (map, build, check), on a very different kind of form.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Map</td>
+<td>Decide, for every source question, which SSV question it is, or whether it is new</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>2. Build</td>
+<td>Build the form in KoboToolbox from the SSV v1.4 blocks</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>3. Check</td>
+<td>Compare with the answer key; test the preview</td>
+<td>20 min</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who it is for:</strong> designers of agronomic trials, plot monitoring and other measurement forms. If you only design interviews, Exercise C is enough.</p>
+<p><strong>The form</strong> is the BioSSA Season 02 WB3 Cassava 2024 CAS1 trial form, used at IITA Ibadan. Enumerators visit the trial plots every few weeks, scan the plot's barcode and record the measurements due that week. It differs from an interview in four ways that matter for the vocabulary:</p>
+<ul>
+<li><strong>There is no respondent.</strong> No one is interviewed, so there is no consent, no sex and no respondent ID. Rule 4 of the guide still applies; you have to deal with it openly.</li>
+<li><strong>The plot is the unit.</strong> Each visit to a plot should be one record. The original form recorded a whole day's plots in one submission.</li>
+<li><strong>A plot register.</strong> Country, year, treatment and replicate are looked up from the plot's ID, not asked.</li>
+<li><strong>Repeated measurements.</strong> Nine plants, eight harvest fractions, up to five pests and five diseases: the original asks each one as a separate question.</li>
+</ul>
+<h2 id="exercise-d-the-source-form">The source form</h2>
+<p>The questions as written in the original Kobo form, in order. Slips are kept as in the original. Hidden fields (calculations the enumerator never sees) are marked <em>(hidden)</em>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question as written</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Enumerator (once per day)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>How will you enter the Enumerator ID?</td>
+<td>Scan; Enter manually</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Scan/Enter your Enumerator ID <em>(Please scan the barcode. If scanning fails, return and choose manual.)</em></td>
+<td>barcode</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enter Enumerator ID Manually</td>
+<td>text</td>
+</tr>
+<tr>
+<td>4</td>
+<td>raw_id, user_id <em>(hidden)</em>: the ID entered by either route</td>
+<td>calculate</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Welcome ${user_id}.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Plot data (repeated for every plot visited that day)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Weeks after Planting (WAP)</td>
+<td>number</td>
+</tr>
+<tr>
+<td>7</td>
+<td>What data will you collect today?</td>
+<td>Unforseen observation; Planting date; Replanting date; Plant number; Plant height; Leaf number; SPAD; Harvest; Pest and disease; Soil sampling; Microbiological determinations; Stem Number</td>
+</tr>
+<tr>
+<td>8</td>
+<td>How will you enter the Plot ID? <em>(Please scan the plot barcode. If scanning fails, return and choose manual.)</em></td>
+<td>Scan; Enter manually</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Scan/Enter Sample Barcode ID</td>
+<td>barcode</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Enter Plot ID Manually</td>
+<td>text</td>
+</tr>
+<tr>
+<td>11</td>
+<td>final_id, country_out, year_out, season_out, crop_out, plot_id_out, treatment_out, replicate_out, unique_id <em>(hidden)</em>: looked up from the plot register</td>
+<td>calculate</td>
+</tr>
+<tr>
+<td>12</td>
+<td><em>Plot Details: Country, Year, Season, Crop, Plot Number, Treatment …</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Enter data collection date</td>
+<td>date</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Record GPS for Plot ${plot_id_out}</td>
+<td>GPS</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Describe the unexpected events and its effects in plot ${plot_id_out}</td>
+<td>text</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Date of unexpected event in plot ${plot_id_out}</td>
+<td>date</td>
+</tr>
+<tr>
+<td>17</td>
+<td>What day was the yam planted?</td>
+<td>date</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Replanting Date?</td>
+<td>date</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Select all plants that have been replanted in this plot</td>
+<td>None; Plant 1 … Plant 9</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Number of Plants in this plot?</td>
+<td>number</td>
+</tr>
+<tr>
+<td>21</td>
+<td><em>Measure plant height on the 9 center plants in NET plot ${plot_id_out}. Put in zero (0) if the plant is dead. This measurement ends when climbing stops …</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Plant 1 height in cm … Plant 9 height in cm</td>
+<td>9 separate number questions</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Stem Number in Plant 1 … Stem Number in Plant 5</td>
+<td>5 separate number questions</td>
+</tr>
+<tr>
+<td>24</td>
+<td><em>Count the number of living leaves per plant on 5 selected plants in NET plot ${plot_id_out}.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Number of living leaves on plant 1 … plant 5</td>
+<td>5 separate number questions</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Leaf chrolophyll concentration SPAD</td>
+<td>number</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Harvest date in plot ${plot_id_out}</td>
+<td>date</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Presence of roots with rot</td>
+<td>Yes; No</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Number of roots affected by pests</td>
+<td>number</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Leaves: Fresh mass including petioles in kg/plot · Green Stem: Fresh mass in kg/plot · Lignified Stem: Fresh mass in kg/plot · Planting stakes: Fresh mass in kg/plot values · Feeder roots: Fresh mass in g/plot</td>
+<td>5 separate number questions</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Marketable / Small or useless / Rotten or rot affected roots (tubers): number in plot</td>
+<td>3 separate number questions</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Marketable / Small or useless / Rotten or rot affected roots (tubers): Fresh mass in kg/plot</td>
+<td>3 separate number questions</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Soil Sampling Date <em>(inside the harvest section)</em></td>
+<td>date</td>
+</tr>
+<tr>
+<td>34</td>
+<td><em>For the following measurements: Take a sample, wiegh it, identify it and send it to the agronomy lab</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Marketable roots: fresh mass of the subsample in g · Planting stake · Leaves · Green stems · Lignified stems · Feeder roots: fresh mass of the sample in g</td>
+<td>6 separate number questions</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Are the plants in this plot suffering from any problem?</td>
+<td>Yes; No</td>
+</tr>
+<tr>
+<td>37</td>
+<td>What is your plant suffering from?</td>
+<td>Disease; Pest</td>
+</tr>
+<tr>
+<td>38</td>
+<td>How many Plant diseases are present in plot ${plot_id_out}?</td>
+<td>number</td>
+</tr>
+<tr>
+<td>39</td>
+<td><em>Now you will name and rate the most important diseases present in this plot (up to 5).</em> Then, for each: the disease and its severity</td>
+<td>(repeated questions)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>How many plant pests are present in plot ${plot_id_out}?</td>
+<td>number</td>
+</tr>
+<tr>
+<td>41</td>
+<td><em>Now, you will name and rate the most important pests present in this plot (up to 5).</em> Then, for each: the pest and its severity</td>
+<td>(repeated questions)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Number of plants with shoots cut off by pests in this plot ${plot_id_out}?</td>
+<td>number</td>
+</tr>
+<tr>
+<td>43</td>
+<td><em>Please collect soil samples as per the protocol. Please label each sample and send them to the soil lab.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Soil Sample Date</td>
+<td>date</td>
+</tr>
+<tr>
+<td>45</td>
+<td><em>Take a root sample in each plot, identify it and send it to the microbial lab</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Date of sampling for microbial lab</td>
+<td>date</td>
+</tr>
+</tbody>
+</table>
+<p>One more thing from the data, not the form: the lab sample masses in Q35 are labelled grams, but the enumerators typed values around 0.5, which are kilograms.</p>
+<h2 id="exercise-d-step-1-mapping-worksheet">Step 1 — Mapping worksheet</h2>
+<p>Work as in Exercise C: one row per source question, in your own copy. Two extra columns matter here:</p>
+<ul>
+<li><strong>Shown or hidden?</strong> Whether the enumerator answers it, or the form fills it in (a calculate or a register lookup).</li>
+<li><strong>Repeat?</strong> Whether several source questions should become one question inside a repeat group.</li>
+</ul>
+<p>The TRL block (24) is the place to start for most rows. Read its questions in the Library before you begin.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question (short)</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>Shown or hidden?</th>
+<th>Repeat?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Enumerator ID (scan or type)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Weeks after planting</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Data collected today</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>Plot ID (scan or type)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>Plot register fields and note</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Data collection date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>GPS</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15–16</td>
+<td>Unexpected events and date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Planting date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18–19</td>
+<td>Replanting date and plants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Number of plants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Plant heights (9)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Stem numbers (5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Living leaves (5)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>SPAD</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Harvest date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Roots with rot</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>Roots affected by pests</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>30–32</td>
+<td>Fraction masses and counts (11)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>33</td>
+<td>Soil Sampling Date (in harvest)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>Lab sample masses (6)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>36–37</td>
+<td>Any problem; disease or pest</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>38–39</td>
+<td>Diseases: count, name, severity</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>40–41</td>
+<td>Pests: count, name, severity</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>42</td>
+<td>Shoots cut off</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>44</td>
+<td>Soil sample date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>46</td>
+<td>Microbial sample date</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Core fields.</strong> For each of the four core fields, decide what this form does about it.</p>
+<table>
+<thead>
+<tr>
+<th>Core field</th>
+<th>Ask it, fill it in, or exempt it?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adm_consent</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>adm_adm1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rsp_sex</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rsp_program_id</code> / <code>rsp_roster_id</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercise-d-step-2-build-it-in-kobotoolbox">Step 2 — Build it in KoboToolbox</h2>
+<ol>
+<li>Create a practice project, "Practice — Cassava trial".</li>
+<li>Insert ADM, TRL and CLS from the SSV v1.4 collection.</li>
+<li>In ADM, keep the enumerator (set up for scanning or typing, as the block's [PATTERN] note describes), <code>adm_mode</code>, <code>adm_date</code>, <code>adm_adm1</code>, <code>adm_gps</code>, <code>adm_study_arm</code>, <code>adm_study_rep</code> and <code>adm_ssv_version</code>. Give the entry question the option values <code>scan</code> and <code>manual</code> (type them in the value box beside each option), because the calculation tests those values. Delete the consent questions together with every question whose skip logic refers to them, the calculates <code>adm_anon</code> and <code>adm_audio</code>, the two phone checks, the [PATTERN] and anonymity notes, <code>adm_adm2</code> to <code>adm_adm4</code> and the site-type question; otherwise the preview fails.</li>
+<li>Turn <code>adm_mode</code> into a <strong>Calculate</strong> with the value <code>'field_measurement'</code>. The builder cannot change a question's type: delete <code>adm_mode</code>, add a Calculate in its place whose label box reads <code>'field_measurement'</code>, and name it <code>adm_mode</code> in Settings → Data Column Name. Do the same for <code>adm_study_arm</code> and <code>adm_study_rep</code> in step 9.</li>
+<li>Add a <strong>Calculate</strong> named <code>ssv_exempt</code> at the top of the form, outside any group, with the value <code>'adm_consent rsp_sex rsp_id'</code>.</li>
+<li>In TRL, replace the disease and pest placeholder lists with cassava's, and the trial-site list in <code>adm_adm1</code> with IITA Ibadan. Delete the “Replace the placeholder list…” hint from the disease and pest questions.</li>
+<li>Add <code>plt_stand</code> (number of plants in the plot) to the TRL group, asked only when "Plant number" is among the measures.</li>
+<li>Make the plant count follow the protocol: 9 plants when height is measured, otherwise 5, and ask stems and leaves only of the first 5. The block asks <code>trl_plants_n</code> as a number question: delete it and add a Calculate named <code>trl_plants_n</code> straight after “What data will you collect today?”, not inside Per-plant measurements, which is hidden unless a per-plant measure is ticked. For stems and leaves, delete the builder's skip-logic condition and enter the full expression manually (guide, Troubleshooting).</li>
+<li>Fill <code>adm_study_arm</code> and <code>adm_study_rep</code> from the plot register, like the other register fields.</li>
+<li>Attach a <code>plots.csv</code> register (Settings → Media) and redeploy. For practice, two rows are enough:</li>
+</ol>
+<pre><code>plot_id,country,year,season,crop,plot_number,treatment,rep,unique_id
+001,NG,2024,2,CAS,001,C1,1,NG202402CAS001
+002,NG,2024,2,CAS,002,S6,1,NG202402CAS002
+</code></pre>
+<p>Steps 8 and 9 need XPath expressions in the form builder (a calculation such as <code>if(selected(${trl_measures}, 'height'), 9, 5)</code>, skip logic <code>position(..) &lt;= 5</code>, and <code>pulldata('plots', 'treatment', 'plot_id', ${trl_plot_id})</code>). If they are new to you, skip them, and compare with the answer key afterwards.</p>
+<h2 id="exercise-d-step-3-check-it">Step 3 — Check it</h2>
+<ul>
+<li><input type="checkbox"/> Test in the deployed form (Form → Open, which reads <code>plots.csv</code>) and close it without submitting. With plot ID 001: the plot details show NG, 2024, 2, CAS, 001.</li>
+<li><input type="checkbox"/> Choose only "Harvest": the harvest section and its 8 fractions appear, and nothing else.</li>
+<li><input type="checkbox"/> Choose "Plant height" and "Stem Number": 9 plants are asked for height, and only the first 5 for stems.</li>
+<li><input type="checkbox"/> No consent question appears anywhere.</li>
+<li><input type="checkbox"/> Compare your worksheet with the <a href="03_Answer_Keys_A-E.html#exercise-d-answer-key"><strong>Answer key</strong></a>.</li>
+</ul>
+<h2 id="exercise-d-discussion-points-for-the-live-session">Questions to think about</h2>
+<ol>
+<li><strong>No respondent.</strong> Why declare the missing core fields in <code>ssv_exempt</code> instead of simply leaving them out? What would the warehouse's gap checks report otherwise?</li>
+<li><strong>One record per plot visit.</strong> The original saved one submission per enumerator per day, holding every plot as a repeat. What does each choice mean for counting visits, for correcting one plot's data, and for an enumerator whose phone fails halfway through the day?</li>
+<li><strong>Nine questions or one repeat (Q22–25, Q30–32, Q35).</strong> What do repeats gain, and what does an analyst see in the data afterwards?</li>
+<li><strong>"What day was the yam planted?" (Q17)</strong> in a cassava form, and "Soil Sampling Date" inside the harvest section (Q33). How do slips like these get into forms, and who should fix them: the designer, or the form's owner?</li>
+<li><strong>Grams that are kilograms (Q35).</strong> The form said grams, the enumerators typed kilograms. What in the form could have prevented this: a unit question, a constraint, or both?</li>
+<li><strong>Field measurement mode.</strong> The original had no mode at all. What does <code>adm_mode</code> = <code>field_measurement</code> tell the warehouse and the KPIs that an empty value would not?</li>
+<li><strong>Who is the rater?</strong> The vocabulary records who made each observation (<code>trl_rater</code>). Why might that matter for a severity score?</li>
+</ol>
+<p><strong>Answer key, with the core-field decisions and the repeats:</strong> <a href="03_Answer_Keys_A-E.html#exercise-d-answer-key">open the answer key</a></p></article>
+</article>
+<article id="exercise-e">
+<section id="exercise-e-top">
+<p>Exercise</p><h1>Exercise E: Translating a Scaling-Event Form into the SSV</h1>
+<p>Rebuild a scaling-event report from the SSV v1.4 Library: a form that records an event, the innovation it promoted and the people who took part. Do <a href="#exercise-c">Exercise C</a> first. The <a href="03_Answer_Keys_A-E.html#exercise-e-answer-key">answer key</a> is on its own page.</p>
+<p>Nov 24, 2026 SSV v1.4</p>
+</section><article><h2 id="exercise-e-what-you-will-do">What you will do</h2>
+<p>The same steps as Exercises C and D (map, build, check), plus entering one real event and sorting a small export into events.</p>
+<table>
+<thead><tr><th>Step</th><th>What you do</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1. Map</td><td>Decide, for every source question, which SSV question it is, and whether it describes the event, the innovation or a participant</td><td>30 min</td></tr>
+<tr><td>2. Build</td><td>Build the form in KoboToolbox from the SSV v1.4 blocks</td><td>40 min</td></tr>
+<tr><td>3. Enter</td><td>Enter the Rwanda event from its export as one record</td><td>20 min</td></tr>
+<tr><td>4. Group</td><td>Decide how many events a 7-row export holds</td><td>10 min</td></tr>
+<tr><td>5. Check</td><td>Test the preview; compare with the answer key</td><td>15 min</td></tr>
+</tbody></table>
+<p><strong>Who it is for:</strong> designers of forms that report trainings, field days, demonstrations, input distributions and stakeholder meetings. You need the <strong>SSV v1.4</strong> collection in the Library.</p>
+<p><strong>The form</strong> is the scaling-event report used by AID-I (Burundi, Mozambique) and RUNRES Phase II (Rwanda). An organiser fills it in after an event. It differs from an interview in four ways that matter for the vocabulary:</p>
+<ul>
+<li><strong>The record is an event, not a person.</strong> Nobody is interviewed. The facts are about a meeting: its type, dates, venue, organiser and the innovation it promoted.</li>
+<li><strong>The people are a list.</strong> Participants are listed with their sex, age, organisation and job title. In the vocabulary they are instances of a repeat inside the event.</li>
+<li><strong>The innovation is described once.</strong> Name, type and readiness belong to the innovation, not to each participant.</li>
+<li><strong>The export is shaped wrong.</strong> The original form saved one submission per participant, copying the event's details onto every row. Counting events from it means guessing which rows belong together.</li>
+</ul>
+<blockquote><p>The event record in v1.4</p>
+<p>An event report sets <code>adm_mode</code> to <code>event_report</code>. Two core fields do not apply and are declared in <code>ssv_exempt</code>: <code>adm_consent</code> (there is no interview) and <code>adm_adm1</code> (the place is the venue, recorded in <code>evt_adm1</code>). The other two core fields move into the participant list: each participant has <code>rsp_sex</code> and <code>rsp_program_id</code> inside the repeat <code>evt_participants</code>. Instead of interview consent, <code>evt_list_consent</code> records whether the people on the list agreed to their details being kept; without it, no participant is entered.</p></blockquote>
+<h2 id="exercise-e-the-source-form">The source form</h2>
+<p>The questions as written in the deployed Kobo form, in order. The original XLSForm is not available, so the answer options are those found in the data; slips are kept as in the original.</p>
+<table>
+<thead><tr><th>#</th><th>Question as written</th><th>Answer options (seen in the data)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Country where scaling event is/was organized.</td><td>Burundi; Mozambique; Rwanda</td></tr>
+<tr><td>2</td><td>Farmer_Name</td><td>text</td></tr>
+<tr><td></td><td><strong>respondent</strong></td><td></td></tr>
+<tr><td>3</td><td>Select your sex</td><td>Female; Male</td></tr>
+<tr><td>4</td><td>Participant age.</td><td>25-34; 35-44; 45-54; 55-64</td></tr>
+<tr><td>5</td><td>Participant organization</td><td>text</td></tr>
+<tr><td>6</td><td>Participant title/position in the organization</td><td>text</td></tr>
+<tr><td>7</td><td>Please enter your primary phone number.</td><td>text</td></tr>
+<tr><td>8</td><td>How would you classify this event?</td><td>Scaling/Piloting Event</td></tr>
+<tr><td>9</td><td>Select your Project (Projects are listed in alphabetical order)</td><td>AID-I GLR; IITA Accelerated Innovation Delivery Initiative (AID-I) for Mozambique; City Regions Food Systems, RUNRES … Phase II</td></tr>
+<tr><td></td><td><strong>trainingDetails</strong></td><td></td></tr>
+<tr><td>10</td><td>Select type of the event that was organized.</td><td>Input Distribution; Demonstration field; Stakeholder meetings (e.g service provider, trader, researcher, Meeting with policy makers, lobbying)</td></tr>
+<tr><td>11</td><td>Specify Other type of Event</td><td>text</td></tr>
+<tr><td>12</td><td>Select the partner that organized the event.</td><td>list of partners</td></tr>
+<tr><td>13</td><td>Select the partner type that organized the event.</td><td>Non Governmental Organisation (NGO); Government (Other than NARS)</td></tr>
+<tr><td>14</td><td>Are you collaborating with anyone for this event?</td><td>yes; no</td></tr>
+<tr><td>15</td><td>Name of the collaborator(s)</td><td>text</td></tr>
+<tr><td>16</td><td>Name of the collaborator(s) organization</td><td>text</td></tr>
+<tr><td>17</td><td>Name of the first administrative level division of where event is/was organised</td><td>list</td></tr>
+<tr><td>18</td><td>Name of the second administrative level division of where event is/was organised</td><td>list</td></tr>
+<tr><td>19</td><td>Specify the city or town or village where the event took place.</td><td>text</td></tr>
+<tr><td>20</td><td>Specify the venue at which the ${event_data} took place.</td><td>text</td></tr>
+<tr><td>21</td><td>Are you recording the GPS with your device currently or it was previously recorded using another device and is being entered manually?</td><td>device; manually</td></tr>
+<tr><td>22</td><td>Record the GPS location of the venue of the ${event_data}.</td><td>GPS</td></tr>
+<tr><td>23</td><td>Enter GPS location if it was manually collected</td><td>text</td></tr>
+<tr><td>24</td><td>Select the start date of the event</td><td>date</td></tr>
+<tr><td>25</td><td>Select the end date of the event</td><td>date</td></tr>
+<tr><td>26</td><td>Please enter the title of this ${event_data}.</td><td>text</td></tr>
+<tr><td>27</td><td>Select event delivery method</td><td>In-Person; Blended (In-person and Virtual)</td></tr>
+<tr><td>28</td><td>Select or choose the focus of the event</td><td>Advisory Recommendation; None (Event does not cover content nor tool)</td></tr>
+<tr><td>29</td><td>Select the innovation discussed</td><td>Seed; High-Quality Cassava Peel Flour (HQCPF) for animal feed</td></tr>
+<tr><td>30</td><td>Select type of Innovation</td><td>Technological Innovation; Capacity Development Innovation</td></tr>
+<tr><td>31</td><td>Select the innovation readiness of your innovation</td><td>integer</td></tr>
+<tr><td>32</td><td>Select Innovation contact point</td><td>text</td></tr>
+<tr><td>33</td><td>Which formats/supporting materials was/were used during the ${event_data}?</td><td>Power Point Presentation; Paper based (leaflet, flyer, manual, brochure, papers)</td></tr>
+<tr><td>34</td><td>Other Specify</td><td>text</td></tr>
+<tr><td>35</td><td>Please take a picture of the ${event_data} to illustrate the setup and participation.</td><td>photo</td></tr>
+<tr><td></td><td><em>(end of trainingDetails)</em></td><td></td></tr>
+<tr><td>36</td><td>Select the crop under study</td><td>Cassava; Maize; Non_Crop_Based</td></tr>
+<tr><td>37</td><td>Specify other type of Crop</td><td>text</td></tr>
+<tr><td>38</td><td>Is it a new or existing variety</td><td>Existing</td></tr>
+<tr><td>39</td><td>what is the name of the variety</td><td>text</td></tr>
+<tr><td>40</td><td>How many participants have provided their details on the participant list?</td><td>integer</td></tr>
+</tbody></table>
+<h2 id="exercise-e-the-rwanda-export">The Rwanda export</h2>
+<p>Nine rows, one per participant, from a single meeting. Names and phone numbers were removed before the data was shared, and the participants' organisations are replaced with descriptions for this exercise.</p>
+<p><strong>The same on all nine rows:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Country · Project</td><td>Rwanda · City Regions Food Systems, RUNRES (…) Phase II</td></tr>
+<tr><td>Classification · Event type</td><td>Scaling/Piloting Event · Stakeholder meetings (e.g service provider, trader, researcher, …)</td></tr>
+<tr><td>Partner · Partner type</td><td>International Institute of Tropical Agriculture · Non Governmental Organisation (NGO)</td></tr>
+<tr><td>Admin 1 · Admin 2 · Town · Venue</td><td>Kigali · Gasabo · Kacyiru · IITA Rwanda office</td></tr>
+<tr><td>Start · End</td><td>2026-09-15 · 2026-09-15</td></tr>
+<tr><td>Title</td><td>Review meeting on HQCP production SOPs and business case</td></tr>
+<tr><td>Delivery · Focus</td><td>Blended (In-person and Virtual) · Advisory Recommendation</td></tr>
+<tr><td>Innovation · Innovation type</td><td>High-Quality Cassava Peel Flour (HQCPF) for animal feed · Capacity Development Innovation</td></tr>
+<tr><td>Format · Crop</td><td>Power Point Presentation · Non_Crop_Based</td></tr>
+</tbody></table>
+<p><strong>Different on each row:</strong></p>
+<table>
+<thead><tr><th>Row</th><th>Sex</th><th>Participant age</th><th>Participant organization</th><th>Participant title</th><th>Innovation readiness</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Female</td><td>45-54</td><td>Environmental research NGO</td><td>Researcher</td><td>9</td></tr>
+<tr><td>2</td><td>Male</td><td>25-34</td><td>Feed processor A Ltd</td><td>Production manager</td><td>10</td></tr>
+<tr><td>3</td><td>Female</td><td>25-34</td><td>Feed processor A Ltd</td><td>Chief Executive Officer (CEO)</td><td>11</td></tr>
+<tr><td>4</td><td>Male</td><td>35-44</td><td>Research centre (organiser)</td><td>Research Associate</td><td>12</td></tr>
+<tr><td>5</td><td>Male</td><td>25-34</td><td>Farmer business group B</td><td>Chief Executive Officer (CEO)</td><td>13</td></tr>
+<tr><td>6</td><td>Female</td><td>55-64</td><td>Feed processor C Ltd</td><td>Advisor</td><td>14</td></tr>
+<tr><td>7</td><td>Male</td><td>45-54</td><td>Research centre (organiser)</td><td>Researcher</td><td>15</td></tr>
+<tr><td>8</td><td>Male</td><td>25-34</td><td>Feed processor A Ltd</td><td>Chief marketing office</td><td>16</td></tr>
+<tr><td>9</td><td>Male</td><td>25-34</td><td>Feed processor D Ltd</td><td>Production manager</td><td>17</td></tr>
+</tbody></table>
+<p>Two values in this export are wrong, and noticing them is part of the job.</p>
+<h2 id="exercise-e-step-1-mapping-worksheet">Step 1 — Mapping worksheet</h2>
+<p>Work as in Exercise C: one row per source question, in your own copy. One extra column matters here:</p>
+<ul>
+<li><strong>Level:</strong> does the question describe the <em>event</em>, the <em>innovation</em> or a <em>participant</em>? The level decides the block (EVT, INV, or the participant repeat inside EVT).</li>
+</ul>
+<p>Read the EVT and INV blocks in the Library before you begin. Participant questions reuse RSP and PRO names.</p>
+<table>
+<thead><tr><th>#</th><th>Source question (short)</th><th>SSV question</th><th>Block</th><th>Level</th><th>Answer options</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Country</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>Farmer_Name</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>Sex</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>Participant age</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5–6</td><td>Participant organisation, title</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td>Phone number</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td>Classification</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>9</td><td>Project</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>10–11</td><td>Event type, other</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>12–13</td><td>Partner, partner type</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>14–16</td><td>Collaboration, names, organisations</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>17–20</td><td>Admin 1, admin 2, town, venue</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>21–23</td><td>GPS source, GPS, typed GPS</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>24–25</td><td>Start and end date</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>26</td><td>Title</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>27–28</td><td>Delivery method, focus</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>29–32</td><td>Innovation, type, readiness, contact point</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>33–35</td><td>Formats, other, photo</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>36–39</td><td>Crop, other crop, variety, variety name</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>40</td><td>Participants on the list</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p><strong>Core fields and questions the source does not ask.</strong> For each core field, decide: ask it, fill it in, move it, or exempt it. Then list any vocabulary question you would add.</p>
+<table>
+<thead><tr><th>Core field or added question</th><th>Decision</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>adm_consent</code></td><td></td><td></td></tr>
+<tr><td><code>adm_adm1</code></td><td></td><td></td></tr>
+<tr><td><code>rsp_sex</code></td><td></td><td></td></tr>
+<tr><td><code>rsp_program_id</code> / <code>rsp_roster_id</code></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+</tbody></table>
+<h2 id="exercise-e-step-2-build-it-in-kobotoolbox">Step 2 — Build it in KoboToolbox</h2>
+<ol>
+<li>Create a practice project, "Practice — Scaling event report".</li>
+<li>Insert ADM, EVT, INV and CLS from the SSV v1.4 collection, in that order.</li>
+<li>In ADM, keep the enumerator (here: who reports the event), <code>adm_mode</code>, <code>adm_date</code> and <code>adm_ssv_version</code>. Delete everything else, starting with the consent questions and every question whose skip logic refers to them, as in Exercise B; otherwise the preview fails.</li>
+<li>Turn <code>adm_mode</code> into a <strong>Calculate</strong> with the value <code>'event_report'</code>: delete the question, add a Calculate in its place whose label box reads <code>'event_report'</code>, and name it <code>adm_mode</code> in Settings → Data Column Name.</li>
+<li>Add a <strong>Calculate</strong> named <code>ssv_exempt</code> at the top of the form, outside any group, with the value <code>'adm_adm1 adm_consent'</code>.</li>
+<li>Replace the placeholder lists for this practice: the project list with RUNRES Phase II, the partner list with IITA (keep Other), the innovation list with HQCPF for animal feed (keep Other), the crop list with cassava (keep "Not crop-based" and Other), and the location lists with Rwanda → Kigali → Gasabo.</li>
+<li><strong>Do not edit</strong> the event class, type and focus lists. They are vocabulary lists: answers that do not fit go to Other (specify).</li>
+<li>Delete the two <code>[PATTERN]</code> notes (separate participant form; several innovations).</li>
+<li>In CLS, keep <code>cls_enum_comment</code> only, as in Exercise B. The other closing questions are for interviews, and one of them (the incentive confirmation) is required: left in, it would stop the report from being submitted.</li>
+</ol>
+<h2 id="exercise-e-step-3-enter-the-rwanda-event">Step 3 — Enter the Rwanda event</h2>
+<p>Open the form (Form → Open) and enter the Rwanda meeting as <strong>one</strong> record, from the export above. Do not submit it; close the form when you have checked your entries against the answer key.</p>
+<ul>
+<li>The export has no participant IDs. Enter <code>P01</code> to <code>P09</code> for this practice, and write down what a real report should have put there.</li>
+<li>The export does not say whether the participants agreed to their details being recorded. Answer Yes for this practice, and note the problem.</li>
+<li>The export has no answer for collaboration and no GPS reading. The form requires both questions: answer No and "Not available", and note what the organiser should be asked.</li>
+<li>Decide what to enter for the innovation's readiness and for the organiser's type. The export gives you more than one answer for one and the wrong answer for the other.</li>
+</ul>
+<h2 id="exercise-e-step-4-how-many-events">Step 4 — How many events?</h2>
+<p>The Burundi export has seven rows. On every row the project (AID-I GLR), event type (Input Distribution), partner (CAPAD, NGO), place (Ruyigi), delivery (In-Person), focus (None), innovation (Seed, cassava variety Tz_130, readiness 9) and format (PowerPoint) are the same. No venue, town or title was recorded.</p>
+<table>
+<thead><tr><th>Row</th><th>Start date</th><th>End date</th><th>Sex</th><th>Participant age</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2025-01-06</td><td>2025-01-06</td><td>Female</td><td>25-34</td></tr>
+<tr><td>2</td><td>2025-01-09</td><td>2025-01-09</td><td>Male</td><td>25-34</td></tr>
+<tr><td>3</td><td>2025-01-10</td><td>2025-01-10</td><td>Female</td><td>35-44</td></tr>
+<tr><td>4</td><td>2025-01-08</td><td>2025-01-08</td><td>Female</td><td>25-34</td></tr>
+<tr><td>5</td><td>2025-01-08</td><td>2025-01-08</td><td>Male</td><td>55-64</td></tr>
+<tr><td>6</td><td>2025-01-29</td><td>2025-01-29</td><td>Male</td><td>25-34</td></tr>
+<tr><td>7</td><td>2025-01-30</td><td>2025-01-30</td><td>Female</td><td>25-34</td></tr>
+</tbody></table>
+<p>How many event records would you create, with how many participants each? What are you assuming, and what would you ask the project to confirm?</p>
+<h2 id="exercise-e-step-5-check-it">Step 5 — Check it</h2>
+<ul>
+<li><input type="checkbox"/> No consent question appears, and no question asks where the "interview" takes place.</li>
+<li><input type="checkbox"/> Enter 0 participants on the list: the consent question and the participant list do not appear.</li>
+<li><input type="checkbox"/> Enter 9 participants and answer No to the list consent: no participant questions appear.</li>
+<li><input type="checkbox"/> Enter an end date before the start date: the form refuses it.</li>
+<li><input type="checkbox"/> Try to record readiness 12: the form does not allow it.</li>
+<li><input type="checkbox"/> Compare your worksheet and your entered record with the <a href="03_Answer_Keys_A-E.html#exercise-e-answer-key"><strong>Answer key</strong></a>.</li>
+</ul>
+<h2 id="exercise-e-questions-to-think-about">Questions to think about</h2>
+<ol>
+<li><strong>One record per event.</strong> The original saved one submission per participant. How many events does a dashboard count from the Burundi export if it counts submissions? What would it need to count them correctly?</li>
+<li><strong>Whose fact is it?</strong> Readiness went 9, 10, 11 … 17 down the Rwanda rows. Why could that not happen in the v1.4 form, even before the 0–9 limit?</li>
+<li><strong>Age in bands (Q4).</strong> In Exercise C the answer was to ask age in years. Here the vocabulary offers <code>rsp_age_band</code>. What is different about a participant list filled in at an event, and what is lost by using bands?</li>
+<li><strong>Typed partner types (Q13).</strong> The organiser's type was typed on every row, and IITA came out as an NGO. Where should a partner's type come from, so that it cannot be wrong on one form and right on another?</li>
+<li><strong>Labels, not codes.</strong> The export holds "In-Person" and "Female", not codes. What has to happen before such data can sit in the warehouse beside data from vocabulary forms?</li>
+<li><strong>Consent for a list.</strong> Nobody is interviewed, yet the form keeps names, phones and job titles. Who should agree to that, and when? Why does the form hide the participant list when the answer is No?</li>
+<li><strong>Counting people once.</strong> The same person can attend several events. What does <code>rsp_program_id</code> make possible, and what happens to "people reached" when it is blank?</li>
+<li><strong>Which KPI?</strong> Input distributions, demonstrations and stakeholder meetings are all events. Which of them should count towards "people trained" (KPI 6), and which towards innovations taken on (KPI 12)?</li>
+</ol>
+<p><strong>Answer key, with the mapping, the record as entered and the Burundi events:</strong> <a href="03_Answer_Keys_A-E.html#exercise-e-answer-key">open the answer key</a></p></article>
+</article>
+</main>
+</body>
+</html>

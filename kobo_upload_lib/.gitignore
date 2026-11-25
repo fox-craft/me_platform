@@ -1,0 +1,19 @@
+.venv
+.env
+__pycache__/
+*.py[cod]
+.DS_Store
+~$*.xlsx
+.~lock.*#
+
+# Research data stays out of git: the migrated BioSSA records (GPS points, plot register, measurements), the
+# scaling-event exports (masked participant records), the migrations' flagged values, and the XML a dry run writes.
+# Keep them on the machine that loads them.
+forms/*/data/
+forms/*/reference/migration_issues.csv
+deploy_out/
+*.dump
+
+# Kobo exports kept beside migration scripts are submissions too: local only.
+library/examples/sev_legacy/
+library/examples/revised_questionnaires_cas_pvam/legacy_migration/*_export.xlsx

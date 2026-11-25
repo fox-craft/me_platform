@@ -1,0 +1,2047 @@
+{
+ "vocabulary": "1.0",
+ "modules": [
+  {
+   "order": 1,
+   "code": "ADM",
+   "title": "Administration and metadata",
+   "prefix": "adm_",
+   "vars": [
+    [
+     "adm_enum_id",
+     "Enumerator identity: 'Select your name' from the project enumerator roster, with other/specify fallback",
+     "Roster + other",
+     "AC, CB, EF1, EF2"
+    ],
+    [
+     "adm_consent",
+     "Scripted introduction covering purpose, expected duration, confidentiality, voluntary participation, and right to ask questions; explicit agreement recorded",
+     "S1 (Yes/No)",
+     "All"
+    ],
+    [
+     "adm_gps",
+     "GPS of the interview or site location (latitude, longitude, altitude, accuracy), captured once per interview",
+     "Geopoint",
+     "AC, EF1, EF2"
+    ],
+    [
+     "adm_adm1 … adm_adm4",
+     "Administrative location, levels 1–4 (e.g., province → district → sector → cell/village), as cascading selects from the official gazetteer",
+     "Cascading select",
+     "AC, CB, EF1, EF2"
+    ],
+    [
+     "adm_site_type",
+     "Setting of the interview (office, home, field, workshop, phone)",
+     "Coded list",
+     "AC, EF1, UG"
+    ],
+    [
+     "adm_mode",
+     "Administration mode: in person / phone (CATI) / online self-administered / workshop / administrative monitoring (agent follow-up forms only; consent waived); CATI adds a readiness check (time available, phone battery)",
+     "Coded",
+     "EF0, RSR, UG"
+    ],
+    [
+     "adm_consent_undstd",
+     "Comprehension check after the consent script ('Do you understand what was explained?'), with re-explain routing",
+     "S1",
+     "FBL, FPB"
+    ],
+    [
+     "adm_consent_decline",
+     "Reason for declining consent (open), recorded before ending",
+     "Text",
+     "SNS, AOS, RED, GST, RDE"
+    ],
+    [
+     "adm_eligible",
+     "Eligibility screen (e.g., age ≥ 16; mother of child < 23 months) with replacement-respondent routing and termination script",
+     "S1 + routing",
+     "FBL, RED"
+    ],
+    [
+     "adm_study_arm",
+     "Sampling-design arm of the interview (control / intervention village)",
+     "Coded",
+     "FIS"
+    ],
+    [
+     "adm_id_scan",
+     "Machine-readable respondent link: barcode/QR scan of a program ID card",
+     "Barcode",
+     "FPB"
+    ],
+    [
+     "adm_anon",
+     "Anonymous-mode flag: no identifiers collected; anonymity notice replaces the consent agreement (internal surveys only)",
+     "Flag",
+     "RSR"
+    ],
+    [
+     "adm_start / adm_end",
+     "Interview start and end timestamps (platform metadata, recorded by every form)",
+     "Datetime",
+     "All"
+    ],
+    [
+     "adm_date",
+     "Data-collection date, defaulting to today; changed only when a field sheet is entered on a later day",
+     "Date",
+     "CAS"
+    ],
+    [
+     "adm_consent_record",
+     "Consent to audio recording of the interview, asked after adm_consent when the form records audio (adm_audio = yes)",
+     "S1 (Yes/No)",
+     "PVM"
+    ],
+    [
+     "adm_audio",
+     "Flag: the form audio-records answers (set in the host form, like adm_anon)",
+     "Flag",
+     "PVM"
+    ],
+    [
+     "adm_study_rep",
+     "Replicate (block) number of the trial design, beside adm_study_arm",
+     "Integer",
+     "CAS"
+    ]
+   ]
+  },
+  {
+   "order": 2,
+   "code": "RSP",
+   "title": "Respondent identification",
+   "prefix": "rsp_",
+   "vars": [
+    [
+     "rsp_roster_id",
+     "Respondent selected from a pre-loaded participant list (external CSV), by ID",
+     "Roster",
+     "CB, EF1, EF2"
+    ],
+    [
+     "rsp_verify",
+     "Confirmation that the listed person is the person being interviewed; 'No' routes to manual identification",
+     "S1",
+     "EF2"
+    ],
+    [
+     "rsp_name",
+     "Respondent full name (text; spelling checked against roster)",
+     "Text",
+     "AC, CB, EF1, EF2"
+    ],
+    [
+     "rsp_sex",
+     "Sex of respondent (1 = Female; 2 = Male)",
+     "Coded",
+     "CB, EF1, EF2"
+    ],
+    [
+     "rsp_age",
+     "Age in completed years (integer); band derived at analysis using S15",
+     "Integer / S15",
+     "UG, CB"
+    ],
+    [
+     "rsp_role",
+     "Respondent category relative to the program (e.g., farmer; farmer promoter; sector agronomist; district agronomist; expert category)",
+     "Study-defined list",
+     "All"
+    ],
+    [
+     "rsp_group_size",
+     "Number of participants in a group discussion (FGD records: one record per group)",
+     "Integer",
+     "PVM"
+    ],
+    [
+     "rsp_phone1",
+     "Primary phone number (format-constrained)",
+     "Text + constraint",
+     "AC, CB, EF1, EF2"
+    ],
+    [
+     "rsp_phone2",
+     "Alternate or trusted number for incentive delivery (network-specific where required)",
+     "Text + constraint",
+     "CB, EF2"
+    ],
+    [
+     "rsp_prior_contact",
+     "Whether respondent (or household member) was interviewed in a named earlier study/campaign",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "rsp_educ_years",
+     "Education as completed years of schooling (integer; canonical). A derived categorical level (none / primary / secondary / post-secondary; literacy variant for TR2) may be reported but is never collected instead",
+     "Integer",
+     "FBL, FPB, SNS, AOS, ICT, RED, GST, RDE, TR2"
+    ],
+    [
+     "rsp_marital",
+     "Marital status (married / single / widowed / divorced / separated / other + specify)",
+     "Coded + other",
+     "AOS, ICT, RED, TR2, GST, RDE"
+    ],
+    [
+     "rsp_lang",
+     "Languages spoken (multi + other)",
+     "Multi",
+     "FBL, FPB"
+    ],
+    [
+     "rsp_religion",
+     "Religion (coded + other); collect only where analytically required",
+     "Coded",
+     "RED"
+    ],
+    [
+     "rsp_group_member",
+     "Membership in producer organization / cooperative / farmer group: yes-no + group type + group name",
+     "S1 + coded + text",
+     "FBL, SNS, AOS, ICT, RED, GST, RDE"
+    ],
+    [
+     "rsp_program_id",
+     "Program/beneficiary ID linking to the project register (e.g., Olam farmer ID)",
+     "Text key",
+     "TR2, TRD"
+    ],
+    [
+     "rsp_farmer_type",
+     "Program segmentation typology of the respondent (e.g., typology A–D)",
+     "Coded",
+     "TR2"
+    ],
+    [
+     "rsp_is_beneficiary",
+     "Whether the respondent is the beneficiary or a proxy; a bnf_ mirror set (name, sex, age, education) identifies the beneficiary when proxied",
+     "S1 + bnf_*",
+     "AOS, ICT, TR2"
+    ],
+    [
+     "rsp_displaced",
+     "Displacement block: refugee/host status, camp, country of origin, years in country; any biometric/refugee ID follows the PII rule of §3.4",
+     "Coded block",
+     "RED"
+    ],
+    [
+     "rsp_recontact",
+     "Recontact permission: call-back consent, SMS opt-in, preferred number",
+     "S1 ×2 + text",
+     "FBL, FPB"
+    ]
+   ]
+  },
+  {
+   "order": 3,
+   "code": "PRO",
+   "title": "Professional and organizational profile",
+   "prefix": "pro_",
+   "vars": [
+    [
+     "pro_exp_years",
+     "Years of experience in the relevant field",
+     "Integer",
+     "UG"
+    ],
+    [
+     "pro_expert_cat",
+     "Expert qualification category (selection criteria met)",
+     "Study-defined multi",
+     "UG"
+    ],
+    [
+     "pro_org_name",
+     "Name of respondent's organization",
+     "Text",
+     "UG"
+    ],
+    [
+     "pro_org_years",
+     "Years the organization has been in operation",
+     "Integer",
+     "UG"
+    ],
+    [
+     "pro_org_focus",
+     "Main focus of the organization",
+     "Text / coded",
+     "UG"
+    ],
+    [
+     "pro_org_model",
+     "Whether the organization operates on a structured business model; if yes, which",
+     "S1 + follow-up",
+     "UG"
+    ],
+    [
+     "pro_expertise_crop",
+     "Crops the respondent knows most about (multi from the standard crop list)",
+     "Multi",
+     "FPB"
+    ],
+    [
+     "pro_given_training",
+     "Extension DELIVERY mirror: training/information given in recall window — recipients, counts, recency (S20)",
+     "Coded + integer + S20",
+     "FPB"
+    ],
+    [
+     "pro_work_phone",
+     "Uses own phone for the professional role; channels used with clients (call / SMS / WhatsApp / email / social media)",
+     "S1 + multi",
+     "FPB"
+    ],
+    [
+     "pro_members_n",
+     "Number of members of the respondent's organization, chapter or association",
+     "Integer",
+     "PVM"
+    ],
+    [
+     "pro_seed_sold_t_<year>",
+     "Seed sold by the company in a named year, all varieties together, metric tonnes; one variable per year",
+     "Pattern",
+     "PVM"
+    ],
+    [
+     "pro_pvam_share_pct",
+     "Share of total seed sales that is the focal variety type (pro-vitamin A maize in PVM), percent",
+     "Numeric 0–100",
+     "PVM"
+    ],
+    [
+     "pro_referral_ok",
+     "Respondent agrees to link the study to its main clients or buyers",
+     "S1 (Yes/No)",
+     "PVM"
+    ]
+   ]
+  },
+  {
+   "order": 4,
+   "code": "TEC",
+   "title": "Technology access and assets",
+   "prefix": "tec_",
+   "vars": [
+    [
+     "tec_hh_devices",
+     "ICT devices present in the household (radio; TV; basic phone; feature phone; smartphone; tablet; desktop; laptop; none)",
+     "Multi-select",
+     "EF2"
+    ],
+    [
+     "tec_dev_used_ever",
+     "Devices the respondent has ever used",
+     "Multi-select",
+     "EF2"
+    ],
+    [
+     "tec_dev_used_30d",
+     "Devices used in the last 30 days",
+     "Multi-select",
+     "EF2"
+    ],
+    [
+     "tec_phone_own",
+     "Owns a phone personally",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "tec_phone_access",
+     "If not an owner: can access and use a phone when needed (household, neighbors, elsewhere)",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "tec_phone_type",
+     "Type of phone owned or accessible (1 = basic; 2 = feature; 3 = smartphone)",
+     "Coded",
+     "EF1, EF2"
+    ],
+    [
+     "tec_airtime_1w",
+     "Had airtime/credit on the phone in the last week",
+     "S1",
+     "EF2"
+    ],
+    [
+     "tec_net_voice",
+     "Voice/SMS network quality at the respondent's plot or workplace",
+     "S11",
+     "EF2"
+    ],
+    [
+     "tec_net_data_use / tec_net_data",
+     "Uses mobile internet; quality of data connectivity at the plot",
+     "S1 + S11",
+     "EF2"
+    ],
+    [
+     "tec_skill_self",
+     "Self-rated ability to use a smartphone",
+     "S26 (rater = self)",
+     "EF1"
+    ],
+    [
+     "tec_electricity",
+     "Household electricity: source (grid / solar / generator / none) and reliability (S11)",
+     "Coded + S11",
+     "FBL"
+    ],
+    [
+     "tec_phone_brand",
+     "Phone brand; SIM ownership; mobile operator(s)",
+     "Multi",
+     "FBL, FPB"
+    ],
+    [
+     "tec_hh_phone_n",
+     "Number of phones in the household",
+     "Integer",
+     "FBL"
+    ],
+    [
+     "tec_borrow_source",
+     "Access pathway for non-owners: from whom the phone is usually borrowed",
+     "Coded + other",
+     "FBL"
+    ],
+    [
+     "tec_spend_month",
+     "Monthly airtime/data expenditure (local currency)",
+     "Currency",
+     "FBL, FPB"
+    ],
+    [
+     "tec_device_cond",
+     "Device-condition audit: storage overloaded, broken screen, outdated software, lost/stolen, hardware damage, none, other",
+     "Multi + none",
+     "NSC, SCF"
+    ],
+    [
+     "tec_app_functional",
+     "Whether the deployed app is still installed and working on the device (verified where possible)",
+     "S1",
+     "PSF, NSC, SCF"
+    ]
+   ]
+  },
+  {
+   "order": 5,
+   "code": "KNO",
+   "title": "Knowledge and awareness",
+   "prefix": "kno_",
+   "vars": [
+    [
+     "kno_problem_seen_12m / _3y",
+     "Whether [SUBJECT problem] was observed in the respondent's own farm/context within the recall window",
+     "S1",
+     "EF1 (3y), EF2 (12m)"
+    ],
+    [
+     "kno_symptoms",
+     "Symptoms/signs of [SUBJECT] the respondent can name — unprompted, multi-select against the technical list + other",
+     "Study list + other",
+     "EF1, EF2"
+    ],
+    [
+     "kno_tool_aware",
+     "Tools/services for [SUBJECT] the respondent knows (tool list + 'none' + other)",
+     "Tool list + other",
+     "EF1, EF2"
+    ],
+    [
+     "kno_tool_functions",
+     "Functions of a named tool the respondent can describe (registration; diagnosis; content; advice; training; alerts …)",
+     "Multi + other",
+     "EF1, EF2"
+    ],
+    [
+     "kno_info_source",
+     "Where respondent heard about the tool/campaign (print; radio; TV; radio drama; nowhere; other)",
+     "Multi + other",
+     "EF1"
+    ],
+    [
+     "kno_shared_symptoms_12m",
+     "Told anyone about the symptoms of [SUBJECT] within the recall window",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "kno_shared_control_12m",
+     "Told anyone about controlling [SUBJECT] within the recall window",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "kno_self_level",
+     "Self-assessed knowledge stock of [SUBJECT domain] (distinct from performance self-rating S10)",
+     "S26 (rater = self)",
+     "FPB"
+    ],
+    [
+     "kno_incidence",
+     "Epidemiological detail: current problem status (graded), episode counts over recall windows, neighbors affected, other diseases present",
+     "Coded + integers",
+     "FBL, EF0, FIS"
+    ],
+    [
+     "kno_advice_content",
+     "Advice repertoire: which recommendations the respondent gives when [SUBJECT problem] is found (practice list + other)",
+     "Multi + other",
+     "FPB"
+    ],
+    [
+     "kno_media",
+     "Media behavior: listens to radio, preferred station, heard the campaign broadcast, recalled message content (multi), other awareness channels",
+     "S1 + text + multi",
+     "TR2"
+    ],
+    [
+     "kno_event_aware",
+     "Awareness of an upcoming program event or service",
+     "S1",
+     "RSR"
+    ]
+   ]
+  },
+  {
+   "order": 6,
+   "code": "EXP",
+   "title": "Program exposure",
+   "prefix": "exp_",
+   "vars": [
+    [
+     "exp_registered",
+     "Respondent registered/enrolled in the program or tool",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "exp_reg_place",
+     "Where registration happened (by phone; at home; in the field; village meeting; elsewhere)",
+     "Coded + other",
+     "EF1, EF2"
+    ],
+    [
+     "exp_visited",
+     "Received a program/extension visit using the tool",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "exp_visit_farms",
+     "Number of the respondent's fields covered during visits",
+     "Integer",
+     "EF1, EF2"
+    ],
+    [
+     "exp_visit_times",
+     "Number of visits received",
+     "Integer",
+     "EF1, EF2"
+    ],
+    [
+     "exp_accompanied",
+     "A household member accompanied the visit",
+     "S1",
+     "EF1, EF2"
+    ],
+    [
+     "exp_info_received",
+     "Information conveyed during the visit (project goal; tool purpose; symptoms; control; prevention; good practice; status notifications; other)",
+     "Multi + other",
+     "EF1, EF2"
+    ],
+    [
+     "exp_video_shown",
+     "Instructional video shown during the visit",
+     "S1",
+     "EF2"
+    ],
+    [
+     "exp_session_problems",
+     "Problems experienced during the assisted session (screen too small; unclear photos/video; language; app froze; took too long; none; other)",
+     "Multi + none + other",
+     "EF1, EF2"
+    ],
+    [
+     "exp_materials_qty",
+     "Materials received, by type and count (e.g., booklets, small posters, big posters)",
+     "Integer per type",
+     "AC"
+    ],
+    [
+     "exp_receiver",
+     "Name/position and phone of the person receiving materials (distribution surveys)",
+     "Text",
+     "AC"
+    ],
+    [
+     "exp_training",
+     "General extension exposure: training/advice received in recall window — provider (coded), number of times, recency (S20), delivery mode (in person / phone / remote)",
+     "Coded + integer + S20",
+     "FBL, FPB, SNS, RED, TR2, PSF"
+    ],
+    [
+     "exp_training_named",
+     "Attendance at named project trainings (study-specific list + none)",
+     "Multi",
+     "TR2"
+    ],
+    [
+     "exp_demo",
+     "Demonstration-plot exposure: access to a named demo, distance (km), last visit (S20); hosted a demo before; willing to host one",
+     "Mixed",
+     "SNS, GST, RDE, RED"
+    ],
+    [
+     "exp_support_12m",
+     "Post-program support: contacted by institutional staff for support within recall window",
+     "S1",
+     "PSF"
+    ]
+   ]
+  },
+  {
+   "order": 7,
+   "code": "USE",
+   "title": "Usage and adoption",
+   "prefix": "use_",
+   "vars": [
+    [
+     "use_ever_own",
+     "Successfully used the tool in own farm/context",
+     "S1",
+     "CB, EF1, EF2"
+    ],
+    [
+     "use_ever_others",
+     "Used the tool in other people's farms/context",
+     "S1",
+     "CB"
+    ],
+    [
+     "use_count_band",
+     "Total times used since deployment",
+     "S14",
+     "CB"
+    ],
+    [
+     "use_freq",
+     "Frequency of use since becoming aware",
+     "S9",
+     "EF1, EF2"
+    ],
+    [
+     "use_purpose_field",
+     "What the phone/tool is used for while in the field (call advisor; call agronomist; order inputs; diagnose; market information; alert neighbors; helpline; none; other)",
+     "Multi + other",
+     "EF1, EF2"
+    ],
+    [
+     "use_purpose_general",
+     "General smartphone uses (calls; SMS; WhatsApp; Facebook; internet; project app; radio; video; helpline; other)",
+     "Multi + other",
+     "EF1, EF2"
+    ],
+    [
+     "use_services_30d",
+     "Mobile ag services accessed in the last 30 days (weather; market prices; agronomy; buying/selling; targeted notifications; pest/disease alerts; other; none)",
+     "Multi",
+     "EF2"
+    ],
+    [
+     "use_nonuse_reason",
+     "Reasons for never/rarely using (skill; time; illness; device dead/stolen/absent; battery; app malfunction; airtime cost; connectivity; age; support; incentives; distance; acceptance; other)",
+     "Coded list + other",
+     "EF1, EF2"
+    ],
+    [
+     "use_barrier_device",
+     "Most serious barriers to using the device itself (limit 3: language; font size; app navigation; fear of damage; repair cost; freezes; none; other)",
+     "Multi (max 3)",
+     "EF1"
+    ],
+    [
+     "use_barrier_service",
+     "Barriers to using digital ag services (unaware; unavailable locally; skills; other sources preferred; time; language; irrelevant content; literacy; cost; not the decision-maker; other)",
+     "Multi + other",
+     "EF2"
+    ],
+    [
+     "use_last",
+     "Recency of last use of the tool",
+     "S20",
+     "PSF"
+    ],
+    [
+     "use_pathway",
+     "Use pathway: used by self / used through an intermediary (e.g., promoter used it on my farm) / never used",
+     "Coded",
+     "FIS"
+    ],
+    [
+     "use_intent",
+     "Intention to use / continue using the tool (kept separate from current use)",
+     "S1 or S28",
+     "EF0, FIS, RED"
+    ],
+    [
+     "use_duration",
+     "How long the practice/tool has been in use",
+     "S31",
+     "RED"
+    ],
+    [
+     "use_motivation",
+     "Motivations for adopting (yield, soil, water, training, peer influence, conservation, other)",
+     "Multi + other",
+     "RED"
+    ],
+    [
+     "use_adherence",
+     "Followed the tool's recommended protocol/steps",
+     "S1",
+     "FIS"
+    ],
+    [
+     "use_paid_service",
+     "Fee-for-service usage: services contracted (list), amount paid per service",
+     "Multi + currency",
+     "TR2"
+    ],
+    [
+     "use_supported_n",
+     "Dissemination reach: people supported in recall window (integer) with optional referral roster (name + phone repeat group, consent required)",
+     "Integer + roster",
+     "PSF, EF0"
+    ]
+   ]
+  },
+  {
+   "order": 8,
+   "code": "PER",
+   "title": "Perceptions and attitudes",
+   "prefix": "per_",
+   "vars": [
+    [
+     "per_useful_ext",
+     "Perceived usefulness of the tool/channel for [outcome domain] — one variable per domain (production; food availability; nutrition; other crops)",
+     "S4",
+     "EF1, EF2"
+    ],
+    [
+     "per_ease",
+     "Overall ease-of-use rating of the tool",
+     "S8",
+     "CB"
+    ],
+    [
+     "per_benefit_*",
+     "Benefit agreement battery, one statement per item: saves time; saves money; improves farm work; eases learning; speeds access to information; strengthens social ties; improves extension access; eases risk awareness; eases knowledge sharing; increases autonomy; eases labor access",
+     "S3 per item",
+     "EF2"
+    ],
+    [
+     "per_conf_advice",
+     "Confidence to approach the advisor for advice on [SUBJECT]",
+     "S13",
+     "EF1, EF2"
+    ],
+    [
+     "per_trust_change",
+     "Change in confidence in the advisor compared with before the tool",
+     "S7 (3-pt in EF1/EF2 → use S7)",
+     "EF1, EF2"
+    ],
+    [
+     "per_trust_role",
+     "Contribution of the tool to trust in the advice received",
+     "S7",
+     "EF1, EF2"
+    ],
+    [
+     "per_rel_change",
+     "Effect of the tool on the working relationship with advisors",
+     "S7",
+     "EF1, EF2"
+    ],
+    [
+     "per_info_sharing",
+     "Agreement that the tool makes farmer-to-farmer information exchange easier",
+     "S3",
+     "EF1, EF2"
+    ],
+    [
+     "per_channel_role",
+     "Agreement that the phone can play a role in delivering advisory services",
+     "S3",
+     "EF1, EF2"
+    ],
+    [
+     "per_wtp",
+     "Would pay to access the information/service",
+     "S1",
+     "EF2"
+    ],
+    [
+     "per_selfconf_explain",
+     "Self-rated confidence explaining the tool to peers (one per tool)",
+     "S10",
+     "EF1"
+    ],
+    [
+     "per_knowledge_change",
+     "Self-assessed knowledge now vs before the program",
+     "S19",
+     "EF1"
+    ],
+    [
+     "per_trust_level",
+     "Absolute trust in a source's advice (S7 remains for trust change)",
+     "S22",
+     "SNS"
+    ],
+    [
+     "per_decision_right",
+     "Post-decision confirmation: 'I made the right decision by [not] adopting'",
+     "S3",
+     "SNS"
+    ],
+    [
+     "per_future_adopt",
+     "Expectation that more community members will adopt [SUBJECT]",
+     "S3",
+     "SNS"
+    ],
+    [
+     "per_report_willing",
+     "Disease-surveillance willingness: report own case / alert neighbors / report others' cases (one item each)",
+     "S29",
+     "FBL"
+    ],
+    [
+     "per_report_norm",
+     "Descriptive norm: how often others in the community report [SUBJECT problem]",
+     "S21",
+     "FBL"
+    ],
+    [
+     "per_autonomy",
+     "Knowledge autonomy: dependence vs self-reliance for [SUBJECT domain] knowledge",
+     "S33",
+     "FBL"
+    ],
+    [
+     "per_wtp_amount",
+     "Willingness-to-pay amount (open, local currency), following the yes/no gate",
+     "Currency",
+     "FBL, FPB, TR2"
+    ],
+    [
+     "per_price_fair",
+     "Perceived fairness of a price paid + counter-offer amount",
+     "S1 + currency",
+     "TR2"
+    ],
+    [
+     "per_motiv_continue",
+     "Sustained motivation to continue a program role (the motivators wanted are recorded in nds_motivators)",
+     "S1",
+     "PSF"
+    ]
+   ]
+  },
+  {
+   "order": 9,
+   "code": "OUT",
+   "title": "Outcomes and behavior change",
+   "prefix": "out_",
+   "vars": [
+    [
+     "out_ability_change",
+     "Change in ability to identify/do [SUBJECT task] since using the tool",
+     "S6",
+     "CB"
+    ],
+    [
+     "out_timeliness",
+     "Whether the tool improved timeliness of diagnosis/action",
+     "S5",
+     "CB"
+    ],
+    [
+     "out_practice_prevent",
+     "Prevention practices adopted since the intervention (study list + none + other)",
+     "Multi + other",
+     "CB, EF1, EF2"
+    ],
+    [
+     "out_practice_control",
+     "Control practices adopted since the intervention (study list + none + other)",
+     "Multi + other",
+     "CB, EF1, EF2"
+    ],
+    [
+     "out_new_learned",
+     "New practices learned during assisted tool use",
+     "Multi + other",
+     "EF1, EF2"
+    ],
+    [
+     "out_new_applied",
+     "Which of the newly learned practices were applied in own farm",
+     "Multi (subset)",
+     "EF1, EF2"
+    ],
+    [
+     "out_impact_production",
+     "Perceived impact of the tool on [SUBJECT] production",
+     "S4 (CB's S5 items map in)",
+     "CB, EF1, EF2"
+    ],
+    [
+     "out_impact_nutrition",
+     "Perceived impact on household nutrition/diet diversity",
+     "S4",
+     "CB, EF1, EF2"
+    ],
+    [
+     "out_impact_income",
+     "Perceived impact on household income",
+     "S4",
+     "CB, EF1, EF2"
+    ],
+    [
+     "out_impact_food",
+     "Perceived impact on household food availability",
+     "S4",
+     "EF1, EF2"
+    ],
+    [
+     "out_impact_othercrops",
+     "Impact of [SUBJECT] control on other crops (skip if none grown)",
+     "S4 + skip",
+     "EF1, EF2"
+    ],
+    [
+     "out_contrib_pct",
+     "Attributed contribution of the tool to [domain], as a percentage band — one per domain claimed above",
+     "S16",
+     "EF1, EF2"
+    ],
+    [
+     "out_adopt_year",
+     "Year the practice was first adopted (integer year)",
+     "Integer",
+     "SNS"
+    ],
+    [
+     "out_adopt_extent",
+     "Extent of adoption: area under practice, trees/count treated, applications per year",
+     "Value + unit",
+     "SNS, AOS, ICT"
+    ],
+    [
+     "out_yield_change",
+     "Recall-based quantitative yield before vs after adoption, per product form (kg/year), with reason for any reduction",
+     "Numeric pair + text",
+     "SNS"
+    ],
+    [
+     "out_change",
+     "Directional change in [domain] (income, production, incidence) — one per domain",
+     "S19",
+     "FIS, AOS"
+    ],
+    [
+     "out_attrib",
+     "Source attribution of a reported change: multi-select of plausible causes including the tool/program (one per changed domain)",
+     "Multi + other",
+     "FIS"
+    ],
+    [
+     "out_problem_status",
+     "Current problem status: resolved / persisting / never had it",
+     "Coded",
+     "FIS"
+    ],
+    [
+     "out_practice_audit",
+     "Probed practice-verification battery: enumerator asks/observes each named practice (yes/no), grouped under criteria (e.g., post-harvest, agrochemical stewardship, water, soil, biodiversity, diversification)",
+     "S1 battery",
+     "TR2"
+    ],
+    [
+     "out_skills_applied",
+     "Applied skills from training to support third parties",
+     "S1",
+     "PSF"
+    ]
+   ]
+  },
+  {
+   "order": 10,
+   "code": "CMP",
+   "title": "Comparative evaluation",
+   "prefix": "cmp_",
+   "vars": [
+    [
+     "cmp_most_important",
+     "Which of the tools encountered was most important",
+     "Tool list",
+     "EF1"
+    ],
+    [
+     "cmp_easiest",
+     "Which tool was easiest to use",
+     "Tool list",
+     "EF1"
+    ],
+    [
+     "cmp_most_communicable",
+     "Which tool is easiest to understand and explain to others",
+     "Tool list",
+     "EF1"
+    ],
+    [
+     "cmp_prefer_by_purpose",
+     "Preferred tool for [purpose] (one variable per purpose, e.g., diagnosis vs information access)",
+     "Tool list",
+     "CB"
+    ],
+    [
+     "cmp_advantages",
+     "Perceived advantages of tool A over tool B (picture quality; access; interactivity; stability; content clarity; none; other)",
+     "Multi + other",
+     "CB"
+    ],
+    [
+     "cmp_limitations",
+     "Major limitations experienced with the tool (training; malfunction; connectivity cost; missing features; none; other)",
+     "Multi + other",
+     "CB"
+    ],
+    [
+     "cmp_recommend",
+     "Willingness to recommend the tool to peers",
+     "S18 (or S1 short form)",
+     "EF1, EF2"
+    ]
+   ]
+  },
+  {
+   "order": 11,
+   "code": "ECO",
+   "title": "Economics and livelihood",
+   "prefix": "eco_",
+   "vars": [
+    [
+     "eco_rev_product_12m",
+     "Revenue from selling [product] in the last 12 months, local currency (repeat per product; 0 = never sold; −99 = doesn't recall)",
+     "Currency integer",
+     "EF1"
+    ],
+    [
+     "eco_income_nonfarm",
+     "Household has income sources other than agriculture/livestock",
+     "S1",
+     "EF1"
+    ],
+    [
+     "eco_income_sources",
+     "Non-farm income sources (farm labor for others; non-farm employment; local business work; own business; remittances; public sector; land rental; equipment/livestock rental; other)",
+     "Multi + other",
+     "EF1"
+    ],
+    [
+     "eco_share_ag_12m",
+     "Share of total household income from agriculture/livestock, last 12 months",
+     "S17",
+     "EF1"
+    ],
+    [
+     "eco_share_nonag_12m",
+     "Share of total household income not from agriculture/livestock",
+     "S17",
+     "EF1"
+    ],
+    [
+     "eco_expenditure_1w",
+     "Household expenditure in one week, local currency",
+     "Currency integer",
+     "EF1"
+    ],
+    [
+     "eco_income_main",
+     "Main household income source (coded)",
+     "Coded",
+     "RED"
+    ],
+    [
+     "eco_inc_seasonal",
+     "On-farm and off-farm income amounts per named agricultural season (repeat per season)",
+     "Currency per season",
+     "AOS, ICT, RED, TR2"
+    ],
+    [
+     "eco_incsrc_matrix",
+     "Income-source matrix: sources engaged in window (multi), months per year per source, amount per source per window, importance share per source (S17)",
+     "Mixed grid",
+     "TR2"
+    ],
+    [
+     "eco_cost",
+     "Cost of production: expenditure per input category (seeds, fertilizer, pesticides, labor, tools, veterinary) per enterprise; plus practice-episode labor accounting (household persons × days, hired workers × days × wage, community help, replanting)",
+     "Currency grid",
+     "TR2, FBL"
+    ],
+    [
+     "eco_incuse",
+     "Use of income: top uses before vs after the program, intensity per category (High/Medium/Low)",
+     "Multi + S38 pair",
+     "TR2"
+    ],
+    [
+     "eco_credit",
+     "Household credit: borrowed in window, source, reasons for not borrowing",
+     "S1 + coded",
+     "FBL"
+    ],
+    [
+     "eco_assets",
+     "Non-ICT asset ownership (transport and similar)",
+     "Multi",
+     "FBL, FPB"
+    ],
+    [
+     "eco_farming_type",
+     "Farming orientation: subsistence / commercial / both",
+     "Coded",
+     "GST, RDE"
+    ]
+   ]
+  },
+  {
+   "order": 12,
+   "code": "NDS",
+   "title": "Needs and recommendations",
+   "prefix": "nds_",
+   "vars": [
+    [
+     "nds_useful",
+     "Whether the intervention/materials are useful to the respondent and their constituency",
+     "S1 + why (multi + other)",
+     "AC"
+    ],
+    [
+     "nds_more",
+     "Wants to receive more of the intervention in future",
+     "S1",
+     "AC"
+    ],
+    [
+     "nds_freq_needed",
+     "How often the intervention would be useful (map onto S9 categories plus 'one time')",
+     "S9 variant",
+     "AC"
+    ],
+    [
+     "nds_qty_needed",
+     "Quantities needed by material type",
+     "Integer per type",
+     "AC"
+    ],
+    [
+     "nds_reach_known / nds_reach_est",
+     "Whether the respondent knows the target population size (farms, area, farmers) + estimate",
+     "S1 + integer",
+     "AC"
+    ],
+    [
+     "nds_improve",
+     "Recommendations to improve usage/adoption (training; maintenance; connectivity; more champions; devices; supervision; equipment; other)",
+     "Multi + other + open",
+     "CB, EF1, EF2"
+    ],
+    [
+     "nds_open",
+     "Any other needs (open text)",
+     "Text",
+     "AC"
+    ],
+    [
+     "nds_topic_ranked",
+     "Rank-ordered open elicitation: a repeat group of up to N topics or needs, each with its rank (no pre-allocated slots, §3.1)",
+     "Repeat (text + rank)",
+     "RSR"
+    ],
+    [
+     "nds_motivators",
+     "Desired motivators/incentives to sustain a role or behavior (multi + other)",
+     "Multi + other",
+     "PSF"
+    ],
+    [
+     "nds_scaleup_rec",
+     "Closed recommendation list for scaling the intervention (training, devices, support, transport, stability…) + open other",
+     "Multi + other",
+     "EF0, EF1, EF2"
+    ],
+    [
+     "nds_ict_usecase",
+     "Anticipated use cases for a future ICT service (alerting, prevention info, peer contact, record-keeping…)",
+     "Multi",
+     "FBL, FPB"
+    ],
+    [
+     "nds_support_adeq",
+     "Perceived adequacy of institutional support received",
+     "S1",
+     "RED"
+    ]
+   ]
+  },
+  {
+   "order": 13,
+   "code": "CLS",
+   "title": "Closing",
+   "prefix": "cls_",
+   "vars": [
+    [
+     "cls_incentive",
+     "Scripted thank-you naming the incentive and delivery channel (e.g., 500 RWF voucher by mobile money); delivery number verified against rsp_phone",
+     "Script + confirm",
+     "CB, EF1, EF2"
+    ],
+    [
+     "cls_enum_comment",
+     "Enumerator observations about the interview (open text)",
+     "Text",
+     "AC, CB, EF1, EF2"
+    ],
+    [
+     "cls_debrief",
+     "Enumerator data-quality debrief (private): ease of interview, rapport, respondent willingness, perceived truthfulness, answer credibility",
+     "S32 family",
+     "TR2, FBL, FPB"
+    ],
+    [
+     "cls_sup_qa",
+     "Supervisor quality assurance: inspection date, checked-questionnaire certification, supervisor comment",
+     "Date + S1 + text",
+     "TR2"
+    ],
+    [
+     "cls_resp_comment",
+     "Respondent's own open comment (counterpart to the enumerator comment)",
+     "Text",
+     "RSR"
+    ],
+    [
+     "cls_recruit",
+     "Program recruitment consent: willingness to partner with the project / be trained for a role (distinct from research consent)",
+     "S1 ×2",
+     "FPB"
+    ]
+   ]
+  },
+  {
+   "order": 14,
+   "code": "ELI",
+   "title": "Expert elicitation",
+   "prefix": "eli_",
+   "vars": [
+    [
+     "eli_rank_item",
+     "Importance of each framework element (repeat over elements, e.g., the nine business-model canvas elements)",
+     "S12",
+     "UG"
+    ],
+    [
+     "eli_item_validate",
+     "For each element: select/reject/add sub-items from a proposed composition list (Delphi round)",
+     "Multi + repeat 'add'",
+     "UG"
+    ],
+    [
+     "eli_swot_s/w/o/t",
+     "Elicited strengths, weaknesses, opportunities, threats for the focal decision",
+     "Repeat text/coded",
+     "UG"
+    ],
+    [
+     "eli_model_complete",
+     "Guided completion of the framework (e.g., a farmer business model canvas) using validated sub-items",
+     "Structured group",
+     "UG"
+    ]
+   ]
+  },
+  {
+   "order": 15,
+   "code": "HHD",
+   "title": "Household demography and composition",
+   "prefix": "hhd_",
+   "vars": [
+    [
+     "hhd_head",
+     "Household headship: respondent is head (or joint head / spouse of head / other member); head's name, sex, age where the head is not the respondent",
+     "Coded block",
+     "FBL, AOS, RED, TR2"
+    ],
+    [
+     "hhd_type",
+     "Household type: adults live together / single–divorced–widowed / spouse works away / another adult in charge / child-headed",
+     "Coded",
+     "RED, TR2"
+    ],
+    [
+     "hhd_size",
+     "Household size (integer; residency rule ≥3 months stated in hint)",
+     "Integer",
+     "FBL, SNS, RED, TR2, TRD"
+    ],
+    [
+     "hhd_comp",
+     "Composition counts by sex × age band (bands fixed: <7, 7–14, 15–24, 25–64, >64 or study equivalent)",
+     "Integer grid",
+     "FBL, TR2, TRD"
+    ],
+    [
+     "hhd_migrant",
+     "Migrant-labor status: whether adult members work away from home > 3 months/year",
+     "Coded",
+     "FBL"
+    ],
+    [
+     "hhd_max_educ",
+     "Highest education attained by any household member",
+     "As rsp_educ",
+     "FBL"
+    ]
+   ]
+  },
+  {
+   "order": 16,
+   "code": "FRM",
+   "title": "Farm profile and production",
+   "prefix": "frm_",
+   "vars": [
+    [
+     "frm_land",
+     "Land tenure decomposition: area owned / leased in / leased out / cultivated / other use (value + unit)",
+     "Value + unit",
+     "AOS, ICT, RED, TR2, GST, RDE"
+    ],
+    [
+     "frm_crops",
+     "Crop portfolio (multi from the standard crop list) and main crops (top 5)",
+     "Multi",
+     "FBL, AOS, ICT, RED"
+    ],
+    [
+     "frm_area_yield",
+     "Per focal crop: area under crop; yield per season (kg, unit-converted)",
+     "Value + unit grid",
+     "AOS, ICT, RED, TR2, SNS"
+    ],
+    [
+     "frm_varieties",
+     "Named varieties/cultivars grown per crop type (study codelists + other)",
+     "Multi + other",
+     "FBL, ICT"
+    ],
+    [
+     "frm_typology",
+     "Producer typology for the focal crop (none / homestead / subsistence / semi-commercial / commercial)",
+     "Coded",
+     "FPB"
+    ],
+    [
+     "frm_livestock",
+     "Livestock species kept (multi) with head counts per species",
+     "Multi + integers",
+     "FBL, RED"
+    ],
+    [
+     "frm_inputs",
+     "Input use (fertilizers, manure, compost, pesticides, improved seed, none)",
+     "Multi",
+     "FBL"
+    ],
+    [
+     "frm_labor_src",
+     "Farm labor sources (household members, exchange labor, hired workers)",
+     "Multi",
+     "FBL"
+    ],
+    [
+     "frm_seed_system",
+     "Planting-material source and exchange: bought/received/gave, channel (farmers, multipliers, NGO, government)",
+     "Multi",
+     "FBL, RED"
+    ],
+    [
+     "frm_system",
+     "Cropping system (monocrop / intercrop) and seasons cultivated per year; intercrops with focal crop",
+     "Coded + multi",
+     "RED, FBL"
+    ],
+    [
+     "frm_trees",
+     "On-farm tree roster: species, count, benefits, establishment mode, management (pruning type, regularity)",
+     "Repeat group",
+     "SNS, RED, ICT"
+    ]
+   ]
+  },
+  {
+   "order": 17,
+   "code": "PLT",
+   "title": "Plot characterization",
+   "prefix": "plt_",
+   "vars": [
+    [
+     "plt_area",
+     "Plot area, area offered for the demo/trial (value + unit)",
+     "Value + unit",
+     "GST, RDE"
+    ],
+    [
+     "plt_stand",
+     "Stand density: total bushes/mats/trees (count), spacing (m)",
+     "Integer + numeric",
+     "GST, RDE"
+    ],
+    [
+     "plt_age",
+     "Average stand age (bounded numeric)",
+     "Numeric 0–30",
+     "GST, RDE"
+    ],
+    [
+     "plt_intercrops",
+     "Intercrops present on the plot (multi + none + other)",
+     "Multi",
+     "GST, RDE"
+    ],
+    [
+     "plt_canopy",
+     "Canopy closure (observed)",
+     "S36 (observed)",
+     "GST, RDE"
+    ],
+    [
+     "plt_mgmt",
+     "Management status (observed)",
+     "S37 (observed)",
+     "GST, RDE"
+    ],
+    [
+     "plt_context",
+     "Surrounding land use; adjacent connecting plot; plot accessibility",
+     "Multi + S1 ×2",
+     "GST, RDE"
+    ],
+    [
+     "plt_observation",
+     "General plot observation (open, enumerator)",
+     "Text",
+     "GST, RDE"
+    ]
+   ]
+  },
+  {
+   "order": 18,
+   "code": "FSN",
+   "title": "Food security and nutrition",
+   "prefix": "fsn_",
+   "vars": [
+    [
+     "fsn_hunger_months",
+     "Months of the year the household experienced reduced food availability (multi of 12 + none); lean-season existence and length",
+     "Multi + integers",
+     "FBL, TR2"
+    ],
+    [
+     "fsn_hdds",
+     "Household Dietary Diversity Score: 12 food groups eaten by anyone in household, last 24h",
+     "S1 × 12",
+     "FBL, TR2"
+    ],
+    [
+     "fsn_fcs",
+     "WFP Food Consumption Score: days each food item eaten in last 7 days + up to two sources per item",
+     "S30 + sources",
+     "TR2"
+    ],
+    [
+     "fsn_mdd",
+     "Individual dietary diversity (mother / child < 23m): 24h meal-occasion recall plus food-group checklist",
+     "Recall + S1 grid",
+     "RED"
+    ],
+    [
+     "fsn_fies",
+     "FIES 8-item experiential food-insecurity battery, 12m recall",
+     "Published set",
+     "RED"
+    ],
+    [
+     "fsn_hfias",
+     "HFIAS-type 9-item experience battery with frequency responses",
+     "Published set",
+     "TR2"
+    ],
+    [
+     "fsn_meals",
+     "Meals eaten yesterday by adults and by children 6–13",
+     "Integers",
+     "TR2"
+    ],
+    [
+     "fsn_food_env",
+     "Food environment: foods locally available, acquisition source, transport, spend on food (daily meal / weekly)",
+     "Mixed",
+     "TR2"
+    ],
+    [
+     "fsn_maize_freq",
+     "How often the respondent consumes maize and maize-based products; pattern fsn_<crop>_freq for other crops",
+     "S21",
+     "PVM"
+    ]
+   ]
+  },
+  {
+   "order": 19,
+   "code": "RES",
+   "title": "Shocks and resilience",
+   "prefix": "res_",
+   "vars": [
+    [
+     "res_shock_12m",
+     "Shocks experienced in last 12 months (standard 16-item list: rainfall extremes, erosion, land loss, price spikes, theft, pests/diseases, input failure, illness, death…)",
+     "Multi",
+     "AOS, ICT"
+    ],
+    [
+     "res_severity",
+     "Severity of shock impact on household food consumption",
+     "S24",
+     "AOS, ICT"
+    ],
+    [
+     "res_coping",
+     "Coping measures/technologies used (open or coded)",
+     "Text/multi",
+     "AOS, ICT"
+    ],
+    [
+     "res_ability_now",
+     "Current ability to meet food needs relative to before the shocks",
+     "S19 (3-pt collapse)",
+     "AOS, ICT"
+    ],
+    [
+     "res_ability_next",
+     "Expected ability to meet food needs over the next 12 months (prospective)",
+     "S19 (3-pt collapse)",
+     "AOS, ICT"
+    ]
+   ]
+  },
+  {
+   "order": 20,
+   "code": "NET",
+   "title": "Social network elicitation",
+   "prefix": "net_",
+   "vars": [
+    [
+     "net_gen_n",
+     "Name generator: number of people with whom [SUBJECT] was discussed / to whom advice was given, in recall window",
+     "Integer",
+     "FBL, FPB, SNS"
+    ],
+    [
+     "net_alter roster",
+     "Per named alter (≤5, repeat group): name, sex, role, relationship origin, reciprocity, discussion frequency, non-farm interaction frequency, residential proximity, group co-membership",
+     "Repeat group; S21 + coded",
+     "FBL, SNS"
+    ],
+    [
+     "net_alter_percep",
+     "Per alter: trust in advice (S22), farming-style and belief similarity (S23), education and age relative to the respondent (S34)",
+     "S22, S23, S34",
+     "SNS"
+    ],
+    [
+     "net_alter_adopt",
+     "Per alter: adoption status of each focal practice (yes / no / don't know)",
+     "Coded × practice",
+     "SNS"
+    ],
+    [
+     "net_influencer",
+     "Most influential person in the decision to adopt — and separately not to adopt (role codelist)",
+     "Coded + other",
+     "SNS"
+    ]
+   ]
+  },
+  {
+   "order": 21,
+   "code": "ENV",
+   "title": "Environment and natural resources",
+   "prefix": "env_",
+   "vars": [
+    [
+     "env_land_status",
+     "Land degradation rating (S35) and land-condition change over 5 years (+ change types)",
+     "S35 + S19 + multi",
+     "RED"
+    ],
+    [
+     "env_soil",
+     "Soil fertility trend; amendments used (organic/inorganic/none), organic sources with quantity/price grid, residues used, application challenges",
+     "S19 + grids",
+     "RED"
+    ],
+    [
+     "env_trees",
+     "Restoration assets: area/trees under afforestation, woodlots, beehives; species lists; garden tree integration and management; reasons for non-integration",
+     "Mixed",
+     "RED, SNS"
+    ],
+    [
+     "env_forest",
+     "Forest cover change (5y), causes, forest-resource uses",
+     "S19 + multi",
+     "RED"
+    ],
+    [
+     "env_energy",
+     "Household energy: sources (multi), weekly cost per source, consumption trend, who collects fuel, source market",
+     "Multi + currency + S19",
+     "RED"
+    ],
+    [
+     "env_drivers",
+     "Degradation drivers (human, natural) and impacts on income, productivity, resource access, health, education, livelihoods; vulnerable groups; forced livelihood change",
+     "Multi + S19",
+     "RED"
+    ],
+    [
+     "env_response",
+     "Authority/community measures taken and their perceived effectiveness",
+     "Multi + S27",
+     "RED"
+    ]
+   ]
+  },
+  {
+   "order": 22,
+   "code": "GEN",
+   "title": "Gender and intra-household decision-making",
+   "prefix": "gen_",
+   "vars": [
+    [
+     "gen_decider",
+     "Decision-maker for [practice/resource] — attach as a _dm companion to any practice or asset variable",
+     "Canonical role codelist",
+     "AOS, ICT"
+    ],
+    [
+     "gen_labor_role",
+     "Who in the household performs [task] (sourcing, applying, collecting fuel…)",
+     "Canonical role codelist",
+     "RED"
+    ],
+    [
+     "gen_land_owner",
+     "Intra-household ownership of [asset/land] by sex and age category",
+     "Coded",
+     "FBL"
+    ],
+    [
+     "gen_sexdisagg",
+     "Convention carrier: sex-disaggregated counts follow the total + _m + _f pattern (§3.4)",
+     "Pattern",
+     "NSC, SCF"
+    ]
+   ]
+  },
+  {
+   "order": 23,
+   "code": "MON",
+   "title": "Monitoring and supervision",
+   "prefix": "mon_",
+   "vars": [
+    [
+     "mon_tool_status",
+     "Open description of any tool issue on the agent's device; whether the tool works is recorded once, in tec_app_functional (verified)",
+     "Text",
+     "NSC, SCF, PSF"
+    ],
+    [
+     "mon_activity",
+     "Activity counts per recall window (_2w): gate (any activity?) + total + _m/_f counts, each flagged self-reported vs dashboard-verified. Applied per activity: registrations, diagnoses, farmer engagements",
+     "Gate + integer grid",
+     "NSC, SCF"
+    ],
+    [
+     "mon_cascade",
+     "Supervision cascade: follow-up of assigned junior agents (count supported), and triangulation from the counterpart's side",
+     "S1 + integer + S1",
+     "SCF"
+    ],
+    [
+     "mon_peer_share",
+     "Peer knowledge-sharing: shared tool knowledge with peer agents (count, _m/_f)",
+     "S1 + integers",
+     "NSC, SCF"
+    ],
+    [
+     "mon_device_audit",
+     "Device-condition audit (uses tec_device_cond codelist)",
+     "Multi",
+     "NSC, SCF"
+    ],
+    [
+     "mon_app_audit",
+     "App-issue audit: connectivity, forgotten skills, navigation confusion, outdated version, partial functionality, freezing",
+     "Multi + none",
+     "NSC, SCF"
+    ],
+    [
+     "mon_rated_ability",
+     "Observer-rated competency of the agent with the tool (rater = enumerator)",
+     "S26",
+     "NSC, SCF"
+    ],
+    [
+     "mon_issue_log",
+     "Issue-resolution log: challenge present, resolved on the spot, corrective actions taken (closed list + other; escalation target generic, never a named individual)",
+     "S1 ×2 + multi",
+     "NSC, SCF"
+    ]
+   ]
+  },
+  {
+   "order": 24,
+   "code": "TRL",
+   "title": "Trial measurements",
+   "prefix": "trl_",
+   "vars": [
+    [
+     "trl_plot_id",
+     "Plot identifier, scanned from the plot label or typed (trl_id_entry / trl_id_scan / trl_id_typed)",
+     "Barcode or text",
+     "CAS"
+    ],
+    [
+     "trl_country / trl_year / trl_season / trl_crop / trl_plot_number / trl_unique_id",
+     "Plot-register fields looked up from the plot ID (plots.csv form media)",
+     "Calculated",
+     "CAS"
+    ],
+    [
+     "trl_rater",
+     "Who made the observations on this visit",
+     "Coded",
+     "CAS"
+    ],
+    [
+     "trl_wap",
+     "Weeks after planting at this visit",
+     "Numeric 0–104",
+     "CAS"
+    ],
+    [
+     "trl_measures",
+     "Measurements taken on this visit",
+     "Multi",
+     "CAS"
+    ],
+    [
+     "trl_observation",
+     "Unexpected event in the plot and its effects, with trl_observation_date",
+     "Text + date",
+     "CAS"
+    ],
+    [
+     "trl_plant_date / trl_replant_date",
+     "Planting and replanting dates",
+     "Date",
+     "CAS"
+    ],
+    [
+     "trl_replant_plants",
+     "Plants replanted, by plant slot",
+     "Multi + none",
+     "CAS"
+    ],
+    [
+     "trl_plants",
+     "Per-plant repeat: plant_height_cm, plant_stems_n, plant_leaves_n (0 = dead plant)",
+     "Repeat",
+     "CAS"
+    ],
+    [
+     "trl_spad",
+     "Leaf chlorophyll concentration (SPAD units)",
+     "Numeric 0–99.9",
+     "CAS"
+    ],
+    [
+     "trl_hv_*",
+     "Harvest: date, rot, roots affected by pests, biomass-fraction repeat (count, fresh mass + unit, lab sample mass), sampling date",
+     "Group + repeat",
+     "CAS"
+    ],
+    [
+     "trl_pd_*",
+     "Pests and diseases: any problem, type, named pests/diseases (up to 5 each) with severity on S26, shoots cut",
+     "Group + repeat",
+     "CAS"
+    ],
+    [
+     "trl_soil_date / trl_micro_date",
+     "Soil and microbiological sampling dates",
+     "Date",
+     "CAS"
+    ]
+   ]
+  },
+  {
+   "order": 25,
+   "code": "PRG",
+   "title": "Programme, project and KPI",
+   "prefix": "prg_",
+   "vars": [
+    [
+     "prg_program",
+     "Programme the survey serves, chosen from the platform's programmes; stored as the programme code (BIO, BREED, …, VCMA)",
+     "Coded (programme codes)",
+     "All"
+    ],
+    [
+     "prg_project",
+     "Project the survey belongs to, chosen from the projects of the selected programme; stored as the project code. New projects are added to the list for new surveys only",
+     "Coded (project codes), filtered by prg_program",
+     "All"
+    ],
+    [
+     "prg_kpi",
+     "The one KPI the survey reports on, chosen from the institutional KPIs; stored as the KPI code (PR1 … PR20). A submission reports on one KPI",
+     "Coded (KPI codes)",
+     "All"
+    ]
+   ]
+  }
+ ],
+ "scales": [
+  {
+   "id": "S1",
+   "name": "Binary",
+   "coding": "1 = Yes; 0 = No"
+  },
+  {
+   "id": "S2",
+   "name": "Yes / Maybe / No",
+   "coding": "2 = Yes; 1 = Maybe/It is possible; 0 = No"
+  },
+  {
+   "id": "S3",
+   "name": "Agreement, 5-point",
+   "coding": "5 = Strongly agree; 4 = Agree; 3 = Neither; 2 = Disagree; 1 = Strongly disagree"
+  },
+  {
+   "id": "S4",
+   "name": "Extent, 6-point",
+   "coding": "5 = Very high extent; 4 = High extent; 3 = Moderate; 2 = Low extent; 1 = Very low extent; 0 = Not at all"
+  },
+  {
+   "id": "S5",
+   "name": "Improvement, 3-point + DK",
+   "coding": "2 = Improved significantly; 1 = Improved slightly; 0 = No improvement; −99 = Don't know"
+  },
+  {
+   "id": "S6",
+   "name": "Direction of change, 3-point",
+   "coding": "2 = Got better; 1 = Stayed the same; 0 = Got worse"
+  },
+  {
+   "id": "S7",
+   "name": "Change in trust/relationship, 5-point",
+   "coding": "5 = Increased a lot; 4 = Increased somewhat; 3 = No change; 2 = Decreased somewhat; 1 = Decreased a lot"
+  },
+  {
+   "id": "S8",
+   "name": "Ease of use, 4-point",
+   "coding": "4 = Very easy; 3 = Somewhat easy; 2 = Somewhat difficult; 1 = Very difficult"
+  },
+  {
+   "id": "S9",
+   "name": "Frequency of use, 8-point",
+   "coding": "7 = Daily; 6 = ≥3 days/week; 5 = Weekly; 4 = Every two weeks; 3 = Monthly; 2 = Rarely; 1 = Very rarely; 0 = Never"
+  },
+  {
+   "id": "S10",
+   "name": "Self-rating, 0–5",
+   "coding": "Integer 0 (lowest) to 5 (highest)"
+  },
+  {
+   "id": "S11",
+   "name": "Service quality, 5-point",
+   "coding": "5 = Very good, always works; 4 = Good, mostly works; 3 = Fair, sometimes fails; 2 = Poor, often fails; 1 = Very poor, almost never works"
+  },
+  {
+   "id": "S12",
+   "name": "Importance rating, 1–9",
+   "coding": "Integer 1 (least important) to 9 (most important); each element is rated directly, as in the UG questionnaire, not compared pairwise (AHP)"
+  },
+  {
+   "id": "S13",
+   "name": "Confidence, 5-point",
+   "coding": "5 = Very confident; 4 = Confident; 3 = Somewhat confident; 2 = Slightly confident; 1 = Not at all confident"
+  },
+  {
+   "id": "S14",
+   "name": "Count band",
+   "coding": "1 = 0–5; 2 = 6–10; 3 = 11–20; 4 = >20 times"
+  },
+  {
+   "id": "S15",
+   "name": "Age band",
+   "coding": "0 = Under 18 (only where eligibility allows, e.g., 16–17); 1 = 18–25; 2 = 26–35; 3 = 36–45; 4 = 46–55; 5 = >55"
+  },
+  {
+   "id": "S16",
+   "name": "Attributed contribution band",
+   "coding": "4 = 81–100%; 3 = 51–80%; 2 = 50%; 1 = 1–49%; 0 = 0%"
+  },
+  {
+   "id": "S17",
+   "name": "Income share band",
+   "coding": "0 = 0%; 1 = 1–10%; 2 = 11–40%; 3 = 41–60%; 4 = 61–90%; 5 = 91–100%; −99 = Don't know"
+  },
+  {
+   "id": "S18",
+   "name": "Likelihood to recommend, 6-point",
+   "coding": "5 = Would tell them immediately; 4 = Would tell them; 3 = Might or might not; 2 = Probably not; 1 = Could not; 0 = Definitely not"
+  },
+  {
+   "id": "S19",
+   "name": "Quantity change, 5-point",
+   "coding": "5 = Greatly increased; 4 = Somewhat increased; 3 = No change; 2 = Somewhat decreased; 1 = Greatly decreased"
+  },
+  {
+   "id": "S20",
+   "name": "Recency, 6-band",
+   "coding": "5 = Within the last month; 4 = 1 to under 3 months ago; 3 = 3 to under 6 months ago; 2 = 6 to under 12 months ago; 1 = 12 months or more ago; 0 = Never"
+  },
+  {
+   "id": "S21",
+   "name": "Battery frequency, 6-point",
+   "coding": "5 = Daily or almost daily; 4 = A few times a week; 3 = About once a week; 2 = About once a month; 1 = Less than monthly; 0 = Never"
+  },
+  {
+   "id": "S22",
+   "name": "Trust level, 5-point",
+   "coding": "5 = Completely; 4 = Mostly; 3 = Moderately; 2 = Slightly; 1 = Not at all"
+  },
+  {
+   "id": "S23",
+   "name": "Similarity, 5-point",
+   "coding": "5 = Very similar; 4 = Somewhat similar; 3 = Neither; 2 = Somewhat different; 1 = Very different"
+  },
+  {
+   "id": "S24",
+   "name": "Shock severity, 4-point",
+   "coding": "4 = Extremely severe; 3 = Severe; 2 = Somewhat severe; 1 = Not severe"
+  },
+  {
+   "id": "S25",
+   "name": "Self-efficacy, 5-point",
+   "coding": "5 = Complete capacity; 4 = High capacity; 3 = Moderate capacity; 2 = Little capacity; 1 = No capacity"
+  },
+  {
+   "id": "S26",
+   "name": "Level rating, 5-point",
+   "coding": "5 = Very high; 4 = High; 3 = Moderate; 2 = Low; 1 = Very low"
+  },
+  {
+   "id": "S27",
+   "name": "Effectiveness, 4-point",
+   "coding": "4 = Very effective; 3 = Effective; 2 = Somewhat effective; 1 = Ineffective"
+  },
+  {
+   "id": "S28",
+   "name": "Willingness, 4-point",
+   "coding": "4 = Very willing; 3 = Moderately willing; 2 = Slightly willing; 1 = Not willing"
+  },
+  {
+   "id": "S29",
+   "name": "Perceived possibility, 5-point",
+   "coding": "5 = Very possible; 4 = Possible; 3 = Undecided; 2 = Probably not possible; 1 = Not possible"
+  },
+  {
+   "id": "S30",
+   "name": "Days in last 7, 0–7",
+   "coding": "Integer 0–7 (days the item was consumed/occurred)"
+  },
+  {
+   "id": "S31",
+   "name": "Practice tenure band",
+   "coding": "1 = Less than 1 year; 2 = 1–2 years; 3 = 3–5 years; 4 = More than 5 years"
+  },
+  {
+   "id": "S32",
+   "name": "Data-quality debrief, 4-point family",
+   "coding": "Rapport: with ease … impossible; Willingness: willingly … hard to get answers; Truthfulness: all the time … rarely (each 4 levels, enumerator-answered)"
+  },
+  {
+   "id": "S33",
+   "name": "Autonomy, 5-point",
+   "coding": "5 = Fully self-reliant; 4 = Mostly self-reliant; 3 = Equally self-reliant and dependent; 2 = Mostly dependent on others; 1 = Fully dependent on others"
+  },
+  {
+   "id": "S34",
+   "name": "Relative standing, 5-point",
+   "coding": "5 = Much higher; 4 = Higher; 3 = About the same; 2 = Lower; 1 = Much lower"
+  },
+  {
+   "id": "S35",
+   "name": "Degradation level, 4-point",
+   "coding": "4 = Severely degraded; 3 = Moderately degraded; 2 = Slightly degraded; 1 = Not degraded"
+  },
+  {
+   "id": "S36",
+   "name": "Canopy closure, 3-point",
+   "coding": "3 = Heavy; 2 = Intermediate; 1 = Low"
+  },
+  {
+   "id": "S37",
+   "name": "Condition, 3-point",
+   "coding": "3 = Good; 2 = Fair; 1 = Poor"
+  },
+  {
+   "id": "S38",
+   "name": "Intensity, 3-point",
+   "coding": "3 = High; 2 = Medium; 1 = Low"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Explainer 7 Testing and Demonstration Data</title>
+</head>
+<body>
+<main>
+<h1>Testing and Demonstration Data</h1>
+<p>How the whole chain is exercised: two test levels against live KoboToolbox, and a synthetic dataset for the dashboard</p>
+<p>submit_test_data.py · the three-form suite · generate_dashboard_dataset.py · two databases</p>
+<p><em>Pipeline explainer 7 of 7</em></p>
+<p>Survey Standardization Project — September 2026 · updated 24 November 2026 for SSV v1.4</p>
+<blockquote>
+<p>Updated for SSV v1.4: this explainer describes the original test and demonstration data. Their crosswalk rows are kept in crosswalk_v1.4.csv, so they still load into a v1.4 warehouse. The real v1.4 projects (the cassava trial and the scaling-event reports) are built and loaded by the scripts in the repository's library/examples folder, and the maintainer exercises F and G come with their own synthetic datasets.</p>
+</blockquote>
+<h2>1. The idea in one paragraph</h2>
+<p>Every stage of the pipeline was proven with data whose properties were chosen in advance. Level 1 pushes randomized submissions for the single template test form through the same OpenRosa channel Enketo uses, then syncs and inspects them — proving extraction, the spine and the views against the live hosted server. Level 2 does the same with three project-shaped forms that plant two known problems, proving the quality loop. The dashboard is then demonstrated on a synthetic dataset written directly into the warehouse — four programs, eighteen projects, five years, sixteen thousand submissions with deliberately engineered patterns — so that every presentation pitfall has a real number behind it. Two databases keep the proof and the demonstration apart.</p>
+<aside><strong>Rule of thumb:</strong> Test data must have known answers. Every generator in this repository plants something — a defect, an overlap, a decline — precisely so that the pipeline's output can be checked, not just admired.</aside>
+<h2>2. Two levels of testing against live KoboToolbox</h2>
+<table>
+
+<thead>
+<tr>
+<th></th>
+<th><strong>Level 1 — the template</strong></th>
+<th><strong>Level 2 — the three-form suite</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form(s)</td>
+<td><code>ssv_template_test.xlsx</code></td>
+<td><code>ssv_tpl_a_adoption, ssv_tpl_b_baseline, ssv_tpl_c_monitoring</code></td>
+</tr>
+<tr>
+<td>What it proves</td>
+<td>Every template feature in one instrument: all modules, cascade, consent gate, reserved codes, a repeat group (net_alters) — through API, spine and views.</td>
+<td>Forms that extend the template like real projects do, with a planted defect and a planted new concept — through the drift check and remediation.</td>
+</tr>
+<tr>
+<td>Submit</td>
+<td><code>submit_test_data.py --form t -n 10</code></td>
+<td><code>submit_test_data.py --form all   (10 per form)</code></td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Spine columns populated; v_rsp codes; 36 distinct paths; 16 alters across 10 submissions.</td>
+<td>checks.sql: check 1 returns exactly two rows; check 4 zero; check 5 three states; then remediate and re-check.</td>
+</tr>
+<tr>
+<td>Outcome (Aug 2026)</td>
+<td>10/10 accepted, 10 synced, all verifications as predicted.</td>
+<td>As predicted, including the 0 → 26 remediation effect and the report shrinking to one row.</td>
+</tr>
+</tbody>
+</table>
+<p>Both levels are documented verbatim in the <em>PoC Validation Report</em>; this explainer is about how the tools that ran them work.</p>
+<h2>3. submit_test_data.py: realistic records through the real door</h2>
+<p>The submitter does three things: generate a record with the edge cases the pipeline must handle, turn it into an XForm instance exactly as Enketo would, and POST it to the OpenRosa submission endpoint.</p>
+<h3>Records with edge cases on purpose</h3>
+<ul>
+<li><p>About 10% of research-form records refuse consent, so the consent gate and the three-state spine column are exercised.</p></li>
+<li><p>Numeric answers carry reserved codes (−98, −99) at a set rate (<code>maybe_code(value, p=0.15)</code>), so <code>ssv.num()</code> and the <code>_code</code> companions are exercised.</p></li>
+<li><p>Select-multiple answers draw a random subset of options; skip logic is honored (non-use reasons only for rare users), so never-asked NULLs occur naturally.</p></li>
+<li><p>Repeat groups have 0–3 instances, including zero, so the child view's empty-array fallback is exercised.</p></li>
+<li><p>TPL-B records carry the defect path; TPL-A records carry the unmapped new concept; TPL-C records carry no consent question and sex-disaggregated counts that satisfy total = m + f.</p></li>
+</ul>
+<h3>From a flat record to an XForm instance</h3>
+<p>Records are generated as flat slash-keyed dictionaries — the same shape the API will later return — and <code>to_xml()</code> rebuilds the nested XML the form expects: groups become nested elements, repeat instances are spliced into their parent group, and a <code>meta/instanceID</code> is added:</p>
+<blockquote>
+<pre><code>doc = (f'&lt;{form_id} id="{form_id}" version="{version}"&gt;' + emit(tree)
+       + f"&lt;meta&gt;&lt;instanceID&gt;uuid:{uuid.uuid4()}&lt;/instanceID&gt;&lt;/meta&gt;"
+       + f"&lt;/{form_id}&gt;")
+# repeat instances: &lt;frm_livestock&gt;&lt;lvstk_species&gt;goats&lt;/lvstk_species&gt;&lt;lvstk_n&gt;21&lt;/lvstk_n&gt;&lt;/frm_livestock&gt; …
+# spliced before the parent group's closing tag</code></pre>
+
+
+
+
+</blockquote>
+<p>The root element's <code>id</code> is the form identifier Kobo matches on — and on hosted KoboToolbox that must be the <strong>asset UID</strong>, supplied through <code>KOBO_ASSET_T/A/B/C</code>. The <code>version</code> attribute must match the deployed form's settings version, or the server rejects the instance.</p>
+<h3>Posting it</h3>
+<blockquote>
+<pre><code>for path in ("/submission", "/api/v1/submissions"):
+    resp = session.post(KC_URL + path,
+                        files={"xml_submission_file": ("submission.xml", xml, "text/xml")},
+                        headers={"X-OpenRosa-Version": "1.0"})
+    if resp.status_code not in (404, 410):
+        return resp.status_code
+# if every path fails, report the FIRST path's status — a 404 from /submission
+# means "form identifier not found" and must not be masked by the legacy path's 410</code></pre>
+
+
+
+
+
+
+
+</blockquote>
+<p>That comment records a real diagnostic trap from the proof of concept: with the fallback's 410 reported instead of the primary's 404, the script appeared to be hitting a retired endpoint when it was actually sending the wrong form identifier. Reporting the first path's status made the real cause visible in one run.</p>
+<aside><strong>Why not just use Enketo by hand?</strong> Ten records per form, with controlled edge-case rates and a fixed random seed, are reproducible; hand entry is not. The submitter uses the same endpoint Enketo does, so nothing about the server side is bypassed — --dry-run prints an instance for inspection without sending it.</aside>
+<h2>4. generate_dashboard_dataset.py: a warehouse that tells a story</h2>
+<p>The dashboard needs volume and structure that a dozen hand-submitted records cannot provide, and the live path had already been proven. So the generator writes API-shaped submissions directly into <code>kobo.submission</code> — as if synced — bypassing KoboToolbox, which also avoids the hosted plan's submission limits. It builds the hierarchy, one synthetic asset per project (UIDs <code>aSYN…</code>), the submissions, mock admin KPI records and a few targets, all from a fixed seed so the result is reproducible to the row.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Engineered property</strong></th>
+<th><strong>Why it is there</strong></th>
+<th><strong>Where it shows up</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 programs × 4–5 projects, staggered lifespans in 2020–2024</td>
+<td>Real portfolios start and end at different times.</td>
+<td>Coverage matrix; aligned-year comparison; project cards' year ranges</td>
+</tr>
+<tr>
+<td>Partial panel: stable respondent keys per project, with churn and growth</td>
+<td>Panels return; yearly counts are not additive.</td>
+<td>4,147 vs 1,999 ("since 2020"); persons vs interviews (530 vs 1,442)</td>
+</tr>
+<tr>
+<td>~6% of a program's respondents are in two of its projects</td>
+<td>The no-double-counting rule needs people to double-count.</td>
+<td>634 vs 632 for DEX 2023; the two named individuals</td>
+</tr>
+<tr>
+<td>Adoption grows year over year in most projects</td>
+<td>Trend lines should trend.</td>
+<td>Institution KPI 6 rising to 2,331 by 2024</td>
+</tr>
+<tr>
+<td>Program RES lags; project CSC-03 declines</td>
+<td>A dashboard must show something going wrong.</td>
+<td>RES/CSC status; CSC-03's 94 → 67; the CSC dip on the programs-compared chart</td>
+</tr>
+<tr>
+<td>Female share varies by project</td>
+<td>Percentages must not be averaged across projects.</td>
+<td>50.2 vs 50.6 for DEX 6a</td>
+</tr>
+<tr>
+<td>Mock admin metrics for all 16 admin KPIs; RES scaled down</td>
+<td>All 20 KPIs appear; the portfolio matrix is full.</td>
+<td>Portfolio matrix; admin value roll-up by agg_rule</td>
+</tr>
+</tbody>
+</table>
+<p>The overlap mechanism, because it is the one people ask about:</p>
+<blockquote>
+<pre><code>shared_pool = [f"{prog_id}-X-{i:05d}" for i in range(1, 400)]   # one pool per program
+...
+pool     = [f"{pj_id}-{i:05d}" for i in range(1, int(n_base * 1.8))]  # this project's own people
+n_shared = int(n_base * PROGRAM_OVERLAP)                                # 6% of them come from the shared pool
+keys = random.sample(pool, n_year - n_shared) + random.sample(shared_pool, n_shared)</code></pre>
+
+
+
+
+</blockquote>
+<p>A respondent key drawn from the program's shared pool can be drawn by two projects in the same year, and then <code>count(DISTINCT rsp_key)</code> at program grain counts them once while the project counts each count them. Nothing else in the pipeline knows the overlap exists — which is the point: the dedup is a property of computing at the right grain, not of special handling.</p>
+<h3>Running it</h3>
+<blockquote>
+<pre><code>export PG_DSN=postgresql://user:pass@host:5432/kpi-dashboard-db
+psql "$PG_DSN" -f schema.sql &amp;&amp; psql "$PG_DSN" -f org_schema.sql
+python3 generate_dashboard_dataset.py            # 18 projects, ~16,000 submissions, seconds
+python3 generate_dashboard_dataset.py --wipe     # removes everything named SYN-, nothing else</code></pre>
+
+
+
+</blockquote>
+<aside><strong>Never in a real communication:</strong> Every number from this dataset is invented, including the struggling program and the declining project. The API's <code>/meta</code> reports <code>isDemoData: true</code> for a warehouse that holds it, and clients must label every figure accordingly.</aside>
+<h2>5. Two databases, by design</h2>
+<table>
+
+<thead>
+<tr>
+<th><strong>Database</strong></th>
+<th><strong>Holds</strong></th>
+<th><strong>Purpose</strong></th>
+<th><strong>Rule</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kpi-db</code></td>
+<td>The proof-of-concept state: the Level 1 and Level 2 test forms as synced from live KoboToolbox, the remediation applied.</td>
+<td>The reference that proves the live path works.</td>
+<td>Frozen. Re-run checks against it; never load demo data into it.</td>
+</tr>
+<tr>
+<td><code>kpi-dashboard-db</code></td>
+<td>The same schema plus the synthetic dataset, admin metrics, targets.</td>
+<td>Dashboard development, the runbook, the API.</td>
+<td>Rebuildable at any time: <code>--wipe</code> then regenerate.</td>
+</tr>
+</tbody>
+</table>
+<p>Both are created from the same <code>schema.sql</code> and <code>org_schema.sql</code>, which is itself a test: the schema must build cleanly twice, idempotently, before anything else is trusted. The production warehouse will be a third database with real forms registered and the demo generator never run against it.</p>
+<h2>6. Reproducing the whole proof</h2>
+<ol type="1">
+<li><p>Build and validate the forms (<code>build_test_form.py</code>, <code>build_test_forms_abc.py</code>); deploy them; note the four asset UIDs.</p></li>
+<li><p>Register the assets in <code>kobo.asset</code>; export <code>KOBO_URL</code>, <code>KOBO_TOKEN</code>, <code>PG_DSN</code>, <code>KOBO_ASSET_T/A/B/C</code>.</p></li>
+<li><p>Level 1: <code>submit_test_data.py --form t -n 10</code> → <code>kobo_sync.py</code> → the verification queries in the README (spine, codes, paths, alters).</p></li>
+<li><p>Level 2: <code>submit_test_data.py --form all</code> → <code>kobo_sync.py</code> → <code>checks.sql</code> → add the remediation row → regenerate views → <code>checks.sql</code> again.</p></li>
+<li><p>Prove completeness: <code>kobo_sync.py --reconcile</code> should report every asset OK.</p></li>
+<li><p>Dashboard: in the second database, <code>generate_dashboard_dataset.py</code> → <code>dashboard_queries.sql</code> and <code>exploration_queries.sql</code> → the RUNBOOK's guided session for the team.</p></li>
+</ol>
+<p>Every expected output along the way — 10/10 accepted, exactly two unmapped rows, 0 → 26, 634 vs 632, 4,147 vs 1,999 — is stated in the README, the PoC report or the pitfalls guide, so a re-run either reproduces them or has found a regression. That is what makes this a test harness rather than a demo.</p>
+<aside><strong>End of the series.</strong> Delivery to the screen continues in the <em>KPI Dashboard API Guide</em> and the <em>Mockups Brief</em>; the rules for presenting what comes out are in <em>Data Presentation Pitfalls</em>.</aside>
+
+</main>
+</body>
+</html>

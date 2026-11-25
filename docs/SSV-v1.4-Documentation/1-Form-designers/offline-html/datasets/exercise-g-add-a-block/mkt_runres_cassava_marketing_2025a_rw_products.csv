@@ -1,0 +1,120 @@
+Product sold,Quantity sold,Unit,Price per unit (RWF),Main buyer,Where sold,Distance to point of sale (km),Transport to point of sale,How were you paid?,Days until payment received,_index,_parent_table_name,_parent_index,_submission__id,_submission__uuid
+Fresh roots,654,kg,230,Consumers at local market,Local market,0.8,Motorbike,Cash on delivery,0,1,survey,1,73401,7455682c-be63-5d86-b658-0e4ea6c74e1d
+Peels for animal feed (HQCPF),737,kg,80,Cooperative,Cooperative collection point,8.4,Bicycle,Cash on delivery,0,2,survey,1,73401,7455682c-be63-5d86-b658-0e4ea6c74e1d
+Fresh roots,13,Basin (about 25 kg),3520,Processor / factory,Processing plant,7.9,Bicycle,Cash on delivery,0,3,survey,2,73402,f90427fb-3243-5439-87b0-b91bbc1e1249
+Dried chips (makopi),4,Bag (50 kg),18650,Middleman / trader,At the farm gate,0,Buyer collected,Mobile money,3,4,survey,2,73402,f90427fb-3243-5439-87b0-b91bbc1e1249
+Dried chips (makopi),223,kg,430,Consumers at local market,Local market,5.0,Truck / pickup,Cash on delivery,0,5,survey,3,73403,4d05786f-7f84-507c-9cc8-7a7d93d30be4
+Fresh roots,243,kg,200,Cooperative,Cooperative collection point,6.3,Motorbike,Cash on delivery,0,6,survey,4,73404,e6c002aa-f0ac-5815-a4b7-fef214479eb6
+Cassava flour,97,kg,740,"Institution (school, hospital)",At the farm gate,0,Buyer collected,Cash on delivery,0,7,survey,5,73405,322c5a45-77e4-5ab5-9157-d9d009070896
+HQCF (high-quality cassava flour),444,kg,980,"Institution (school, hospital)",At the farm gate,0,Buyer collected,Cash on delivery,0,8,survey,5,73405,322c5a45-77e4-5ab5-9157-d9d009070896
+Fresh roots,90,Basin (about 25 kg),5120,Consumers at local market,Local market,4.8,Bicycle,Cash on delivery,0,9,survey,6,73406,d8cd7fd5-0c7d-5fa1-be8a-7dc08b52585c
+Cassava flour,184,kg,770,Shop / retailer,Local market,2.4,Motorbike,Cash on delivery,0,10,survey,6,73406,d8cd7fd5-0c7d-5fa1-be8a-7dc08b52585c
+Fresh roots,4,Bag (100 kg),18400,Middleman / trader,Local market,3.6,Truck / pickup,Cash on delivery,0,11,survey,7,73407,9aa8a784-ed8b-5e34-9a9e-45d37bd19c02
+Fresh roots,38,Basin (about 25 kg),4780,Consumers at local market,Local market,1.9,Motorbike,Cash on delivery,0,12,survey,8,73408,03dc79de-7e89-58f1-bb82-384527194c0c
+Fresh roots,52,Basin (about 25 kg),3800,Processor / factory,Processing plant,2.8,Bicycle,Mobile money,7,13,survey,9,73409,486db943-bd5e-52c1-9392-af1d476cced6
+Fresh roots,25,Bag (100 kg),14400,Processor / factory,Processing plant,4.6,Bicycle,Cash on delivery,0,14,survey,10,73410,407b3162-270d-5787-b779-2e6547eee986
+Fresh roots,21,Basin (about 25 kg),5280,Processor / factory,Processing plant,5.9,Motorbike,Mobile money,0,15,survey,11,73411,ac1c1740-526f-5d50-adbf-311deaf56e47
+Fresh roots,82,Basin (about 25 kg),4580,Consumers at local market,Local market,2.7,Bicycle,Cash on delivery,0,16,survey,12,73412,f9c93fa6-d417-53ab-8a47-37947a4be0be
+Fresh roots,76,Basin (about 25 kg),213,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,17,survey,14,73414,922a7302-916a-545d-b11f-fd65ff9ccb8a
+Fresh roots,96,Basin (about 25 kg),5600,Middleman / trader,Local market,3.1,Motorbike,Mobile money,30,18,survey,15,73415,18fe50b4-2884-5c85-b613-566226d166c4
+Fresh roots,2,Bag (100 kg),17600,Cooperative,Cooperative collection point,8.4,On foot / head,Cash on delivery,0,19,survey,16,73416,479c9c15-922b-5ef1-beb6-dd8de929cc78
+Fresh roots,1305,kg,200,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,20,survey,18,73418,ff44e2d6-ed04-5bf1-a000-26ae213bacd7
+Dried chips (makopi),4,Bag (50 kg),22250,Middleman / trader,Kigali market,46.8,Truck / pickup,Mobile money,14,21,survey,18,73418,ff44e2d6-ed04-5bf1-a000-26ae213bacd7
+Cassava flour,464,kg,660,Shop / retailer,Kigali market,15.8,Motorbike,Cash on delivery,0,22,survey,18,73418,ff44e2d6-ed04-5bf1-a000-26ae213bacd7
+Fresh roots,94,Basin (about 25 kg),5420,Middleman / trader,Local market,1.2,On foot / head,Cash on delivery,0,23,survey,19,73419,098db2a0-7d27-55ed-ab0d-ec6b4589f830
+Peels for animal feed (HQCPF),866,kg,50,Livestock keeper,At the farm gate,0,Buyer collected,Cash on delivery,0,24,survey,20,73420,71d49037-e214-5b63-a2c6-38c3eff52464
+Cassava flour,492,kg,700,Consumers at local market,Local market,1.8,Truck / pickup,Mobile money,14,25,survey,22,73422,8c69fc17-6d50-5301-90ba-40722fa96a2f
+Fresh roots,15,Bag (100 kg),22800,Consumers at local market,Local market,4.1,On foot / head,Mobile money,7,26,survey,23,73423,1f5cfbfa-6c1e-53b0-8269-a48cff23e05c
+Cassava flour,115,kg,610,"Institution (school, hospital)",Local market,7.1,Motorbike,Mobile money,7,27,survey,23,73423,1f5cfbfa-6c1e-53b0-8269-a48cff23e05c
+Fresh roots,8,Basin (about 25 kg),5380,Processor / factory,Processing plant,2.3,Bicycle,Cash on delivery,0,28,survey,24,73424,049246ad-050a-5e67-aed2-91c8d0ca083c
+Fresh roots,75,Basin (about 25 kg),4550,Processor / factory,Processing plant,6.1,Motorbike,Mobile money,3,29,survey,25,73425,c445a5b7-7a07-5fb2-ab57-4949fb5d957b
+Cassava flour,12,Bag (50 kg),33750,"Institution (school, hospital)",At the farm gate,0,Buyer collected,Cash on delivery,0,30,survey,25,73425,c445a5b7-7a07-5fb2-ab57-4949fb5d957b
+Fresh roots,54,Basin (about 25 kg),5120,Consumers at local market,Local market,5.7,Motorbike,Cash on delivery,0,31,survey,26,73426,db9c2ba5-362d-5073-8d48-281c25bc1d8e
+Dried chips (makopi),4,Bag (50 kg),20500,Middleman / trader,Local market,7.3,Truck / pickup,Cash on delivery,0,32,survey,26,73426,db9c2ba5-362d-5073-8d48-281c25bc1d8e
+Fresh roots,12,Bag (100 kg),18600,Middleman / trader,Local market,3.0,Bicycle,Cash on delivery,0,33,survey,29,73429,65b5cb99-7e9c-534c-b902-36b7708d537d
+Cassava flour,584,kg,840,Consumers at local market,Local market,3.3,Truck / pickup,Cash on delivery,0,34,survey,29,73429,65b5cb99-7e9c-534c-b902-36b7708d537d
+Fresh roots,11,Basin (about 25 kg),4380,Processor / factory,Processing plant,1.7,On foot / head,Cash on delivery,0,35,survey,30,73430,eae5e368-cfd0-5c29-942f-cb8a0036b8c7
+HQCF (high-quality cassava flour),173,kg,920,Processor / factory,Processing plant,7.9,Motorbike,Cash on delivery,0,36,survey,30,73430,eae5e368-cfd0-5c29-942f-cb8a0036b8c7
+Fresh roots,1731,kg,210,Cooperative,Cooperative collection point,3.4,Truck / pickup,Cash on delivery,0,37,survey,31,73431,0a9209a7-0456-53b4-82c6-b9e5e025078a
+Fresh roots,2391,kg,190,Consumers at local market,Local market,5.5,Truck / pickup,Mobile money,1,38,survey,32,73432,d44f447a-5c3e-5349-b62a-be80d7e579db
+Fresh roots,54,Basin (about 25 kg),5650,Cooperative,Cooperative collection point,1.3,Bicycle,Cash on delivery,0,39,survey,33,73433,c611a379-c92b-55e4-ad63-d9a080b49fb3
+Dried chips (makopi),178,kg,380,Consumers at local market,Local market,4.0,Truck / pickup,Mobile money,0,40,survey,33,73433,c611a379-c92b-55e4-ad63-d9a080b49fb3
+Cassava flour,597,kg,690,Shop / retailer,At the farm gate,0,Buyer collected,Cash on delivery,-,41,survey,33,73433,c611a379-c92b-55e4-ad63-d9a080b49fb3
+Fresh roots,27,Basin (about 25 kg),4080,Consumers at local market,Local market,0.5,Truck / pickup,Mobile money,1,42,survey,34,73434,80bc0e5c-be9b-5db0-bca6-993a9cac7976
+Dried chips (makopi),316,kg,440,Cooperative,Cooperative collection point,4.5,Bicycle,Mobile money,0,43,survey,34,73434,80bc0e5c-be9b-5db0-bca6-993a9cac7976
+Dried chips (makopi),4,Bag (50 kg),16850,Consumers at local market,Local market,4.4,Bicycle,Cash on delivery,0,44,survey,35,73435,28ded610-ef8d-5795-8167-4693c70379d1
+Cassava flour,284,kg,630,Consumers at local market,Local market,6.0,Bicycle,Cash on delivery,0,45,survey,35,73435,28ded610-ef8d-5795-8167-4693c70379d1
+Dried chips (makopi),9,Bag (50 kg),19950,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,46,survey,36,73436,f5eef290-47c8-5809-9299-ee622f4e28a8
+Fresh roots,660,kg,200,Cooperative,Cooperative collection point,1.6,Bicycle,Cash on delivery,0,47,survey,37,73437,b910a7e0-2f02-5d6c-93f8-45fbcc5a59bd
+Fresh roots,23,Bag (100 kg),16400,Middleman / trader,Local market,3.6,Motorbike,Cash on delivery,0,48,survey,38,73438,cf268c42-ac17-51e7-a947-8b2cd907acef
+Cassava flour,43,kg,680,Shop / retailer,Kigali market,16.8,Bicycle,Mobile money,0,49,survey,38,73438,cf268c42-ac17-51e7-a947-8b2cd907acef
+Peels for animal feed (HQCPF),138,kg,40,Feed processor,Processing plant,5.7,Truck / pickup,Paid later (credit),7,50,survey,38,73438,cf268c42-ac17-51e7-a947-8b2cd907acef
+Fresh roots,76,Basin (about 25 kg),4080,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,51,survey,39,73439,18e975ba-b76e-5579-82da-36059adacb94
+Cassava flour,2,Bag (50 kg),32100,"Institution (school, hospital)",Local market,7.9,Bicycle,Cash on delivery,0,52,survey,40,73440,d93bfe80-7708-5ffe-859b-f70330983e10
+HQCF (high-quality cassava flour),3,Bag (50 kg),44200,Cooperative,Cooperative collection point,1.1,Motorbike,Cash on delivery,0,53,survey,40,73440,d93bfe80-7708-5ffe-859b-f70330983e10
+Dried chips (makopi),4,Bag (50 kg),21500,Consumers at local market,Local market,1.0,Motorbike,Paid later (credit),7,54,survey,41,73441,bed8bfe3-de3b-5a3d-9a1c-18de2f5e3fde
+Cassava flour,448,kg,670,Shop / retailer,Local market,3.7,Truck / pickup,Mobile money,14,55,survey,42,73442,80c1f8ba-fff7-554e-8967-5dbad572d4ff
+Fresh roots,44,Basin (about 25 kg),4520,Cooperative,Cooperative collection point,1.3,On foot / head,Cash on delivery,0,56,survey,43,73443,94fab329-63fc-5ba0-9350-4541874e293b
+Fresh roots,18,Bag (100 kg),20900,Consumers at local market,Local market,1.1,On foot / head,Paid later (credit),14,57,survey,44,73444,f51f9cb0-388e-533f-a87b-6d16bad639db
+Dried chips (makopi),11,Bag (50 kg),19750,Middleman / trader,Kigali market,59.4,Motorbike,Cash on delivery,0,58,survey,44,73444,f51f9cb0-388e-533f-a87b-6d16bad639db
+Peels for animal feed (HQCPF),402,kg,60,Livestock keeper,At the farm gate,0,Buyer collected,Cash on delivery,0,59,survey,44,73444,f51f9cb0-388e-533f-a87b-6d16bad639db
+Fresh roots,84,Basin (about 25 kg),5100,Consumers at local market,Local market,5.6,On foot / head,Paid later (credit),3,60,survey,45,73445,c0f50e8d-703a-5b8c-91c6-36a5225c07b8
+Cassava flour,108,kg,730,Middleman / trader,At the farm gate,0,Buyer collected,Paid later (credit),7,61,survey,45,73445,c0f50e8d-703a-5b8c-91c6-36a5225c07b8
+Fresh roots,869,kg,150,Consumers at local market,Local market,5.8,On foot / head,Cash on delivery,0,62,survey,46,73446,034ab919-c316-58bb-bf3c-915e862ae121
+Fresh roots,22,Bag (100 kg),16800,Processor / factory,Processing plant,8.3,On foot / head,Mobile money,14,63,survey,47,73447,6361a552-cb4a-59c6-9a5b-cd2a37cffbdc
+Fresh roots,40,Basin (about 25 kg),5580,Middleman / trader,Cooperative collection point,0.7,On foot / head,Paid later (credit),3,64,survey,48,73448,dd0154d3-3df6-5cfc-81bf-be340f9dc6c0
+Cassava flour,374,kg,800,Middleman / trader,At the farm gate,0,Buyer collected,Mobile money,14,65,survey,48,73448,dd0154d3-3df6-5cfc-81bf-be340f9dc6c0
+Dried chips (makopi),172,kg,400,Middleman / trader,Local market,3.2,On foot / head,Cash on delivery,0,66,survey,49,73449,b0c202d1-f2f4-51cb-966b-45d135f4a4f3
+Fresh roots,1627,kg,220,Middleman / trader,Kigali market,8.2,On foot / head,Mobile money,0,67,survey,50,73450,3d4fc86d-f63f-5e2c-94d5-b54dd061fb67
+Cassava flour,167,kg,780,"Institution (school, hospital)",At the farm gate,0,Buyer collected,Paid later (credit),3,68,survey,50,73450,3d4fc86d-f63f-5e2c-94d5-b54dd061fb67
+Fresh roots,22,Basin (about 25 kg),4720,Consumers at local market,Local market,0.6,Bicycle,Cash on delivery,0,69,survey,51,73451,fe495598-b4c2-510d-985f-a9f153c6fe75
+Fresh roots,17,Bag (100 kg),20700,Processor / factory,Processing plant,8.1,On foot / head,Cash on delivery,0,70,survey,52,73452,98963058-e91c-554c-b6e5-400a157847a0
+Dried chips (makopi),526,kg,400,Cooperative,Cooperative collection point,8.7,On foot / head,Paid later (credit),14,71,survey,52,73452,98963058-e91c-554c-b6e5-400a157847a0
+Cassava flour,138,kg,630,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,72,survey,52,73452,98963058-e91c-554c-b6e5-400a157847a0
+Fresh roots,2492,kg,180,Consumers at local market,Local market,4.5,On foot / head,Paid later (credit),14,73,survey,53,73453,35b904ce-bf85-57d0-97db-9d19e37ed5c6
+Dried chips (makopi),2,Bag (50 kg),17200,Middleman / trader,Kigali market,44.5,Bicycle,Cash on delivery,0,74,survey,53,73453,35b904ce-bf85-57d0-97db-9d19e37ed5c6
+Fresh roots,11,Bag (100 kg),16100,Cooperative,Cooperative collection point,4.3,Motorbike,Cash on delivery,0,75,survey,55,73455,3d6ed9a1-53ef-5a9d-97ca-5bcef7189ce1
+Fresh roots,1464,kg,150,Middleman / trader,Local market,1.9,Truck / pickup,Mobile money,30,76,survey,56,73456,746730f4-7dd8-5886-99fa-05bffae2c234
+HQCF (high-quality cassava flour),4,Bag (50 kg),42400,Processor / factory,Processing plant,2.2,Motorbike,Cash on delivery,0,77,survey,57,73457,71b828f7-6cf1-5103-92da-f89845095bb5
+Peels for animal feed (HQCPF),17,Bag (50 kg),2600,Livestock keeper,Local market,6.5,Motorbike,Cash on delivery,0,78,survey,57,73457,71b828f7-6cf1-5103-92da-f89845095bb5
+Fresh roots,13,Bag (100 kg),14600,Cooperative,Cooperative collection point,8.8,Truck / pickup,Cash on delivery,0,79,survey,58,73458,cdf11f1d-4aa9-510f-b1e4-51da6cba052c
+Dried chips (makopi),11,Bag (50 kg),18800,Consumers at local market,Local market,6.2,Motorbike,Cash on delivery,0,80,survey,58,73458,cdf11f1d-4aa9-510f-b1e4-51da6cba052c
+HQCF (high-quality cassava flour),6,Bag (50 kg),47850,"Institution (school, hospital)",Local market,2.9,Bicycle,Mobile money,30,81,survey,60,73460,178cc4cd-3bcc-5f19-a7e6-6d1ca5676480
+Fresh roots,182,kg,180,Cooperative,Cooperative collection point,5.7,On foot / head,Cash on delivery,0,82,survey,61,73461,10e6d5ac-1cb5-54b1-8235-350fabd9e84d
+Dried chips (makopi),148,kg,330,Middleman / trader,At the farm gate,0,Buyer collected,Paid later (credit),14,83,survey,61,73461,10e6d5ac-1cb5-54b1-8235-350fabd9e84d
+Cassava flour,3,Bag (50 kg),35100,Consumers at local market,Local market,8.8,Truck / pickup,Mobile money,3,84,survey,61,73461,10e6d5ac-1cb5-54b1-8235-350fabd9e84d
+Dried chips (makopi),572,kg,390,Consumers at local market,Local market,7.9,On foot / head,Cash on delivery,0,85,survey,62,73462,b815f367-9371-5f14-bdbf-75fb623bf2d4
+Cassava flour,2,Bag (50 kg),31100,Consumers at local market,Local market,2.6,Truck / pickup,Mobile money,0,86,survey,62,73462,b815f367-9371-5f14-bdbf-75fb623bf2d4
+Fresh roots,77,Basin (about 25 kg),4850,Processor / factory,Processing plant,7.3,On foot / head,Paid later (credit),1,87,survey,63,73463,3d5e9f54-ee7f-54a8-b091-54d17ea9d593
+Cassava flour,174,kg,840,Shop / retailer,Kigali market,24.5,Truck / pickup,Cash on delivery,0,88,survey,63,73463,3d5e9f54-ee7f-54a8-b091-54d17ea9d593
+Fresh roots,7,Basin (about 25 kg),3700,Middleman / trader,At the farm gate,0,Buyer collected,Cash on delivery,0,89,survey,64,73464,9798051a-16e5-5270-87c4-d951ea3d0025
+Dried chips (makopi),2,Bag (50 kg),22300,Consumers at local market,Local market,8.7,On foot / head,Mobile money,30,90,survey,64,73464,9798051a-16e5-5270-87c4-d951ea3d0025
+Cassava flour,594,kg,700,"Institution (school, hospital)",Local market,8.0,Truck / pickup,Cash on delivery,0,91,survey,64,73464,9798051a-16e5-5270-87c4-d951ea3d0025
+Fresh roots,1350,kg,160,Processor / factory,Processing plant,7.9,Motorbike,Paid later (credit),7,92,survey,65,73465,55bb718c-356d-5716-9e75-cb6e8a750f0b
+Dried chips (makopi),9,Bag (50 kg),18000,Consumers at local market,Local market,2.6,On foot / head,Cash on delivery,0,93,survey,65,73465,55bb718c-356d-5716-9e75-cb6e8a750f0b
+HQCF (high-quality cassava flour),6,Bag (50 kg),41450,Processor / factory,Processing plant,3.5,Motorbike,Mobile money,0,94,survey,65,73465,55bb718c-356d-5716-9e75-cb6e8a750f0b
+Fresh roots,285,kg,190,Processor / factory,Processing plant,5.9,On foot / head,Cash on delivery,0,95,survey,66,73466,eea35470-8b95-524a-944a-7716dbc89663
+Dried chips (makopi),8,Bag (50 kg),18550,Cooperative,Cooperative collection point,4.5,On foot / head,Cash on delivery,0,96,survey,66,73466,eea35470-8b95-524a-944a-7716dbc89663
+Cassava flour,63,kg,770,Shop / retailer,Processing plant,3.7,Bicycle,Cash on delivery,0,97,survey,67,73467,a38ca777-3d2d-52c9-81cb-303bbe046d04
+Peels for animal feed (HQCPF),524,kg,80,Livestock keeper,Local market,2.4,Truck / pickup,Cash on delivery,0,98,survey,67,73467,a38ca777-3d2d-52c9-81cb-303bbe046d04
+Dried chips (makopi),9,Bag (50 kg),19750,Middleman / trader,Local market,6.9,Motorbike,Cash on delivery,0,99,survey,68,73468,505331b9-40ad-5dd9-b358-9db6f6f923e3
+Cassava flour,358,kg,720,Consumers at local market,Local market,4.5,On foot / head,Cash on delivery,0,100,survey,68,73468,505331b9-40ad-5dd9-b358-9db6f6f923e3
+Dried chips (makopi),6,Bag (50 kg),19100,Cooperative,Cooperative collection point,0.9,On foot / head,Cash on delivery,0,101,survey,69,73469,282248b6-868a-599d-ab5d-e46dcb091065
+Peels for animal feed (HQCPF),390,kg,70,Livestock keeper,Local market,7.2,Motorbike,Paid later (credit),0,102,survey,69,73469,282248b6-868a-599d-ab5d-e46dcb091065
+Dried chips (makopi),8,Bag (50 kg),19400,Middleman / trader,Local market,1.4,Motorbike,Paid later (credit),14,103,survey,70,73470,2be0861e-efcd-5c7d-ac48-bb3ca2203c7c
+Fresh roots,1506,kg,190,Cooperative,Cooperative collection point,4.5,Motorbike,Cash on delivery,0,104,survey,71,73471,a8b75674-1725-53ce-897f-1c2c0b837e80
+Dried chips (makopi),3,Bag (50 kg),19800,Middleman / trader,Local market,0.7,Motorbike,Cash on delivery,0,105,survey,71,73471,a8b75674-1725-53ce-897f-1c2c0b837e80
+Cassava flour,7,Bag (50 kg),41400,"Institution (school, hospital)",At the farm gate,0,Buyer collected,Cash on delivery,0,106,survey,71,73471,a8b75674-1725-53ce-897f-1c2c0b837e80
+HQCF (high-quality cassava flour),104,kg,860,Processor / factory,Processing plant,7.9,Motorbike,Cash on delivery,0,107,survey,71,73471,a8b75674-1725-53ce-897f-1c2c0b837e80
+Peels for animal feed (HQCPF),7,Bag (50 kg),1850,Livestock keeper,Local market,8.2,Truck / pickup,Cash on delivery,0,108,survey,71,73471,a8b75674-1725-53ce-897f-1c2c0b837e80
+Fresh roots,1561,kg,230,Cooperative,Cooperative collection point,5.8,Bicycle,Cash on delivery,0,109,survey,73,73473,5854b9e4-c7dd-5aa6-b6fe-46a96252a32c
+Dried chips (makopi),6,Bag (50 kg),17450,Cooperative,Cooperative collection point,2.2,Motorbike,Cash on delivery,0,110,survey,73,73473,5854b9e4-c7dd-5aa6-b6fe-46a96252a32c
+Peels for animal feed (HQCPF),434,kg,50,Feed processor,Processing plant,7.2,On foot / head,Cash on delivery,0,111,survey,74,73474,18445bea-eace-59bb-a23a-6044885eb3f4
+Peels for animal feed (HQCPF),470,kg,70,Livestock keeper,At the farm gate,0,Buyer collected,Cash on delivery,0,112,survey,75,73475,4aadfcea-9e65-5a50-94e8-3f6e37b60caa
+Fresh roots,21,Basin (about 25 kg),5450,Middleman / trader,Local market,3.7,Truck / pickup,Cash on delivery,0,113,survey,76,73476,0a5fe3f0-afc9-5da0-afaf-2b4ceaf78240
+Dried chips (makopi),360,kg,390,Middleman / trader,Kigali market,11.9,Truck / pickup,Cash on delivery,0,114,survey,77,73477,5a2dd726-47bb-5ba9-b887-0b1650ce3d9b
+HQCF (high-quality cassava flour),42,kg,900,"Institution (school, hospital)",Local market,6.1,On foot / head,Cash on delivery,0,115,survey,77,73477,5a2dd726-47bb-5ba9-b887-0b1650ce3d9b
+Fresh roots,85,Basin (about 25 kg),5000,Middleman / trader,At the farm gate,0,Buyer collected,Mobile money,0,116,survey,79,73479,53842453-262c-51b7-9586-e32352a0b22e
+Dried chips (makopi),5,Bag (50 kg),18200,Cooperative,Cooperative collection point,8.2,Truck / pickup,Cash on delivery,0,117,survey,79,73479,53842453-262c-51b7-9586-e32352a0b22e
+Cassava flour,10,Bag (50 kg),37550,Consumers at local market,Local market,7.0,Motorbike,Cash on delivery,0,118,survey,79,73479,53842453-262c-51b7-9586-e32352a0b22e
+Fresh roots,20,Basin (about 25 kg),4100,Consumers at local market,Local market,6.8,Motorbike,Cash on delivery,0,119,survey,80,73480,da3ddacf-c9f0-579f-97bb-d8e2160c0e8c

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise C: Translating a Questionnaire into the SSV · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#what-you-will-do"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>What you will do</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#the-source-questionnaire"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>The source questionnaire</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-1-mapping-worksheet"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 1 — Mapping worksheet</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-2-build-it-in-kobotoolbox"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 2 — Build it in KoboToolbox</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-3-check-it"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 3 — Check it</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#discussion-points-for-the-live-session"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Questions to think about</span></a></div></li>
+</ul>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Exercise</div><h1>Exercise C: Translating a Questionnaire into the SSV</h1>
+<p class="abstract">In this exercise you take a real questionnaire, written in its own words, and rebuild it from the SSV v1.4 Library: deciding for each question which vocabulary question it is, or whether it is new. It follows Parts 1–5 of <a href="guide.html"><em>Designing Forms with the SSV Library</em></a>. The <a href="exercise-c-answer-key.html">answer key</a> is on its own page, for checking your work afterwards.</p>
+<div class="hero-meta"><span>Nov 24, 2026</span><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="what-you-will-do">What you will do</h2>
+<p>Form designers are rarely given a blank page: someone hands over a questionnaire in Word, on paper or as an old Kobo form. This exercise practises turning such a questionnaire into a vocabulary form.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Map</td>
+<td>Read every source question and decide, on the worksheet: which SSV question is it, which block, or is it new?</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>2. Build</td>
+<td>Build the form in KoboToolbox from the SSV v1.4 blocks, following your worksheet</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>3. Check</td>
+<td>Compare your worksheet and form with the answer key</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The questionnaire</strong> is the ICT4BXW <strong>WhatsApp Chatbot User Survey</strong> (Rwanda): a phone interview with scaling champions and farmer promoters who use a WhatsApp chatbot to diagnose banana Xanthomonas wilt (BXW). It was written before the vocabulary existed, so its wording, answer scales and structure are its own.</p>
+<p><strong>Most of the learning is in Step 1.</strong> Take your time over it; the build is mostly mechanics from Part 4 of the guide.</p>
+<p><strong>Rules of thumb while mapping:</strong></p>
+<ul>
+<li>Look for the concept, not the words. "Did you successfully use the chatbot on your own farm?" is <code>use_ever_own</code>, whatever the wording.</li>
+<li>Check the answer options as well as the question. If the source's options differ from the vocabulary's scale, note how each source option would be recoded, or that it cannot be.</li>
+<li>Mark a question <strong>new</strong> only when no vocabulary question carries its concept.</li>
+<li>Some vocabulary questions the form needs are missing from the source (the core fields, for instance). Add them to the worksheet too.</li>
+</ul>
+<h2 id="the-source-questionnaire">The source questionnaire</h2>
+<p>The questions as written in the original Kobo form, in order. Typing slips are kept as in the original: noticing them is part of the job. Long name lists are shortened here.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question as written</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Enumerator: Please explain to the respondent that you are calling on behalf of ICT4BXW project to carry out a study and will ask a few questions that should take not more than 20 minutes of his/her time (confirm that he/she has sufficient time and battery life to complete the survey). Responses will be treated with utmost confidentiality … the respondent is free to ask any questions about this survey at any time.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td>4 enumerators' names; other</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td>Rwanda's 30 districts (Bugesera … Rwamagana)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td>List of about 140 scaling champions' names</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td>Female; Male</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number of Scaling Champion. <em>Please fill again correct MTN phone number of respondent as much as possible in oder to allow us for incentive provision at the end of interview</em></td>
+<td>text</td>
+</tr>
+<tr>
+<td>8</td>
+<td>What's your age range? <em>(read options)</em></td>
+<td>18–25 rears; 26–35; 36–45; 46–55; Over 55 years</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Did you successfully use the WhatsApp chatbot to diagnose the presence of BXW in your farm?</td>
+<td>yes; no</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Did you use WhatsApp Chatbot to conduct BXW diagnosis in Other Farms within your Village?</td>
+<td>yes; no</td>
+</tr>
+<tr>
+<td>11</td>
+<td>As a total estimate, how many times did you use the Chatbot in your farm or other farmers' banana farms since it was deployed?</td>
+<td>0–5 times; 6–10; 11–20; &gt;20 times</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Did the BXW diagnostic tool on Chatbot improve the timeliness of the diagnosis and control of BXW in your Farm? <em>(read options)</em></td>
+<td>1 No, not at all; 2 Yes, a little; 3 Yes, moderate; 4 Yes, very much</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Based on your use of Whatsapp BXW Diagnostic tool, has there been a change to your ability to identify BXW-infected Banana? <em>(read options)</em></td>
+<td>1 It got better; 2 It got worse; 3 It stayed the same</td>
+</tr>
+<tr>
+<td>14</td>
+<td>What is your rating of the overall experience with the WhatsApp chatbot? <em>(read options)</em></td>
+<td>1 very easy to use; 2 somewhat easy; 3 somewhat difficult to use; 4 Very difficult to use</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Please describe any changes you've made to how you prevent BXW since completing the Whatsapp training.</td>
+<td>I start debudding as a result of using Chatbot; Desinfecting cutting tools; Plant health banana suckers; Avoid grazzing animal in banana planation; Other</td>
+</tr>
+<tr>
+<td>16</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Please describe any changes that you've made regarding your approach for controlling BXW since completing the Whatsapp training.</td>
+<td>Single disease stem removal; Complete mat uprooting; Burying infected residues; Sterilizing farm tools; I start debudding as a result of using Chatbot; Other</td>
+</tr>
+<tr>
+<td>18</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>19</td>
+<td>To what extent do you think that the information in the Chatbot can support your household nutrition? <em>(read options)</em></td>
+<td>1 I don't think it can improve our household nutrition in any way; 2 It will slightly improve …; 3 It will significantly improve …; 4 I really don't know</td>
+</tr>
+<tr>
+<td>20</td>
+<td>To what extent do you think that the information in the Chatbot can help to increase your banana production?</td>
+<td>1 … in any way; 2 slightly; 3 greatly; 4 I really don't know</td>
+</tr>
+<tr>
+<td>21</td>
+<td>To what extent do you think that the information in the Chatbot can increase your household income? <em>(read options)</em></td>
+<td>1 … in any way; 2 slightly; 3 greatly; 4 I really don't know</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Considering that you have used both tools (i.e. App and Chatbot), what do you consider as major advantages of using the chatbot compared to BXW App?</td>
+<td>Quality of pictures and videos; Ease of access; Interactiveness with stepwise questions/guide; Stability i.e. not crashing; Detailed and easy to understand content; Others; None</td>
+</tr>
+<tr>
+<td>23</td>
+<td>What are the major limitations to your usage of the Chatbot?</td>
+<td>Limited training on Chatbot use; Chatbot stoped working at some stage of diagnosis; Internet bundles at everytime; Chatbot did not show up list of registered farmers; None; Other</td>
+</tr>
+<tr>
+<td>24</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>25</td>
+<td>In your role as a Farmer/Farmer promoter, If you have access to both BXW App and WhatsAppChatbot, which of the tools would you prefer to use for diagnosis of BXW?</td>
+<td>BXW App; WhatsApp Chatbot</td>
+</tr>
+<tr>
+<td>26</td>
+<td>… which of the tools would you prefer to use to access information about control of BXW?</td>
+<td>BXW App; WhatsApp Chatbot</td>
+</tr>
+<tr>
+<td>27</td>
+<td>In few words, state any recommendations that you think can improve usage/adoption of the Chatbot among farmer promoters</td>
+<td>Training on Chatbot use; Good working condition of Chatbot; Increase internet bundles; Engage more scaling Champions; Capable smartphone with good working condition; Other</td>
+</tr>
+<tr>
+<td>28</td>
+<td>other, Specify</td>
+<td>text</td>
+</tr>
+<tr>
+<td>29</td>
+<td><em>Thank you for your time. We will like to show our appreciation with a this 500RWF Voucher.</em></td>
+<td>(note)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment. <em>If Any comment, write it below</em></td>
+<td>text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-1-mapping-worksheet">Step 1 — Mapping worksheet</h2>
+<p>Copy this table into your own document or spreadsheet and fill in one row per source question.</p>
+<ul>
+<li><strong>SSV question:</strong> the vocabulary name, for example <code>use_ever_own</code>. Use the Library blocks and Part 2 of the guide to find it.</li>
+<li><strong>Block:</strong> the module, for example <code>07 USE</code>.</li>
+<li><strong>New?</strong> Yes only if no vocabulary question carries the concept. Give it the study code <code>cb_</code> and a name.</li>
+<li><strong>Answer options:</strong> "same", or how the source's options map onto the vocabulary's codes, or "cannot be mapped" and why.</li>
+</ul>
+<div class="tbl"><table class="worksheet">
+<thead>
+<tr>
+<th>#</th>
+<th>Source question (short)</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>New?</th>
+<th>Answer options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction script</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names of enumerator</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other, specify</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>District</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Scaling Champion's names</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gender of scaling champion</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>MTN phone number</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Age range</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Used chatbot on own farm</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Used chatbot on other farms</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Times used, in total</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Improved timeliness</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Change in ability to identify BXW</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Overall experience rating</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Changes in prevention</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Other, specify (prevention)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Changes in control</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Other, specify (control)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Can support household nutrition</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Can increase banana production</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Can increase household income</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Advantages of chatbot over App</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Major limitations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Other, specify (limitations)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Preferred tool for diagnosis</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Preferred tool for control information</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Recommendations</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Other, specify (recommendations)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>Thank-you and voucher</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Enumerator comment</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Questions the form needs that the source does not ask.</strong> List any vocabulary question you would add, and why.</p>
+<div class="tbl"><table class="worksheet">
+<thead>
+<tr>
+<th>SSV question</th>
+<th>Block</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-2-build-it-in-kobotoolbox">Step 2 — Build it in KoboToolbox</h2>
+<p>Follow Part 4 of the guide, using your worksheet as the brief.</p>
+<ol>
+<li>Create a practice project, "Practice — Chatbot user survey".</li>
+<li>Insert, in this order, every block your worksheet names. Start with ADM and RSP; end with CLS.</li>
+<li>Delete every question your worksheet does not use. Expect about 110 deletions: collapse each group when you finish it, and delete a whole group with Delete everything when the form needs none of it.</li>
+<li>Reword labels to match the source where the meaning is the same; never change a name or an answer code.</li>
+<li>Replace the placeholder lists: the enumerators, the districts (with their provinces, for <code>adm_adm1</code>), and each multi-choice list you mapped (prevention and control practices, advantages, limitations, recommendations). The source gives no enumerator names, so use Enumerator 01–04. The builder cannot fill the districts' province column: download the form as XLS, fill <code>adm1</code> for each district in the choices sheet, then use Replace form (guide, Troubleshooting). Replace bracketed words in labels too, such as [DURATION] in the phone check (20 minutes here).</li>
+<li>Where a source scale differs from the vocabulary's, keep the vocabulary's options and codes. Write the recoding on your worksheet; do not edit the scale to look like the source.</li>
+<li>Add the questions you marked new, named with <code>cb_</code>.</li>
+<li>Set the skip logic: the use questions, practices and ratings only for respondents who used the chatbot; each Other (specify) only when Other is chosen. Quickest: put <code>${use_ever_own}='yes' or ${use_ever_others}='yes'</code> on the Outcomes and Perceptions groups (the group's settings → Skip Logic) and on <code>use_count_band</code>, <code>use_freq</code> and <code>use_barrier_service</code>; the blocks already set each Other (specify).</li>
+<li>Set this phone interview's mode: give <code>adm_mode</code> the default response <code>phone</code>, so the time and battery checks appear.</li>
+</ol>
+<h2 id="step-3-check-it">Step 3 — Check it</h2>
+<ul class="tasks">
+<li><input type="checkbox" aria-label="done"><span>Preview the form as a respondent who used the chatbot and as one who did not.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Run the designer checklist in the guide's Reference section.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Compare your worksheet, row by row, with the <a href="exercise-c-answer-key.html"><strong>Answer key</strong></a>. Note each difference and whether you can defend your choice.</span></li>
+<li><input type="checkbox" aria-label="done"><span>Download your form as XLS and compare its question names with the answer key's.</span></li>
+</ul>
+<h2 id="discussion-points-for-the-live-session">Questions to think about</h2>
+<p>These are the decisions where careful designers most often choose differently. Think each one through before you compare your work with the answer key.</p>
+<ol>
+<li><strong>Age bands or years (Q8)?</strong> The source asks for age bands; the vocabulary records age in completed years (<code>rsp_age</code>). Bands can be computed from years, never the other way round. Was asking for years acceptable to this survey's respondents?</li>
+<li><strong>A scale that does not fit (Q12).</strong> The source has four levels of improvement (not at all, a little, moderate, very much); the vocabulary's S5 has three (no improvement, slightly, significantly) plus don't know. Where do "moderate" and "very much" go? What is lost by merging them?</li>
+<li><strong>"I really don't know" as an answer option (Q19–21).</strong> The vocabulary's extent scale (S4) has no don't-know option. How should an enumerator record it?</li>
+<li><strong>Reversed codes (Q14).</strong> The source codes "very easy" as 1; the vocabulary (S8) codes it as 4. If the data were joined without recoding, what would the dashboard show?</li>
+<li><strong>Limitations of what (Q23)?</strong> "Major limitations to your usage of the Chatbot" could be <code>use_barrier_service</code> (barriers to using a digital service) or <code>cmp_limitations</code> (limitations of a tool being compared). Which reading did you choose, and why does it matter for comparisons with other surveys?</li>
+<li><strong>One question per purpose (Q25–26).</strong> The vocabulary's <code>cmp_prefer_by_purpose</code> is one question per purpose. How did you name the two?</li>
+<li><strong>What the source never asked.</strong> The source has no consent question, no respondent ID and no training question. Which did you add, and which KPI would be lost without each (Part 2, Rule 4; KPI 6)?</li>
+<li><strong>The list of champions (Q5).</strong> Is a list of 140 names a respondent question, an ID, or both? What is the risk of identifying respondents only by a name chosen from a list?</li>
+</ol>
+<p><strong>Answer key, with the recodings and the questions to add:</strong> <a href="exercise-c-answer-key.html">open the answer key</a></p><nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-ab.html"><span class="pg-k">Previous</span><span class="pg-t">Exercises A and B: Build from a brief</span></a><a class="pg next" href="exercise-d.html"><span class="pg-k">Next</span><span class="pg-t">Exercise D: Cassava field-trial form</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

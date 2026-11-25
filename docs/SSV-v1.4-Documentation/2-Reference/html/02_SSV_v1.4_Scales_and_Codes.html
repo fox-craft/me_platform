@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSV v1.4 — Scales and Codes</title>
+</head>
+<body>
+<main>
+<h1>SSV v1.4 — Scales and Codes</h1><p>Nov 24, 2026</p>
+<p>Every answer scale of the Standardized Survey Vocabulary, with the codes it stores, the reserved codes, and the naming conventions for companion questions. Built from the vocabulary file, the Library blocks and the crosswalk; if this document and those files disagree, the files are right.</p>
+<h2>How codes work</h2>
+<p>A scale fixes the answer options and the value stored for each. Labels may be translated or reworded for a study; <b>codes never change</b>, and options are never removed or reordered within a 1.x version. In KoboToolbox the stored value is the choice's <i>XML value</i>. The Library blocks store the vocabulary's codes as they are, with two exceptions that follow KoboToolbox convention: S1 Yes/No is stored as <code>yes</code> / <code>no</code>, and respondent sex as <code>female</code> / <code>male</code>. The warehouse reads both forms (<code>ssv.yn()</code> accepts yes/no, 1/0 and true/false).</p>
+<h2>Reserved codes</h2>
+<p>Number questions accept three reserved codes. Enumerators use them instead of leaving a number blank or typing 0. The warehouse turns them into NULL for analysis and keeps the code in a companion <code>&lt;variable&gt;_code</code> column where the crosswalk says <code>keep_code = y</code>.</p>
+<table><thead><tr><th>Code</th><th>Meaning</th><th>Use it when</th></tr></thead><tbody>
+<tr><td><code>-97</code></td><td>Not applicable</td><td>The question does not apply to this respondent or plot.</td></tr>
+<tr><td><code>-98</code></td><td>Refused</td><td>The respondent declined to answer.</td></tr>
+<tr><td><code>-99</code></td><td>Don't know / don't recall</td><td>The respondent cannot give a value.</td></tr>
+<tr><td><code>0</code></td><td>A real zero</td><td>None, never, nothing. Not a missing value.</td></tr>
+</tbody></table>
+<h2>Companion questions</h2>
+<table><thead><tr><th>Suffix</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>_oth</code></td><td>"Other, specify" text for a list's <code>other</code> option</td><td><code>use_barrier_service_oth</code></td></tr>
+<tr><td><code>_txt</code></td><td>Typed notes</td><td>—</td></tr>
+<tr><td><code>_rec</code></td><td>Audio recording of an open answer</td><td><code>use_var_pref_rec</code></td></tr>
+<tr><td><code>_n</code></td><td>A count</td><td><code>evt_attendance_n</code></td></tr>
+<tr><td><code>_m</code>, <code>_f</code></td><td>Male and female parts of a count (total = m + f)</td><td><code>mon_reg_m</code>, <code>mon_reg_f</code></td></tr>
+<tr><td><code>_code</code></td><td>Warehouse only: the reserved code beside a numeric column</td><td><code>use_freq_code</code></td></tr>
+</tbody></table>
+<h2>Key coded lists</h2>
+<h3>adm_mode — kind of record list <code>mode</code></h3><table><thead><tr><th>Stored value</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>in_person</code></td><td>In person</td></tr>
+<tr><td><code>phone</code></td><td>Phone (CATI)</td></tr>
+<tr><td><code>online</code></td><td>Online, self-administered</td></tr>
+<tr><td><code>workshop</code></td><td>Workshop / group setting</td></tr>
+<tr><td><code>monitoring</code></td><td>Administrative monitoring (agent follow-up; consent waived)</td></tr>
+<tr><td><code>field_measurement</code></td><td>Field measurement (no respondent, e.g. a trial plot; consent waived)</td></tr>
+<tr><td><code>event_report</code></td><td>Event report (the record describes an event; participant-list consent)</td></tr>
+</tbody></table>
+<h3>rsp_sex — sex list <code>sex</code></h3><table><thead><tr><th>Stored value</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>female</code></td><td>Female</td></tr>
+<tr><td><code>male</code></td><td>Male</td></tr>
+</tbody></table>
+<p>A record whose <code>adm_mode</code> is <code>field_measurement</code> or <code>event_report</code> has no respondent; its form names the core fields it leaves out in a calculate called <code>ssv_exempt</code>.</p>
+<h2>The 40 scales</h2><table><thead><tr><th>ID</th><th>Scale</th><th>Library list</th><th>Questions using it</th></tr></thead><tbody>
+<tr><td>S1</td><td>Binary</td><td><code>yes_no</code></td><td>64</td></tr>
+<tr><td>S2</td><td>Yes / Maybe / No</td><td>—</td><td>—</td></tr>
+<tr><td>S3</td><td>Agreement, 5-point</td><td><code>s3</code></td><td>4</td></tr>
+<tr><td>S4</td><td>Extent, 6-point</td><td><code>s4</code></td><td>6</td></tr>
+<tr><td>S5</td><td>Improvement, 3-point + DK</td><td><code>s5</code></td><td>1</td></tr>
+<tr><td>S6</td><td>Direction of change, 3-point</td><td><code>s6</code></td><td>1</td></tr>
+<tr><td>S7</td><td>Change in trust/relationship, 5-point</td><td><code>s7</code></td><td>3</td></tr>
+<tr><td>S8</td><td>Ease of use, 4-point</td><td><code>s8</code></td><td>1</td></tr>
+<tr><td>S9</td><td>Frequency of use, 8-point</td><td><code>s9</code></td><td>2</td></tr>
+<tr><td>S10</td><td>Self-rating, 0–5</td><td>—</td><td>—</td></tr>
+<tr><td>S11</td><td>Service quality, 5-point</td><td><code>s11</code></td><td>4</td></tr>
+<tr><td>S12</td><td>Importance rating, 1–9</td><td>—</td><td>—</td></tr>
+<tr><td>S13</td><td>Confidence, 5-point</td><td><code>s13</code></td><td>1</td></tr>
+<tr><td>S14</td><td>Count band</td><td><code>s14</code></td><td>1</td></tr>
+<tr><td>S15</td><td>Age band</td><td>—</td><td>—</td></tr>
+<tr><td>S16</td><td>Attributed contribution band</td><td><code>s16</code></td><td>1</td></tr>
+<tr><td>S17</td><td>Income share band</td><td><code>s17</code></td><td>3</td></tr>
+<tr><td>S18</td><td>Likelihood to recommend, 6-point</td><td><code>s18</code></td><td>1</td></tr>
+<tr><td>S19</td><td>Quantity change, 5-point</td><td><code>s19</code></td><td>8</td></tr>
+<tr><td>S20</td><td>Recency, 6-band</td><td><code>s20</code></td><td>3</td></tr>
+<tr><td>S21</td><td>Battery frequency, 6-point</td><td><code>s21</code></td><td>3</td></tr>
+<tr><td>S22</td><td>Trust level, 5-point</td><td><code>s22</code></td><td>3</td></tr>
+<tr><td>S23</td><td>Similarity, 5-point</td><td>—</td><td>—</td></tr>
+<tr><td>S24</td><td>Shock severity, 4-point</td><td><code>s24</code></td><td>1</td></tr>
+<tr><td>S25</td><td>Self-efficacy, 5-point</td><td>—</td><td>—</td></tr>
+<tr><td>S26</td><td>Level rating, 5-point</td><td><code>s26</code></td><td>6</td></tr>
+<tr><td>S27</td><td>Effectiveness, 4-point</td><td><code>s27</code></td><td>1</td></tr>
+<tr><td>S28</td><td>Willingness, 4-point</td><td>—</td><td>—</td></tr>
+<tr><td>S29</td><td>Perceived possibility, 5-point</td><td><code>s29</code></td><td>1</td></tr>
+<tr><td>S30</td><td>Days in last 7, 0–7</td><td>—</td><td>—</td></tr>
+<tr><td>S31</td><td>Practice tenure band</td><td><code>s31</code></td><td>1</td></tr>
+<tr><td>S32</td><td>Data-quality debrief, 4-point family</td><td>—</td><td>—</td></tr>
+<tr><td>S33</td><td>Autonomy, 5-point</td><td><code>s33</code></td><td>1</td></tr>
+<tr><td>S34</td><td>Relative standing, 5-point</td><td>—</td><td>—</td></tr>
+<tr><td>S35</td><td>Degradation level, 4-point</td><td><code>s35</code></td><td>1</td></tr>
+<tr><td>S36</td><td>Canopy closure, 3-point</td><td><code>s36</code></td><td>1</td></tr>
+<tr><td>S37</td><td>Condition, 3-point</td><td><code>s37</code></td><td>1</td></tr>
+<tr><td>S38</td><td>Intensity, 3-point</td><td>—</td><td>—</td></tr>
+<tr><td>S39</td><td>Age band, 10-year</td><td><code>s39</code></td><td>1</td></tr>
+<tr><td>S40</td><td>Innovation readiness level, 0–9</td><td><code>s40</code></td><td>1</td></tr>
+</tbody></table>
+<h3>S1 Binary list <code>yes_no</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>Yes</td><td><code>yes</code></td></tr>
+<tr><td><code>0</code></td><td>No</td><td><code>no</code></td></tr>
+</tbody></table>
+<p>Used by: <code>adm_cati_time_ok</code>, <code>adm_cati_battery_ok</code>, <code>adm_consent</code>, <code>adm_consent_record</code>, <code>adm_consent_undstd</code>, <code>adm_eligible</code>, <code>rsp_verify</code>, <code>rsp_prior_contact</code>, <code>rsp_group_member</code>, <code>rsp_recontact</code>, <code>rsp_recontact_sms</code>, <code>pro_org_model</code>, <code>pro_work_phone</code>, <code>pro_referral_ok</code>, <code>tec_phone_own</code>, <code>tec_phone_access</code>, <code>tec_airtime_1w</code>, <code>tec_net_data_use</code>, <code>tec_net_data</code>, <code>tec_app_functional</code>, <code>kno_problem_seen_12m</code>, <code>kno_3y</code>, <code>kno_shared_symptoms_12m</code>, <code>kno_shared_control_12m</code>, <code>kno_media</code>, <code>kno_event_aware</code>, <code>exp_registered</code>, <code>exp_visited</code>, <code>exp_accompanied</code>, <code>exp_video_shown</code>, <code>exp_support_12m</code>, <code>use_ever_own</code>, <code>use_ever_others</code>, <code>use_intent</code>, <code>use_adherence</code>, <code>per_wtp</code>, <code>per_price_fair</code>, <code>per_motiv_continue</code>, <code>out_skills_applied</code>, <code>eco_income_nonfarm</code>, <code>eco_credit</code>, <code>nds_useful</code>, <code>nds_more</code>, <code>nds_reach_known</code>, <code>nds_reach_est</code>, <code>nds_support_adeq</code>, <code>cls_incentive_confirm</code>, <code>cls_sup_checked</code>, <code>cls_recruit_partner</code>, <code>cls_recruit_train</code>, <code>hhd_head</code>, <code>mon_reg_2w</code>, <code>mon_cascade</code>, <code>mon_peer_share</code>, <code>mon_issue_open</code>, <code>mon_issue_resolved</code>, <code>trl_hv_rot</code>, <code>trl_pd_any</code>, <code>evt_collab</code>, <code>evt_list_consent</code>, <code>adm_anon</code>, <code>adm_audio</code>, <code>kno_pvam_aware</code>, <code>kno_health_benefit</code></p>
+<h3>S2 Yes / Maybe / No</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>2</code></td><td>Yes</td></tr>
+<tr><td><code>1</code></td><td>Maybe/It is possible</td></tr>
+<tr><td><code>0</code></td><td>No</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S3 Agreement, 5-point list <code>s3</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Strongly agree</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Agree</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Neither</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Disagree</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Strongly disagree</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_info_sharing</code>, <code>per_channel_role</code>, <code>per_decision_right</code>, <code>per_future_adopt</code></p>
+<h3>S4 Extent, 6-point list <code>s4</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very high extent</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>High extent</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Moderate</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Low extent</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Very low extent</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Not at all</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_useful_ext</code>, <code>out_impact_production</code>, <code>out_impact_nutrition</code>, <code>out_impact_income</code>, <code>out_impact_food</code>, <code>out_impact_othercrops</code></p>
+<h3>S5 Improvement, 3-point + DK list <code>s5</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>2</code></td><td>Improved significantly</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Improved slightly</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>No improvement</td><td><code>0</code></td></tr>
+<tr><td><code>-99</code></td><td>Don't know</td><td><code>-99</code></td></tr>
+</tbody></table>
+<p>Used by: <code>out_timeliness</code></p>
+<h3>S6 Direction of change, 3-point list <code>s6</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>2</code></td><td>Got better</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Stayed the same</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Got worse</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>out_ability_change</code></p>
+<h3>S7 Change in trust/relationship, 5-point list <code>s7</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Increased a lot</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Increased somewhat</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>No change</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Decreased somewhat</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Decreased a lot</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_trust_change</code>, <code>per_trust_role</code>, <code>per_rel_change</code></p>
+<h3>S8 Ease of use, 4-point list <code>s8</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>Very easy</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Somewhat easy</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Somewhat difficult</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Very difficult</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_ease</code></p>
+<h3>S9 Frequency of use, 8-point list <code>s9</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>7</code></td><td>Daily</td><td><code>7</code></td></tr>
+<tr><td><code>6</code></td><td>≥3 days/week</td><td><code>6</code></td></tr>
+<tr><td><code>5</code></td><td>Weekly</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Every two weeks</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Monthly</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Rarely</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Very rarely</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Never</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>use_freq</code>, <code>nds_freq_needed</code></p>
+<h3>S10 Self-rating, 0–5</h3>
+<p>Integer 0 (lowest) to 5 (highest)</p>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S11 Service quality, 5-point list <code>s11</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very good, always works</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Good, mostly works</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Fair, sometimes fails</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Poor, often fails</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Very poor, almost never works</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>tec_net_voice</code>, <code>tec_net_data_use_quality</code>, <code>tec_net_data_quality</code>, <code>tec_electricity_rating</code></p>
+<h3>S12 Importance rating, 1–9</h3>
+<p>Integer 1 (least important) to 9 (most important); each element is rated directly, as in the UG questionnaire, not compared pairwise (AHP)</p>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S13 Confidence, 5-point list <code>s13</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very confident</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Confident</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Somewhat confident</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Slightly confident</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Not at all confident</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_conf_advice</code></p>
+<h3>S14 Count band list <code>s14</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>0–5</td><td><code>1</code></td></tr>
+<tr><td><code>2</code></td><td>6–10</td><td><code>2</code></td></tr>
+<tr><td><code>3</code></td><td>11–20</td><td><code>3</code></td></tr>
+<tr><td><code>4</code></td><td>&gt;20 times</td><td><code>4</code></td></tr>
+</tbody></table>
+<p>Used by: <code>use_count_band</code></p>
+<h3>S15 Age band</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>0</code></td><td>Under 18 (only where eligibility allows, e.g., 16–17)</td></tr>
+<tr><td><code>1</code></td><td>18–25</td></tr>
+<tr><td><code>2</code></td><td>26–35</td></tr>
+<tr><td><code>3</code></td><td>36–45</td></tr>
+<tr><td><code>4</code></td><td>46–55</td></tr>
+<tr><td><code>5</code></td><td>&gt;55</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S16 Attributed contribution band list <code>s16</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>81–100%</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>51–80%</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>50%</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>1–49%</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>0%</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>out_contrib_pct</code></p>
+<h3>S17 Income share band list <code>s17</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>0</code></td><td>0%</td><td><code>0</code></td></tr>
+<tr><td><code>1</code></td><td>1–10%</td><td><code>1</code></td></tr>
+<tr><td><code>2</code></td><td>11–40%</td><td><code>2</code></td></tr>
+<tr><td><code>3</code></td><td>41–60%</td><td><code>3</code></td></tr>
+<tr><td><code>4</code></td><td>61–90%</td><td><code>4</code></td></tr>
+<tr><td><code>5</code></td><td>91–100%</td><td><code>5</code></td></tr>
+<tr><td><code>-99</code></td><td>Don't know</td><td><code></code></td></tr>
+</tbody></table>
+<p>Used by: <code>eco_share_ag_12m</code>, <code>eco_share_nonag_12m</code>, <code>use_pvam_share</code></p>
+<h3>S18 Likelihood to recommend, 6-point list <code>s18</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Would tell them immediately</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Would tell them</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Might or might not</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Probably not</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Could not</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Definitely not</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>cmp_recommend</code></p>
+<h3>S19 Quantity change, 5-point list <code>s19</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Greatly increased</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Somewhat increased</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>No change</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Somewhat decreased</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Greatly decreased</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_knowledge_change</code>, <code>out_change</code>, <code>res_ability_now</code>, <code>res_ability_next</code>, <code>env_land_change</code>, <code>env_forest</code>, <code>env_energy_change</code>, <code>env_drivers_change</code></p>
+<h3>S20 Recency, 6-band list <code>s20</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Within the last month</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>1 to under 3 months ago</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>3 to under 6 months ago</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>6 to under 12 months ago</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>12 months or more ago</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Never</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>pro_given_training_recency</code>, <code>exp_training_recency</code>, <code>use_last</code></p>
+<h3>S21 Battery frequency, 6-point list <code>s21</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Daily or almost daily</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>A few times a week</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>About once a week</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>About once a month</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Less than monthly</td><td><code>1</code></td></tr>
+<tr><td><code>0</code></td><td>Never</td><td><code>0</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_report_norm</code>, <code>fsn_maize_freq</code>, <code>alter_freq</code></p>
+<h3>S22 Trust level, 5-point list <code>s22</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Completely</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Mostly</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Moderately</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Slightly</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Not at all</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_trust_level</code>, <code>alter_trust</code>, <code>net_alter_percep</code></p>
+<h3>S23 Similarity, 5-point</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very similar</td></tr>
+<tr><td><code>4</code></td><td>Somewhat similar</td></tr>
+<tr><td><code>3</code></td><td>Neither</td></tr>
+<tr><td><code>2</code></td><td>Somewhat different</td></tr>
+<tr><td><code>1</code></td><td>Very different</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S24 Shock severity, 4-point list <code>s24</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>Extremely severe</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Severe</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Somewhat severe</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Not severe</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>res_severity</code></p>
+<h3>S25 Self-efficacy, 5-point</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Complete capacity</td></tr>
+<tr><td><code>4</code></td><td>High capacity</td></tr>
+<tr><td><code>3</code></td><td>Moderate capacity</td></tr>
+<tr><td><code>2</code></td><td>Little capacity</td></tr>
+<tr><td><code>1</code></td><td>No capacity</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S26 Level rating, 5-point list <code>s26</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very high</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>High</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Moderate</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Low</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Very low</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>tec_skill_self</code>, <code>kno_self_level</code>, <code>mon_rated_ability</code>, <code>pd_disease_level</code>, <code>pd_pest_level</code>, <code>kno_farmer_aware</code></p>
+<h3>S27 Effectiveness, 4-point list <code>s27</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>Very effective</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Effective</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Somewhat effective</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Ineffective</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>env_response_effect</code></p>
+<h3>S28 Willingness, 4-point</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>Very willing</td></tr>
+<tr><td><code>3</code></td><td>Moderately willing</td></tr>
+<tr><td><code>2</code></td><td>Slightly willing</td></tr>
+<tr><td><code>1</code></td><td>Not willing</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S29 Perceived possibility, 5-point list <code>s29</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Very possible</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Possible</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Undecided</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Probably not possible</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Not possible</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_report_willing</code></p>
+<h3>S30 Days in last 7, 0–7</h3>
+<p>Integer 0–7 (days the item was consumed/occurred)</p>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S31 Practice tenure band list <code>s31</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>Less than 1 year</td><td><code>1</code></td></tr>
+<tr><td><code>2</code></td><td>1–2 years</td><td><code>2</code></td></tr>
+<tr><td><code>3</code></td><td>3–5 years</td><td><code>3</code></td></tr>
+<tr><td><code>4</code></td><td>More than 5 years</td><td><code>4</code></td></tr>
+</tbody></table>
+<p>Used by: <code>use_duration</code></p>
+<h3>S32 Data-quality debrief, 4-point family</h3>
+<p>Rapport: with ease … impossible; Willingness: willingly … hard to get answers; Truthfulness: all the time … rarely (each 4 levels, enumerator-answered)</p>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S33 Autonomy, 5-point list <code>s33</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Fully self-reliant</td><td><code>5</code></td></tr>
+<tr><td><code>4</code></td><td>Mostly self-reliant</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Equally self-reliant and dependent</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Mostly dependent on others</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Fully dependent on others</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>per_autonomy</code></p>
+<h3>S34 Relative standing, 5-point</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>5</code></td><td>Much higher</td></tr>
+<tr><td><code>4</code></td><td>Higher</td></tr>
+<tr><td><code>3</code></td><td>About the same</td></tr>
+<tr><td><code>2</code></td><td>Lower</td></tr>
+<tr><td><code>1</code></td><td>Much lower</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S35 Degradation level, 4-point list <code>s35</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>4</code></td><td>Severely degraded</td><td><code>4</code></td></tr>
+<tr><td><code>3</code></td><td>Moderately degraded</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Slightly degraded</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Not degraded</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>env_land_status</code></p>
+<h3>S36 Canopy closure, 3-point list <code>s36</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>3</code></td><td>Heavy</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Intermediate</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Low</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>plt_canopy</code></p>
+<h3>S37 Condition, 3-point list <code>s37</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>3</code></td><td>Good</td><td><code>3</code></td></tr>
+<tr><td><code>2</code></td><td>Fair</td><td><code>2</code></td></tr>
+<tr><td><code>1</code></td><td>Poor</td><td><code>1</code></td></tr>
+</tbody></table>
+<p>Used by: <code>plt_mgmt</code></p>
+<h3>S38 Intensity, 3-point</h3>
+<table><thead><tr><th>Code</th><th>Label</th></tr></thead><tbody>
+<tr><td><code>3</code></td><td>High</td></tr>
+<tr><td><code>2</code></td><td>Medium</td></tr>
+<tr><td><code>1</code></td><td>Low</td></tr>
+</tbody></table>
+<p>No choice list in the Library blocks: an integer question, or a scale the study builds into its own design.</p>
+<h3>S39 Age band, 10-year list <code>s39</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>15–24</td><td><code>1</code></td></tr>
+<tr><td><code>2</code></td><td>25–34</td><td><code>2</code></td></tr>
+<tr><td><code>3</code></td><td>35–44</td><td><code>3</code></td></tr>
+<tr><td><code>4</code></td><td>45–54</td><td><code>4</code></td></tr>
+<tr><td><code>5</code></td><td>55–64</td><td><code>5</code></td></tr>
+<tr><td><code>6</code></td><td>65 and over</td><td><code>6</code></td></tr>
+</tbody></table>
+<p>Used by: <code>rsp_age_band</code></p>
+<h3>S40 Innovation readiness level, 0–9 list <code>s40</code></h3>
+<table><thead><tr><th>Code</th><th>Label</th><th>Stored in Kobo as</th></tr></thead><tbody>
+<tr><td><code>0</code></td><td>Idea</td><td><code>0</code></td></tr>
+<tr><td><code>1</code></td><td>Basic research</td><td><code>1</code></td></tr>
+<tr><td><code>2</code></td><td>Formulation</td><td><code>2</code></td></tr>
+<tr><td><code>3</code></td><td>Proof of concept</td><td><code>3</code></td></tr>
+<tr><td><code>4</code></td><td>Controlled testing</td><td><code>4</code></td></tr>
+<tr><td><code>5</code></td><td>Model / early prototype</td><td><code>5</code></td></tr>
+<tr><td><code>6</code></td><td>Semi-controlled testing</td><td><code>6</code></td></tr>
+<tr><td><code>7</code></td><td>Prototype</td><td><code>7</code></td></tr>
+<tr><td><code>8</code></td><td>Uncontrolled testing</td><td><code>8</code></td></tr>
+<tr><td><code>9</code></td><td>Proven innovation</td><td><code>9</code></td></tr>
+</tbody></table>
+<p>Used by: <code>inv_readiness</code></p>
+</main>
+</body>
+</html>

@@ -135,6 +135,8 @@ services:
       - APP_PUBLIC_SCHEME=${PUBLIC_SCHEME:-http}
       # KoboToolbox in the app launcher (data collection)
       - KOBO_URL=${KOBO_URL:-}
+      # the documentation site (a path of this host, via the gateway) in the app launcher
+      - DOCS_URL=${PUBLIC_SCHEME:-http}://app.${BASE_DOMAIN:-me.test}/guides/
     depends_on:
       - meapi
     networks:
@@ -165,6 +167,17 @@ services:
           - formbuilder.${BASE_DOMAIN:-me.test}
           - kc.${BASE_DOMAIN:-me.test}
           - ee.${BASE_DOMAIN:-me.test}
+
+  # --- DOCUMENTATION (Zensical/MkDocs static site, served by the gateway at app.<BASE_DOMAIN>/guides/) ---
+  docs:
+    build:
+      context: .
+      dockerfile: documentation/Dockerfile
+    image: me-docs:latest
+    container_name: me-docs
+    restart: unless-stopped
+    networks:
+      - me-network
 
   ofelia:
     image: mcuadros/ofelia:latest

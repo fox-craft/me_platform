@@ -1,0 +1,455 @@
+{
+ "name": "SSV v1.2 · 16 FRM — Farm profile and production",
+ "module": "FRM",
+ "order": 16,
+ "prefix": "frm_",
+ "description": "Standardized Survey Vocabulary v1.2, Module FRM (Farm profile and production). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/16_ssv_frm_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "frm_land · Land tenure decomposition: area owned / leased in / leased out / cult…",
+   "variables": [
+    "frm_land"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "decimal",
+     "name": "frm_land",
+     "label::English (en)": "Land tenure decomposition: area owned / leased in / leased out / cultivated / other use (value + unit)",
+     "hint::English (en)": "Sources: AOS, ICT, RED, TR2, GST, RDE.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "question",
+   "name": "frm_land_unit · Unit",
+   "variables": [
+    "frm_land_unit"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_one frm_land_unit",
+     "name": "frm_land_unit",
+     "label::English (en)": "Unit"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_land_unit",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_land_unit",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_land_unit",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_land_unit",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_crops · Crop portfolio (multi from the standard crop list) and main crops (to…",
+   "variables": [
+    "frm_crops"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_crops",
+     "name": "frm_crops",
+     "label::English (en)": "Crop portfolio (multi from the standard crop list) and main crops (top 5)",
+     "hint::English (en)": "Sources: FBL, AOS, ICT, RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_crops",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_crops",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_crops",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_area_yield · [DESIGN REQUIRED] Per focal crop: area under crop; yield per season (kg, unit…",
+   "variables": [
+    "frm_area_yield"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "frm_area_yield_design",
+     "label::English (en)": "[DESIGN REQUIRED] frm_area_yield: Per focal crop: area under crop; yield per season (kg, unit-converted)",
+     "hint::English (en)": "Response set: Value + unit grid. Build this structure per study, keeping the 'frm_area_yield' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "frm_varieties · Named varieties/cultivars grown per crop type (study codelists + othe…",
+   "variables": [
+    "frm_varieties",
+    "frm_varieties_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_varieties",
+     "name": "frm_varieties",
+     "label::English (en)": "Named varieties/cultivars grown per crop type (study codelists + other)",
+     "hint::English (en)": "Sources: FBL, ICT."
+    },
+    {
+     "type": "text",
+     "name": "frm_varieties_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "selected(${frm_varieties}, 'other')"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_varieties",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_varieties",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_varieties",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_varieties",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_typology · Producer typology for the focal crop (none / homestead / subsistence…",
+   "variables": [
+    "frm_typology"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_one frm_typology",
+     "name": "frm_typology",
+     "label::English (en)": "Producer typology for the focal crop (none / homestead / subsistence / semi-commercial / commercial)",
+     "hint::English (en)": "Sources: FPB."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_typology",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_typology",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_typology",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "block",
+   "name": "frm_livestock_n · How many? (frm_livestock_n)",
+   "variables": [
+    "frm_livestock_n",
+    "frm_livestock",
+    "lvstk_species",
+    "lvstk_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "frm_livestock_n",
+     "label::English (en)": "How many? (frm_livestock_n)",
+     "constraint": ". = -97 or . = -98 or . = -99 or (. >= 0 and . <= 10)",
+     "constraint_message::English (en)": "0-10"
+    },
+    {
+     "type": "begin_repeat",
+     "name": "frm_livestock",
+     "label::English (en)": "Frm livestock",
+     "repeat_count": "${frm_livestock_n}"
+    },
+    {
+     "type": "select_one lvstk_species",
+     "name": "lvstk_species",
+     "label::English (en)": "Livestock species"
+    },
+    {
+     "type": "integer",
+     "name": "lvstk_n",
+     "label::English (en)": "Head count for species",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    },
+    {
+     "type": "end_repeat"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "lvstk_species",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "lvstk_species",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "lvstk_species",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "lvstk_species",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_inputs · Input use (fertilizers, manure, compost, pesticides, improved seed, n…",
+   "variables": [
+    "frm_inputs"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_inputs",
+     "name": "frm_inputs",
+     "label::English (en)": "Input use (fertilizers, manure, compost, pesticides, improved seed, none)",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_inputs",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_inputs",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_inputs",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_labor_src · Farm labor sources (household members, exchange labor, hired workers)",
+   "variables": [
+    "frm_labor_src"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_labor_src",
+     "name": "frm_labor_src",
+     "label::English (en)": "Farm labor sources (household members, exchange labor, hired workers)",
+     "hint::English (en)": "Sources: FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_labor_src",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_labor_src",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_labor_src",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_seed_system · Planting-material source and exchange: bought/received/gave, channel…",
+   "variables": [
+    "frm_seed_system"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_seed_system",
+     "name": "frm_seed_system",
+     "label::English (en)": "Planting-material source and exchange: bought/received/gave, channel (farmers, multipliers, NGO, government)",
+     "hint::English (en)": "Sources: FBL, RED."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_seed_system",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_seed_system",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_seed_system",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_system · Cropping system (monocrop / intercrop) and seasons cultivated per yea…",
+   "variables": [
+    "frm_system"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm"
+   ],
+   "survey": [
+    {
+     "type": "select_multiple frm_system",
+     "name": "frm_system",
+     "label::English (en)": "Cropping system (monocrop / intercrop) and seasons cultivated per year; intercrops with focal crop",
+     "hint::English (en)": "Sources: RED, FBL."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "frm_system",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_system",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "frm_system",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "frm_trees · [DESIGN REQUIRED] On-farm tree roster: species, count, benefits, establishmen…",
+   "variables": [
+    "frm_trees"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-frm",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "frm_trees_design",
+     "label::English (en)": "[DESIGN REQUIRED] frm_trees: On-farm tree roster: species, count, benefits, establishment mode, management (pruning type, regularity)",
+     "hint::English (en)": "Response set: Repeat group. Build this structure per study, keeping the 'frm_trees' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

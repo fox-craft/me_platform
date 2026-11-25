@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise G: Adding a Block · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#what-you-will-do"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>What you will do</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#the-data"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>The data</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#the-source-questionnaire"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>The source questionnaire</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-1-sort"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 1 — Sort the questions</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-2-make-the-case"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 2 — Make the case for a block</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-3-design"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 3 — Design the block</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#step-4-map-and-check"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Step 4 — Map and check</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#questions-to-think-about"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Questions to think about</span></a></div></li>
+</ul>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Exercise</div><h1>Exercise G: Adding a Block</h1>
+<p class="abstract">A cassava marketing survey asks, product by product, what was sold, to whom, at what price and how it was paid. No module covers sales. Decide whether it is a new block, then design it and map the data. Do <a href="exercise-f.html">Exercise F</a> first. The <a href="exercise-g-answer-key.html">answer key</a> is on its own page.</p>
+<div class="hero-meta"><span>Nov 24, 2026</span><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="what-you-will-do">What you will do</h2>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>What you do</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1. Sort</td><td>Each question: already in the vocabulary, an extension, or new</td><td>25 min</td></tr>
+<tr><td>2. Make the case</td><td>One topic, recurring, fitting no module: code, prefix, number</td><td>10 min</td></tr>
+<tr><td>3. Design</td><td>Names, types, lists, the repeat, quantities and prices</td><td>45 min</td></tr>
+<tr><td>4. Map and check</td><td>Crosswalk, migration, data problems, KPIs</td><td>30 min</td></tr>
+</tbody></table></div>
+<blockquote class="aside"><p class="aside-k">Practice data</p><p>The survey and its records are invented, with realistic districts, products, units and prices (Rwandan francs, 2025). A marketing block is not proposed for v1.5: among the 21 source questionnaires, only one asks how produce is sold. The exercise practises the decisions.</p></blockquote>
+<h2 id="the-data">The data</h2>
+<p>RUNRES Phase II surveyed 80 cassava farmer-processors in Kamonyi, Ruhango and Muhanga (Southern Province, Rwanda) after Season 2025A. Files, in <code>datasets/exercise-g-add-a-block/</code>:</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What it is</th><th>Rows</th></tr></thead>
+<tbody>
+<tr><td><a href="datasets/exercise-g-add-a-block/mkt_runres_cassava_marketing_2025a_rw.csv"><code>mkt_runres_cassava_marketing_2025a_rw.csv</code></a></td><td>One row per interview</td><td>80</td></tr>
+<tr><td><a href="datasets/exercise-g-add-a-block/mkt_runres_cassava_marketing_2025a_rw_products.csv"><code>mkt_runres_cassava_marketing_2025a_rw_products.csv</code></a></td><td>One row per product sold (the repeat), linked by <code>_parent_index</code></td><td>119</td></tr>
+</tbody></table></div>
+<h2 id="the-source-questionnaire">The source questionnaire</h2>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Question as asked</th><th>Answers</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Consent obtained?</td><td>Yes / No</td></tr>
+<tr><td>2</td><td>District; Sector</td><td>Kamonyi, Ruhango, Muhanga; their sectors</td></tr>
+<tr><td>3</td><td>Respondent name; Sex; Age; Phone number; RUNRES farmer ID</td><td></td></tr>
+<tr><td>4</td><td>Member of a cassava cooperative?</td><td>Yes / No</td></tr>
+<tr><td>5</td><td>Did you sell any cassava or cassava products in Season 2025A?</td><td>Yes / No</td></tr>
+<tr><td>6</td><td>How many different products did you sell?</td><td>Number</td></tr>
+<tr><td>7</td><td>How do you store cassava products before selling?</td><td>Sacks in the house; Raised platform / granary; Left in the ground until sold; Cooperative store</td></tr>
+<tr><td>8</td><td>About how much of your cassava harvest was lost after harvest (rotting, pests, theft)?</td><td>None; Less than a quarter; About a quarter; About half; More than half</td></tr>
+<tr><td>9</td><td>Main problems in selling cassava (select all)</td><td>Low prices; No buyers nearby; High transport cost; Poor roads; Product rejected for quality; Late payment; Other (specify)</td></tr>
+<tr><td>10</td><td>Where do you get price information? (select all)</td><td>Radio; Phone call / SMS; Other farmers; Traders; Cooperative; Visiting the market</td></tr>
+<tr><td>11</td><td>Do you have a written or verbal agreement with any buyer for next season?</td><td>Written contract; Verbal agreement; No agreement</td></tr>
+<tr><td colspan="3"><strong>For each product sold</strong></td></tr>
+<tr><td>12</td><td>Product sold</td><td>Fresh roots; Dried chips (makopi); Cassava flour; HQCF; Peels for animal feed (HQCPF)</td></tr>
+<tr><td>13</td><td>Quantity sold; Unit</td><td>Number; kg, Basin (about 25 kg), Bag (50 kg), Bag (100 kg)</td></tr>
+<tr><td>14</td><td>Price per unit (RWF)</td><td>Number</td></tr>
+<tr><td>15</td><td>Main buyer</td><td>Middleman / trader; Consumers at local market; Processor / factory; Cooperative; Institution (school, hospital); Shop / retailer; Livestock keeper; Feed processor</td></tr>
+<tr><td>16</td><td>Where sold</td><td>At the farm gate; Local market; Cooperative collection point; Processing plant; Kigali market</td></tr>
+<tr><td>17</td><td>Distance to point of sale (km)</td><td>Number</td></tr>
+<tr><td>18</td><td>Transport to point of sale</td><td>On foot / head; Bicycle; Motorbike; Truck / pickup; Buyer collected</td></tr>
+<tr><td>19</td><td>How were you paid?</td><td>Cash on delivery; Mobile money; Paid later (credit)</td></tr>
+<tr><td>20</td><td>Days until payment received</td><td>Number</td></tr>
+</tbody></table></div>
+<h2 id="step-1-sort">Step 1 — Sort the questions</h2>
+<p>For each question: the vocabulary variable it already is, an extension of an existing module, or new. Check 1–4 against ADM and RSP, 7–8 against FRM and ECO, and the price questions against <code>eco_rev_product_12m</code> and <code>per_price_fair</code>.</p>
+<h2 id="step-2-make-the-case">Step 2 — Make the case for a block</h2>
+<p>Show that the new questions are one topic, that it would recur, and that no module fits. Give the block a three-letter code, a prefix that clashes with none of the 26, and its number. Say what evidence you would want before building it for real.</p>
+<h2 id="step-3-design">Step 3 — Design the block</h2>
+<ul>
+<li>Name every variable (Rules 1–2), choose types, write the answer lists, and mark each list vocabulary or study.</li>
+<li>Design the repeat for sales. Name it.</li>
+<li>Quantities and prices: how does "12 basins at 4,500 RWF" become kilograms and a price per kg, when a basin is 25 kg in one place and 20 kg in another? Look at how <code>frm_land</code> and <code>plt_area</code> handle a value and its unit.</li>
+<li>Core fields: check all four against this survey.</li>
+<li>Which notes ([DESIGN REQUIRED], [PATTERN]) should the block carry for designers?</li>
+</ul>
+<h2 id="step-4-map-and-check">Step 4 — Map and check</h2>
+<ul>
+<li>Can any of the export be aliased, or must it be migrated? Sketch the crosswalk rows for the repeat.</li>
+<li>List the data problems you would raise before loading. One of them would distort the price per kg.</li>
+<li>Which KPI could use the block? What new indicator would it make possible?</li>
+</ul>
+<h2 id="questions-to-think-about">Questions to think about</h2>
+<ul>
+<li><strong>Season or year?</strong> <code>eco_rev_product_12m</code> is revenue over 12 months; the survey asks about one season. Can one be derived from the other? Should the block ask revenue at all?</li>
+<li><strong>A count beside a repeat.</strong> Question 6 asks how many products were sold, and the repeat lists them. What happens when they disagree?</li>
+<li><strong>Innovations in sales.</strong> Peels sold for animal feed (HQCPF) are an innovation in INV. What could a sale of peels tell KPI 12 (innovations taken on)?</li>
+<li><strong>Mobile money again.</strong> How does the payment question here relate to <code>cb_mm_paid_produce</code> in Exercise F?</li>
+</ul>
+<p>Answer key: <a href="exercise-g-answer-key.html">open the answer key</a>.</p>
+<nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-f.html"><span class="pg-k">Previous</span><span class="pg-t">Exercise F: Extend a block</span></a><a class="pg next" href="exercise-f-answer-key.html"><span class="pg-k">Next</span><span class="pg-t">Exercise F: Answer key</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>

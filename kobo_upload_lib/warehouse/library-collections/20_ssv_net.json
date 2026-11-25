@@ -1,0 +1,289 @@
+{
+ "name": "SSV v1.2 · 20 NET — Social network elicitation",
+ "module": "NET",
+ "order": 20,
+ "prefix": "net_",
+ "description": "Standardized Survey Vocabulary v1.2, Module NET (Social network elicitation). One library item per variable; items whose questions depend on each other are kept together as a block. Generated from library-blocks/20_ssv_net_block.xlsx.",
+ "items": [
+  {
+   "kind": "question",
+   "name": "net_gen_n · Name generator: number of people with whom [SUBJECT] was discussed /…",
+   "variables": [
+    "net_gen_n"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-net"
+   ],
+   "survey": [
+    {
+     "type": "integer",
+     "name": "net_gen_n",
+     "label::English (en)": "Name generator: number of people with whom [SUBJECT] was discussed / to whom advice was given, in recall window",
+     "hint::English (en)": "Sources: FBL, FPB, SNS.",
+     "constraint": ". = -97 or . = -98 or . = -99 or . >= 0",
+     "constraint_message::English (en)": "0 or more, or -97 / -98 / -99"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "alter_name · Alter name or identifier",
+   "variables": [
+    "net_alters",
+    "alter_name",
+    "alter_sex",
+    "alter_role",
+    "alter_freq",
+    "alter_trust"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-net"
+   ],
+   "survey": [
+    {
+     "type": "begin_repeat",
+     "name": "net_alters",
+     "label::English (en)": "Net alters"
+    },
+    {
+     "type": "text",
+     "name": "alter_name",
+     "label::English (en)": "Alter name or identifier"
+    },
+    {
+     "type": "select_one sex",
+     "name": "alter_sex",
+     "label::English (en)": "Alter sex"
+    },
+    {
+     "type": "select_one alter_role",
+     "name": "alter_role",
+     "label::English (en)": "Alter role category"
+    },
+    {
+     "type": "select_one s21",
+     "name": "alter_freq",
+     "label::English (en)": "Discussion frequency"
+    },
+    {
+     "type": "select_one s22",
+     "name": "alter_trust",
+     "label::English (en)": "Trust in alter's advice"
+    },
+    {
+     "type": "end_repeat"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "sex",
+     "name": "female",
+     "label::English (en)": "Female"
+    },
+    {
+     "list_name": "sex",
+     "name": "male",
+     "label::English (en)": "Male"
+    },
+    {
+     "list_name": "alter_role",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "alter_role",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "alter_role",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "alter_role",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    },
+    {
+     "list_name": "s21",
+     "name": "5",
+     "label::English (en)": "Daily or almost daily"
+    },
+    {
+     "list_name": "s21",
+     "name": "4",
+     "label::English (en)": "A few times a week"
+    },
+    {
+     "list_name": "s21",
+     "name": "3",
+     "label::English (en)": "About once a week"
+    },
+    {
+     "list_name": "s21",
+     "name": "2",
+     "label::English (en)": "About once a month"
+    },
+    {
+     "list_name": "s21",
+     "name": "1",
+     "label::English (en)": "Less than monthly"
+    },
+    {
+     "list_name": "s21",
+     "name": "0",
+     "label::English (en)": "Never"
+    },
+    {
+     "list_name": "s22",
+     "name": "5",
+     "label::English (en)": "Completely"
+    },
+    {
+     "list_name": "s22",
+     "name": "4",
+     "label::English (en)": "Mostly"
+    },
+    {
+     "list_name": "s22",
+     "name": "3",
+     "label::English (en)": "Moderately"
+    },
+    {
+     "list_name": "s22",
+     "name": "2",
+     "label::English (en)": "Slightly"
+    },
+    {
+     "list_name": "s22",
+     "name": "1",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "net_alter_percep · Per alter: trust in advice (S22), farming-style and belief similarity…",
+   "variables": [
+    "net_alter_percep"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-net"
+   ],
+   "survey": [
+    {
+     "type": "select_one s22",
+     "name": "net_alter_percep",
+     "label::English (en)": "Per alter: trust in advice (S22), farming-style and belief similarity (S23), education and age relative to the respondent (S34)",
+     "hint::English (en)": "Sources: SNS."
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "s22",
+     "name": "5",
+     "label::English (en)": "Completely"
+    },
+    {
+     "list_name": "s22",
+     "name": "4",
+     "label::English (en)": "Mostly"
+    },
+    {
+     "list_name": "s22",
+     "name": "3",
+     "label::English (en)": "Moderately"
+    },
+    {
+     "list_name": "s22",
+     "name": "2",
+     "label::English (en)": "Slightly"
+    },
+    {
+     "list_name": "s22",
+     "name": "1",
+     "label::English (en)": "Not at all"
+    }
+   ]
+  },
+  {
+   "kind": "question",
+   "name": "net_alter_adopt · [DESIGN REQUIRED] Per alter: adoption status of each focal practice (yes / no…",
+   "variables": [
+    "net_alter_adopt"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-net",
+    "design-required"
+   ],
+   "survey": [
+    {
+     "type": "note",
+     "name": "net_alter_adopt_design",
+     "label::English (en)": "[DESIGN REQUIRED] net_alter_adopt: Per alter: adoption status of each focal practice (yes / no / don't know)",
+     "hint::English (en)": "Response set: Coded × practice. Build this structure per study, keeping the 'net_alter_adopt' prefix; add each resulting variable to crosswalk.csv."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "kind": "block",
+   "name": "net_influencer · Most influential person in the decision to adopt — and separately not…",
+   "variables": [
+    "net_influencer",
+    "net_influencer_oth"
+   ],
+   "tags": [
+    "ssv",
+    "ssv-v1.2",
+    "ssv-net"
+   ],
+   "survey": [
+    {
+     "type": "select_one net_influencer",
+     "name": "net_influencer",
+     "label::English (en)": "Most influential person in the decision to adopt — and separately not to adopt (role codelist)",
+     "hint::English (en)": "Sources: SNS."
+    },
+    {
+     "type": "text",
+     "name": "net_influencer_oth",
+     "label::English (en)": "Other (specify)",
+     "relevant": "${net_influencer}='other'"
+    }
+   ],
+   "choices": [
+    {
+     "list_name": "net_influencer",
+     "name": "opt_1",
+     "label::English (en)": "Option 1 (replace with the study's list)"
+    },
+    {
+     "list_name": "net_influencer",
+     "name": "opt_2",
+     "label::English (en)": "Option 2 (replace with the study's list)"
+    },
+    {
+     "list_name": "net_influencer",
+     "name": "opt_3",
+     "label::English (en)": "Option 3 (replace with the study's list)"
+    },
+    {
+     "list_name": "net_influencer",
+     "name": "other",
+     "label::English (en)": "Other (specify)"
+    }
+   ]
+  }
+ ]
+}

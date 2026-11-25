@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise D: Answer key · SSV training</title>
+<link rel="stylesheet" href="ssv-training.css"></head>
+<body>
+<header class="globalnav"><div class="gn-in"><button class="sb-toggle" type="button" aria-label="Show or hide the sidebar"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 1v14" stroke="currentColor" stroke-width="1.3"/></svg></button><a class="gn-brand" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="11" width="16" height="6" rx="2" opacity=".45"/><rect x="2" y="7" width="16" height="6" rx="2" opacity=".7"/><rect x="2" y="3" width="16" height="6" rx="2"/></svg>SSV Training</a>
+<nav class="gn-links"><a href="index.html">Contents</a><a href="guide.html">Guide</a><a href="exercise-ab.html">Exercises</a><a href="exercise-ab-answer-key.html">Answer keys</a><a href="maintaining.html">Maintainers</a></nav>
+<button class="theme" type="button">Dark mode</button></div></header>
+<div class="shell">
+<aside class="navigator" aria-label="Pages and sections"><div class="nav-scroll"><div class="nav-group">Guide</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="guide.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Designing Forms with the SSV Library</span></a></div>
+<div class="nav-group">Exercises: build from a brief</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Build from a brief</span></a></div>
+<div class="nav-group">Exercises: translate a questionnaire</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Chatbot user survey</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-d.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Cassava field-trial form</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Scaling-event form</span></a></div>
+<div class="nav-group">Answer keys</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-ab-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercises A and B: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-c-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise C: Answer key</span></a></div>
+<div class="nav-item open"><button class="disc" aria-expanded="true" aria-label="Show sections"><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="nav-link cur" href="#top" aria-current="page"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise D: Answer key</span></a></div><ul class="nav-sub">
+<li><div class="row"><span class="disc-sp"></span><a href="#source-questions"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Source questions</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#core-fields"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Core fields</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#also-in-the-form"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Also in the form</span></a></div></li>
+<li><div class="row"><span class="disc-sp"></span><a href="#blocks-in-order"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4h9M5 8h9M5 12h9" stroke="currentColor" stroke-width="1.1"/><circle cx="2.2" cy="4" r=".9" fill="currentColor"/><circle cx="2.2" cy="8" r=".9" fill="currentColor"/><circle cx="2.2" cy="12" r=".9" fill="currentColor"/></svg><span>Blocks, in order</span></a></div></li>
+</ul>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-e-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise E: Answer key</span></a></div>
+<div class="nav-group">For vocabulary maintainers</div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="maintaining.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Maintaining the SSV</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Extend a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Add a block</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-f-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise F: Answer key</span></a></div>
+<div class="nav-item"><span class="disc-sp"></span><a class="nav-link" href="exercise-g-answer-key.html"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8.5 8H15M12.5 8v2.5M14.5 8v2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span>Exercise G: Answer key</span></a></div></div>
+<div class="nav-filter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg><input type="search" placeholder="Filter" aria-label="Filter the sidebar"><kbd>/</kbd></div></aside>
+<main><section class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Answer key</div><h1>Exercise D: Answer key</h1>
+<p class="abstract">The full answer is the cassava form <code>cas_from_blocks_v14.xlsx</code> (ssv-warehouse, <code>library/examples/</code>), deployed as "BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.4)". Rows marked <strong>(decision)</strong> are judgement calls.</p>
+<div class="hero-meta"><span>SSV v1.4</span></div></div>
+</section><article class="content"><h2 id="source-questions">Source questions</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source question</th>
+<th>SSV question</th>
+<th>Block</th>
+<th>Shown / hidden</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>Enumerator ID, scan or type</td>
+<td><code>adm_enum_entry</code>, <code>adm_enum_scan</code>, <code>adm_enum_typed</code> → <code>adm_enum_id</code></td>
+<td>01 ADM</td>
+<td>shown; <code>adm_enum_id</code> hidden</td>
+<td>Follow the ADM block's <code>[PATTERN]</code> note: <code>adm_enum_id</code> becomes a calculate taking whichever was entered, so the name the warehouse reads is unchanged. The welcome note can stay.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Weeks after planting</td>
+<td><code>trl_wap</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>0–104</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Data collected today</td>
+<td><code>trl_measures</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Same 12 options, as codes (<code>observation</code>, <code>planting</code>, … <code>stems</code>)</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>Plot ID, scan or type</td>
+<td><code>trl_id_entry</code>, <code>trl_id_scan</code>, <code>trl_id_typed</code> → <code>trl_plot_id</code></td>
+<td>24 TRL</td>
+<td>shown; <code>trl_plot_id</code> hidden</td>
+<td>The typed ID is 3 digits. In the old data the scanned barcode was the plot's unique ID, not its 3-digit number: worth fixing at the plot labels.</td>
+</tr>
+<tr>
+<td>11–12</td>
+<td>Register lookups and note</td>
+<td><code>trl_country</code>, <code>trl_year</code>, <code>trl_season</code>, <code>trl_crop</code>, <code>trl_plot_number</code>, <code>trl_unique_id</code>, <code>trl_register_note</code></td>
+<td>24 TRL</td>
+<td>hidden; note shown</td>
+<td>Looked up from <code>plots.csv</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>treatment_out, replicate_out</td>
+<td><code>adm_study_arm</code>, <code>adm_study_rep</code></td>
+<td>01 ADM</td>
+<td>hidden</td>
+<td>Study design belongs in ADM, filled from the register with <code>pulldata()</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Data collection date</td>
+<td><code>adm_date</code></td>
+<td>01 ADM</td>
+<td>shown</td>
+<td>Defaults to today; for sheets entered later</td>
+</tr>
+<tr>
+<td>14</td>
+<td>GPS</td>
+<td><code>adm_gps</code></td>
+<td>01 ADM</td>
+<td>shown</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>15–16</td>
+<td>Unexpected events, date</td>
+<td><code>trl_observation</code>, <code>trl_observation_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Planting date</td>
+<td><code>trl_plant_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Fix "yam" to "cassava"</td>
+</tr>
+<tr>
+<td>18–19</td>
+<td>Replanting date, plants</td>
+<td><code>trl_replant_date</code>, <code>trl_replant_plants</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Options <code>none</code>, <code>p1</code> … <code>p9</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Number of plants</td>
+<td><code>plt_stand</code></td>
+<td>17 PLT concept, asked in the TRL group</td>
+<td>shown</td>
+<td>The vocabulary already has "plants in the plot" in PLT; reuse it rather than inventing a TRL name <strong>(decision)</strong></td>
+</tr>
+<tr>
+<td>21, 24</td>
+<td>Measuring instructions</td>
+<td><code>trl_plants_intro</code></td>
+<td>study note</td>
+<td>shown</td>
+<td>Keep the protocol's instructions</td>
+</tr>
+<tr>
+<td>22, 23, 25</td>
+<td>Plant heights, stems, leaves</td>
+<td>Repeat <code>trl_plants</code>: <code>plant_height_cm</code>, <code>plant_stems_n</code>, <code>plant_leaves_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>One repeat instead of 19 questions. <code>trl_plants_n</code> = 9 when height is measured, else 5 (a calculate replacing the block's number question, placed after <code>trl_measures</code>); stems and leaves only when <code>position(..) &lt;= 5</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>SPAD</td>
+<td><code>trl_spad</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>0–99.9</td>
+</tr>
+<tr>
+<td>27–29</td>
+<td>Harvest date, rot, roots with pests</td>
+<td><code>trl_hv_date</code>, <code>trl_hv_rot</code>, <code>trl_hv_pest_roots_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>30–32, 35</td>
+<td>Fraction masses, counts and lab samples</td>
+<td>Repeat <code>trl_hv_fractions</code>: <code>hv_fraction</code>, <code>hv_count</code>, <code>hv_mass</code>, <code>hv_mass_unit</code>, <code>hv_sample_mass_g</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>One repeat of 8 fractions instead of 17 questions. The unit is asked, not assumed. Sample masses are entered in grams; the old kilogram values were multiplied by 1,000.</td>
+</tr>
+<tr>
+<td>33</td>
+<td>"Soil Sampling Date" in the harvest section</td>
+<td><code>trl_hv_sample_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>It records when the harvest samples were taken <strong>(decision)</strong></td>
+</tr>
+<tr>
+<td>36–37</td>
+<td>Any problem; disease or pest</td>
+<td><code>trl_pd_any</code>, <code>trl_pd_type</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>38–39</td>
+<td>Diseases</td>
+<td><code>trl_pd_disease_n</code> + repeat <code>trl_pd_diseases</code>: <code>pd_disease</code>, <code>pd_disease_oth</code>, <code>pd_disease_level</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Cassava list: CMD, CBSD, CBB, anthracnose, root rot, other. Severity on S26 (1–5)</td>
+</tr>
+<tr>
+<td>40–41</td>
+<td>Pests</td>
+<td><code>trl_pd_pest_n</code> + repeat <code>trl_pd_pests</code>: <code>pd_pest</code>, <code>pd_pest_oth</code>, <code>pd_pest_level</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td>Cassava list: whitefly, mealybug, green mite, grasshoppers, termites, rodents, other</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Shoots cut off</td>
+<td><code>trl_pd_shoots_cut_n</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>43–44</td>
+<td>Soil sampling</td>
+<td><code>trl_soil_note</code>, <code>trl_soil_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+<tr>
+<td>45–46</td>
+<td>Microbial sampling</td>
+<td><code>trl_micro_note</code>, <code>trl_micro_date</code></td>
+<td>24 TRL</td>
+<td>shown</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>New questions:</strong> none. Every concept in the form is in the vocabulary.</p>
+<h2 id="core-fields">Core fields</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Core field</th>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adm_consent</code></td>
+<td>Exempt</td>
+<td>No one is interviewed. <code>adm_mode</code> is a calculate <code>'field_measurement'</code>, and the consent questions are deleted.</td>
+</tr>
+<tr>
+<td><code>adm_adm1</code></td>
+<td>Asked</td>
+<td>The trial site (one option, IITA Ibadan): the KPIs break down by location.</td>
+</tr>
+<tr>
+<td><code>rsp_sex</code></td>
+<td>Exempt</td>
+<td>No respondent</td>
+</tr>
+<tr>
+<td>Respondent ID</td>
+<td>Exempt</td>
+<td>No respondent; the plot is identified by <code>trl_plot_id</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The three exemptions go in the calculate <code>ssv_exempt</code> = <code>'adm_consent rsp_sex rsp_id'</code>. The warehouse then reads the gaps as deliberate, and the records stay out of the person-based KPIs (6, 6a, 12), as they should.</p>
+<h2 id="also-in-the-form">Also in the form</h2>
+<ul>
+<li><code>trl_rater</code>, from TRL: who made the observations. The block asks it, with Enumerator as the default; keep it asked, or make it a calculate <code>'enumerator'</code> if only enumerators record.</li>
+<li><code>adm_ssv_version</code> = 1.4, from the ADM block.</li>
+<li><code>cls_enum_comment</code> from CLS, for comments on the visit.</li>
+</ul>
+<h2 id="blocks-in-order">Blocks, in order</h2>
+<p>01 ADM · 24 TRL · 13 CLS</p><nav class="pager" aria-label="Pages"><a class="pg prev" href="exercise-c-answer-key.html"><span class="pg-k">Previous</span><span class="pg-t">Exercise C: Answer key</span></a><a class="pg next" href="exercise-e-answer-key.html"><span class="pg-k">Next</span><span class="pg-t">Exercise E: Answer key</span></a></nav></article></main></div>
+<dialog class="zoom"><img alt=""></dialog>
+<script>
+(function(){
+var de=document.documentElement,b=document.querySelector('.theme');
+function cur(){return de.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){if(b)b.textContent=cur()==='dark'?'Light mode':'Dark mode'}
+try{var t=localStorage.getItem('ssv-theme');if(t)de.setAttribute('data-theme',t)}catch(e){}
+lab();if(b)b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';de.setAttribute('data-theme',n);try{localStorage.setItem('ssv-theme',n)}catch(e){}lab()});
+// sidebar toggle (desktop: hide; narrow screens: open as an overlay)
+var tg=document.querySelector('.sb-toggle');
+if(tg)tg.addEventListener('click',function(){if(innerWidth<=900){document.body.classList.toggle('sb-open')}else{document.body.classList.toggle('sb-hidden')}});
+document.querySelectorAll('.navigator a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('sb-open')})});
+// disclosure triangles
+document.querySelectorAll('.navigator .disc').forEach(function(d){d.addEventListener('click',function(){
+var open=d.getAttribute('aria-expanded')!=='true';d.setAttribute('aria-expanded',open);
+var li=d.closest('li');if(li){li.classList.toggle('open',open)}else{d.parentNode.classList.toggle('open',open)}})});
+// image zoom
+var z=document.querySelector('dialog.zoom');
+document.querySelectorAll('figure img').forEach(function(i){i.addEventListener('click',function(){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;z.showModal()})});
+if(z)z.addEventListener('click',function(){z.close()});
+// scroll spy: highlight the section in the sidebar and open its parent
+var links=[].slice.call(document.querySelectorAll('.nav-sub a[href^="#"]')),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(links.length&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=map[e.target.id];if(!a)return;
+links.forEach(function(x){x.classList.remove('on')});a.classList.add('on');
+var li=a.closest('ul').closest('li.has');if(li&&!li.classList.contains('open')){li.classList.add('open');li.querySelector('.disc').setAttribute('aria-expanded','true')}})},{rootMargin:'-64px 0px -70% 0px'});
+document.querySelectorAll('.content h2[id],.content h3[id]').forEach(function(h){io.observe(h)})}
+// sidebar filter
+var f=document.querySelector('.nav-filter input');
+if(f){f.addEventListener('input',function(){var q=f.value.trim().toLowerCase();
+document.querySelectorAll('.navigator .nav-item,.navigator .nav-sub li').forEach(function(el){
+var hit=!q||el.textContent.toLowerCase().indexOf(q)>-1;el.classList.toggle('hide',!hit);
+if(q&&hit&&el.classList.contains('has')){el.classList.add('open')}})});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==f){e.preventDefault();f.focus()}})}
+// checklist ticks kept in this browser only
+var key='ssv-ticks:'+location.pathname,st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.querySelectorAll('ul.tasks input').forEach(function(c,ix){c.checked=!!st[ix];c.addEventListener('change',function(){st[ix]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+</body></html>
