@@ -8,8 +8,11 @@
   --md-typeset-a-color: #c94f14;
 }
 [data-md-color-scheme="slate"] { --md-typeset-a-color: #f58a52; }
-.md-header, .md-tabs { background-color: #07162a; }
-.md-header__button.md-logo img { height: 1.6rem; width: auto; }
+/* the theme's dark palette sets the link colour with equal specificity and loads first: pin it for dark mode */
+[data-md-color-scheme="slate"] .md-typeset a:not(.md-button):not(.headerlink) { color: #f58a52; }
+.md-header { border-bottom: 3px solid var(--md-accent-fg-color); }   /* the header follows the light or dark theme; the brand accent is the orange rule */
+.md-tabs__link:hover, .md-tabs__link--active, .md-nav__link--active, .md-nav__item--active > .md-nav__link { color: var(--md-accent-fg-color); }
+.md-header__button.md-logo img { height: 1.7rem; width: auto; }   /* the logo is orange and green on transparent: it needs a light or dark neutral header, not a coloured one */
 .md-typeset h1 { color: var(--md-primary-fg-color); font-weight: 700; }
 [data-md-color-scheme="slate"] .md-typeset h1 { color: #fff; }
-.md-typeset .grid.cards > ul > li { border-top: 3px solid #f26522; }
+.md-typeset .grid.cards > ul > li { border-top: 3px solid var(--md-accent-fg-color) !important; }
