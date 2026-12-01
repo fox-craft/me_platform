@@ -22,9 +22,11 @@ import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import LinkOffRoundedIcon from "@mui/icons-material/LinkOffRounded";
+import AltRouteRoundedIcon from "@mui/icons-material/AltRouteRounded";
 import { ConfirmDialog, type ConfirmOptions } from "@/components/common/ConfirmDialog";
 import { LinkFormDialog } from "./LinkFormDialog";
 import { FormCollectorsDialog } from "./FormCollectorsDialog";
+import { FormRoutingDialog } from "./FormRoutingDialog";
 import { useProjectForms, useUnlinkForm } from "@/lib/forms/queries";
 import { usePermissions } from "@/lib/permissions";
 import { errorMessage } from "@/lib/notify";
@@ -43,6 +45,7 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
   const [linking, setLinking] = React.useState(false);
   const [collectorsOf, setCollectorsOf] = React.useState<ProjectForm | null>(null);
   const [confirm, setConfirm] = React.useState<ConfirmOptions | null>(null);
+  const [routingOf, setRoutingOf] = React.useState<ProjectForm | null>(null);
 
   if (!canView) return null;
 
@@ -85,6 +88,11 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
                   <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
                     {form.assetUid}
                   </Typography>
+                  {form.routing && (
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                      Only submissions where {form.routing.field.split("/").pop()} is {form.routing.values.join(" or ")}
+                    </Typography>
+                  )}
                 </TableCell>
                 <TableCell>{form.owner ?? "—"}</TableCell>
                 <TableCell align="right">{form.indicatorCount}</TableCell>
@@ -106,6 +114,11 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
                   )}
                   {canLink && (
                     <>
+                      <Tooltip title="Shared form: which submissions are this project's">
+                        <IconButton size="small" onClick={() => setRoutingOf(form)}>
+                          <AltRouteRoundedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
                       <Tooltip title="Data collectors">
                         <IconButton size="small" onClick={() => setCollectorsOf(form)}>
                           <GroupsRoundedIcon fontSize="small" />
@@ -156,6 +169,9 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
         />
       )}
       {collectorsOf && <FormCollectorsDialog key={collectorsOf.id} form={collectorsOf} onClose={() => setCollectorsOf(null)} />}
+      {routingOf && (
+        <FormRoutingDialog key={routingOf.id} projectId={projectId} form={routingOf} onClose={() => setRoutingOf(null)} />
+      )}
       <ConfirmDialog options={confirm} onClose={() => setConfirm(null)} />
     </Card>
   );

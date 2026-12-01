@@ -86,7 +86,9 @@ class TrendServiceTest {
     @Test
     void latestIsTheSnapshotOfTheLastPeriodInTheYearNotASum() {
         List<PeriodSum> rows = List.of(q(2025, Quarter.Q1, "40", 2), q(2025, Quarter.Q4, "130", 2));
-        assertThat(TrendService.aggregate(AggregationMethod.LATEST, rows)).isEqualByComparingTo("65");
+        // the Q4 rows only: added up for a count (two projects' collaborations), averaged for a % KPI
+        assertThat(TrendService.aggregate(AggregationMethod.LATEST, rows)).isEqualByComparingTo("130");
+        assertThat(TrendService.aggregate(AggregationMethod.LATEST, true, rows)).isEqualByComparingTo("65");
     }
 
     @Test

@@ -18,9 +18,13 @@ import {
   Stack,
   Switch,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from "@mui/material";
 import { DisaggregationFields } from "./DisaggregationFields";
+import { MappingEditor } from "./MappingEditor";
+import { mappingProblems, newMapping } from "@/lib/framework/mapping";
 import { IndicatorTargets } from "./IndicatorTargets";
 import { OptionField, type KeyValueOption } from "./KeyValueEditor";
 import { useFormStructure, useProjectForms } from "@/lib/forms/queries";
@@ -129,7 +133,10 @@ export function ProjectKpiFormDialog({
       adminMappings: cfg?.adminMappings ?? {},
       filterMappings: cfg?.filterMappings ?? {},
     },
+    // new indicators use mapping rules; existing block mappings stay as they are until switched
+    mapping: indicator ? (indicator.mapping ?? null) : newMapping(),
   }));
+  const mapped = !!form.mapping;
   const inherit = form.inheritDisaggregatorConfig !== false;
   const programId = lockedProgram ? programOptions[0].id : form.programId;
   const set = <K extends keyof ProjectKpiRequest>(key: K, value: ProjectKpiRequest[K]) =>
@@ -163,23 +170,26 @@ export function ProjectKpiFormDialog({
   const method: AggregationMethod | undefined =
     (inherit ? null : form.disaggregatorConfig?.aggregateMethod) ?? kpiMethod;
   const countBased = !!method && COUNT_BASED.includes(method);
-  const needsValue = !!form.blockKey && !!method && !countBased;
+  const needsValue = !mapped && !!form.blockKey && !!method && !countBased;
+  const problems = form.mapping ? mappingProblems(form.mapping, kpiMethod) : [];
+  if (form.mapping && !form.assetUid) problems.unshift("Pick the form.");
 
   function submit() {
     const body: ProjectKpiRequest = {
       ...form,
       programId,
       assetUid: form.assetUid || null,
-      blockKey: form.blockKey || null,
-      valueQuestion: countBased ? null : form.valueQuestion || null,
+      blockKey: form.mapping ? null : form.blockKey || null,
+      valueQuestion: form.mapping || countBased ? null : form.valueQuestion || null,
+      // a mapping carries its own disaggregations
+      inheritDisaggregatorConfig: form.mapping ? false : form.inheritDisaggregatorConfig,
     };
     save.mutate({ id: indicator?.id, body }, { onSuccess: onClose });
   }
 
-  // only KPIs the project doesn't report yet (the edited indicator keeps its own)
-  const kpiOptions: Ref[] = (programKpis.data ?? []).filter(
-    (k) => !linkedKpiIds.has(k.id) || k.id === indicator?.kpi.id,
-  );
+  // a KPI the project already reports can be picked again: another source, combined with the first
+  const kpiOptions: Ref[] = programKpis.data ?? [];
+  const addingSource = !indicator && linkedKpiIds.has(form.kpiId);
   const kpiCode = indicator?.kpi.code ?? kpiOptions.find((k) => k.id === form.kpiId)?.code ?? "";
 
   // the data source, from the project's forms and the chosen form's structure
@@ -249,11 +259,7 @@ export function ProjectKpiFormDialog({
                   isOptionEqualToValue={(a, b) => a.id === b.id}
                   disabled={!programId}
                   loading={programKpis.isLoading}
-                  noOptionsText={
-                    programKpis.data?.length
-                      ? "All of this program's KPIs are already linked to the project"
-                      : "No KPIs linked to this program (link them under Programs)"
-                  }
+                  noOptionsText="No KPIs linked to this program (link them under Programs)"
                   renderInput={(params) => <TextField {...params} label="KPI" required />}
                   fullWidth
                 />
@@ -279,8 +285,26 @@ export function ProjectKpiFormDialog({
                 )}
               />
 
+              {addingSource && (
+                <Alert severity="info">
+                  The project already reports this KPI. This adds another source: the pipeline combines them before
+                  counting, so both need mapping rules with the same measure and disaggregations.
+                </Alert>
+              )}
               <Divider />
-              <Typography variant="subtitle2">Data source (FormBuilder)</Typography>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1}
+                sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
+                <Typography variant="subtitle2">Data source (FormBuilder)</Typography>
+                <ToggleButtonGroup
+                  size="small"
+                  exclusive
+                  value={mapped ? "rules" : "block"}
+                  onChange={(_, v) => v && set("mapping", v === "rules" ? (indicator?.mapping ?? newMapping()) : null)}
+                >
+                  <ToggleButton value="rules">Mapping rules</ToggleButton>
+                  <ToggleButton value="block">Single block</ToggleButton>
+                </ToggleButtonGroup>
+              </Stack>
               {projectForms.data && linkedForms.length === 0 && (
                 <Alert severity="info">
                   Link the project&apos;s form under Forms on this page first; then map this indicator to one of its
@@ -304,6 +328,8 @@ export function ProjectKpiFormDialog({
                       assetUid: e.target.value,
                       blockKey: "",
                       valueQuestion: "",
+                      // question paths belong to the form: start the rules again for another one
+                      mapping: f.mapping ? newMapping() : null,
                     }))
                   }
                   helperText="One of the project's linked forms."
@@ -321,6 +347,8 @@ export function ProjectKpiFormDialog({
                     <MenuItem value={form.assetUid}>{form.assetUid} (not linked to this project)</MenuItem>
                   )}
                 </TextField>
+                {!mapped && (
+                  <>
                 {structured ? (
                   <TextField
                     select
@@ -370,7 +398,27 @@ export function ProjectKpiFormDialog({
                     fullWidth
                   />
                 )}
+                  </>
+                )}
               </Stack>
+              {form.mapping ? (
+                <>
+                  <MappingEditor
+                    key={form.assetUid ?? ""}
+                    value={form.mapping}
+                    onChange={(m) => set("mapping", m)}
+                    structure={structure.data}
+                  />
+                  {problems.length > 0 && (
+                    <Alert severity="warning">
+                      {problems.map((p) => (
+                        <div key={p}>{p}</div>
+                      ))}
+                    </Alert>
+                  )}
+                </>
+              ) : (
+                <>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                 <Stack sx={{ flex: 1, minWidth: 0 }}>
                   <OptionField
@@ -476,6 +524,8 @@ export function ProjectKpiFormDialog({
                   choicesOf={structured ? choicesOf : undefined}
                 />
               )}
+                </>
+              )}
             </Stack>
           </Box>
           {indicator ? (
@@ -496,7 +546,9 @@ export function ProjectKpiFormDialog({
           <Button
             variant="contained"
             onClick={submit}
-            disabled={save.isPending || !programId || !form.kpiId || (needsValue && !form.valueQuestion)}
+            disabled={
+              save.isPending || !programId || !form.kpiId || problems.length > 0 || (needsValue && !form.valueQuestion)
+            }
           >
             {save.isPending ? "Saving…" : indicator ? "Save changes" : "Add indicator"}
           </Button>

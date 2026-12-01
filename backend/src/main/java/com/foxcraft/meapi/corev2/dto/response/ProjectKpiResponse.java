@@ -21,5 +21,6 @@ public record ProjectKpiResponse(
         DisaggregatorConfig disaggregatorConfig,
         boolean inheritDisaggregatorConfig,
         DisaggregatorConfig effectiveDisaggregatorConfig,
+        Map<String, Object> mapping,
         AuditResponse audit) {
 }

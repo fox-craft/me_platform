@@ -1,5 +1,7 @@
 package com.foxcraft.meapi.corev2.service;
 
+import com.foxcraft.meapi.corev2.model.OutcomeLineage;
+import com.foxcraft.meapi.corev2.repository.OutcomeLineageRepository;
 import com.foxcraft.meapi.auth.access.AccessScope;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.DataLogRequest;
@@ -42,6 +44,7 @@ public class DataLogService {
     private final ProjectKpiRepository projectKpiRepository;
     private final CoreV2Mapper mapper;
     private final AccessService access;
+    private final OutcomeLineageRepository lineageRepository;
 
     /** Aggregate-only roles (partners, donors) never see raw data logs. */
     public Page<DataLogSummaryResponse> list(UUID projectId, UUID programId, String assetUid, Pageable pageable) {
@@ -86,7 +89,11 @@ public class DataLogService {
             KpiOutcome outcome = outcomeRepository.findOne(CoreV2Specifications.visibleOutcomes(scope)
                     .and((root, query, cb) -> cb.equal(root.get("id"), outcomeId)))
                     .orElseThrow(() -> CoreV2Errors.notFound("KpiOutcome", outcomeId));
-            if (outcome.getProject() == null || outcome.getProgram() == null) {
+            List<OutcomeLineage> lineage = lineageRepository.findByOutcomeId(outcomeId);
+            if (!lineage.isEmpty()) {
+                // a mapped indicator: the pipeline recorded what it counted
+                all = OutcomeSubmissions.counted(all, lineage.stream().flatMap(l -> l.getUnits().stream()).toList(), id);
+            } else if (outcome.getProject() == null || outcome.getProgram() == null) {
                 all = List.of();
             } else {
                 List<Map<String, Object>> contributing = new ArrayList<>();

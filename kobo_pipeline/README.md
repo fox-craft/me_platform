@@ -11,8 +11,53 @@ Postgres `public` schema):
    from `kpi_target_baseline`, and write everything to `kpi_outcome` as `UNVERIFIED`
    in one transaction.
 
-Reruns are safe: earlier *unverified pipeline* outcomes of a ProjectKpi are replaced; cells
-that already hold a verified or manually entered outcome are skipped.
+Reruns are safe: earlier *unverified pipeline* outcomes of an indicator are replaced; cells that already hold a
+verified, flagged or manually entered outcome are skipped. When the data now gives another value for a verified or
+flagged outcome, the new one is noted on it (`pending_value`, shown in the admin outcomes table); rejecting the
+outcome lets the next run write the new value for review. A rejected outcome stays away while the data still gives
+the rejected value. An **indicator** is the ProjectKpis of one KPI, programme and project: if any of them fails, the
+indicator's earlier outcomes are left as they are.
+
+## Mapping rules (`project_kpi.mapping`)
+
+A ProjectKpi has either the single-block settings below (`blockKey`, ...) or a **mapping document**, edited under
+"Mapping rules" in the indicator dialog. The format is documented at the top of `mapping.py`; the API checks the same
+rules (`MappingValidator.java`: change them together). `engine.py` computes it:
+
+`units → filter → identify → combine sources → deduplicate → break down → calculate`
+
+| Part | Behaviour |
+|---|---|
+| `unit` | the whole submission, or each entry of a repeat (full path), which also sees its parents' answers. Fields of other repeats are refused, as is summing or averaging a parent's value per entry |
+| `filters` | `all` / `any` groups, nested; `{"repeat": path, "where": group}` matches when some entry does |
+| `measure` | count, distinct_count, sum, average, weighted_average, percentage, ratio, latest. `-97/-98/-99` are left out of numbers. Averages, percentages and ratios store `numerator` and `denominator` |
+| identity | keys tried in order, the first with every field filled. Cleaners: `text` (case, accents, punctuation, spaces), `code`, `phone` (country dialling code from the country answer), `id_or_phone`. Keys with the same cleaners compare with each other. Different keys are never matched to each other |
+| `scope` | what "distinct" covers: submission, quarter, year, project. Each identity counts once, in the period and place of its **first** record, so rows of a window add up. A late record can move it. For a KPI whose method is LATEST, the period must equal the scope (quarter or year) |
+| `dimensions` | `person` attributes take the identity's first filled answer in the window; `record` attributes count an identity once per value (they can add up to more than the total). `values`, `bands`, `missing`, `multiple: split` |
+| `combinations` | the crosses to produce, e.g. sex × age_band (the dashboards' filters need the exact combination) |
+| `geography` | country codes (ISO 2 or 3 letters) and spellings become the platform's names; the region follows (`geo.py` mirrors the frontend's `africa.ts`) |
+
+Several sources of one indicator (another form, or paper data in another asset) are pooled before anything is
+counted; they must share the measure, identity cleaners, scope, period, dimensions and location levels.
+A mapped date or value question that no record answers fails the indicator (the form probably changed). Each run logs,
+per indicator, how many units were filtered out, undated, missing an identity, duplicates, and so on.
+
+What each outcome counted is stored in `outcome_lineage` (the drill-down reads it). For distinct counts,
+`PIPELINE_IDENTITY_SECRET` adds a keyed hash of each identity; without it nothing about identities is stored. Treat
+the hashes as personal data and keep the secret stable.
+
+```bash
+.venv/bin/python -m kobo_pipeline preview --project CODE [--kpi PR6]            # latest dumps; writes nothing
+.venv/bin/python -m kobo_pipeline preview --mapping m.json --submissions s.json  # offline
+```
+
+## Shared forms (routing)
+
+A project's link to a form can say which submissions are its own (project page → Forms; `project_form.routing`,
+e.g. `{"field": "evt/evt_project", "values": ["aid_i_moz"]}`). `dump` stores only those, and logs submissions no
+project takes. Once any project routes a form, a project without a rule on it is refused. A routing question no
+submission answers fails that project's dump. Routing does not restrict access in the FormBuilder, and dumps stored
+before a rule was set still hold everything.
 
 ## Setup
 
@@ -92,7 +137,8 @@ have created the `submission` table (start it once).
 `data_log.geom` is no longer written (the backend dropped the column from its entity; an existing
 column is harmless and can be dropped by hand).
 
-Exit code is 1 when any project (dump), ProjectKpi (extract) or dump (geom) failed; the others still run.
+Exit code is 1 when any project (dump), indicator (extract) or dump (geom) failed; the others still run.
+`run_pipeline.sh` runs all three stages even when an earlier one reports failures.
 
 ## What a ProjectKpi must configure
 

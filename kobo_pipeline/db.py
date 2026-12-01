@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, Iterable
 from uuid import UUID
 
+import pandas as pd
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -21,11 +22,11 @@ def connect(dsn: str) -> psycopg.Connection:
 
 
 def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None = None) -> list[dict[str, Any]]:
-    """ProjectKpis with a Kobo block configured, with their project, program and KPI."""
+    """ProjectKpis with a Kobo block or a mapping document, with their project, program and KPI."""
     codes = list(project_codes or [])
     return conn.execute(
         """
-        SELECT pk.id, pk.asset_uid, pk.block_key, pk.value_question,
+        SELECT pk.id, pk.asset_uid, pk.block_key, pk.value_question, pk.mapping,
                pk.data_source_config,
                -- an indicator that inherits uses its KPI's institution-level config (whose aggregateMethod
                -- is not used: the KPI's own aggregation_method applies)
@@ -39,12 +40,27 @@ def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None =
         JOIN program pg ON pg.id = pk.program_id AND pg.deleted_date IS NULL
         JOIN kpi k ON k.id = pk.kpi_id AND k.deleted_date IS NULL
         WHERE pk.deleted_date IS NULL
-          AND pk.asset_uid IS NOT NULL AND pk.block_key IS NOT NULL
+          AND pk.asset_uid IS NOT NULL AND (pk.block_key IS NOT NULL OR pk.mapping IS NOT NULL)
           AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
         ORDER BY p.code, k.code
         """,
         {"codes": codes},
     ).fetchall()
+
+
+def form_routings(conn: psycopg.Connection, asset_uids: Iterable[str]) -> dict[str, dict[UUID, dict | None]]:
+    """asset uid -> {project id: the project's routing rule on that form, or None}."""
+    rows = conn.execute(
+        """
+        SELECT f.project_id, f.asset_uid, f.routing FROM project_form f
+        WHERE f.deleted_date IS NULL AND f.asset_uid = ANY(%s::text[])
+        """,
+        (list(asset_uids),),
+    ).fetchall()
+    result: dict[str, dict[UUID, dict | None]] = {}
+    for r in rows:
+        result.setdefault(r["asset_uid"], {})[r["project_id"]] = r["routing"]
+    return result
 
 
 def insert_data_log(conn: psycopg.Connection, project_id: UUID, program_id: UUID | None, asset_uid: str,
@@ -89,35 +105,55 @@ def targets_baselines(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID,
 def delete_pipeline_unverified(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID, project_id: UUID) -> int:
     """Previous pipeline output for this KPI/program/project that nobody verified yet.
     Manually entered outcomes (no dataset id) are left alone."""
-    cur = conn.execute(
-        """
-        DELETE FROM kpi_outcome
-        WHERE kpi_id = %s AND program_id = %s AND project_id = %s
-          AND status = 'UNVERIFIED' AND dataset_id IS NOT NULL
-        """,
-        (kpi_id, program_id, project_id),
-    )
-    return cur.rowcount
+    params = (kpi_id, program_id, project_id)
+    where = """kpi_id = %s AND program_id = %s AND project_id = %s
+               AND status = 'UNVERIFIED' AND dataset_id IS NOT NULL AND deleted_date IS NULL"""
+    conn.execute(f"DELETE FROM outcome_lineage WHERE outcome_id IN (SELECT id FROM kpi_outcome WHERE {where})", params)
+    return conn.execute(f"DELETE FROM kpi_outcome WHERE {where}", params).rowcount
 
 
-def existing_cells(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID, project_id: UUID) -> set[tuple]:
-    """Cells that already hold a live outcome (verified, or entered manually)."""
+def live_outcomes(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID, project_id: UUID) -> dict[tuple, dict]:
+    """Cells that already hold a live outcome (verified, flagged or entered manually)."""
     rows = conn.execute(
         """
-        SELECT period_year, period_quarter, period_month, admin0_en, region, admin1_en, disaggregate
+        SELECT id, period_year, period_quarter, period_month, admin0_en, region, admin1_en, disaggregate,
+               value, status, dataset_id, pending_value
         FROM kpi_outcome
         WHERE kpi_id = %s AND program_id = %s AND project_id = %s AND deleted_date IS NULL
         """,
         (kpi_id, program_id, project_id),
     ).fetchall()
-    return {cell_key(r) for r in rows}
+    return {cell_key(r): r for r in rows}
+
+
+def rejected_cells(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID, project_id: UUID) -> dict[tuple, Any]:
+    """Cells whose pipeline outcome a reviewer rejected (soft deleted) -> the value last rejected."""
+    rows = conn.execute(
+        """
+        SELECT period_year, period_quarter, period_month, admin0_en, region, admin1_en, disaggregate, value
+        FROM kpi_outcome
+        WHERE kpi_id = %s AND program_id = %s AND project_id = %s
+          AND deleted_date IS NOT NULL AND dataset_id IS NOT NULL
+        ORDER BY deleted_date
+        """,
+        (kpi_id, program_id, project_id),
+    ).fetchall()
+    return {cell_key(r): r["value"] for r in rows}
+
+
+def set_pending_value(conn: psycopg.Connection, outcome_id: UUID, value: Any) -> None:
+    """What the data now says about a reviewed outcome that differs from it (NULL: it agrees)."""
+    conn.execute(
+        "UPDATE kpi_outcome SET pending_value = %s, last_modified_by = %s, last_modified_date = now() WHERE id = %s",
+        (value, AUDITOR, outcome_id),
+    )
 
 
 def cell_key(row: dict[str, Any]) -> tuple:
     month = row.get("period_month")
     return (
         int(row["period_year"]), row.get("period_quarter") or None,
-        None if month is None or month != month else int(month),  # month != month: NaN
+        None if pd.isna(month) else int(month),  # None, NaN or pandas NA
         row.get("admin0_en") or None, row.get("region") or None, row.get("admin1_en") or None,
         tuple(sorted((row.get("disaggregate") or {}).items())),
     )
@@ -126,23 +162,36 @@ def cell_key(row: dict[str, Any]) -> tuple:
 INSERT_OUTCOME = """
 INSERT INTO kpi_outcome (
     id, kpi_id, program_id, project_id, period_year, period_quarter, period_month,
-    admin0_en, region, admin1_en, disaggregate, value, dataset_id,
+    admin0_en, region, admin1_en, disaggregate, value, numerator, denominator, dataset_id,
     progress, variance, on_track, status, deleted,
     created_by, created_date, last_modified_by, last_modified_date)
 VALUES (
-    uuidv7(), %(kpi_id)s, %(program_id)s, %(project_id)s, %(period_year)s, %(period_quarter)s, %(period_month)s,
-    %(admin0_en)s, %(region)s, %(admin1_en)s, %(disaggregate)s, %(value)s, %(dataset_id)s,
-    %(progress)s, %(variance)s, %(on_track)s, 'UNVERIFIED', false,
+    %(id)s, %(kpi_id)s, %(program_id)s, %(project_id)s, %(period_year)s, %(period_quarter)s, %(period_month)s,
+    %(admin0_en)s, %(region)s, %(admin1_en)s, %(disaggregate)s, %(value)s, %(numerator)s, %(denominator)s,
+    %(dataset_id)s, %(progress)s, %(variance)s, %(on_track)s, 'UNVERIFIED', false,
     %(auditor)s, now(), %(auditor)s, now())
+"""
+
+INSERT_LINEAGE = """
+INSERT INTO outcome_lineage (id, outcome_id, units, deleted,
+    created_by, created_date, last_modified_by, last_modified_date)
+VALUES (uuidv7(), %(outcome_id)s, %(units)s, false, %(auditor)s, now(), %(auditor)s, now())
 """
 
 
 def insert_outcomes(conn: psycopg.Connection, rows: list[dict[str, Any]]) -> int:
+    """Inserts the outcomes, and for those with a lineage (mapped indicators) what they were computed from."""
     if not rows:
         return 0
-    params = [{**r, "disaggregate": Jsonb(r["disaggregate"] or {}), "auditor": AUDITOR} for r in rows]
+    ids = [r["id"] for r in conn.execute("SELECT uuidv7() AS id FROM generate_series(1, %s)", (len(rows),)).fetchall()]
+    params = [{**r, "id": i, "numerator": r.get("numerator"), "denominator": r.get("denominator"),
+               "disaggregate": Jsonb(r["disaggregate"] or {}), "auditor": AUDITOR} for i, r in zip(ids, rows)]
+    lineage = [{"outcome_id": i, "units": Jsonb(r["lineage"]), "auditor": AUDITOR}
+               for i, r in zip(ids, rows) if r.get("lineage")]
     with conn.cursor() as cur:
         cur.executemany(INSERT_OUTCOME, params)
+        if lineage:
+            cur.executemany(INSERT_LINEAGE, lineage)
     return len(rows)
 
 

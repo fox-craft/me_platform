@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { formsApi } from "./api";
 import { qk } from "@/lib/query/keys";
 import { useApiMutation } from "@/lib/query/mutation";
-import type { FormCollector, ProjectForm } from "@/types/forms";
+import type { FormCollector, FormRouting, ProjectForm } from "@/types/forms";
 
 /** The caller's forms per project; refreshes while a personal link is being prepared. */
 export function useMyForms() {
@@ -53,6 +53,16 @@ export function useLinkForm(projectId: string) {
     mutationFn: (assetUid: string) => formsApi.link(projectId, assetUid),
     invalidate: [qk.forms.all],
     success: (form: ProjectForm) => `Linked ${form.name}`,
+    silentError: true,
+  });
+}
+
+export function useFormRouting(projectId: string) {
+  return useApiMutation({
+    mutationFn: ({ formId, routing }: { formId: string; routing: FormRouting | null }) =>
+      formsApi.routing(projectId, formId, routing ?? { field: "", values: [] }),
+    invalidate: [qk.forms.all],
+    success: () => "Routing saved; it applies from the next pipeline run",
     silentError: true,
   });
 }

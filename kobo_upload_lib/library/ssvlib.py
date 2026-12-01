@@ -201,6 +201,7 @@ def load_block(stem, blocks_dir=None):
     fix = lambda row, n: [("" if v is None else v) for v in row][:n] + [""] * (n - len(row))
     # choices are read by column NAME: blocks have different filter columns (adm1.., country, kpi_codes, program_codes)
     head = [str(h or "").strip() for h in next(wb["choices"].iter_rows(max_row=1, values_only=True))]
+    head = [L if h == "label" else h for h in head]                      # untranslated blocks (v1.3) head it "label"
     choices = [[("" if d.get(col) is None else d.get(col)) for col in CHOICE_COLS]
                for d in (dict(zip(head, row)) for row in wb["choices"].iter_rows(min_row=2, values_only=True))]
     return [fix(x, len(SURVEY_COLS)) for x in survey], choices

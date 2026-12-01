@@ -27,6 +27,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import com.foxcraft.meapi.corev2.model.AggregationMethod;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
@@ -39,8 +40,9 @@ import java.util.stream.Collectors;
  * One value per KPI over the filtered outcomes, combined by the KPI's aggregation method:
  * - SUM, COUNT, DISTINCT_COUNT: sum. Distinct counts can't be re-deduplicated from stored
  *   outcomes, so a person counted by two projects is counted twice.
- * - AVERAGE, WEIGHTED_AVERAGE, PERCENTAGE, RATIO: mean (outcomes carry no weights).
- * - LATEST: mean of the outcomes in the most recent period.
+ * - AVERAGE, WEIGHTED_AVERAGE, PERCENTAGE, RATIO and LATEST: as TrendService#aggregate combines
+ *   rows (numerators over denominators where the rows have them; LATEST takes the most recent
+ *   period and adds its rows, or averages them for a KPI measured in %).
  * Only total rows are aggregated unless the filter names a disaggregate, which then must
  * match exactly, so breakdown rows never add to totals.
  * Only outcomes within the caller's access scope are aggregated.
@@ -81,8 +83,7 @@ public class DashboardService {
             Kpi k = kpis.get(row.get("kpiId", UUID.class));
             BigDecimal value = switch (k.getAggregationMethod()) {
                 case SUM, COUNT, DISTINCT_COUNT -> row.get("sum", BigDecimal.class);
-                case LATEST -> latestValue(spec, k.getId());
-                default -> toDecimal(row.get("avg", Double.class));
+                default -> combinedValue(spec, k);
             };
             metrics.add(new KpiMetricResponse(k.getId(), k.getCode(), k.getName(), k.getUnit(),
                     k.getAggregationMethod(), value, round(row.get("progress", Double.class)),
@@ -140,16 +141,22 @@ public class DashboardService {
         return entityManager.createQuery(query).getResultList();
     }
 
-    private BigDecimal latestValue(Specification<KpiOutcome> spec, UUID kpiId) {
-        Specification<KpiOutcome> forKpi = spec.and((root, q, cb) -> cb.equal(root.get("kpi").get("id"), kpiId));
-        List<KpiOutcome> outcomes = outcomeRepository.findAll(forKpi);
-        return outcomes.stream().map(KpiOutcome::getPeriod).max(TrendCalculator.PERIOD_ORDER)
-                .map(latest -> outcomes.stream()
-                        .filter(o -> Objects.equals(o.getPeriod(), latest) && o.getValue() != null)
-                        .mapToDouble(o -> o.getValue().doubleValue()).average())
-                .filter(avg -> avg.isPresent())
-                .map(avg -> toDecimal(avg.getAsDouble()))
-                .orElse(null);
+    /** One KPI's value for the methods that can't be a plain sum. */
+    private BigDecimal combinedValue(Specification<KpiOutcome> spec, Kpi kpi) {
+        Specification<KpiOutcome> forKpi = spec.and((root, q, cb) -> cb.equal(root.get("kpi").get("id"), kpi.getId()));
+        List<KpiOutcome> outcomes = outcomeRepository.findAll(forKpi).stream()
+                .filter(o -> o.getValue() != null).toList();
+        if (kpi.getAggregationMethod() == AggregationMethod.LATEST) {
+            var latest = outcomes.stream().map(KpiOutcome::getPeriod).max(TrendCalculator.PERIOD_ORDER).orElse(null);
+            outcomes = outcomes.stream().filter(o -> Objects.equals(o.getPeriod(), latest)).toList();
+        }
+        // every row at one position: the latest period is already chosen, the rest have no time order
+        List<TrendService.PeriodSum> rows = outcomes.stream().map(o -> {
+            boolean ratio = o.getNumerator() != null && o.getDenominator() != null;
+            return new TrendService.PeriodSum(0, null, null, o.getValue(), 1, o.getNumerator(), o.getDenominator(),
+                    ratio ? 1 : 0);
+        }).toList();
+        return TrendService.aggregate(kpi.getAggregationMethod(), TrendService.measuredInPercent(kpi.getUnit()), rows);
     }
 
     private static BigDecimal toDecimal(Double value) {

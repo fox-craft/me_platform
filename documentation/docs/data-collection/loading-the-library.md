@@ -43,6 +43,11 @@ From `kobo_upload_lib/`, with `L=library/load_library_version.py` and `V=1.2.0`:
 
 Run `share` again after new accounts are created.
 
+**v1.3.0 (for surveys built in FormBuilder)** has the v1.2.0 questions in blocks that name no language, so they can be
+added to a new survey. Load and share it with `V=1.3.0`, then mark the old collection with
+`./run.sh $L supersede 1.2.0`. It is derived from v1.2: after changing v1.2, run `library/build_release_v1_3.py`.
+The project forms below are still v1.2.0.
+
 ## 2. Refresh the KPI / program / project lists
 
 When the platform's programs, projects or KPI links change, refresh block 27 PRG from the platform database

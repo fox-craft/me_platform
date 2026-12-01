@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.api;
 
+import com.foxcraft.meapi.corev2.dto.request.FormRoutingRequest;
 import com.foxcraft.meapi.corev2.dto.request.FormCollectorsRequest;
 import com.foxcraft.meapi.corev2.dto.request.LinkFormRequest;
 import com.foxcraft.meapi.corev2.dto.response.FormCollectorResponse;
@@ -71,6 +72,14 @@ public class ProjectFormController {
     @PreAuthorize("@access.has('forms:link')")
     public ProjectFormResponse link(@PathVariable UUID projectId, @Valid @RequestBody LinkFormRequest request) {
         return service.link(projectId, request);
+    }
+
+    @PutMapping("/v2/projects/{projectId}/forms/{formId}/routing")
+    @Operation(summary = "Which of a shared form's submissions are the project's; empty: all of them")
+    @PreAuthorize("@access.has('forms:link')")
+    public ProjectFormResponse routing(@PathVariable UUID projectId, @PathVariable UUID formId,
+            @RequestBody FormRoutingRequest request) {
+        return service.setRouting(projectId, formId, request);
     }
 
     @DeleteMapping("/v2/projects/{projectId}/forms/{formId}")

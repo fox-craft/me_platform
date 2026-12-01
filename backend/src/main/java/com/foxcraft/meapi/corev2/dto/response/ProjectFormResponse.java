@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.dto.response;
 
+import java.util.Map;
 import com.foxcraft.meapi.corev2.model.CollectorStatus;
 
 import java.util.UUID;
@@ -22,7 +23,8 @@ public record ProjectFormResponse(
         String dataUrl,
         long indicatorCount,
         long collectorCount,
-        MyCollector myCollector) {
+        MyCollector myCollector,
+        Map<String, Object> routing) {
 
     /** The caller's personal links: status ACTIVE once KPI has created them. */
     public record MyCollector(UUID id, CollectorStatus status, String enketoUrl, String collectUrl) {

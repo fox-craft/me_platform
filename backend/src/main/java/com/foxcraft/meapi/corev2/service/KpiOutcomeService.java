@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.service;
 
+import java.math.BigDecimal;
 import com.foxcraft.meapi.auth.access.AccessScope;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.KpiOutcomeRequest;
@@ -92,6 +93,7 @@ public class KpiOutcomeService {
         outcomes.forEach(this::requireRow);
         outcomes.stream().filter(o -> o.getStatus() != status).forEach(o -> {
             o.setStatus(status);
+            o.setPendingValue(null); // a new review decision is about the value as it stands
             boolean verified = status == OutcomeStatus.VERIFIED;
             o.setVerifiedBy(verified ? reviewer : null);
             o.setVerifiedDate(verified ? now : null);
@@ -121,7 +123,13 @@ public class KpiOutcomeService {
 
     private KpiOutcomeResponse save(KpiOutcome entity, KpiOutcomeRequest request) {
         access.requireRow(request.programId(), request.projectId());
+        BigDecimal before = entity.getValue();
         mapper.update(request, entity);
+        if (before == null || entity.getValue() == null || before.compareTo(entity.getValue()) != 0) {
+            // a corrected value no longer has the parts it was computed from
+            entity.setNumerator(null);
+            entity.setDenominator(null);
+        }
         entity.setKpi(kpiService.find(request.kpiId()));
         entity.setProgram(request.programId() == null ? null : programService.find(request.programId()));
         entity.setProject(request.projectId() == null ? null : projectService.find(request.projectId()));

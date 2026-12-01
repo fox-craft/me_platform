@@ -52,6 +52,15 @@ public class ProjectKpi extends AbstractEntity {
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> dataSourceConfig;
 
+    /**
+     * The versioned mapping document: what is counted and how it is broken down (see
+     * kobo_pipeline/mapping.py). When set, blockKey, valueQuestion and the disaggregator config are
+     * not used.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, Object> mapping;
+
     private String assetUid; // Kobo asset uid (the project survey)
 
     private String blockKey; // survey section/block key, one block per ProjectKpi

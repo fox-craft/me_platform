@@ -38,6 +38,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Selection;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
@@ -70,8 +71,10 @@ import java.util.stream.Collectors;
  * role says so. The grouped rows are then rolled up into the requested periods with the KPI's
  * aggregation method, the same way the headline metric is:
  * - SUM, COUNT, DISTINCT_COUNT: the sum;
- * - LATEST: the mean of the latest reporting period inside the year/quarter (a snapshot, not a sum);
- * - the averaging methods: the mean over the outcomes.
+ * - LATEST: the latest reporting period inside the year/quarter (a snapshot, not a sum over time),
+ *   its rows added across projects and areas, or averaged for a KPI measured in %;
+ * - the averaging methods: where every row carries its numerator and denominator, the sum of the
+ *   numerators over the sum of the denominators; otherwise (e.g. outcomes entered by hand) the mean.
  * Progress and variance are then computed from those aggregates (TrendCalculator's formulas), so a
  * small project doesn't weigh as much as a large one.
  */
@@ -124,10 +127,11 @@ public class TrendService {
         List<KpiTrendResponse> result = new ArrayList<>();
         for (Kpi kpi : kpis) {
             AggregationMethod method = kpi.getAggregationMethod();
-            BigDecimal baseline = baseline(method, baselineRows.getOrDefault(kpi.getId(), List.of()));
+            boolean percent = measuredInPercent(kpi.getUnit());
+            BigDecimal baseline = baseline(method, percent, baselineRows.getOrDefault(kpi.getId(), List.of()));
             result.add(new KpiTrendResponse(kpi.getId(), kpi.getCode(), kpi.getName(), kpi.getUnit(), method,
                     granularity, baseline,
-                    points(method, granularity, baseline, actualRows.getOrDefault(kpi.getId(), List.of()),
+                    points(method, percent, granularity, baseline, actualRows.getOrDefault(kpi.getId(), List.of()),
                             targetRows.getOrDefault(kpi.getId(), List.of()))));
         }
         return result;
@@ -151,7 +155,7 @@ public class TrendService {
         Specification<KpiOutcome> spec = CoreV2Specifications.outcomes(filter)
                 .and(CoreV2Specifications.visibleOutcomes(access.scope()))
                 .and(CoreV2Specifications.breakdownRows());
-        return breakdowns(kpi.getAggregationMethod(), disaggregateSums(spec));
+        return breakdowns(kpi.getAggregationMethod(), measuredInPercent(kpi.getUnit()), disaggregateSums(spec));
     }
 
     /**
@@ -446,8 +450,21 @@ public class TrendService {
 
     // ---------------------------------------------------------------- roll-up (pure, unit tested)
 
-    /** Sum and count of the values of one KPI in one reporting period (as stored: year, quarter?, month?). */
-    record PeriodSum(int year, Quarter quarter, Integer month, BigDecimal sum, long count) {
+    /** Rows measured in % can't be added across projects and areas. */
+    static boolean measuredInPercent(String unit) {
+        return unit != null && unit.contains("%");
+    }
+
+    /**
+     * Sum and count of the values of one KPI in one reporting period (as stored: year, quarter?,
+     * month?), with the sums of the numerators and denominators of the ratioCount rows having both.
+     */
+    record PeriodSum(int year, Quarter quarter, Integer month, BigDecimal sum, long count, BigDecimal numerator,
+            BigDecimal denominator, long ratioCount) {
+
+        PeriodSum(int year, Quarter quarter, Integer month, BigDecimal sum, long count) {
+            this(year, quarter, month, sum, count, null, null, 0);
+        }
 
         /** The quarter the period falls in, from the quarter or the month; null for a whole year. */
         Quarter derivedQuarter() {
@@ -477,6 +494,11 @@ public class TrendService {
 
     static List<TrendPointResponse> points(AggregationMethod method, TrendGranularity granularity, BigDecimal baseline,
             List<PeriodSum> actual, List<PeriodSum> targets) {
+        return points(method, false, granularity, baseline, actual, targets);
+    }
+
+    static List<TrendPointResponse> points(AggregationMethod method, boolean percent, TrendGranularity granularity,
+            BigDecimal baseline, List<PeriodSum> actual, List<PeriodSum> targets) {
         Map<Bucket, List<PeriodSum>> actualByBucket = bucket(actual, granularity);
         Map<Bucket, List<PeriodSum>> targetByBucket = bucket(targets, granularity);
         TreeMap<Bucket, Boolean> buckets = new TreeMap<>();
@@ -486,8 +508,8 @@ public class TrendService {
         List<TrendPointResponse> points = new ArrayList<>();
         for (Bucket b : buckets.keySet()) {
             List<PeriodSum> rows = actualByBucket.getOrDefault(b, List.of());
-            BigDecimal value = aggregate(method, rows);
-            BigDecimal target = aggregate(method, targetByBucket.getOrDefault(b, List.of()));
+            BigDecimal value = aggregate(method, percent, rows);
+            BigDecimal target = aggregate(method, percent, targetByBucket.getOrDefault(b, List.of()));
             points.add(new TrendPointResponse(b.year(), b.quarter(), value, target,
                     TrendCalculator.progress(value, target, baseline),
                     TrendCalculator.variance(value, target),
@@ -513,8 +535,12 @@ public class TrendService {
         return buckets;
     }
 
-    /** Combines the reporting periods of one trend point with the KPI's method; null without values. */
     static BigDecimal aggregate(AggregationMethod method, List<PeriodSum> rows) {
+        return aggregate(method, false, rows);
+    }
+
+    /** Combines the reporting periods of one trend point with the KPI's method; null without values. */
+    static BigDecimal aggregate(AggregationMethod method, boolean percent, List<PeriodSum> rows) {
         List<PeriodSum> withValues = rows.stream().filter(r -> r.count() > 0 && r.sum() != null).toList();
         if (withValues.isEmpty())
             return null;
@@ -523,10 +549,27 @@ public class TrendService {
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
             case LATEST -> {
                 int latest = withValues.stream().mapToInt(PeriodSum::positionInYear).max().orElseThrow();
-                yield mean(withValues.stream().filter(r -> r.positionInYear() == latest).toList());
+                List<PeriodSum> snapshot = withValues.stream().filter(r -> r.positionInYear() == latest).toList();
+                yield percent ? combined(method, true, snapshot)
+                        : snapshot.stream().map(PeriodSum::sum).reduce(BigDecimal.ZERO, BigDecimal::add);
             }
-            default -> mean(withValues);
+            default -> combined(method, percent, withValues);
         };
+    }
+
+    /** The ratio of the summed parts when every row has them, else the mean of the rows. */
+    private static BigDecimal combined(AggregationMethod method, boolean percent, List<PeriodSum> rows) {
+        if (rows.stream().allMatch(r -> r.ratioCount() == r.count() && r.numerator() != null
+                && r.denominator() != null)) {
+            BigDecimal denominator = rows.stream().map(PeriodSum::denominator).reduce(BigDecimal.ZERO, BigDecimal::add);
+            if (denominator.signum() != 0) {
+                BigDecimal numerator = rows.stream().map(PeriodSum::numerator).reduce(BigDecimal.ZERO, BigDecimal::add);
+                boolean hundred = method == AggregationMethod.PERCENTAGE || (method == AggregationMethod.LATEST && percent);
+                return (hundred ? numerator.multiply(BigDecimal.valueOf(100)) : numerator)
+                        .divide(denominator, 4, RoundingMode.HALF_UP);
+            }
+        }
+        return mean(rows);
     }
 
     private static BigDecimal mean(List<PeriodSum> rows) {
@@ -541,6 +584,11 @@ public class TrendService {
 
     /** Rolls single-disaggregate rows up per disaggregate, value and year with the KPI's method. */
     static List<KpiBreakdownResponse> breakdowns(AggregationMethod method, List<DisaggregateSum> rows) {
+        return breakdowns(method, false, rows);
+    }
+
+    static List<KpiBreakdownResponse> breakdowns(AggregationMethod method, boolean percent,
+            List<DisaggregateSum> rows) {
         // key -> value -> that value's reporting periods
         Map<String, Map<String, List<PeriodSum>>> byKey = new TreeMap<>();
         for (DisaggregateSum row : rows) {
@@ -556,7 +604,7 @@ public class TrendService {
             values.forEach((value, periods) -> {
                 Map<Integer, BigDecimal> years = new TreeMap<>();
                 bucket(periods, TrendGranularity.YEARS).forEach((bucket, sums) -> {
-                    BigDecimal aggregate = aggregate(method, sums);
+                    BigDecimal aggregate = aggregate(method, percent, sums);
                     if (aggregate != null)
                         years.put(bucket.year(), aggregate);
                 });
@@ -575,6 +623,10 @@ public class TrendService {
      * KPIs, averaged otherwise).
      */
     static BigDecimal baseline(AggregationMethod method, List<KpiTargetBaseline> baselines) {
+        return baseline(method, false, baselines);
+    }
+
+    static BigDecimal baseline(AggregationMethod method, boolean percent, List<KpiTargetBaseline> baselines) {
         Map<List<Object>, KpiTargetBaseline> latestPerCell = new HashMap<>();
         for (KpiTargetBaseline b : baselines) {
             if (b.getValue() == null)
@@ -588,6 +640,7 @@ public class TrendService {
         BigDecimal sum = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         return switch (method) {
             case SUM, COUNT, DISTINCT_COUNT -> sum;
+            case LATEST -> percent ? sum.divide(BigDecimal.valueOf(values.size()), 4, RoundingMode.HALF_UP) : sum;
             default -> sum.divide(BigDecimal.valueOf(values.size()), 4, RoundingMode.HALF_UP);
         };
     }
@@ -613,7 +666,11 @@ public class TrendService {
         Path<Quarter> quarter = root.get("period").get("quarter");
         Path<Integer> month = root.get("period").get("month");
         Expression<BigDecimal> value = root.get("value");
-        query.select(cb.tuple(kpiId, year, quarter, month, cb.sum(value), cb.count(value)))
+        List<Selection<?>> columns = new ArrayList<>(List.of(kpiId, year, quarter, month, cb.sum(value), cb.count(value)));
+        if (type == KpiOutcome.class) {
+            columns.addAll(ratioColumns(cb, root));
+        }
+        query.select(cb.tuple(columns.toArray(new Selection<?>[0])))
                 .where(spec.toPredicate(root, query, cb))
                 .groupBy(kpiId, year, quarter, month);
 
@@ -622,9 +679,12 @@ public class TrendService {
             Integer y = row.get(1, Integer.class);
             if (y == null)
                 continue;
+            boolean ratios = type == KpiOutcome.class;
             result.computeIfAbsent(row.get(0, UUID.class), k -> new ArrayList<>()).add(new PeriodSum(y,
                     row.get(2, Quarter.class), row.get(3, Integer.class), toDecimal(row.get(4)),
-                    Objects.requireNonNullElse(row.get(5, Long.class), 0L)));
+                    Objects.requireNonNullElse(row.get(5, Long.class), 0L),
+                    ratios ? toDecimal(row.get(6)) : null, ratios ? toDecimal(row.get(7)) : null,
+                    ratios ? Objects.requireNonNullElse(row.get(8, Long.class), 0L) : 0L));
         }
         return result;
     }
@@ -640,7 +700,10 @@ public class TrendService {
         Path<Quarter> quarter = root.get("period").get("quarter");
         Path<Integer> month = root.get("period").get("month");
         Expression<BigDecimal> value = root.get("value");
-        query.select(cb.tuple(disaggregate, year, quarter, month, cb.sum(value), cb.count(value)))
+        List<Selection<?>> columns = new ArrayList<>(
+                List.of(disaggregate, year, quarter, month, cb.sum(value), cb.count(value)));
+        columns.addAll(ratioColumns(cb, root));
+        query.select(cb.tuple(columns.toArray(new Selection<?>[0])))
                 .where(spec.toPredicate(root, query, cb))
                 .groupBy(disaggregate, year, quarter, month);
 
@@ -651,9 +714,17 @@ public class TrendService {
                 continue;
             result.add(new DisaggregateSum((Map<String, String>) row.get(0), new PeriodSum(y,
                     row.get(2, Quarter.class), row.get(3, Integer.class), toDecimal(row.get(4)),
-                    Objects.requireNonNullElse(row.get(5, Long.class), 0L))));
+                    Objects.requireNonNullElse(row.get(5, Long.class), 0L), toDecimal(row.get(6)),
+                    toDecimal(row.get(7)), Objects.requireNonNullElse(row.get(8, Long.class), 0L))));
         }
         return result;
+    }
+
+    /** The sums of the numerators and denominators, and how many rows have a denominator. */
+    private static List<Selection<?>> ratioColumns(CriteriaBuilder cb, Root<?> root) {
+        Expression<BigDecimal> numerator = root.get("numerator");
+        Expression<BigDecimal> denominator = root.get("denominator");
+        return List.of(cb.sum(numerator), cb.sum(denominator), cb.count(denominator));
     }
 
     private static BigDecimal toDecimal(Object sum) {

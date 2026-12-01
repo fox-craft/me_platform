@@ -141,6 +141,9 @@ public interface CoreV2Mapper {
     @Mapping(target = "flaggedDate", ignore = true)
     @Mapping(target = "approvedBy", ignore = true)
     @Mapping(target = "approvedDate", ignore = true)
+    @Mapping(target = "numerator", ignore = true)
+    @Mapping(target = "denominator", ignore = true)
+    @Mapping(target = "pendingValue", ignore = true)
     void update(KpiOutcomeRequest request, @MappingTarget KpiOutcome entity);
 
     @Mapping(target = "audit", source = "entity")

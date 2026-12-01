@@ -51,6 +51,21 @@ Users may need a hard refresh to get the new JavaScript.
 - If Keycloak fails with `Failed to find LOGIN theme enterprise-theme` after a pull, recreate it:
   `docker compose up -d --force-recreate keycloak`.
 
+### Mapping rules release (pipeline, API and dashboards)
+
+* **Order:** the new pipeline needs columns and tables the new API creates (`project_kpi.mapping`,
+  `project_form.routing`, `kpi_outcome.numerator/denominator/pending_value`, `outcome_lineage`). Update the whole
+  stack together (section 2 does) and check the API started before the next pipeline run.
+* Add `PIPELINE_IDENTITY_SECRET` to `kobo_pipeline/.env` (`openssl rand -hex 32`), then
+  `docker compose up -d kobo_pipeline`. Keep it: changing it breaks the link between old and new identity hashes.
+* **Dashboard figures can change:** "latest value" KPIs now add the latest period's rows across projects and places
+  (KPIs whose unit contains `%` are still averaged); before, all were averaged. Note PR13 and PR14 before and after.
+  Percentages and ratios are weighted only for outcomes from mapped indicators.
+* Existing indicators keep their single-block settings and extract as before. Switch one to mapping rules in its
+  dialog, and compare `python -m kobo_pipeline preview` with its current figures before verifying new ones.
+* Pipeline behaviour: rejected outcomes no longer return while unchanged, and a failed dump no longer stops the
+  other projects' extraction.
+
 ### Documentation site (`documentation/`, `docs/SSV-v1.4-Documentation/`)
 
 Rebuilt and redeployed with the platform: `docker compose up -d --build docs`. **The first time**, the new hostname

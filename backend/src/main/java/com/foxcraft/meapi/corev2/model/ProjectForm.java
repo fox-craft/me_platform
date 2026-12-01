@@ -1,5 +1,8 @@
 package com.foxcraft.meapi.corev2.model;
 
+import java.util.Map;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import com.foxcraft.meapi.lib.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -34,4 +37,12 @@ public class ProjectForm extends AbstractEntity {
 
     /** The form's owner (KPI username). */
     private String owner;
+
+    /**
+     * Which of the form's submissions are this project's, {"field": question, "values": [answers]};
+     * null: all of them. The pipeline applies it before storing the project's data log.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, Object> routing;
 }

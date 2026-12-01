@@ -226,4 +226,6 @@ export interface KpiOutcomeRow {
   verifiedDate: string | null;
   flaggedBy: string | null;
   flaggedDate: string | null;
+  /** On a reviewed outcome: what the data now gives, when that differs from the value. */
+  pendingValue?: number | null;
 }

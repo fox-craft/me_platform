@@ -1,5 +1,6 @@
 // M&E framework (corev2) types, mirroring backend/.../corev2/dto.
 
+import type { IndicatorMapping } from "./mapping";
 import type { Audit } from "./iam";
 
 export type AggregationMethod =
@@ -180,6 +181,8 @@ export interface ProjectKpi {
   inheritDisaggregatorConfig: boolean;
   /** The config in force: the KPI's when inherited, else the indicator's own. */
   effectiveDisaggregatorConfig?: DisaggregatorConfig | null;
+  /** The mapping rules; when set, the block fields above are not used. */
+  mapping?: IndicatorMapping | null;
   audit?: Audit;
 }
 
@@ -196,6 +199,7 @@ export interface ProjectKpiRequest {
   disaggregatorConfig?: DisaggregatorConfig | null;
   /** true (the default for new indicators): use the KPI's disaggregator config. */
   inheritDisaggregatorConfig?: boolean;
+  mapping?: IndicatorMapping | null;
 }
 
 export type ActivityStatus = "PLANNED" | "IN_PROGRESS" | "ON_HOLD" | "COMPLETED" | "CANCELLED";

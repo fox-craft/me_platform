@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.service;
 
+import com.foxcraft.meapi.corev2.dto.request.FormRoutingRequest;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.auth.access.EffectiveAccess;
 import com.foxcraft.meapi.auth.access.PermissionMatcher;
@@ -154,6 +155,31 @@ public class ProjectFormService {
         forms.delete(form);
     }
 
+    /**
+     * Sets which of a shared form's submissions are the project's (see ProjectForm.routing). It
+     * applies from the pipeline's next dump; earlier dumps keep what they hold.
+     */
+    @Transactional
+    public ProjectFormResponse setRouting(UUID projectId, UUID formId, FormRoutingRequest request) {
+        access.requireProject(projectId);
+        ProjectForm form = find(projectId, formId);
+        form.setRouting(routing(request));
+        return toResponse(forms.save(form), caller().getId());
+    }
+
+    static Map<String, Object> routing(FormRoutingRequest request) {
+        String field = request.field() == null ? "" : request.field().strip();
+        List<String> values = request.values() == null ? List.of() : request.values().stream()
+                .filter(v -> v != null && !v.isBlank()).map(String::strip).distinct().toList();
+        if (field.isEmpty() && values.isEmpty()) {
+            return null;
+        }
+        if (field.isEmpty() || values.isEmpty()) {
+            throw CoreV2Errors.badRequest("A routing rule needs both the question and the answers meaning this project");
+        }
+        return Map.of("field", field, "values", values);
+    }
+
     // ---------------------------------------------------------------- data collectors
 
     public List<FormCollectorResponse> collectors(UUID projectId, UUID formId) {
@@ -293,7 +319,7 @@ public class ProjectFormService {
         return new ProjectFormResponse(form.getId(), ref(form.getProject()), form.getAssetUid(), form.getName(),
                 form.getOwner(), formbuilderUrl(form.getAssetUid()), koboLink(form.getAssetUid(), "data"),
                 projectKpis.countByProjectIdAndAssetUid(form.getProject().getId(), form.getAssetUid()),
-                assigned.size(), mine);
+                assigned.size(), mine, form.getRouting());
     }
 
     private static FormCollectorResponse toResponse(FormCollector c) {

@@ -1,5 +1,8 @@
 package com.foxcraft.meapi.corev2.service;
 
+import com.foxcraft.meapi.corev2.mapping.MappingValidator;
+import java.util.List;
+import java.util.Objects;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.ProjectKpiFilter;
 import com.foxcraft.meapi.corev2.dto.request.ProjectKpiRequest;
@@ -75,9 +78,11 @@ public class ProjectKpiService {
     }
 
     /**
-     * A block maps to exactly one ProjectKpi, and once a block is chosen the
-     * value question must match the aggregation method: none for count based
-     * methods, required otherwise.
+     * A form can feed any number of indicators, and an indicator can have several sources (its
+     * ProjectKpis under one project and program), which the pipeline combines. So one source may
+     * not repeat another of the same indicator, and sources with a mapping must count alike. Without
+     * a mapping, once a block is chosen the value question must match the aggregation method: none
+     * for count based methods, required otherwise.
      */
     private void validateDataSource(ProjectKpi entity) {
         String asset = entity.getAssetUid();
@@ -87,15 +92,27 @@ public class ProjectKpiService {
                 && !projectForms.existsByProjectIdAndAssetUid(entity.getProject().getId(), asset)) {
             throw CoreV2Errors.badRequest("Form " + asset + " is not linked to this project; link it under Forms first");
         }
-        if (asset != null && block != null) {
-            boolean taken = entity.getId() == null
-                    ? repository.existsByAssetUidAndBlockKey(asset, block)
-                    : repository.existsByAssetUidAndBlockKeyAndIdNot(asset, block, entity.getId());
-            if (taken) {
-                throw CoreV2Errors.conflict("Block " + block + " of asset " + asset + " is already mapped to a ProjectKpi");
-            }
+        if (entity.getMapping() != null && entity.getMapping().isEmpty()) {
+            entity.setMapping(null);
         }
-        if (block == null) {
+        if (entity.getMapping() != null) {
+            try {
+                MappingValidator.validate(entity.getMapping());
+                if (entity.getKpi().getAggregationMethod() == AggregationMethod.LATEST) {
+                    MappingValidator.validateForLatest(entity.getMapping());
+                }
+            } catch (MappingValidator.InvalidMappingException e) {
+                throw CoreV2Errors.badRequest("Mapping: " + e.getMessage());
+            }
+            if (asset == null) {
+                throw CoreV2Errors.badRequest("A mapping needs the form (assetUid) it reads from");
+            }
+            // the mapping says everything the block fields did
+            entity.setBlockKey(null);
+            entity.setValueQuestion(null);
+        }
+        requireCompatibleSources(entity);
+        if (entity.getMapping() != null || entity.getBlockKey() == null) {
             return;
         }
         AggregationMethod method = entity.effectiveAggregationMethod();
@@ -105,6 +122,38 @@ public class ProjectKpiService {
         }
         if (!method.isCountBased() && !hasValueQuestion) {
             throw CoreV2Errors.badRequest("valueQuestion is required for method " + method);
+        }
+    }
+
+    private void requireCompatibleSources(ProjectKpi entity) {
+        List<ProjectKpi> others = repository.findByProjectIdAndProgramIdAndKpiId(entity.getProject().getId(),
+                entity.getProgram().getId(), entity.getKpi().getId()).stream()
+                .filter(other -> !other.getId().equals(entity.getId()))
+                .toList();
+        for (ProjectKpi other : others) {
+            if (entity.getAssetUid() == null || other.getAssetUid() == null) {
+                continue;
+            }
+            if ((entity.getMapping() == null) != (other.getMapping() == null)) {
+                throw CoreV2Errors.conflict("This indicator has another source; give both a mapping so they can be combined");
+            }
+            if (entity.getMapping() == null) {
+                if (entity.getAssetUid().equals(other.getAssetUid())
+                        && Objects.equals(entity.getBlockKey(), other.getBlockKey())) {
+                    throw CoreV2Errors.conflict("This indicator already reads that block of the form");
+                }
+                continue;
+            }
+            if (entity.getAssetUid().equals(other.getAssetUid())
+                    && Objects.equals(entity.getMapping().get("unit"), other.getMapping().get("unit"))) {
+                throw CoreV2Errors.conflict("This indicator already counts that unit of the form; "
+                        + "edit that source instead, or its records would be counted twice");
+            }
+            if (!MappingValidator.signature(entity.getMapping())
+                    .equals(MappingValidator.signature(other.getMapping()))) {
+                throw CoreV2Errors.conflict("Sources of one indicator must share the measure, identity rules, scope, "
+                        + "reporting period, disaggregations and location levels to be combined");
+            }
         }
     }
 

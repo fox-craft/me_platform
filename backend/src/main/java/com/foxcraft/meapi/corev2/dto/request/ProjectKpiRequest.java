@@ -18,5 +18,6 @@ public record ProjectKpiRequest(
         String blockKey,
         String valueQuestion,
         DisaggregatorConfig disaggregatorConfig,
-        Boolean inheritDisaggregatorConfig) {
+        Boolean inheritDisaggregatorConfig,
+        Map<String, Object> mapping) {
 }

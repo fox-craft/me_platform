@@ -12,6 +12,7 @@ kobo_upload_lib/
 │   ├── deploy_cas_pvam.py             deploy / media / submit the cassava trial        --ssv-version
 │   ├── deploy_sev.py                  deploy / submit the scaling-event reports        --ssv-version
 │   ├── build_blocks_v1_2.py, build_crosswalk_v1_2.py, build_prg_block.py, export_prg_options.py   (build v1.2)
+│   ├── build_release_v1_3.py          derive v1.3 from v1.2
 │   ├── ssvlib.py, deploy_projects.py, synth_submissions.py, verify_library_block.py   (shared helpers)
 │   ├── examples/                      form builders and migrations (build_cas_form_v12.py, migrate_sev_v12.py, ...)
 │   ├── legacy/                        builders of already released versions (build_prg_block_v1_0.py)
@@ -19,7 +20,8 @@ kobo_upload_lib/
 ├── vocabulary/
 │   ├── LIBRARY_VERSIONING.md          naming, tagging and supersession rules
 │   ├── v1.0/  library-blocks/  vocabulary.json  crosswalk.csv  prg_options/     first release (25 blocks)
-│   ├── v1.2/  library-blocks/  vocabulary.json  crosswalk.csv  views.sql  prg_options/   current (27 blocks)
+│   ├── v1.2/  library-blocks/  vocabulary.json  crosswalk.csv  views.sql  prg_options/   27 blocks, the project forms' version
+│   ├── v1.3/  library-blocks/  vocabulary.json  crosswalk.csv  views.sql   current Library: v1.2, untranslated blocks
 │   └── pilot/                         unreleased predecessors, the inputs the v1.2 builders start from
 ├── forms/
 │   ├── cassava-trial-CAS/   v1.0/cas_from_blocks.xlsx  v1.2/cas_from_blocks.xlsx  data/  reference/
@@ -92,6 +94,22 @@ export PG_DSN=postgresql://user:password@host:5432/dbname      # the platform da
 ```
 
 Forms already built keep the lists they copied; only forms built afterwards see the change.
+
+### v1.3: blocks for surveys built in the FormBuilder
+
+Use **v1.3.0** for surveys designed in the FormBuilder: its blocks are untranslated, which avoids the "unnamed
+translation" error that v1.2 blocks cause in a new survey (`vocabulary/v1.3/library-blocks/CHANGELOG.md`).
+
+```sh
+./run.sh $L load 1.3.0 --dry-run
+./run.sh $L load 1.3.0
+./run.sh $L share 1.3.0 --all
+./run.sh $L supersede 1.2.0     # so designers do not pick v1.2 blocks
+```
+
+v1.3 is derived from v1.2. After any v1.2 change, including the PRG steps above, run
+`(cd library && ../.venv/bin/python build_release_v1_3.py)` and `./run.sh $L load 1.3.0 --only PRG --replace`.
+The project forms in section 3 have no v1.3 files: deploy them with `V=1.2.0`.
 
 ## 3. Deploy the projects and load their data
 

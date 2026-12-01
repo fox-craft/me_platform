@@ -26,6 +26,13 @@ export interface ProjectForm {
   indicatorCount: number;
   collectorCount: number;
   myCollector?: MyCollector | null;
+  /** Which of a shared form's submissions are this project's; null: all of them. */
+  routing?: FormRouting | null;
+}
+
+export interface FormRouting {
+  field: string;
+  values: string[];
 }
 
 /** A project and the forms the caller sees in it (the Forms page). */

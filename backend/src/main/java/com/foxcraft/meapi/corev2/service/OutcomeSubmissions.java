@@ -1,5 +1,8 @@
 package com.foxcraft.meapi.corev2.service;
 
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import com.foxcraft.meapi.corev2.model.DisaggregatorConfig;
 import com.foxcraft.meapi.corev2.model.KpiOutcome;
 import com.foxcraft.meapi.corev2.model.ProjectKpi;
@@ -66,6 +69,34 @@ final class OutcomeSubmissions {
             }
         }
         return result;
+    }
+
+    /**
+     * The dump's submissions among the units an outcome counted (its lineage). An outcome combining
+     * several forms lists units of other dumps too; only this dump's are returned.
+     */
+    static List<Map<String, Object>> counted(List<Map<String, Object>> submissions, List<Map<String, Object>> units,
+            UUID datasetId) {
+        Set<String> ids = units.stream().filter(u -> String.valueOf(datasetId).equals(String.valueOf(u.get("d"))))
+                .map(u -> String.valueOf(u.get("s"))).collect(Collectors.toSet());
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (int position = 0; position < submissions.size(); position++) {
+            if (ids.contains(submissionId(submissions.get(position), position))) {
+                result.add(submissions.get(position));
+            }
+        }
+        return result;
+    }
+
+    /** As the pipeline's engine.py names a submission. */
+    private static String submissionId(Map<String, Object> submission, int position) {
+        for (String key : List.of("_id", "_uuid", "meta/instanceID")) {
+            Object value = submission.get(key);
+            if (value != null && !"".equals(value)) {
+                return String.valueOf(value);
+            }
+        }
+        return "#" + position;
     }
 
     private static boolean passes(Row row, Map<String, String> filters) {

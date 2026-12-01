@@ -8,7 +8,8 @@ version is deployed; this repository is the source of truth.
 
 | Version | Blocks | Vocabulary | Crosswalk | Changes |
 |---|---|---|---|---|
-| **1.2.0** (current) | `vocabulary/v1.2/library-blocks/` (27) | `vocabulary/v1.2/vocabulary.json` | `vocabulary/v1.2/crosswalk.csv` | `vocabulary/v1.2/library-blocks/CHANGELOG.md` |
+| **1.3.0** (current Library) | `vocabulary/v1.3/library-blocks/` (27, untranslated) | `vocabulary/v1.3/vocabulary.json` | `vocabulary/v1.3/crosswalk.csv` | `vocabulary/v1.3/library-blocks/CHANGELOG.md` |
+| 1.2.0 (source of 1.3.0; the version of the project forms) | `vocabulary/v1.2/library-blocks/` (27) | `vocabulary/v1.2/vocabulary.json` | `vocabulary/v1.2/crosswalk.csv` | `vocabulary/v1.2/library-blocks/CHANGELOG.md` |
 | pilot 1.3 (never released) | `vocabulary/pilot/library-blocks-v1.3/` (24) | `vocabulary/pilot/vocabulary/pilot/vocabulary_v1.3.json` | `vocabulary/pilot/crosswalk_v1.3.csv` | `vocabulary/pilot/library-blocks-v1.3/CHANGELOG.md` |
 | pilot 1.2 (never released) | `library-blocks/` (23) | `library/vocabulary_v1.2-pilot.json` | `crosswalk.csv` | — |
 
@@ -18,6 +19,11 @@ version is deployed; this repository is the source of truth.
   re-scaled, so every form built on an earlier 1.x stays valid and its data keep their columns.
 - **Major (2.0): anything else.** Renames, removals or re-scaling. Each needs alias rows in the crosswalk (old path,
   same canonical variable) and a migration note in the changelog.
+
+**1.3.0** has the questions of 1.2.0 in untranslated blocks (`label`, not `label::English (en)`), because
+KoboToolbox 2.026.37 cannot add a block with a named language to a new survey. It is derived from 1.2.0:
+`(cd library && ../.venv/bin/python build_release_v1_3.py)`, then load it with `load 1.3.0` and mark the old one with
+`supersede 1.2.0`. It is unrelated to the unreleased pilot 1.3 (`SSV v1.3` is not `SSV v1.3.0`).
 
 ## In KoboToolbox
 

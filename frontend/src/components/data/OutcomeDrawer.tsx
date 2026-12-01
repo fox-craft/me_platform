@@ -90,7 +90,15 @@ export function OutcomeDrawer({ outcomeId, onClose }: { outcomeId: string | null
                 gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(4, 1fr)" },
               }}
             >
-              <Field label="Value">{formatNumber(o.value)}</Field>
+              <Field label="Value">
+                {formatNumber(o.value)}
+                {o.pendingValue != null && (
+                  <Typography variant="caption" color="warning.main" sx={{ display: "block" }}>
+                    The data now gives {formatNumber(o.pendingValue)}. Reject this outcome to have the next pipeline run
+                    write the new value for review.
+                  </Typography>
+                )}
+              </Field>
               <Field label="Period">
                 {[o.period.year, o.period.quarter, o.period.month ? `M${o.period.month}` : null].filter(Boolean).join(" ")}
               </Field>

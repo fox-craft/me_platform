@@ -6,7 +6,7 @@ import pytest
 
 
 @pytest.mark.parametrize("failed_stage", [None, "dump", "extract"])
-def test_runner_uses_package_entry_points_and_stops_on_failure(tmp_path, failed_stage):
+def test_runner_runs_every_stage_and_reports_a_failure(tmp_path, failed_stage):
     python = tmp_path / "python"
     python.write_text(
         '#!/bin/sh\n'
@@ -21,7 +21,5 @@ def test_runner_uses_package_entry_points_and_stops_on_failure(tmp_path, failed_
         "RUNNER_LOG": str(log), "FAILED_STAGE": failed_stage or "",
     })
     expected = ["-m kobo_pipeline dump", "-m kobo_pipeline extract", "-m kobo_pipeline.extract_geom"]
-    if failed_stage:
-        expected = expected[:1 if failed_stage == "dump" else 2]
     assert log.read_text().splitlines() == expected
     assert result.returncode == (7 if failed_stage else 0)

@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import psycopg
 
-from kobo_pipeline import db
+from kobo_pipeline import db, routing
 from kobo_pipeline.config import Settings
 from kobo_pipeline.kobo import KoboClient
 
@@ -18,6 +18,7 @@ log = logging.getLogger(__name__)
 class DumpReport:
     dumped: dict[str, dict[str, int]] = field(default_factory=dict)  # project -> asset -> submissions
     failed: dict[str, str] = field(default_factory=dict)             # project -> error
+    unrouted: dict[str, int] = field(default_factory=dict)           # asset -> submissions no project takes
 
 
 def dump(conn: psycopg.Connection, settings: Settings, project_codes: list[str] | None = None,
@@ -34,13 +35,30 @@ def dump(conn: psycopg.Connection, settings: Settings, project_codes: list[str] 
         assets_by_project[(pk["project_id"], pk["project_code"])][pk["asset_uid"]] = (server, pk["program_id"])
 
     report = DumpReport()
+    routings = db.form_routings(conn, {a for assets in assets_by_project.values() for a in assets})
     for (project_id, code), assets in assets_by_project.items():
         try:
             fetched = {}
             for asset_uid, (server, _) in assets.items():
                 client = clients.get(server) or clients.setdefault(
                     server, KoboClient(server, settings.kobo_token, settings.page_size, settings.timeout))
-                fetched[asset_uid] = client.submissions(asset_uid)
+                submissions = client.submissions(asset_uid)
+                linked = routings.get(asset_uid, {})
+                missed = routing.unmatched(submissions, list(linked.values()))
+                if missed:
+                    report.unrouted[asset_uid] = missed
+                    log.warning("asset %s: %d submissions match no linked project's routing rule", asset_uid, missed)
+                rule = linked.get(project_id)
+                if rule is None and any(linked.values()):
+                    # other projects take only their part of this form: storing all of it here would
+                    # count and show their submissions
+                    raise routing.RoutingError(
+                        f"asset {asset_uid} is shared and routed for other projects; set this project's "
+                        "routing rule on its form link")
+                if rule is None and len(linked) > 1:
+                    log.warning("%s: asset %s is linked to %d projects and none has a routing rule: each takes "
+                                "every submission", code, asset_uid, len(linked))
+                fetched[asset_uid] = routing.route(submissions, rule)
             with conn.transaction():
                 for asset_uid, submissions in fetched.items():
                     program_id = assets[asset_uid][1]

@@ -89,7 +89,16 @@ const COLUMNS: Column[] = [
       return entries.length ? entries.map(([k, v]) => `${k}: ${v}`).join(", ") : "Total";
     },
   },
-  { id: "value", label: "Value", sort: "value", align: "right", width: 70, render: (r) => formatNumber(r.value) },
+  {
+    id: "value",
+    label: "Value",
+    sort: "value",
+    align: "right",
+    width: 70,
+    // a reviewed outcome the data now disagrees with shows what it would be
+    render: (r) =>
+      r.pendingValue == null ? formatNumber(r.value) : `${formatNumber(r.value)} (data: ${formatNumber(r.pendingValue)})`,
+  },
   {
     id: "progress",
     label: "Progress",

@@ -1,5 +1,5 @@
 import { apiGet, apiMutate } from "@/lib/api-client";
-import type { FormCollector, FormStructure, KoboFormOption, ProjectForm, ProjectForms } from "@/types/forms";
+import type { FormCollector, FormRouting, FormStructure, KoboFormOption, ProjectForm, ProjectForms } from "@/types/forms";
 
 /** Data collection forms (backend corev2 ProjectFormController). */
 export const formsApi = {
@@ -15,6 +15,9 @@ export const formsApi = {
   link: (projectId: string, assetUid: string) =>
     apiMutate<ProjectForm>("POST", `/v2/projects/${projectId}/forms`, { assetUid }),
   unlink: (projectId: string, formId: string) => apiMutate<void>("DELETE", `/v2/projects/${projectId}/forms/${formId}`),
+
+  routing: (projectId: string, formId: string, routing: FormRouting | { field: ""; values: [] }) =>
+    apiMutate<ProjectForm>("PUT", `/v2/projects/${projectId}/forms/${formId}/routing`, routing),
 
   collectors: (projectId: string, formId: string) =>
     apiGet<FormCollector[]>(`/v2/projects/${projectId}/forms/${formId}/collectors`),

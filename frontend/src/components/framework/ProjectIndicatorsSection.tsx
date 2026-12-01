@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { describeMapping } from "@/lib/framework/mapping";
+import { MEASURE_LABELS } from "@/types/mapping";
 import {
   Alert,
   Button,
@@ -105,7 +107,18 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
                     <Typography variant="caption">{pk.localIndicators.join("; ") || "—"}</Typography>
                   </TableCell>
                   <TableCell>
-                    {pk.blockKey ? (
+                    {pk.mapping ? (
+                      <Stack>
+                        <Typography variant="caption">{describeMapping(pk.mapping)}</Typography>
+                        {!!pk.mapping.dimensions?.length && (
+                          <Stack direction="row" sx={{ gap: 0.5, mt: 0.5, flexWrap: "wrap" }}>
+                            {pk.mapping.dimensions.map((d) => (
+                              <Chip key={d.name} size="small" variant="outlined" label={d.name} />
+                            ))}
+                          </Stack>
+                        )}
+                      </Stack>
+                    ) : pk.blockKey ? (
                       <Stack>
                         <Typography variant="caption" sx={{ fontFamily: "monospace" }}>
                           {pk.blockKey}
@@ -126,9 +139,11 @@ export function ProjectIndicatorsSection({ projectId }: { projectId: string }) {
                     )}
                   </TableCell>
                   <TableCell>
-                    {!pk.inheritDisaggregatorConfig && pk.disaggregatorConfig?.aggregateMethod
-                      ? AGGREGATION_LABELS[pk.disaggregatorConfig.aggregateMethod]
-                      : "KPI default"}
+                    {pk.mapping
+                      ? MEASURE_LABELS[pk.mapping.measure.type]
+                      : !pk.inheritDisaggregatorConfig && pk.disaggregatorConfig?.aggregateMethod
+                        ? AGGREGATION_LABELS[pk.disaggregatorConfig.aggregateMethod]
+                        : "KPI default"}
                   </TableCell>
                   {canOpen && (
                     <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>

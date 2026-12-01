@@ -10,7 +10,12 @@ their answers can be added up across projects. This page is the platform view; t
 - It appears only if you have the **FormBuilder access** permission (granted by default to Super admin, Admin, Data
   manager and M&E staff; administrators can grant it to others).
 - The **SSV library** is shared with you automatically: in the form builder, **Add from Library**, and the
-  collection `SSV v1.2.0` lists the blocks. Your copy in a form is editable; the original is not.
+  collection `SSV v1.3.0` lists the blocks. Your copy in a form is editable; the original is not.
+
+!!! warning "Languages"
+    The v1.3.0 blocks name no language. Add them to a form whose default language is also unnamed, such as a new
+    project. Do not mix them with v1.2.0 blocks. To translate a form, add all its blocks first, then use **Manage
+    translations**. Otherwise FormBuilder can report *"There is an unnamed translation in your form definition"*.
 
 ## Build a form
 

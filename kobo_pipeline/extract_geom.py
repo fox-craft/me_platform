@@ -45,13 +45,26 @@ from uuid import UUID
 
 import psycopg
 
-from kobo_pipeline import config, db
+from kobo_pipeline import config, db, engine, geo, mapping
 from kobo_pipeline.extract import KpiSource, selects
 from kobo_pipeline.submissions import RowReader
 
 log = logging.getLogger(__name__)
 
 ADMIN_LEVELS = ("admin0_en", "region", "admin1_en", "admin2_en")
+
+
+def _kpi_value(src: KpiSource | mapping.Mapping) -> str:
+    return (getattr(src, "kpi_value", None) or "").strip().lower()
+
+
+def _selects(sub: dict[str, Any], src: KpiSource | mapping.Mapping) -> bool:
+    if isinstance(src, mapping.Mapping):
+        try:
+            return engine.selects(sub, src)
+        except mapping.MappingError:
+            return False
+    return selects(sub, src)
 # fallback question names per level, matched against the bare question name ("adm/adm_adm1" -> "adm_adm1")
 ADMIN_FALLBACKS = {"admin0_en": ("adm0",), "admin1_en": ("adm1",), "admin2_en": ("adm2",)}
 
@@ -71,6 +84,7 @@ class AssetConfig:
     kpi_question: str | None = None
     admin: dict[str, str] = field(default_factory=dict)  # level -> question
     labels: dict[str, dict[str, str]] = field(default_factory=dict)  # question -> {code: label}
+    countries: frozenset[str] = frozenset()  # admin0 questions of mappings: answers are country codes or names
 
     @classmethod
     def from_project_kpis(cls, pks: list[dict[str, Any]]) -> AssetConfig:
@@ -78,14 +92,31 @@ class AssetConfig:
         kpi_question: str | None = None
         admin: dict[str, str] = {}
         labels: dict[str, dict[str, str]] = {}
+        countries: set[str] = set()
         for pk in pks:
+            if pk.get("mapping"):
+                try:
+                    spec = mapping.parse(pk["mapping"])
+                except mapping.MappingError as e:
+                    log.warning("%s/%s: KPI not linked to its submissions: %s", pk["project_code"], pk["kpi_code"], e)
+                    continue
+                for level, question in (("admin0_en", spec.country_field), ("region", spec.region_field),
+                                        ("admin1_en", spec.admin1_field)):
+                    # the map holds one row per submission, so only answers given once per submission
+                    if question and not (spec.unit_path and question.startswith(spec.unit_path + "/")):
+                        admin.setdefault(level, question)
+                if spec.country_field:
+                    countries.add(spec.country_field)
+                if all(kpi_id != pk["kpi_id"] for kpi_id, _, _ in kpis):
+                    kpis.append((pk["kpi_id"], pk["kpi_code"], spec))
+                continue
             mappings = (pk.get("disaggregator_config") or {}).get("adminMappings") or {}
             for level in ADMIN_LEVELS:
                 if mappings.get(level):
                     admin.setdefault(level, mappings[level])
             kpi_question = kpi_question or (pk.get("data_source_config") or {}).get("kpiQuestion")
-            for question, mapping in ((pk.get("data_source_config") or {}).get("choiceLabels") or {}).items():
-                labels.setdefault(question, mapping)
+            for question, by_code in ((pk.get("data_source_config") or {}).get("choiceLabels") or {}).items():
+                labels.setdefault(question, by_code)
             try:
                 src = KpiSource.from_project_kpi(pk)
             except ValueError as e:  # a misconfigured KPI must not stop the points
@@ -93,7 +124,7 @@ class AssetConfig:
                 continue
             if all(kpi_id != pk["kpi_id"] for kpi_id, _, _ in kpis):
                 kpis.append((pk["kpi_id"], pk["kpi_code"], src))
-        return cls(tuple(kpis), kpi_question, admin, labels)
+        return cls(tuple(kpis), kpi_question, admin, labels, frozenset(countries))
 
 
 # ---------------------------------------------------------------- one submission
@@ -164,6 +195,15 @@ def admin_areas(sub: dict[str, Any], cfg: AssetConfig) -> dict[str, str | None]:
     for level in ADMIN_LEVELS:
         question = cfg.admin.get(level) or _fallback_question(sub, ADMIN_FALLBACKS.get(level, ()))
         areas[level] = _answer(reader, question, cfg.labels)
+        if level == "admin0_en" and question in cfg.countries:
+            country = geo.find_country(areas[level])
+            if country:
+                areas[level] = country.name
+                if "region" not in cfg.admin:
+                    areas["region"] = country.region
+    if areas["region"] is None and "region" not in cfg.admin and cfg.countries:
+        country = geo.find_country(areas["admin0_en"])
+        areas["region"] = country.region if country else None
     return areas
 
 
@@ -182,9 +222,9 @@ def selected_kpi(sub: dict[str, Any], cfg: AssetConfig) -> UUID | None:
     if answer not in (None, ""):
         wanted = str(answer).strip().lower()
         for kpi_id, code, src in cfg.kpis:
-            if wanted in (str(kpi_id).lower(), code.lower(), (src.kpi_value or "").strip().lower() or code.lower()):
+            if wanted in (str(kpi_id).lower(), code.lower(), _kpi_value(src) or code.lower()):
                 return kpi_id
-    candidates = [kpi_id for kpi_id, _, src in cfg.kpis if selects(sub, src)]
+    candidates = [kpi_id for kpi_id, _, src in cfg.kpis if _selects(sub, src)]
     return candidates[0] if len(candidates) == 1 else None
 
 

@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.model;
 
+import java.math.BigDecimal;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -32,6 +33,20 @@ public class KpiOutcome extends KpiMeasurement {
     private Trend trend;
 
     private Boolean onTrack;
+
+    /**
+     * For averages, percentages and ratios of mapped indicators: the value's two parts, so rows are
+     * combined by adding them (a percentage's value is 100 × numerator / denominator).
+     */
+    @Column(precision = 24, scale = 4)
+    private BigDecimal numerator;
+
+    @Column(precision = 24, scale = 4)
+    private BigDecimal denominator;
+
+    /** On a verified or flagged outcome: what the data now gives, when that differs from the value. */
+    @Column(precision = 20, scale = 4)
+    private BigDecimal pendingValue;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
