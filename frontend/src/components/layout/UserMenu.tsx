@@ -17,10 +17,12 @@ import {
 } from "@mui/material";
 import UnfoldMoreRoundedIcon from "@mui/icons-material/UnfoldMoreRounded";
 import ManageAccountsRoundedIcon from "@mui/icons-material/ManageAccountsRounded";
+import AccountCircleRoundedIcon from "@mui/icons-material/AccountCircleRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import { useColorMode } from "@/lib/theme/theme-context";
 import { useLauncherApps } from "@/lib/launcher/context";
+import { ProfileDialog } from "./ProfileDialog";
 
 function initials(name?: string | null) {
   if (!name) return "U";
@@ -39,6 +41,7 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
   const accountUrl = useLauncherApps().find((app) => app.id === "account")?.href;
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [profileOpen, setProfileOpen] = React.useState(false);
 
   const user = session?.user;
   const roleLabel = user?.roles?.map((r) => r.replaceAll("_", " ")).join(", ") ?? "";
@@ -98,6 +101,17 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
           )}
         </Box>
         <Divider />
+        <MenuItem
+          onClick={() => {
+            setAnchorEl(null);
+            setProfileOpen(true);
+          }}
+        >
+          <ListItemIcon>
+            <AccountCircleRoundedIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>View profile</ListItemText>
+        </MenuItem>
         {accountUrl && (
           <MenuItem component="a" href={accountUrl} target="_blank" rel="noopener noreferrer" onClick={() => setAnchorEl(null)}>
             <ListItemIcon>
@@ -122,6 +136,8 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
           <ListItemText sx={{ color: "error.main" }}>Sign out</ListItemText>
         </MenuItem>
       </Menu>
+      {/* mounted per open, so each look at the profile reads fresh data */}
+      {profileOpen && <ProfileDialog onClose={() => setProfileOpen(false)} />}
     </Box>
   );
 }

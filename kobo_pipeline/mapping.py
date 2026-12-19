@@ -16,7 +16,9 @@ how it is broken down. A ProjectKpi without one is extracted the old way (extrac
               "identity": [{"fields": [{"field": path, "clean": text|code|phone|id_or_phone}]}, ...],
               "onMissing": exclude | count_each | fail},
   "period": {"date": path (default _submission_time), "grain": year | quarter | month},
-  "geography": {"country": path, "admin1": path, "region": path},
+  "geography": {"country": path, "admin1": path, "region": path,
+                "labels": {"country": {code: name}, "admin1": {code: name}, "region": {code: name}},
+                "defaultCountry": "Nigeria"},       the country when the form has no country question
   "dimensions": [{"name": "sex", "field": path | "fields": [path, ...], "type": person | record,
                   "values": {code: label}, "bands": [{"min": 15, "max": 24, "label": "15-24"}],
                   "missing": unknown | omit, "multiple": split | single}],
@@ -84,6 +86,8 @@ class Mapping:
     country_field: str | None = None
     admin1_field: str | None = None
     region_field: str | None = None
+    geography_labels: dict[str, dict[str, str]] = field(default_factory=dict)  # level -> {stored code: name}
+    default_country: str | None = None
     dimensions: tuple[Dimension, ...] = ()
     combinations: tuple[tuple[str, ...], ...] = ()
 
@@ -203,6 +207,14 @@ def parse(raw: Any) -> Mapping:
 
     period = raw.get("period") or {}
     geography = raw.get("geography") or {}
+    labels = geography.get("labels") or {}
+    _require(isinstance(labels, dict), "geography.labels is an object")
+    geography_labels: dict[str, dict[str, str]] = {}
+    for level, by_code in labels.items():
+        _require(level in ("country", "admin1", "region"), f"geography.labels: {level!r} is not country, admin1 or region")
+        _require(isinstance(by_code, dict), f"geography.labels.{level} is an object of code: name")
+        if by_code:
+            geography_labels[level] = {str(k): str(v) for k, v in by_code.items()}
 
     dimensions = []
     for spec in raw.get("dimensions") or []:
@@ -255,4 +267,6 @@ def parse(raw: Any) -> Mapping:
         country_field=_optional(geography.get("country"), "geography.country"),
         admin1_field=_optional(geography.get("admin1"), "geography.admin1"),
         region_field=_optional(geography.get("region"), "geography.region"),
+        geography_labels=geography_labels,
+        default_country=_optional(geography.get("defaultCountry"), "geography.defaultCountry"),
         dimensions=tuple(dimensions), combinations=tuple(combos))

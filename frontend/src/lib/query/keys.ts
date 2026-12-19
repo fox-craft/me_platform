@@ -88,8 +88,13 @@ export const qk = {
     all: ["gis"] as const,
     /** Submission GeoJSON by its filter query string ("" = unfiltered). */
     submissions: (query: string) => ["gis", "submissions", query] as const,
+    /** The programs of the submissions under a filter, with counts (the map legend). */
+    programs: (query: string) => ["gis", "programs", query] as const,
     /** One submission's detail. */
     submission: (datasetId: string, submissionId: string) => ["gis", "submission", datasetId, submissionId] as const,
+  },
+  profile: {
+    me: () => ["profile", "me"] as const,
   },
   iam: {
     users: {

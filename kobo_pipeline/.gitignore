@@ -7,3 +7,5 @@ __pycache__/
 data
 data**
 *.dump
+# production exports (respondent data) and the forms they come from: never in Git
+prod_data/

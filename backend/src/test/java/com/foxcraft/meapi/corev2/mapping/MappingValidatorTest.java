@@ -20,7 +20,8 @@ class MappingValidatorTest {
              "measure": {"type": "distinct_count", "scope": "year", "onMissing": "exclude",
                          "identity": [{"fields": [{"field": "evt/evt_participants/rsp_program_id", "clean": "id_or_phone"}]}]},
              "period": {"date": "evt/evt_start", "grain": "quarter"},
-             "geography": {"country": "evt/evt_loc/evt_country"},
+             "geography": {"country": "evt/evt_loc/evt_country", "defaultCountry": "Nigeria",
+                           "labels": {"admin1": {"kaduna": "Kaduna"}}},
              "dimensions": [{"name": "sex", "field": "evt/evt_participants/rsp_sex", "type": "person"},
                             {"name": "age_group", "fields": ["x"], "bands": [{"min": 15, "max": 35, "label": "youth"}]}],
              "combinations": [["sex"], ["sex", "age_group"]]}
@@ -54,6 +55,9 @@ class MappingValidatorTest {
         refused("\"name\": \"sex\"", "\"name\": \"Sex Group\"", "lower case");
         refused("[\"sex\", \"age_group\"]", "[\"height\"]", "defined dimensions");
         refused("\"min\": 15", "\"min\": 50", "min is above");
+        refused("\"admin1\": {\"kaduna\": \"Kaduna\"}", "\"admin2\": {\"kaduna\": \"Kaduna\"}",
+                "not country, admin1 or region");
+        refused("{\"kaduna\": \"Kaduna\"}", "{\"kaduna\": 7}", "must be text");
     }
 
     @Test

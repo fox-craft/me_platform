@@ -89,8 +89,19 @@ public final class MappingValidator {
         }
         if (mapping.get("geography") != null) {
             Map<?, ?> geography = object(mapping.get("geography"), "geography");
-            for (String key : List.of("country", "admin1", "region")) {
+            for (String key : List.of("country", "admin1", "region", "defaultCountry")) {
                 optional(geography.get(key), "geography." + key);
+            }
+            if (geography.get("labels") != null) {
+                Map<?, ?> labels = object(geography.get("labels"), "geography.labels");
+                for (Map.Entry<?, ?> areaLevel : labels.entrySet()) {
+                    require(Set.of("country", "admin1", "region").contains(String.valueOf(areaLevel.getKey())),
+                            "geography.labels: '" + areaLevel.getKey() + "' is not country, admin1 or region");
+                    Map<?, ?> byCode = object(areaLevel.getValue(), "geography.labels." + areaLevel.getKey()
+                            + " (an object of code: name)");
+                    byCode.forEach((code, name) -> require(name instanceof String,
+                            "geography.labels." + areaLevel.getKey() + ": the name of '" + code + "' must be text"));
+                }
             }
         }
         dimensions(mapping);

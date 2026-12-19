@@ -71,7 +71,15 @@ export interface IndicatorMapping {
     onMissing?: OnMissingIdentity;
   };
   period?: { date?: string; grain?: PeriodGrain };
-  geography?: { country?: string; admin1?: string; region?: string };
+  geography?: {
+    country?: string;
+    admin1?: string;
+    region?: string;
+    /** Names for the codes a select question stores, per level (from the form's choices). */
+    labels?: Partial<Record<"country" | "admin1" | "region", Record<string, string>>>;
+    /** The country when the form has no country question. */
+    defaultCountry?: string;
+  };
   dimensions?: MappingDimension[];
   combinations?: string[][];
 }

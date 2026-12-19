@@ -32,7 +32,7 @@ def project_kpis(conn: psycopg.Connection, project_codes: Iterable[str] | None =
                -- is not used: the KPI's own aggregation_method applies)
                CASE WHEN pk.inherit_disaggregator_config THEN k.disaggregator_config - 'aggregateMethod'
                     ELSE pk.disaggregator_config END AS disaggregator_config,
-               p.id AS project_id, p.code AS project_code,
+               p.id AS project_id, p.code AS project_code, p.area_admin0 AS project_countries,
                pg.id AS program_id, pg.code AS program_code,
                k.id AS kpi_id, k.code AS kpi_code, k.aggregation_method
         FROM project_kpi pk
@@ -86,6 +86,55 @@ def latest_data_log(conn: psycopg.Connection, project_id: UUID, asset_uid: str) 
         """,
         (project_id, asset_uid),
     ).fetchone()
+
+
+# Dumps the pipeline wrote that a newer dump of the same project and form replaces, and that nothing points
+# to any more: no live outcome (dataset_id), no live outcome's lineage and no map row.
+SUPERSEDED_DUMPS = """
+WITH counted_from AS (
+    SELECT DISTINCT unit ->> 'd' AS dataset_id
+    FROM outcome_lineage l
+    JOIN kpi_outcome o ON o.id = l.outcome_id AND o.deleted_date IS NULL
+    CROSS JOIN LATERAL jsonb_array_elements(l.units) AS unit
+    WHERE unit ->> 'd' IS NOT NULL
+),
+superseded AS (
+    SELECT d.id, d.asset_uid, p.code AS project_code
+    FROM data_log d
+    LEFT JOIN project p ON p.id = d.project_id
+    WHERE d.created_by = %(by)s AND d.deleted_date IS NULL
+      AND (cardinality(%(codes)s::text[]) = 0 OR p.code = ANY(%(codes)s::text[]))
+      AND EXISTS (SELECT 1 FROM data_log n
+                  WHERE n.project_id IS NOT DISTINCT FROM d.project_id AND n.asset_uid = d.asset_uid
+                    AND n.deleted_date IS NULL AND n.id > d.id)  -- uuidv7: a greater id is a newer dump
+),
+prunable AS (
+    SELECT s.* FROM superseded s
+    WHERE NOT EXISTS (SELECT 1 FROM kpi_outcome o WHERE o.dataset_id = s.id AND o.deleted_date IS NULL)
+      AND NOT EXISTS (SELECT 1 FROM submission m WHERE m.dataset_id = s.id)
+      AND s.id::text NOT IN (SELECT dataset_id FROM counted_from)
+)
+"""
+
+
+def superseded_dumps(conn: psycopg.Connection, project_codes: Iterable[str] | None = None,
+                     delete: bool = False, auditor: str = AUDITOR) -> list[dict[str, Any]]:
+    """Per project and form: how many superseded dumps there are that can go, and how many are kept because
+    something still refers to them. With delete, removes the former for good."""
+    params = {"by": auditor, "codes": list(project_codes or [])}
+    summary = """
+        SELECT s.project_code, s.asset_uid,
+               count(x.id) AS prunable, count(*) - count(x.id) AS referenced
+        FROM superseded s LEFT JOIN {source} x ON x.id = s.id
+        GROUP BY s.project_code, s.asset_uid ORDER BY s.project_code, s.asset_uid
+    """
+    if not delete:
+        return conn.execute(SUPERSEDED_DUMPS + summary.format(source="prunable"), params).fetchall()
+    with conn.transaction():
+        return conn.execute(
+            SUPERSEDED_DUMPS
+            + ", gone AS (DELETE FROM data_log WHERE id IN (SELECT id FROM prunable) RETURNING id)"
+            + summary.format(source="gone"), params).fetchall()
 
 
 def targets_baselines(conn: psycopg.Connection, kpi_id: UUID, program_id: UUID,

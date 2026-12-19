@@ -18,6 +18,7 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import { OptionField, type KeyValueOption } from "./KeyValueEditor";
 import { questionsForUnit, OWN_VALUE_MEASURES, unitPath } from "@/lib/framework/mapping";
+import { AFRICA_COUNTRIES } from "@/lib/geo/africa";
 import { NUMERIC_TYPES, type FormQuestion, type FormStructure } from "@/types/forms";
 import {
   CLEANER_LABELS,
@@ -131,7 +132,19 @@ export function MappingEditor({
       ?.choices.map((c) => ({ value: c.name, label: c.label ?? c.name }));
 
   const { measure } = value;
+  // names for the codes a select question stores (admin areas read "Kaduna", not "kaduna")
+  const labelCount = Object.values(value.geography?.labels ?? {}).reduce((n, by) => n + Object.keys(by ?? {}).length, 0);
   const set = (patch: Partial<IndicatorMapping>) => onChange({ ...value, ...patch });
+  function setPlace(level: "country" | "admin1" | "region", path: string) {
+    const choices = structure?.questions.find((q) => q.path === path)?.choices ?? [];
+    const renamed = Object.fromEntries(choices.filter((c) => c.label && c.label !== c.name).map((c) => [c.name, c.label!]));
+    const labels = { ...value.geography?.labels };
+    if (Object.keys(renamed).length) labels[level] = renamed;
+    else delete labels[level];
+    set({
+      geography: { ...value.geography, [level]: path || undefined, labels: Object.keys(labels).length ? labels : undefined },
+    });
+  }
   const setMeasure = (patch: Partial<IndicatorMapping["measure"]>) => set({ measure: { ...measure, ...patch } });
 
   function changeMeasure(type: MeasureType) {
@@ -385,9 +398,29 @@ export function MappingEditor({
           {(["country", "admin1", "region"] as const).map((level) => (
             <OptionField key={level} value={value.geography?.[level] ?? ""} options={questions}
               label={{ country: "Country question", admin1: "Admin 1 question", region: "Region question (optional)" }[level]}
-              onChange={(path) => set({ geography: { ...value.geography, [level]: path || undefined } })} />
+              onChange={(path) => setPlace(level, path)} />
           ))}
         </Stack>
+        <Autocomplete
+          freeSolo
+          size="small"
+          options={AFRICA_COUNTRIES.map((c) => c.name)}
+          value={value.geography?.defaultCountry ?? ""}
+          onInputChange={(_, text) => set({ geography: { ...value.geography, defaultCountry: text || undefined } })}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Country when the form has no country question"
+              helperText="Optional. Otherwise the project's country is used, when it works in exactly one."
+            />
+          )}
+        />
+        {labelCount > 0 && (
+          <Typography variant="caption" color="text.secondary">
+            Area names come from the form&apos;s choices ({labelCount} stored code{labelCount === 1 ? "" : "s"} renamed,
+            for example {Object.entries(Object.values(value.geography?.labels ?? {})[0] ?? {})[0]?.join(" → ")}).
+          </Typography>
+        )}
       </Section>
 
       <Section title="5 · Disaggregations"

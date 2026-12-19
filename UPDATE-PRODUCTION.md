@@ -66,6 +66,17 @@ Users may need a hard refresh to get the new JavaScript.
 * Pipeline behaviour: rejected outcomes no longer return while unchanged, and a failed dump no longer stops the
   other projects' extraction.
 
+### Superseded data logs are now deleted
+
+The pipeline gains a last step, `prune`, that permanently removes dumps a newer one has replaced (see
+`kobo_pipeline/README.md`). The **first run after the update removes the copies already accumulated**, so before it:
+
+```sh
+docker exec medb sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -t data_log' | gzip > data_log-$(date +%F).sql.gz
+docker compose build kobo_pipeline && docker compose up -d kobo_pipeline
+docker exec kobo_pipeline_base python -m kobo_pipeline prune --dry-run   # what would be deleted
+```
+
 ### Documentation site (`documentation/`, `docs/SSV-v1.4-Documentation/`)
 
 Rebuilt and redeployed with the platform: `docker compose up -d --build docs`. **The first time**, the new hostname

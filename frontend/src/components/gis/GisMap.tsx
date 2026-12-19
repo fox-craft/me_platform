@@ -10,7 +10,7 @@ import { FilterBar } from "@/components/filters/FilterBar";
 import { filterQuery } from "@/lib/dashboard/api";
 import { toOutcomeFilter, useDashboardFilters } from "@/lib/dashboard/filters";
 import { useProgramOptions } from "@/lib/framework/queries";
-import { useSubmissionGeoJson } from "@/lib/gis/queries";
+import { useSubmissionGeoJson, useSubmissionPrograms } from "@/lib/gis/queries";
 import {
   BASEMAPS,
   INITIAL_OVERLAYS,
@@ -87,45 +87,43 @@ export default function GisMap() {
     map.locate({ setView: true, maxZoom: 13, enableHighAccuracy: true });
   }, [map]);
 
+  // the legend lists the framework's programs that have submissions under the current filters, with counts;
+  // names and colours come from the framework, so a new or renamed program shows up without a code change
+  const programCounts = useSubmissionPrograms(query);
+  const nameOf = useMemo(() => new Map(programs.map((p) => [p.code, refLabel(p)])), [programs]);
   const legendSections = useMemo<LegendSection[]>(() => {
     if (!layer.visible) return [];
-    const picked = programs.filter((p) => filters.programId.includes(p.id));
-    if (layer.style === "clusters" && clusterData) {
-      const counts = new Map<string, number>();
+    const clustered = layer.style === "clusters" && clusterData;
+    const counts = new Map<string, number>(); // program code ("" = none) -> submissions
+    if (clustered) {
       for (const f of clusterData.features) {
         const code = f.properties.programCode ?? "";
         counts.set(code, (counts.get(code) ?? 0) + 1);
       }
-      return [
-        {
-          id: layer.id,
-          title: layer.label,
-          subtitle: `Clusters · ${clusterData.features.length.toLocaleString()} submissions`,
-          kind: "cluster",
-          items: [...counts.entries()]
-            .sort((a, b) => b[1] - a[1])
-            .map(([code, count]) => ({
-              label: code || "No program",
-              color: colorFor(code || null),
-              count,
-            })),
-        },
-      ];
+    } else {
+      for (const row of programCounts.data ?? []) counts.set(row.programCode ?? "", row.count);
     }
-    const shown = picked.length ? picked : programs;
+    const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+    const loading = clustered ? false : programCounts.isLoading;
     return [
       {
         id: layer.id,
         title: layer.label,
-        subtitle: "Points · vector tiles, by program",
-        kind: "point",
-        items: [
-          ...shown.map((p) => ({ label: refLabel(p), color: colorFor(p.code) })),
-          ...(picked.length ? [] : [{ label: "No program", color: colorFor(null) }]),
-        ],
+        subtitle: loading
+          ? "Loading…"
+          : `${clustered ? "Clusters" : "Points"} · ${total.toLocaleString()} submission${total === 1 ? "" : "s"}`,
+        kind: clustered ? "cluster" : "point",
+        items: [...counts.entries()]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([code, count]) => ({
+            label: code ? (nameOf.get(code) ?? code) : "No program",
+            color: colorFor(code || null),
+            count,
+          })),
+        empty: loading ? undefined : "No submissions match the current filters.",
       },
     ];
-  }, [layer, clusterData, programs, filters.programId, colorFor]);
+  }, [layer, clusterData, programCounts.data, programCounts.isLoading, nameOf, colorFor]);
 
   const subtitle =
     layer.visible && layer.style === "clusters" && clusterData

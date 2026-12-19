@@ -3,7 +3,9 @@
   dump      Kobo submissions -> data_log, one atomic dump per project
   extract   latest dumps -> KPI outcomes (with trends) -> kpi_outcome as UNVERIFIED
   geom      latest dumps -> one submission row each (point, KPIs, admin areas) for the map
-  run       dump, extract, then geom
+  run       dump, extract, geom, then prune
+  prune     delete the data logs a newer dump has replaced, keeping those outcomes or map points still use
+            (--dry-run counts them and deletes nothing)
   preview   what mapped indicators would produce, and what happens to the records; writes nothing and
             prints no personal data. From the database (--project, optionally --kpi), or offline with
             --mapping FILE (a mapping document) and --submissions FILE (a JSON array of submissions)
@@ -27,6 +29,7 @@ from datetime import date
 from kobo_pipeline import config, db, preview
 from kobo_pipeline.dump import dump
 from kobo_pipeline.extract_geom import extract_geom
+from kobo_pipeline.prune import prune
 from kobo_pipeline.outcomes import extract, write
 from kobo_pipeline.synth import synthesize
 
@@ -34,7 +37,7 @@ from kobo_pipeline.synth import synthesize
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kobo_pipeline", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("dump", "extract", "geom", "run", "synth", "demo", "preview"))
+    parser.add_argument("command", choices=("dump", "extract", "geom", "run", "synth", "demo", "preview", "prune"))
     parser.add_argument("--project", action="append", dest="projects", metavar="CODE")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--csv", metavar="FILE")
@@ -107,6 +110,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"geom: {sum(report.stored.values())} submissions stored for {len(report.stored)} dumps "
                   f"({report.with_point} with a point); {len(report.failed)} dumps failed")
             failed |= bool(report.failed)
+
+        if args.command in ("prune", "run"):
+            report = prune(conn, args.projects, args.dry_run)
+            print(f"prune: {report.deleted} superseded data logs {'would be ' if args.dry_run else ''}deleted, "
+                  f"{report.referenced} kept because outcomes or map points refer to them")
 
     return 1 if failed else 0
 

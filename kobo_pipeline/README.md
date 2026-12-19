@@ -18,6 +18,28 @@ outcome lets the next run write the new value for review. A rejected outcome sta
 the rejected value. An **indicator** is the ProjectKpis of one KPI, programme and project: if any of them fails, the
 indicator's earlier outcomes are left as they are.
 
+## Superseded data logs
+
+Every dump holds all of a form's submissions (so edits and deletions made in KoboToolbox are picked up), and a newer
+dump replaces the earlier ones. `prune`, the last step of `run` and `run_pipeline.sh`, **permanently deletes** the
+superseded ones. It keeps the newest dump of each project and form, everything uploaded through the API, and any
+older dump something still points into: a live outcome, what an outcome was counted from (`outcome_lineage`), or a
+map point. A verified outcome therefore keeps its dump until it is rejected.
+
+```bash
+.venv/bin/python -m kobo_pipeline prune --dry-run     # how many would go, how many are still referred to
+.venv/bin/python -m kobo_pipeline prune [--project CODE]
+```
+
+## Kobo credentials
+
+`dump` needs `KOBO_TOKEN`: the API token of a KoboToolbox user who can see the projects' forms (a KPI superuser sees
+every form; the platform's access sync removes a normal user's access to forms of projects they are not in, so use a
+dedicated account). Without a token FormBuilder answers 404 for private forms, so `dump` stops with "KOBO_TOKEN is not
+set" instead (`KOBO_ALLOW_ANONYMOUS=true` for a server of public forms). Each run logs whose token it is and whether it
+is a superuser, and a refused token is reported as such. The container reads `.env` when it is created:
+`docker compose up -d --force-recreate kobo_pipeline` after a change.
+
 ## Mapping rules (`project_kpi.mapping`)
 
 A ProjectKpi has either the single-block settings below (`blockKey`, ...) or a **mapping document**, edited under
@@ -35,7 +57,7 @@ rules (`MappingValidator.java`: change them together). `engine.py` computes it:
 | `scope` | what "distinct" covers: submission, quarter, year, project. Each identity counts once, in the period and place of its **first** record, so rows of a window add up. A late record can move it. For a KPI whose method is LATEST, the period must equal the scope (quarter or year) |
 | `dimensions` | `person` attributes take the identity's first filled answer in the window; `record` attributes count an identity once per value (they can add up to more than the total). `values`, `bands`, `missing`, `multiple: split` |
 | `combinations` | the crosses to produce, e.g. sex × age_band (the dashboards' filters need the exact combination) |
-| `geography` | country codes (ISO 2 or 3 letters) and spellings become the platform's names; the region follows (`geo.py` mirrors the frontend's `africa.ts`) |
+| `geography` | country codes (ISO 2 or 3 letters) and spellings become the platform's names; the region follows (`geo.py` mirrors the frontend's `africa.ts`). `labels` gives names for the codes a select question stores (`{"admin1": {"kaduna": "Kaduna"}}`; the editor fills them from the form's choices). A form with no country question gets `defaultCountry`, else the project's country when it works in exactly one |
 
 Several sources of one indicator (another form, or paper data in another asset) are pooled before anything is
 counted; they must share the measure, identity cleaners, scope, period, dimensions and location levels.

@@ -71,6 +71,7 @@ class Source:
     submissions: list[dict[str, Any]]
     dataset_id: Any = None
     project_kpi_id: Any = None
+    default_country: str | None = None  # the project's only country, for a form that doesn't ask it
 
 
 # ---------------------------------------------------------------- reading submissions
@@ -322,16 +323,34 @@ def _submission_id(submission: dict[str, Any], position: int) -> str:
     return f"#{position}"
 
 
-def _geography(mapping: Mapping, row: Row, report: Report) -> tuple[dict[str, str | None], str | None]:
+def relabel(labels: dict[str, str] | None, text: str) -> str:
+    """The name for a stored code (exact, else ignoring case); the text itself when there is none."""
+    if not labels:
+        return text
+    if text in labels:
+        return labels[text]
+    folded = {k.casefold(): v for k, v in labels.items()}
+    return folded.get(text.casefold(), text)
+
+
+def _geography(mapping: Mapping, row: Row, report: Report,
+               fallback_country: str | None = None) -> tuple[dict[str, str | None], str | None]:
+    """Admin areas of a unit: the answers, with the form's labels for their codes. The country, when the form
+    has no country question (or it is unanswered), is the mapping's defaultCountry, else the project's own."""
+    labels = mapping.geography_labels
     raw = row.get(mapping.country_field)
-    country = find_country(None if raw is None else str(raw))
+    answer = None if raw is None else relabel(labels.get("country"), str(raw).strip())
+    if answer is None:
+        answer = mapping.default_country or fallback_country
+    country = find_country(answer)
     if raw is not None and country is None:
         report.unknown_countries += 1
     region = row.get(mapping.region_field)
     admin1 = row.get(mapping.admin1_field)
-    return ({"admin0_en": country.name if country else (None if raw is None else str(raw).strip()),
-             "region": str(region).strip() if region is not None else (country.region if country else None),
-             "admin1_en": None if admin1 is None else " ".join(str(admin1).split())},
+    return ({"admin0_en": country.name if country else answer,
+             "region": relabel(labels.get("region"), str(region).strip()) if region is not None
+             else (country.region if country else None),
+             "admin1_en": None if admin1 is None else relabel(labels.get("admin1"), " ".join(str(admin1).split()))},
             country.dial if country else None)
 
 
@@ -350,7 +369,7 @@ def build_records(source: Source, report: Report) -> list[dict[str, Any]]:
                 report.filtered_out += 1
                 continue
             row = unit.row
-            geography, dial = _geography(mapping, row, report)
+            geography, dial = _geography(mapping, row, report, source.default_country)
             record = {
                 **geography,
                 "date": row.get(mapping.date_field),

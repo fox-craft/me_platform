@@ -12,6 +12,7 @@ class Settings:
     kobo_token: str | None
     page_size: int = 1000
     timeout: int = 120
+    allow_anonymous: bool = False  # KOBO_ALLOW_ANONYMOUS: read a server without a token (public forms only)
 
 
 def load_dotenv(path: Path | None = None) -> None:
@@ -41,4 +42,5 @@ def load() -> Settings:
         kobo_token=os.environ.get("KOBO_TOKEN") or None,
         page_size=int(os.environ.get("KOBO_PAGE_SIZE", "1000")),
         timeout=int(os.environ.get("KOBO_TIMEOUT", "120")),
+        allow_anonymous=os.environ.get("KOBO_ALLOW_ANONYMOUS", "").strip().lower() in ("1", "true", "yes"),
     )

@@ -39,6 +39,12 @@ class ExtractReport:
     counting: set[tuple] = field(default_factory=set)  # of those, the counts and sums: no records means 0
 
 
+def only_country(countries) -> str | None:
+    """The project's country when it works in exactly one."""
+    named = [c for c in (countries or []) if isinstance(c, str) and c.strip()]
+    return named[0].strip() if len(named) == 1 else None
+
+
 def identity_secret() -> str | None:
     return os.environ.get("PIPELINE_IDENTITY_SECRET") or None
 
@@ -90,7 +96,8 @@ def _indicator(conn: psycopg.Connection, pks: list[dict], label: str,
         if len(mapped) != len(pks):
             raise mapping.MappingError("some of the indicator's sources have a mapping and some don't: "
                                        "give all of them a mapping")
-        sources = [engine.Source(mapping.parse(pk["mapping"]), dump["data"], dump["id"], pk["id"])
+        sources = [engine.Source(mapping.parse(pk["mapping"]), dump["data"], dump["id"], pk["id"],
+                                 only_country(pk.get("project_countries")))
                    for pk, dump in zip(pks, dumps)]
         mapping.check_latest(sources[0].mapping, pks[0]["aggregation_method"])
         outcomes, run = engine.run(sources, identity_secret())

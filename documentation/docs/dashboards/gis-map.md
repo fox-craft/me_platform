@@ -5,7 +5,9 @@
 ## Using the map
 
 - **Zoom and pan** as on any map. At low zoom, points are grouped into **clusters** with a count.
-- **Colours** show the program the submission belongs to.
+- **Colours** show the program the submission belongs to. The **legend** lists only the programs that have
+  submissions under the current filters, with how many each has, and follows the programs of the M&E framework: a new
+  or renamed program appears without any change to the map. Submissions with no program are listed as "No program".
 - **Basemaps and overlays** can be switched from the map controls.
 - The **filter bar** works as on the dashboards (program, project, KPI, period, location); the same filters apply to
   what the map draws.

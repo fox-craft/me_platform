@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from kobo_pipeline import db, engine, mapping
+from kobo_pipeline.outcomes import only_country
 
 SHOWN = ("period_year", "period_quarter", "period_month", "admin0_en", "region", "admin1_en", "disaggregate",
          "value", "numerator", "denominator")
@@ -51,7 +52,8 @@ def from_database(conn, project_codes: list[str] | None, kpi_code: str | None) -
                 dump = db.latest_data_log(conn, pk["project_id"], pk["asset_uid"])
                 if dump is None:
                     raise mapping.MappingError(f"no dump of asset {pk['asset_uid']} yet")
-                sources.append(engine.Source(mapping.parse(pk["mapping"]), dump["data"], dump["id"], pk["id"]))
+                sources.append(engine.Source(mapping.parse(pk["mapping"]), dump["data"], dump["id"], pk["id"],
+                                             only_country(pk.get("project_countries"))))
             _show(label, sources)
         except mapping.MappingError as e:
             print(f"\n== {label}\nfailed: {e}")

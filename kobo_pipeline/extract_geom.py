@@ -46,6 +46,7 @@ from uuid import UUID
 import psycopg
 
 from kobo_pipeline import config, db, engine, geo, mapping
+from kobo_pipeline.outcomes import only_country
 from kobo_pipeline.extract import KpiSource, selects
 from kobo_pipeline.submissions import RowReader
 
@@ -85,6 +86,7 @@ class AssetConfig:
     admin: dict[str, str] = field(default_factory=dict)  # level -> question
     labels: dict[str, dict[str, str]] = field(default_factory=dict)  # question -> {code: label}
     countries: frozenset[str] = frozenset()  # admin0 questions of mappings: answers are country codes or names
+    default_country: str | None = None       # a mapped form with no country question: the mapping's or project's
 
     @classmethod
     def from_project_kpis(cls, pks: list[dict[str, Any]]) -> AssetConfig:
@@ -93,6 +95,7 @@ class AssetConfig:
         admin: dict[str, str] = {}
         labels: dict[str, dict[str, str]] = {}
         countries: set[str] = set()
+        default_country: str | None = None
         for pk in pks:
             if pk.get("mapping"):
                 try:
@@ -107,6 +110,11 @@ class AssetConfig:
                         admin.setdefault(level, question)
                 if spec.country_field:
                     countries.add(spec.country_field)
+                for level, question in (("country", spec.country_field), ("region", spec.region_field),
+                                        ("admin1", spec.admin1_field)):
+                    if question and level in spec.geography_labels:
+                        labels.setdefault(question, spec.geography_labels[level])
+                default_country = default_country or spec.default_country or only_country(pk.get("project_countries"))
                 if all(kpi_id != pk["kpi_id"] for kpi_id, _, _ in kpis):
                     kpis.append((pk["kpi_id"], pk["kpi_code"], spec))
                 continue
@@ -124,7 +132,7 @@ class AssetConfig:
                 continue
             if all(kpi_id != pk["kpi_id"] for kpi_id, _, _ in kpis):
                 kpis.append((pk["kpi_id"], pk["kpi_code"], src))
-        return cls(tuple(kpis), kpi_question, admin, labels, frozenset(countries))
+        return cls(tuple(kpis), kpi_question, admin, labels, frozenset(countries), default_country)
 
 
 # ---------------------------------------------------------------- one submission
@@ -201,7 +209,12 @@ def admin_areas(sub: dict[str, Any], cfg: AssetConfig) -> dict[str, str | None]:
                 areas[level] = country.name
                 if "region" not in cfg.admin:
                     areas["region"] = country.region
-    if areas["region"] is None and "region" not in cfg.admin and cfg.countries:
+    if areas["admin0_en"] is None and cfg.default_country:
+        country = geo.find_country(cfg.default_country)
+        areas["admin0_en"] = country.name if country else cfg.default_country
+        if country and "region" not in cfg.admin:
+            areas["region"] = country.region
+    if areas["region"] is None and "region" not in cfg.admin and (cfg.countries or cfg.default_country):
         country = geo.find_country(areas["admin0_en"])
         areas["region"] = country.region if country else None
     return areas

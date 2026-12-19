@@ -19,6 +19,8 @@ export interface LegendSection {
   /** "point": dots; "cluster": adds a cluster-bubble explainer above the items */
   kind: "point" | "cluster";
   items: LegendItem[];
+  /** Shown instead of the items when there are none. */
+  empty?: string;
 }
 
 function ClusterExplainer() {
@@ -103,6 +105,11 @@ export function MapLegend({ sections }: { sections: LegendSection[] }) {
                 </Typography>
               )}
               {section.kind === "cluster" && <ClusterExplainer />}
+              {section.items.length === 0 && section.empty && (
+                <Typography variant="caption" color="text.secondary">
+                  {section.empty}
+                </Typography>
+              )}
               <Stack spacing={0.5}>
                 {section.items.map((item) => (
                   <Stack key={item.label} direction="row" spacing={1} sx={{ alignItems: "center" }}>

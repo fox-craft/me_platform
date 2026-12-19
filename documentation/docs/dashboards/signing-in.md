@@ -31,6 +31,16 @@ The grid icon in the top bar lists the apps you may open, such as **Dashboards**
 not have access to are not shown. FormBuilder, Documentation and My Account **open in a new tab**, so your session stays
 open; FormBuilder and My Account are already signed in.
 
+## Your profile
+
+Open the menu at the bottom of the sidebar and choose **View profile**. It shows, read-only: your name and email,
+your **tenant** (organisation) and **department / unit**, your roles, how far your data reaches (all organisations,
+your organisation, your programs or your projects) with the programs and projects you are assigned to, any privacy
+limits (verified results only, donor KPIs only, totals only), and every permission you hold, grouped by area.
+Only an administrator can change these (Identity & Access).
+
+The FormBuilder buttons on the Forms pages appear only if your account has the **FormBuilder access** permission.
+
 ## Your account
 
 **My Account** opens the Keycloak account console: change your password, set up two-factor authentication and see

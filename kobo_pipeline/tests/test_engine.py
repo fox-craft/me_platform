@@ -389,3 +389,68 @@ def test_the_map_handles_mapped_indicators():
     rows, _ = explode(FEB_MAY, cfg)
     assert [(r["kpi_id"], r["admin0_en"], r["region"], r["admin1_en"]) for r in rows] == [
         (kpi, "Nigeria", "West Africa", "Oyo")] * 2
+
+
+# ---- geography: the form's labels for codes, and a country for forms that don't ask it
+
+def household(i, admin1="kaduna", **extra):
+    return {"_id": i, "_submission_time": "2026-12-10T10:00:00", "adm/adm_adm1": admin1, **extra}
+
+
+def where(**geography):
+    return {"schemaVersion": 2, "unit": {"level": "submission"}, "measure": {"type": "count"},
+            "geography": {"admin1": "adm/adm_adm1", **geography}}
+
+
+def places(frame):
+    return {(r["admin0_en"], r["region"], r["admin1_en"]): r["value"] for r in frame.to_dict("records")}
+
+
+def test_codes_take_the_forms_labels_ignoring_case():
+    frame, _ = run([Source(parse(where(labels={"admin1": {"kaduna": "Kaduna"}})), [household(1), household(2, "KADUNA")])])
+    assert places(frame) == {(None, None, "Kaduna"): 2.0}
+
+
+def test_a_form_with_no_country_question_uses_the_mapping_then_the_projects_country():
+    mapped = parse(where(defaultCountry="Nigeria"))
+    assert places(run([Source(mapped, [household(1)], default_country="Ghana")])[0]) == {
+        ("Nigeria", "West Africa", "kaduna"): 1.0}                       # the mapping wins
+    assert places(run([Source(parse(where()), [household(1)], default_country="Nigeria")])[0]) == {
+        ("Nigeria", "West Africa", "kaduna"): 1.0}                       # else the project's only country
+    assert places(run([Source(parse(where()), [household(1)])])[0]) == {(None, None, "kaduna"): 1.0}   # else none
+
+
+def test_an_answered_country_beats_the_default_and_its_codes_are_labelled():
+    doc = where(country="adm/country", defaultCountry="Nigeria", labels={"country": {"rw": "Rwanda"}})
+    frame, _ = run([Source(parse(doc), [household(1, **{"adm/country": "rw"}), household(2)])])
+    assert places(frame) == {("Rwanda", "Central Africa", "kaduna"): 1.0, ("Nigeria", "West Africa", "kaduna"): 1.0}
+
+
+@pytest.mark.parametrize("labels, message", [
+    ({"admin2": {"a": "b"}}, "not country, admin1 or region"),
+    ({"admin1": ["kaduna"]}, "object of code: name"),
+    ("kaduna", "is an object"),
+])
+def test_bad_geography_labels_are_refused(labels, message):
+    with pytest.raises(MappingError, match=message):
+        parse(where(labels=labels))
+
+
+def test_the_project_country_is_taken_only_when_there_is_exactly_one():
+    from kobo_pipeline.outcomes import only_country
+
+    assert only_country(["Nigeria"]) == "Nigeria"
+    assert only_country(["Nigeria", "Ghana"]) is None and only_country([]) is None and only_country(None) is None
+
+
+def test_the_map_rows_get_the_same_labels_and_default_country():
+    from uuid import uuid4
+
+    from kobo_pipeline.extract_geom import AssetConfig, admin_areas
+
+    cfg = AssetConfig.from_project_kpis([{
+        "kpi_id": uuid4(), "kpi_code": "PR13", "project_code": "PJ-2", "disaggregator_config": None,
+        "data_source_config": None, "project_countries": ["Nigeria"],
+        "mapping": where(labels={"admin1": {"kaduna": "Kaduna"}})}])
+    assert admin_areas(household(1), cfg) == {"admin0_en": "Nigeria", "region": "West Africa", "admin1_en": "Kaduna",
+                                              "admin2_en": None}

@@ -24,6 +24,24 @@ export function useSubmissionGeoJson(query: string, opts: { enabled?: boolean } 
   });
 }
 
+/** How many map submissions a program has under the filter; no program id: submissions with no program. */
+export interface SubmissionProgramCount {
+  programId: string | null;
+  programCode: string | null;
+  count: number;
+}
+
+/** The programs that actually have submissions on the map, with counts: the legend's entries. */
+export function useSubmissionPrograms(query: string) {
+  return useQuery({
+    queryKey: qk.gis.programs(query),
+    queryFn: ({ signal }) =>
+      apiGet<SubmissionProgramCount[]>(`/v2/submissions/programs${query ? `?${query}` : ""}`, { signal }),
+    staleTime: 5 * 60_000,
+    gcTime: 10 * 60_000,
+  });
+}
+
 interface Named {
   id: string;
   code: string;

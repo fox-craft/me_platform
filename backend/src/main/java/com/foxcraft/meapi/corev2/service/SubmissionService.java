@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.service;
 
+import com.foxcraft.meapi.corev2.dto.response.SubmissionProgramCount;
 import com.foxcraft.meapi.auth.access.AccessScope;
 import com.foxcraft.meapi.auth.access.AccessService;
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
@@ -44,6 +45,12 @@ public class SubmissionService {
     public String geoJson(OutcomeFilter filter, String bbox) {
         requireIndividualRecords();
         return repository.geoJson(toFilter(filter), parseBbox(bbox));
+    }
+
+    /** Per program, how many submissions the map shows under the filter (the legend's entries). */
+    public List<SubmissionProgramCount> programCounts(OutcomeFilter filter) {
+        requireIndividualRecords();
+        return repository.programCounts(toFilter(filter));
     }
 
     /**

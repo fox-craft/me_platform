@@ -17,10 +17,15 @@ class AssetNotFound(KoboError):
     """The asset uid does not exist on the server (or the token cannot see it)."""
 
 
+class MissingToken(KoboError):
+    """No KOBO_TOKEN: the pipeline would read FormBuilder anonymously, and every private form answers 404."""
+
+
 class KoboClient:
     def __init__(self, server: str, token: str | None, page_size: int = 1000, timeout: int = 120,
                  session: requests.Session | None = None):
         self.server = server.rstrip("/")
+        self.has_token = bool(token)
         self.page_size = page_size
         self.timeout = timeout
         self.session = session or requests.Session()
@@ -31,6 +36,25 @@ class KoboClient:
             self.session.mount("http://", HTTPAdapter(max_retries=retry))
         if token:
             self.session.headers["Authorization"] = f"Token {token}"
+
+    def identify(self) -> dict[str, Any] | None:
+        """Whose token this is: {"username", "is_superuser"}. None when the server doesn't say. A refused
+        token raises, so a wrong or missing KOBO_TOKEN is named as such instead of showing up as 404s."""
+        url = f"{self.server}/me/"
+        try:
+            resp = self.session.get(url, timeout=self.timeout)
+        except requests.RequestException as e:
+            raise KoboError(f"GET {url} failed: {e}") from e
+        if resp.status_code in (401, 403):
+            raise KoboError(f"{self.server} does not accept the pipeline's credentials ({resp.status_code}): "
+                            + ("KOBO_TOKEN is wrong or expired" if self.has_token else "KOBO_TOKEN is not set"))
+        if not resp.ok:
+            return None
+        try:
+            body = resp.json()
+        except ValueError:
+            return None
+        return {"username": body.get("username"), "is_superuser": bool(body.get("is_superuser"))}
 
     def submissions(self, asset_uid: str) -> list[dict[str, Any]]:
         """All submissions, ascending by _id. Pages advance by _id rather than offset,
@@ -53,7 +77,10 @@ class KoboClient:
         except requests.RequestException as e:
             raise KoboError(f"GET {url} failed: {e}") from e
         if resp.status_code == 404:
-            raise AssetNotFound(url)
+            raise AssetNotFound(
+                f"{url}: HTTP 404. The form does not exist on this server, or the token's user cannot see it "
+                "(KoboToolbox answers 404 for a form a user has no access to)"
+                + ("" if self.has_token else ". KOBO_TOKEN is not set, so this request was anonymous"))
         if resp.status_code in (401, 403):
             raise KoboError(f"GET {url}: {resp.status_code} — check KOBO_TOKEN")
         if not resp.ok:

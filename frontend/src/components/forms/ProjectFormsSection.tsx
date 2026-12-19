@@ -40,6 +40,8 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
   const { has } = usePermissions();
   const canLink = has("forms:link");
   const canView = canLink || has("forms:view") || has("mappings:view");
+  // the FormBuilder's links lead to KoboToolbox, where only users with this permission have an account
+  const canOpenFormBuilder = has("formbuilder:access");
   const forms = useProjectForms(projectId, { enabled: canView });
   const unlink = useUnlinkForm(projectId);
   const [linking, setLinking] = React.useState(false);
@@ -98,14 +100,14 @@ export function ProjectFormsSection({ projectId }: { projectId: string }) {
                 <TableCell align="right">{form.indicatorCount}</TableCell>
                 <TableCell align="right">{form.collectorCount}</TableCell>
                 <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
-                  {form.dataUrl && (canLink || has("data:view")) && (
+                  {form.dataUrl && canOpenFormBuilder && (canLink || has("data:view")) && (
                     <Tooltip title="View submissions in the FormBuilder">
                       <IconButton size="small" href={form.dataUrl} target="_blank" rel="noopener">
                         <TableRowsRoundedIcon fontSize="small" />
                       </IconButton>
                     </Tooltip>
                   )}
-                  {form.formbuilderUrl && (
+                  {form.formbuilderUrl && canOpenFormBuilder && (
                     <Tooltip title="Open in the FormBuilder">
                       <IconButton size="small" href={form.formbuilderUrl} target="_blank" rel="noopener">
                         <OpenInNewRoundedIcon fontSize="small" />

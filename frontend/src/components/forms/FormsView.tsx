@@ -21,6 +21,8 @@ export function FormsView() {
   const forms = useMyForms();
   const { has } = usePermissions();
   const canManage = has("forms:link");
+  // "View submissions" opens the FormBuilder, where only users with this permission have an account
+  const canOpenFormBuilder = has("formbuilder:access");
   const [search, setSearch] = React.useState("");
   const term = search.trim().toLowerCase();
   const projects = (forms.data ?? [])
@@ -115,7 +117,7 @@ export function FormsView() {
                         </Typography>
                       )}
                     </Stack>
-                    {form.dataUrl && (canManage || has("data:view")) && (
+                    {form.dataUrl && canOpenFormBuilder && (canManage || has("data:view")) && (
                       <Button
                         href={form.dataUrl}
                         target="_blank"

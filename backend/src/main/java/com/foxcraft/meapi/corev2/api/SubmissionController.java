@@ -1,5 +1,7 @@
 package com.foxcraft.meapi.corev2.api;
 
+import java.util.List;
+import com.foxcraft.meapi.corev2.dto.response.SubmissionProgramCount;
 import com.foxcraft.meapi.corev2.dto.request.OutcomeFilter;
 import com.foxcraft.meapi.corev2.service.SubmissionService;
 import lombok.RequiredArgsConstructor;
@@ -47,6 +49,13 @@ public class SubmissionController {
                 .contentType(MVT)
                 .cacheControl(CacheControl.maxAge(Duration.ofMinutes(5)).cachePrivate())
                 .body(tile);
+    }
+
+    /** The programs of the submissions the map shows, with how many each has: the map legend. */
+    @GetMapping(value = "/programs", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("@access.has('dashboard:map:view')")
+    public List<SubmissionProgramCount> programs(OutcomeFilter filter) {
+        return service.programCounts(filter);
     }
 
     /**

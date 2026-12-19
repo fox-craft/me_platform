@@ -35,13 +35,21 @@ def dump(conn: psycopg.Connection, settings: Settings, project_codes: list[str] 
         assets_by_project[(pk["project_id"], pk["project_code"])][pk["asset_uid"]] = (server, pk["program_id"])
 
     report = DumpReport()
+    new_servers = {server for assets in assets_by_project.values() for server, _ in assets.values()} - set(clients)
+    if new_servers and not settings.kobo_token and not settings.allow_anonymous:
+        # without a token FormBuilder is read anonymously and every private form answers 404: say so once
+        message = ("KOBO_TOKEN is not set (kobo_pipeline/.env): the pipeline would read FormBuilder anonymously and "
+                   "every private form would answer 404. Set the API token of a KoboToolbox user who can see the "
+                   "projects' forms, then recreate the container.")
+        log.error(message)
+        report.failed = {code: message for (_, code) in assets_by_project}
+        return report
     routings = db.form_routings(conn, {a for assets in assets_by_project.values() for a in assets})
     for (project_id, code), assets in assets_by_project.items():
         try:
             fetched = {}
             for asset_uid, (server, _) in assets.items():
-                client = clients.get(server) or clients.setdefault(
-                    server, KoboClient(server, settings.kobo_token, settings.page_size, settings.timeout))
+                client = clients.get(server) or _connect(clients, server, settings)
                 submissions = client.submissions(asset_uid)
                 linked = routings.get(asset_uid, {})
                 missed = routing.unmatched(submissions, list(linked.values()))
@@ -70,3 +78,18 @@ def dump(conn: psycopg.Connection, settings: Settings, project_codes: list[str] 
             log.error("%s: dump failed, nothing stored for this project: %s", code, e)
             report.failed[code] = str(e)
     return report
+
+
+def _connect(clients: dict[str, KoboClient], server: str, settings: Settings) -> KoboClient:
+    """A client for the server, after checking the token is accepted and logging whose it is."""
+    client = KoboClient(server, settings.kobo_token, settings.page_size, settings.timeout)
+    if settings.kobo_token:
+        who = client.identify()
+        if who:
+            log.info("%s: the token belongs to %s%s", server, who["username"],
+                     " (superuser: sees every form)" if who["is_superuser"]
+                     else " (sees only the forms shared with this user)")
+        else:
+            log.warning("%s: could not tell whose token this is", server)
+    clients[server] = client
+    return client

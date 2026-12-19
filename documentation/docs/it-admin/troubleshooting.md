@@ -14,6 +14,7 @@
 | Keycloak restarting with a hostname error | `BASE_DOMAIN` / `PUBLIC_SCHEME` unset: `docker compose config \| grep KC_HOSTNAME` |
 | Emails not arriving | API emails use SMTP in `backend/.env`; invitations and password resets use the realm's **Email** settings in Keycloak |
 | Kobo sign-in: "No access to data collection" | the user lacks `formbuilder:access`, or the API has not synced them yet (up to 2 minutes) |
+| Pipeline dump: "KOBO_TOKEN is not set", or a bare 404 on a form's `data.json` | the pipeline has no (or a stale) Kobo API token, or its user cannot see the form: set `KOBO_TOKEN` in `kobo_pipeline/.env` and `docker compose up -d --force-recreate kobo_pipeline` |
 | Library load: "did not finish in 2 minutes" | Kobo's background worker (Celery) is not running |
 | Keycloak sign-in 500, `Failed to find LOGIN theme enterprise-theme` | stale theme mount after a `git pull`: `docker compose up -d --force-recreate keycloak` |
 | A user cannot see data they should | check their role, organisation, scope and privacy flags ([Users](../dashboard-admin/iam/users.md)) |

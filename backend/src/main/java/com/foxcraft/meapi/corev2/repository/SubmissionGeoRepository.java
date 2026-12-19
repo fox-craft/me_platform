@@ -1,5 +1,6 @@
 package com.foxcraft.meapi.corev2.repository;
 
+import com.foxcraft.meapi.corev2.dto.response.SubmissionProgramCount;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -124,6 +125,14 @@ public class SubmissionGeoRepository {
             WHERE b.env IS NULL OR l.geom && b.env
             """;
 
+    /** How many of those submissions each program has: what the map's legend lists. */
+    private static final String PROGRAM_COUNTS_SQL = "WITH " + SELECTED + """
+            SELECT l.program_id, l.program_code, count(*) AS n
+            FROM subs l
+            GROUP BY l.program_id, l.program_code
+            ORDER BY n DESC, l.program_code NULLS LAST
+            """;
+
     /** One submission's row (matched by Kobo _id or _uuid) with its answers, as one JSON document. */
     private static final String DETAIL_SQL = """
             SELECT s.project_id, s.program_id,
@@ -180,6 +189,12 @@ public class SubmissionGeoRepository {
                 .addValue("east", bbox == null ? null : bbox[2])
                 .addValue("north", bbox == null ? null : bbox[3]);
         return jdbc.queryForObject(GEOJSON_SQL, params, String.class);
+    }
+
+    /** Submissions with a point per program (program null: none), most first. */
+    public List<SubmissionProgramCount> programCounts(Filter filter) {
+        return jdbc.query(PROGRAM_COUNTS_SQL, params(filter), (rs, i) -> new SubmissionProgramCount(
+                rs.getObject("program_id", UUID.class), rs.getString("program_code"), rs.getLong("n")));
     }
 
     public Optional<Detail> detail(UUID datasetId, String submissionId) {
