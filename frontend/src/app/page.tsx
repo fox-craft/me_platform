@@ -6,7 +6,7 @@ import { serverLauncherApps } from "@/lib/launcher/server";
 import { AppsHome } from "@/components/layout/AppsHome";
 
 export const metadata: Metadata = {
-  title: "IITA Data Collection and M&E Platform",
+  title: "Integrated Data Collection and M&E System",
 };
 
 /**

@@ -51,7 +51,8 @@ public class RoleSeeder {
         for (RoleDefaults.Definition definition : RoleDefaults.ROLES) {
             Role role = roleRepository.findRoleByName(definition.name()).orElse(null);
             if (role == null) {
-                if (!createMissingRoles) {
+                // roles added after the first release are created on existing databases too, no reseed needed
+                if (!createMissingRoles && !RoleDefaults.ENSURED.contains(definition.name())) {
                     continue;
                 }
                 role = Role.builder().name(definition.name()).build();

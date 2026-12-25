@@ -149,7 +149,7 @@
 </head>
 
 <body id="keycloak-bg" class="${properties.kcBodyClass!} iita-body" data-page-id="login-${pageId}">
-<#-- IITA M&E layout (mirrors the app's /login page): navy brand panel on the left, the
+<#-- M&E System layout (mirrors the app's /login page): navy brand panel on the left, the
      Keycloak form card on the right. Everything inside <main> is the stock keycloak.v2 markup. -->
 <div class="iita-layout">
   <aside class="iita-brand" aria-hidden="true">
@@ -161,13 +161,16 @@
       <h2 class="iita-brand__headline">${msg("iitaHeadline")}</h2>
       <p class="iita-brand__lead">${msg("iitaLead")}</p>
     </div>
-    <p class="iita-brand__legal">&copy; ${.now?string("yyyy")} ${msg("iitaInstitution")}</p>
+    <div class="iita-brand__legal">
+      <span>Developed by</span>
+      <img class="iita-brand__amilen" src="${url.resourcesPath}/img/amilen.png" alt="Amilen Africa" height="34">
+    </div>
   </aside>
 <div class="${properties.kcLogin!} iita-form-panel">
   <div class="${properties.kcLoginContainer!}">
     <header id="kc-header" class="pf-v5-c-login__header">
       <div id="kc-header-wrapper" class="pf-v5-c-brand iita-header">
-        <img class="iita-header__logo" src="${url.resourcesPath}/img/IITA_Logo.png" alt="${msg("iitaInstitution")}">
+        <img class="iita-header__logo" src="${url.resourcesPath}/img/logo.png" alt="${msg("iitaInstitution")}">
       </div>
     </header>
     <main class="${properties.kcLoginMain!}">

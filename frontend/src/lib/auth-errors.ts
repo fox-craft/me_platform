@@ -5,9 +5,9 @@
  */
 const MESSAGES: Record<string, string> = {
   ACCOUNT_NOT_PROVISIONED:
-    "Your account has not been set up on the IITA Data Collection and M&E Platform under any entity yet. An administrator has been notified and will contact you.",
+    "Your account has not been set up on the Integrated Data Collection and M&E System under any entity yet. An administrator has been notified and will contact you.",
   ACCOUNT_DEACTIVATED: "Your account has been deactivated. Contact your administrator.",
-  ACCOUNT_DISABLED: "This account is not active on the IITA Data Collection and M&E Platform. Contact your administrator.",
+  ACCOUNT_DISABLED: "This account is not active on the Integrated Data Collection and M&E System. Contact your administrator.",
   BACKEND_UNAVAILABLE: "The platform can't be reached right now. Please try again in a moment.",
   HTTP_401: "Your sign-in could not be verified. Please try again.",
   AccessDenied: "Access was denied.",

@@ -1,4 +1,4 @@
-# KoboToolbox in the IITA M&E platform
+# KoboToolbox in the Amilen M&E platform
 
 KoboToolbox 2.026.37 (KPI for form building, data and sharing; Enketo for web data entry) runs
 next to the platform from the `me_data` submodule (fox-craft/kobo-docker), behind the
@@ -89,7 +89,7 @@ The platform owns the data-collection experience over KPI's API; KPI stays the f
 ## Look and feel
 
 KPI and Enketo wear the platform's theme (`frontend/src/lib/theme/theme.ts`): navy, the orange
-primary, Public Sans, 8px corners, the IITA logo and the platform's favicon (`kobo/theme/assets`;
+primary, Public Sans, 8px corners, the Amilen logo and the platform's favicon (`kobo/theme/assets`;
 the gateway also serves the favicon for Enketo and as `/favicon.ico`).
 
 - **KPI (FormBuilder)**: the image `iita-me/kpi:2.026.37-iita` (`KPI_IMAGE`) is the stock KPI

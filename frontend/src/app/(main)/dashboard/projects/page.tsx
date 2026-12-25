@@ -4,7 +4,7 @@ import { ProjectsDashboard } from "@/components/kpi/ProjectsDashboard";
 export const metadata: Metadata = {
   title: "Projects dashboard",
   description:
-    "Funding, progress, coverage and KPI status across IITA's projects.",
+    "Funding, progress, coverage and KPI status across the organisation's projects.",
 };
 
 export default function ProjectsDashboardPage() {

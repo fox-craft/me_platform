@@ -30,9 +30,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Seeds IITA's production M&E framework from resources/seed/corev2, linked by code or name:
+ * Seeds the organisation's production M&E framework from resources/seed/corev2, linked by code or name:
  * <ul>
- *   <li>units.csv: the IITA units that supply the KPIs' data, as SERVICE_UNIT sub entities of the root
+ *   <li>units.csv: the Amilen units that supply the KPIs' data, as SERVICE_UNIT sub entities of the root
  *       tenant (an existing unit of the same name is reused);</li>
  *   <li>kpis.csv: the institutional KPIs, each with its source unit;</li>
  *   <li>kpi_targets.csv: their institution-level annual targets (no program or project), one per year of

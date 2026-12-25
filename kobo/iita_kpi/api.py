@@ -284,7 +284,7 @@ def _group_for(asset: Asset) -> DataCollectorGroup:
     """The form's collector group (one per form), created when it has none."""
     if asset.data_collector_group_id:
         return asset.data_collector_group
-    group = DataCollectorGroup.objects.create(name=f'IITA M&E · {asset.name}'[:200], owner=asset.owner)
+    group = DataCollectorGroup.objects.create(name=f'M&E System · {asset.name}'[:200], owner=asset.owner)
     asset.data_collector_group = group
     asset.save(update_fields=['data_collector_group'], adjust_content=False)
     return group

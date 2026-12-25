@@ -8,11 +8,11 @@ export function Logo({ collapsed = false }: { collapsed?: boolean }) {
     <Stack direction="row" spacing={1.25} sx={{ overflow: "hidden", alignItems: "center" }}>
       {collapsed ?
         <Box sx={{ flexShrink: 0, lineHeight: 0 }}>
-          <Image src="/mark.png" alt="IITA Data Collection and M&E Platform" width={36} height={36} priority style={{ borderRadius: 8 }} />
+          <Image src="/mark.png" alt="Integrated Data Collection and M&E System" width={36} height={36} priority style={{ borderRadius: 8 }} />
         </Box>
         :
         <Box sx={{ flexShrink: 0, lineHeight: 0 }}>
-          <Image src="/IITA_Logo.png" alt="IITA Data Collection and M&E Platform" width={200} height={63} priority />
+          <Image src="/logo-light.png" alt="Integrated Data Collection and M&E System" width={200} height={63} priority />
         </Box>
       }
 
@@ -22,7 +22,7 @@ export function Logo({ collapsed = false }: { collapsed?: boolean }) {
             variant="subtitle1"
             sx={{ color: "common.white", lineHeight: 1.1, fontWeight: 700, whiteSpace: "nowrap" }}
           >
-            IITA M&amp;E
+            M&amp;E System
           </Typography>
           <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap" }}>
             Monitoring &amp; Evaluation

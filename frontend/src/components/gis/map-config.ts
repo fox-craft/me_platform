@@ -136,7 +136,7 @@ export const BASEMAPS: Basemap[] = [
 
 /** Distinct, colour-blind-aware categorical palette that reads on light and dark basemaps. */
 const PROGRAM_PALETTE = [
-  "#f26522", "#1f77b4", "#2ca02c", "#9467bd", "#d62728", "#17becf",
+  "#1f7ac4", "#1f77b4", "#2ca02c", "#9467bd", "#d62728", "#17becf",
   "#bcbd22", "#e377c2", "#8c564b", "#ff9896", "#98df8a", "#aec7e8",
   "#ffbb78", "#c5b0d5", "#7f7f7f", "#393b79",
 ];

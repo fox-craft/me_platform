@@ -126,7 +126,7 @@ export function ProjectsDashboard() {
         spacing={1}
         sx={{ justifyContent: "space-between", alignItems: { md: "flex-end" } }}
       >
-        <PageHeader title="Projects" description="IITA's projects: their funding, progress, coverage and KPI status." />
+        <PageHeader title="Projects" description="the organisation's projects: their funding, progress, coverage and KPI status." />
         <Stack sx={{ mb: 3, minWidth: 0 }}>
           <FilterBar />
         </Stack>

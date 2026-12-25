@@ -1,8 +1,8 @@
-# IITA Data Collection and M&E Platform: documentation site (built by Zensical, which reads this file).
+# Amilen Data Collection and M&E Platform: documentation site (built by Zensical, which reads this file).
 # Preview:  cd documentation && ./sync-ssv.sh && zensical serve      Build:  zensical build
-site_name: IITA M&E Platform Documentation
+site_name: Amilen M&E Platform Documentation
 site_description: Guides for dashboard users, platform administrators, data collection teams and IT administrators
-copyright: International Institute of Tropical Agriculture (IITA)
+copyright: Amilen Africa (Amilen)
 docs_dir: docs
 site_dir: site
 use_directory_urls: true

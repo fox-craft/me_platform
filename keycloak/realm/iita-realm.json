@@ -1,8 +1,8 @@
 {
   "realm": "iita",
   "enabled": true,
-  "displayName": "IITA Data Collection and M&E Platform",
-  "displayNameHtml": "IITA Data Collection and M&amp;E Platform",
+  "displayName": "Integrated Data Collection and M&E System",
+  "displayNameHtml": "Integrated Data Collection and M&E System",
   "loginTheme": "enterprise-theme",
   "emailTheme": "enterprise-theme",
   "accountTheme": "enterprise-theme",
@@ -28,7 +28,7 @@
     "host": "${SPRING_SMTP_HOST:}",
     "port": "${SPRING_SMTP_PORT:587}",
     "from": "${APP_EMAIL_ORIGIN:}",
-    "fromDisplayName": "IITA Data Collection and M&E Platform",
+    "fromDisplayName": "Integrated Data Collection and M&E System",
     "auth": "true",
     "user": "${SPRING_SMTP_USER:}",
     "password": "${SPRING_SMTP_PASS:}",
@@ -104,6 +104,12 @@
         "clientRole": false
       },
       {
+        "name": "DEMO_VIEWER",
+        "description": "Demo viewer: read-only access to every module, for demonstrations.",
+        "composite": false,
+        "clientRole": false
+      },
+      {
         "name": "ENUMERATOR",
         "description": "Enumerator / data collector: fills in the forms they are assigned to.",
         "composite": false,
@@ -114,7 +120,7 @@
   "clients": [
     {
       "clientId": "me-web",
-      "name": "IITA Data Collection and M&E Platform",
+      "name": "Integrated Data Collection and M&E System",
       "description": "The Next.js app (dashboards, framework and IAM admin)",
       "enabled": true,
       "protocol": "openid-connect",

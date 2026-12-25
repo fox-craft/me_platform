@@ -193,16 +193,16 @@ server {
         sub_filter_once off;
         sub_filter '</head>' '<link rel="stylesheet" media="all" type="text/css" href="/__iita/enketo.css"></head>';
         # theme-kobo's blues → the app's orange scale (theme-grid is already orange)
-        sub_filter '#3e75a6' '#f26522';
-        sub_filter '#578fc0' '#f58a52';
-        sub_filter '#325e85' '#c94f14';
-        sub_filter '#135991' '#a8410f';
-        sub_filter '#66afe9' '#f9b48f';
-        sub_filter '#a1c0dc' '#fbc9ae';
-        sub_filter '#d2e9fc' '#fde0d0';
-        sub_filter '#ebf2f8' '#fef1ea';
-        sub_filter 'rgba(102, 175, 233, 0.6)' 'rgba(242, 101, 34, 0.35)';
-        sub_filter '#ce4f07' '#f26522';
+        sub_filter '#3e75a6' '#1f7ac4';
+        sub_filter '#578fc0' '#5aa2dc';
+        sub_filter '#325e85' '#165f9a';
+        sub_filter '#135991' '#104a7a';
+        sub_filter '#66afe9' '#9cc9ec';
+        sub_filter '#a1c0dc' '#b5d6f0';
+        sub_filter '#d2e9fc' '#d3e7f7';
+        sub_filter '#ebf2f8' '#eaf3fb';
+        sub_filter 'rgba(102, 175, 233, 0.6)' 'rgba(31,122,196, 0.35)';
+        sub_filter '#145a93' '#1f7ac4';
         sub_filter '%233e75a6' '%23f26522';
         # text and font
         sub_filter '#333333' '#180a03';

@@ -4,7 +4,7 @@
 
 ## What the SSV is
 
-IITA's projects ask many of the same things: who the respondent is, whether they were trained, whether they use a
+Amilen's projects ask many of the same things: who the respondent is, whether they were trained, whether they use a
 tool, what changed for them. Before the SSV, each questionnaire asked these in its own words and stored the answers
 under its own names and codes, so combining two projects meant weeks of matching columns and recoding answers by hand.
 

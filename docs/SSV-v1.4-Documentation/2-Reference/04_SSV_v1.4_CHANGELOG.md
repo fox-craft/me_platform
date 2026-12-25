@@ -76,7 +76,7 @@ Apply:
   sign-in form linked by `evt_id` stays a documented pattern, for projects whose participants register themselves.
 - **Source form and codes:** not available and not expected; the event lists are SSV-owned (see Conventions).
 - **Data received:** the sender confirmed the five Mozambique age bands (35-44, 25-34, 55-64, 35-44, 25-34) and
-  readiness 9 on all nine Rwanda rows; both applied in Kobo on 24 Nov 2026. IITA, typed as an NGO, is recoded to
+  readiness 9 on all nine Rwanda rows; both applied in Kobo on 24 Nov 2026. Amilen, typed as an NGO, is recoded to
   CGIAR at migration. S40 follows CGIAR IPSR.
 - **Not part of the release:** which KPIs count event data (candidates KPI 6 / 6a for training-type events only,
   KPI 12, KPI 14). That is a change to the KPI rules in `org_schema.sql`, settled with the KPI framework owner.

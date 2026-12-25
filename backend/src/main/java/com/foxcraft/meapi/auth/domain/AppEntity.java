@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A tenant. Tenants form a tree rooted at the parent entity (IITA, app.parent-entity);
+ * A tenant. Tenants form a tree rooted at the parent entity (Amilen, app.parent-entity);
  * a user sees the data of their tenant and its sub-tenants, narrowed by their role scope.
  */
 @Entity

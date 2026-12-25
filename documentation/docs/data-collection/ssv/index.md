@@ -1,6 +1,6 @@
 # The Standardized Survey Vocabulary (SSV)
 
-The SSV gives every survey concept IITA measures **one name, one question and one set of answer codes**, so data from
+The SSV gives every survey concept Amilen measures **one name, one question and one set of answer codes**, so data from
 any project can be added up without re-cleaning. It covers what the SSV is, how to build forms with it, the reference
 material, and how the data pipeline works.
 

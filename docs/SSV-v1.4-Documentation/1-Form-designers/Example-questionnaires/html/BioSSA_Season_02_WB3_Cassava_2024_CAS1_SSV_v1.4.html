@@ -8,7 +8,7 @@
 <body>
 <main>
 <h1>BioSSA Season 02 WB3 Cassava 2024 CAS1 (SSV v1.4)</h1>
-<p>Cassava field-trial plot-measurement form, rebuilt from the Standardized Survey Vocabulary (SSV) v1.4 Question Library blocks 01 ADM, 24 TRL and 13 CLS, with the trial site set to IITA Ibadan as in the deployed project. One record per plot visit; no respondent and no consent (field measurement). Form ID <code>biossa_cas1_ssv14</code>, version <code>2026112401</code>.</p>
+<p>Cassava field-trial plot-measurement form, rebuilt from the Standardized Survey Vocabulary (SSV) v1.4 Question Library blocks 01 ADM, 24 TRL and 13 CLS, with the trial site set to Amilen Ibadan as in the deployed project. One record per plot visit; no respondent and no consent (field measurement). Form ID <code>biossa_cas1_ssv14</code>, version <code>2026112401</code>.</p>
 <p><b>How to read this copy.</b> Questions are numbered in form order; the variable name is in brackets. REQUIRED marks questions that must be answered. <i>Shown when …</i> gives the condition for a question or section to appear. Dashed boxes list the values the form computes itself. The form also records <code>start</code>, <code>end</code>, <code>today</code> automatically.</p>
 <div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>ssv_exempt = 'adm_consent rsp_id rsp_sex'</code></li></ul></div>
 <h2>Enumerator details and visit [adm]</h2>
@@ -17,7 +17,7 @@
 <p>3. Enter the enumerator ID REQUIRED [adm_enum_typed]</p><p>Shown when adm_enum_entry = "Enter manually"</p><p>Text</p><p>3 digits (001, 010, 050).</p><p>Check: 3 digits, e.g. 007</p>
 <p>Welcome, enumerator ${adm_enum_id} .</p>
 <p>4. Data collection date REQUIRED [adm_date]</p><p>Date · default <code>today()</code></p><p>Defaults to today. Change it only when entering a paper field sheet from an earlier day.</p><p>Check: Cannot be in the future</p>
-<p>5. Trial site REQUIRED [adm_adm1]</p><p>Select one</p><p>○ IITA Ibadan ibadan</p>
+<p>5. Trial site REQUIRED [adm_adm1]</p><p>Select one</p><p>○ Amilen Ibadan ibadan</p>
 <p>6. Record GPS for the plot REQUIRED [adm_gps]</p><p>GPS point</p><p>Wait for the accuracy to drop below 10 m where possible.</p>
 <div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>adm_enum_id = if(${adm_enum_entry}='scan', ${adm_enum_scan}, ${adm_enum_typed})</code></li><li><code>adm_mode = 'field_measurement'</code></li><li><code>adm_ssv_version = '1.4'</code></li><li><code>adm_study_arm = pulldata('plots', 'treatment', 'plot_id', ${trl_plot_id})</code></li><li><code>adm_study_rep = pulldata('plots', 'rep', 'plot_id', ${trl_plot_id})</code></li></ul></div>
 <h2>Plot measurements [trl]</h2>

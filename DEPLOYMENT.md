@@ -1,6 +1,6 @@
 # Production deployment runbook
 
-Deploys the IITA Data Collection and M&E Platform on a Linux server that already runs an nginx
+Deploys the Amilen Data Collection and M&E Platform on a Linux server that already runs an nginx
 reverse proxy for other Docker services. The server's nginx ends TLS and forwards the platform's
 subdomains to the platform's own gateway container; nothing else about the platform is exposed.
 
@@ -294,10 +294,10 @@ A new deployment starts from clean seed data, in two parts.
 the 24 KPIs, 8 programs and the KPIs each reports, 10 projects (budget, status, countries) with each project's KPIs (the
 Kobo block and questions each is read from) and 50 activities, all linked by code. Once per database (`app_seed_marker`
 row `COREV2_FRAMEWORK`; a database that already has KPIs is only marked, not touched). With or without the flag, the first start
-also creates the root tenant (IITA), the 12 built-in roles with their permissions and the super admin from
+also creates the root tenant (Amilen), the 12 built-in roles with their permissions and the super admin from
 `APP_DEFAULT_USERNAME` (marker `BOOTSTRAP`), and never again: deleting or renaming them later sticks. Every start still
 syncs the permission catalog. If the super admin is lost, start once with `APP_BOOTSTRAP_FORCE=true` and unset it.
-Nothing else is seeded: no users, no IITA service units, partners or donors. Sign in as the super admin and create
+Nothing else is seeded: no users, no Amilen service units, partners or donors. Sign in as the super admin and create
 those, and the users, from the platform. Leaving the flag on is harmless (the marker stops a second seed), but set it
 back to `false`.
 
@@ -323,7 +323,7 @@ Enketo, its nginx) on the platform's network. Start it **after** the platform.
 ```sh
 ./kobo/kobo.sh generate        # renders kobo-env/ for https://formbuilder.amilenafrica.com (secrets kept in kobo-env/.iita-run.json)
 chmod -R go-rwx kobo-env
-./kobo/kobo.sh build-theme     # IITA-themed KPI image iita-me/kpi:2.026.37-iita (webpack; ~10-20 min the first time)
+./kobo/kobo.sh build-theme     # Amilen-themed KPI image iita-me/kpi:2.026.37-iita (webpack; ~10-20 min the first time)
 ./kobo/kobo.sh up
 ./kobo/kobo.sh ps
 ./kobo/kobo.sh logs kpi        # first start runs KPI's migrations; wait for it to settle
@@ -349,7 +349,7 @@ Admin console: `https://auth.amilenafrica.com/admin` (master realm, `KC_BOOTSTRA
 2. **Realm `iita` → Clients → `me-web`**: remove the two `http://localhost:3000/...` redirect URIs
    and the `localhost` post-logout URI the import ships for development.
 3. **Realm settings**: check *Display name* and *Email → From display name* read
-   "IITA Data Collection and M&E Platform", and that *Require SSL* is `all`.
+   "Amilen Data Collection and M&E Platform", and that *Require SSL* is `all`.
 4. Change the platform super admin's password (Account console → Signing in), and set the SMTP
    test: Realm settings → Email → *Test connection*.
 5. Optional institutional SSO (Microsoft Entra, Google, any OpenID Connect provider; configured in Keycloak only): `python3 keycloak/sso/configure_sso.py apply keycloak/sso/<institution>.env`
@@ -365,7 +365,7 @@ Admin console: `https://auth.amilenafrica.com/admin` (master realm, `KC_BOOTSTRA
 
 | Check | Expect |
 |---|---|
-| `https://app.amilenafrica.com` | Keycloak sign-in page (IITA theme), then the app |
+| `https://app.amilenafrica.com` | Keycloak sign-in page (Amilen theme), then the app |
 | Dashboards, Data, GIS Map | load without 401/403 (admin) |
 | App launcher → FormBuilder | opens `formbuilder.` already signed in (no second login) |
 | Link a form, assign a data collector | collector gets Enketo/KoboCollect links (`ee.`/`kc.`) |

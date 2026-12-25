@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import NextLink from "next/link";
-import { Alert, Button, Card, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Card, Stack, Typography } from "@mui/material";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { PageHeader } from "@/components/common/PageHeader";
+import { DevelopedBy } from "@/components/layout/DevelopedBy";
 import { KpiPerformanceByYear } from "./KpiPerformanceByYear";
 import { StatStrip, type Stat } from "@/components/kpi/StatCard";
 import {
@@ -143,12 +144,12 @@ export function DashboardOverview() {
         title="Overview"
         description={
           programs.data
-            ? `IITA at a glance: ${programRows.length} programs, ${projects} projects${
+            ? `At a glance: ${programRows.length} programs, ${projects} projects${
                 countries
                   ? `, working in ${countries} ${countries === 1 ? "country" : "countries"}`
                   : ""
               }.`
-            : "IITA at a glance."
+            : "At a glance."
         }
       />
 
@@ -183,6 +184,9 @@ export function DashboardOverview() {
       >
         <KpiPerformanceByYear kpis={kpis.data ?? []} trends={trends.data} loading={loadingKpis} />
       </SectionCard>
+      <Box sx={{ display: "flex", justifyContent: "center", pt: 1 }}>
+        <DevelopedBy height={44} />
+      </Box>
     </Stack>
   );
 }

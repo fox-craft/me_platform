@@ -163,7 +163,7 @@ public class AccessService {
 
         UUID entityId = principal.getEntityId();
         boolean root = resolver.isRoot(entityId);
-        // The root tenant (IITA) owns or parents everything: its tenant view is unrestricted.
+        // The root tenant (Amilen) owns or parents everything: its tenant view is unrestricted.
         Set<UUID> tenants = root ? null : resolver.subtree(entityId);
         Set<UUID> tenantProjects = root ? null : resolver.tenantProjects(tenants, false);
         Set<UUID> tenantPrograms = root ? null : resolver.tenantPrograms(tenants, false);

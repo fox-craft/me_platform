@@ -14,7 +14,7 @@ class EmailTemplatesTest {
                 "Partner Org", "http://localhost:3000/login");
 
         assertThat(email.html()).contains("Program Leader", "Partner Org", "amaka@iita.org",
-                "http://localhost:3000/login", "IITA");
+                "http://localhost:3000/login", "Amilen");
     }
 
     @Test

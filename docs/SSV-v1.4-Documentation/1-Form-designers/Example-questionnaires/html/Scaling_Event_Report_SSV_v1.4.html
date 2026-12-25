@@ -18,7 +18,7 @@
 <div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>adm_mode = 'event_report'</code></li><li><code>adm_ssv_version = '1.4'</code></li></ul></div>
 <h2>Event [evt]</h2>
 <p>Event ID: <b>${evt_id}</b></p>
-<p>4. Which project organised or funded this event? REQUIRED [evt_project]</p><p>Select one</p><p>○ AID-I GLR (Great Lakes Region) aid_i_glr</p><p>○ IITA Accelerated Innovation Delivery Initiative (AID-I) for Mozambique aid_i_moz</p><p>○ RUNRES Phase II (City Regions Food Systems, rural-urban nexus) runres_ii</p>
+<p>4. Which project organised or funded this event? REQUIRED [evt_project]</p><p>Select one</p><p>○ AID-I GLR (Great Lakes Region) aid_i_glr</p><p>○ Amilen Accelerated Innovation Delivery Initiative (AID-I) for Mozambique aid_i_moz</p><p>○ RUNRES Phase II (City Regions Food Systems, rural-urban nexus) runres_ii</p>
 <p>5. How would you classify this event? REQUIRED [evt_class]</p><p>Select one</p><p>○ Scaling / piloting event scaling_piloting</p><p>○ Capacity development event capacity_development</p><p>○ Dissemination or outreach event dissemination</p><p>○ Other (specify) other</p>
 <p>6. Other (specify) REQUIRED [evt_class_oth]</p><p>Shown when evt_class = "Other (specify)"</p><p>Text</p>
 <p>7. What type of event was it? REQUIRED [evt_type]</p><p>Select one</p><p>○ Training training</p><p>○ Field day field_day</p><p>○ Demonstration field demonstration_field</p><p>○ Input distribution input_distribution</p><p>○ Stakeholder meeting (e.g. service providers, traders, researchers) stakeholder_meeting</p><p>○ Workshop or conference workshop</p><p>○ Exhibition, show or fair exhibition</p><p>○ Media or radio campaign media_campaign</p><p>○ Other (specify) other</p>
@@ -31,7 +31,7 @@
 <p>14. Other (specify) REQUIRED [evt_focus_oth]</p><p>Shown when evt_focus = "Other (specify)"</p><p>Text</p>
 <div><b>Filled in automatically (not shown to the enumerator)</b><ul><li><code>evt_id = once(concat('EVT-', substr(uuid(), 0, 8)))</code></li></ul></div>
 <h3>Organiser and collaborators [evt_org]</h3>
-<p>15. Which partner organised the event? REQUIRED [evt_partner]</p><p>Select one</p><p>○ International Institute of Tropical Agriculture (IITA) iita</p><p>○ Instituto de Investigação Agrária de Moçambique (IIAM) iiam</p><p>○ Confédération des Associations des Producteurs Agricoles pour le Développement (CAPAD) capad</p><p>○ Other (specify) other</p>
+<p>15. Which partner organised the event? REQUIRED [evt_partner]</p><p>Select one</p><p>○ Amilen Africa (Amilen) iita</p><p>○ Instituto de Investigação Agrária de Moçambique (IIAM) iiam</p><p>○ Confédération des Associations des Producteurs Agricoles pour le Développement (CAPAD) capad</p><p>○ Other (specify) other</p>
 <p>16. Name of the organising partner REQUIRED [evt_partner_oth]</p><p>Shown when evt_partner = "Other (specify)"</p><p>Text</p>
 <p>17. What type of organization is the organiser? REQUIRED [evt_partner_type]</p><p>Select one</p><p>○ CGIAR centre cgiar</p><p>○ National agricultural research system (NARS) nars</p><p>○ Government (other than NARS) government</p><p>○ Non-governmental organization (NGO) ngo</p><p>○ Private sector private</p><p>○ Farmer organization or cooperative farmer_org</p><p>○ University or academic institution academic</p><p>○ Other other</p>
 <p>18. Did the organiser work with other organizations on this event? REQUIRED [evt_collab]</p><p>Select one</p><p>○ Yes yes</p><p>○ No no</p>

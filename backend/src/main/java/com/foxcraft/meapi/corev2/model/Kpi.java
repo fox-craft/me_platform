@@ -45,7 +45,7 @@ public class Kpi extends AbstractEntity {
     @Column(columnDefinition = "jsonb")
     private DisaggregatorConfig disaggregatorConfig;
 
-    /** Where the KPI's data comes from: an IITA unit (a sub entity of the institution), or the institution itself. */
+    /** Where the KPI's data comes from: a unit of the organisation (a sub entity of the institution), or the institution itself. */
     @ManyToOne
     @JoinColumn(name = "source_entity_id")
     @NotFound(action = NotFoundAction.IGNORE)

@@ -77,7 +77,7 @@ public class ScopeResolver {
         return new HashSet<>(jdbc.queryForList(SUBTREE_SQL, new MapSqlParameterSource("id", entityId), UUID.class));
     }
 
-    /** Whether the tenant is the root of the tree (the parent entity, IITA). */
+    /** Whether the tenant is the root of the tree (the parent entity, Amilen). */
     public boolean isRoot(UUID entityId) {
         if (entityId == null)
             return false;

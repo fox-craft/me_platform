@@ -55,7 +55,7 @@ export function InstitutionKpiOverview() {
       >
         <PageHeader
           title="Institutional KPIs"
-          description="Top-level indicators IITA reports against its institutional strategy."
+          description="Top-level indicators reported against the institutional strategy."
         />
         <Stack sx={{ mb: 3, minWidth: 0 }}>
           <FilterBar />

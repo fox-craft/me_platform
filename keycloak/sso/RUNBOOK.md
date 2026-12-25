@@ -1,4 +1,4 @@
-# Runbook: connect IITA's Microsoft Entra ID sign-in (local test, then production)
+# Runbook: connect Amilen's Microsoft Entra ID sign-in (local test, then production)
 
 Written for whoever connects the institution's single sign-on. It builds on [README.md](README.md), which
 explains what each setting does. SSO is connected **once, in Keycloak**: no app code, image or app setting
@@ -18,7 +18,7 @@ changes, and the M&E app, its API and KoboToolbox's FormBuilder all get it at on
 
 Azure portal → Microsoft Entra ID → App registrations → **New registration**.
 
-1. **Name** e.g. "IITA M&E Platform". Supported account types: *this organizational directory only*.
+1. **Name** e.g. "Amilen M&E Platform". Supported account types: *this organizational directory only*.
 2. **Redirect URI** (platform: Web), one per environment:
 
    | Environment | Redirect URI |
@@ -62,16 +62,16 @@ Fill in `keycloak/sso/iita.env`:
 | Key | Value |
 |---|---|
 | `IDP_ALIAS` | `iita-entra` |
-| `IDP_DISPLAY_NAME` | the button label, e.g. `IITA Microsoft account` |
+| `IDP_DISPLAY_NAME` | the button label, e.g. `Amilen Microsoft account` |
 | `IDP_TYPE` | `entra` |
 | `ENTRA_TENANT_ID` | the directory id |
 | `IDP_CLIENT_ID`, `IDP_CLIENT_SECRET` | from step 0 |
 | `IDP_EMAIL_DOMAINS` | `iita.org` (invited people with these domains get "sign in with your organisation account" instead of a set-password link) |
 | `IDP_ROLE_CLAIM`, `IDP_ROLE_MAP` | `roles` and `<Entra value>:<platform role>` pairs. The right side must be a role the realm has; the script refuses unknown names. |
-| `IDP_TENANT_ID` | optional: the platform entity (tenant) id that new IITA people start in. Without it, a new person with no role becomes an access request. |
+| `IDP_TENANT_ID` | optional: the platform entity (tenant) id that new Amilen people start in. Without it, a new person with no role becomes an access request. |
 | `IDP_DEFAULT` | **`false` first.** See below. |
 
-`IDP_DEFAULT=false` adds a "Sign in with IITA Microsoft account" button next to the normal sign-in, so nobody
+`IDP_DEFAULT=false` adds a "Sign in with Amilen Microsoft account" button next to the normal sign-in, so nobody
 is locked out while you test. `true` sends everyone straight to Microsoft and skips the password form, so use it
 only at the end of step 4.
 

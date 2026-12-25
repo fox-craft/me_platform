@@ -10,7 +10,7 @@ export function SignInError({ code, switchAccountUrl }: { code?: string; switchA
     <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 2, bgcolor: "background.default" }}>
       <Card sx={{ width: "100%", maxWidth: 460, p: { xs: 3, sm: 4 } }}>
         <Stack spacing={2.5}>
-          <Image src="/IITA_Logo.png" alt="IITA" width={160} height={50} priority />
+          <Image src="/logo.png" alt="Integrated Data Collection and M&E System" width={160} height={50} priority />
           <Typography variant="h5" sx={{ fontWeight: 700 }}>
             You can&apos;t use the platform yet
           </Typography>

@@ -1,5 +1,5 @@
 /*
- * Enketo web forms in the IITA M&E platform's look (frontend/src/lib/theme/theme.ts). The gateway
+ * Enketo web forms in the M&E System platform's look (frontend/src/lib/theme/theme.ts). The gateway
  * (nginx ee. block) links this after Enketo's theme and swaps the theme's brand colours (blue →
  * orange) and font in the stylesheet itself; this file adds what a colour swap can't: the font
  * files, the page and paper, the header bar, corners and focus rings.
@@ -24,9 +24,9 @@
 }
 
 :root {
-  --iita-navy: #07162a;
-  --iita-orange: #f26522;
-  --iita-orange-dark: #c94f14;
+  --iita-navy: #0b2540;
+  --iita-orange: #1f7ac4;
+  --iita-orange-dark: #165f9a;
   --iita-ink: #180a03;
   --iita-text-secondary: #5a5f6a;
   --iita-divider: #e3e6ed;
@@ -107,7 +107,7 @@ body {
 .form-control:focus {
   border-color: var(--iita-orange);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.2);
+  box-shadow: 0 0 0 3px rgba(31,122,196, 0.2);
 }
 
 input[type="radio"],

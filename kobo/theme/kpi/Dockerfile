@@ -1,4 +1,4 @@
-# KPI (the FormBuilder) with the IITA M&E platform's look: the stock image, its theme sources
+# KPI (the FormBuilder) with the M&E System platform's look: the stock image, its theme sources
 # patched by apply_theme.py and its frontend recompiled with its own toolchain (the same webpack
 # build and collectstatic steps as KPI's Dockerfile). Build context: kobo/theme.
 #   ./kobo/kobo.sh build-theme      (or: docker build -f kobo/theme/kpi/Dockerfile kobo/theme)

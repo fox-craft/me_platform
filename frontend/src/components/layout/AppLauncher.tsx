@@ -59,7 +59,7 @@ export function AppLauncher() {
         }}
       >
         <Typography variant="overline" color="text.secondary" sx={{ px: 1 }}>
-          IITA apps
+          Platform apps
         </Typography>
         <AppGrid apps={apps} onOpen={() => setAnchorEl(null)} />
       </Popover>

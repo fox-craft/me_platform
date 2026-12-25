@@ -12,7 +12,7 @@ cp backend/.env.example backend/.env
 
 Keep `BASE_DOMAIN=me.test`, `PUBLIC_SCHEME=http`, `KC_START_COMMAND=start-dev`. Set the super admin
 (`APP_DEFAULT_USERNAME` / `APP_DEFAULT_PASSWORD`), SMTP (a catch-all such as MailHog works) and `APP_SEED_COREV2`
-(`true` loads IITA's framework: units, 20 KPIs with targets, 13 programs).
+(`true` loads Amilen's framework: units, 20 KPIs with targets, 13 programs).
 
 ## Start
 

@@ -1,4 +1,4 @@
-<#-- IITA M&E Platform email layout: navy header, orange rule, white card (as the API's EmailTemplates). -->
+<#-- M&E System Platform email layout: navy header, orange rule, white card (as the API's EmailTemplates). -->
 <#macro emailLayout>
 <!doctype html>
 <html lang="${locale.language}" dir="${(ltr)?then('ltr','rtl')}">
@@ -6,11 +6,11 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:24px 0">
 <tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden">
-<tr><td style="background:#07162a;padding:20px 28px;color:#ffffff">
-  <div style="font-size:20px;font-weight:bold;letter-spacing:.5px">IITA</div>
+<tr><td style="background:#0b2540;padding:20px 28px;color:#ffffff">
+  <div style="font-size:20px;font-weight:bold;letter-spacing:.5px">Amilen Africa</div>
   <div style="font-size:13px;opacity:.85">${msg("iitaPlatform")}</div>
 </td></tr>
-<tr><td style="height:4px;background:#f26522"></td></tr>
+<tr><td style="height:4px;background:#1f7ac4"></td></tr>
 <tr><td style="padding:28px;font-size:15px;line-height:1.5">
   <#nested>
 </td></tr>

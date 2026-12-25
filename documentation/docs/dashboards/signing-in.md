@@ -2,11 +2,11 @@
 
 ## Sign in
 
-Open the platform's address (for example `https://app.<your-domain>`). You are sent to the **IITA sign-in page**
+Open the platform's address (for example `https://app.<your-domain>`). You are sent to the **Amilen sign-in page**
 (Keycloak), which handles passwords, organisation sign-in and password resets for every platform app.
 
 - **With your organisation account:** if your institution is connected, choose the button for it (for example
-  "IITA Microsoft account"). No separate password is needed.
+  "Amilen Microsoft account"). No separate password is needed.
 - **With email and password:** use the account you were invited with. The invitation email has a link to set the
   password. Forgotten it? Use *Forgot password* on the sign-in page.
 - **No account yet?** There is no self-registration. If you sign in with an organisation account nobody has set

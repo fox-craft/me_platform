@@ -1,4 +1,4 @@
-/* IITA M&E Platform: brand layer over keycloak.v2 (PatternFly 5). Mirrors the app's
+/* M&E System Platform: brand layer over keycloak.v2 (PatternFly 5). Mirrors the app's
    theme (frontend/src/lib/theme/theme.ts) and its /login page layout. */
 
 @font-face {
@@ -21,17 +21,17 @@
 }
 
 :root {
-  --iita-navy: #07162a;
-  --iita-navy-elevated: #0f2338;
-  --iita-orange: #f26522;
-  --iita-orange-dark: #c94f14;
+  --iita-navy: #0b2540;
+  --iita-navy-elevated: #14314f;
+  --iita-orange: #1f7ac4;
+  --iita-orange-dark: #165f9a;
   --iita-ink: #180a03;
   --iita-muted: #5a5f6a;
   --iita-bg: #f5f6f9;
   --iita-divider: #e3e6ed;
   --iita-radius: 8px;
 
-  /* PatternFly tokens -> IITA palette */
+  /* PatternFly tokens -> Amilen palette */
   --pf-v5-global--FontFamily--text: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--FontFamily--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--primary-color--100: var(--iita-orange);
@@ -118,7 +118,7 @@ body.iita-body {
   grid-template-columns: 1fr;
 }
 
-/* IITA logo above the card */
+/* Amilen logo above the card */
 .iita-header {
   display: flex;
   justify-content: center;
@@ -229,4 +229,14 @@ body.iita-body {
 .pf-v5-c-check__input:focus-visible {
   outline: 2px solid var(--iita-orange);
   outline-offset: 1px;
+}
+
+/* "Developed by Amilen Africa" credit under the brand panel */
+.iita-brand__legal { display: flex; align-items: center; gap: 0.75rem; }
+.iita-brand__amilen {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 4px 10px;
+  height: 34px;
+  width: auto;
 }

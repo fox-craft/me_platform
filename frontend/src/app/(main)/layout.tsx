@@ -4,8 +4,8 @@ import { DashboardFiltersProvider } from "@/lib/dashboard/filters";
 
 /** Default for the pages below; each page sets its own title and description. */
 export const metadata: Metadata = {
-  title: { absolute: "IITA Data Collection and M&E Platform" },
-  description: "Dashboards, KPI data and maps for IITA's monitoring & evaluation.",
+  title: { absolute: "Integrated Data Collection and M&E System" },
+  description: "Dashboards, KPI data and maps for the organisation's monitoring & evaluation.",
 };
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {

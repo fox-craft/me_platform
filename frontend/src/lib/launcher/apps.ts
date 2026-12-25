@@ -40,7 +40,7 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       description: "Institutional, program and project KPIs",
       href: "/dashboard",
       icon: "Dashboard",
-      color: "#f26522",
+      color: "#1f7ac4",
       permission: "dashboard:view",
     },
     {
@@ -58,7 +58,7 @@ export function launcherApps(env: LauncherEnv): LauncherApp[] {
       description: "Your projects' data collection forms",
       href: "/admin/framework/forms",
       icon: "Assignment",
-      color: "#c94f14",
+      color: "#165f9a",
       permission: ["forms:view", "forms:collect"],
     },
     {

@@ -126,10 +126,10 @@ export function SidebarMenuItem({
         },
         "&:hover": { backgroundColor: "rgba(255,255,255,0.06)" },
         "&.Mui-selected": {
-          backgroundColor: "rgba(242,101,34,0.14)",
+          backgroundColor: "rgba(31,122,196,0.14)",
           color: "common.white",
         },
-        "&.Mui-selected:hover": { backgroundColor: "rgba(242,101,34,0.2)" },
+        "&.Mui-selected:hover": { backgroundColor: "rgba(31,122,196,0.2)" },
       }}
     >
       {Icon ? (

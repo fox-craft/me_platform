@@ -115,9 +115,9 @@ def main():
     with open(enketo_config) as f:
         enketo = json.load(f)
     enketo['ip filtering']['allowPrivateIPAddress'] = True
-    # The platform's look (kobo/theme): the IITA logo in the form header, linking to the app, and
+    # The platform's look (kobo/theme): the Amilen logo in the form header, linking to the app, and
     # no "Powered by" footer (Enketo's own setting). Colours and font: the gateway's ee. block.
-    with open(os.path.join(ROOT, 'kobo', 'theme', 'assets', 'iita_logo.png'), 'rb') as f:
+    with open(os.path.join(ROOT, 'kobo', 'theme', 'assets', 'brand_logo.png'), 'rb') as f:
         logo = base64.b64encode(f.read()).decode()
     scheme = 'https' if https else 'http'
     enketo['logo'] = {'source': f'data:image/png;base64,{logo}', 'href': f'{scheme}://app.{domain}'}

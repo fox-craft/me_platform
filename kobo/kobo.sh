@@ -4,7 +4,7 @@
 # Enketo, nginx). The platform's gateway serves it at forms./kc./ee.<BASE_DOMAIN>.
 #
 #   ./kobo/kobo.sh generate         (re)generate kobo-env/ from .env (keeps existing secrets)
-#   ./kobo/kobo.sh build-theme      build the IITA-themed KPI image (kobo/theme/kpi), then `up`
+#   ./kobo/kobo.sh build-theme      build the Amilen-themed KPI image (kobo/theme/kpi), then `up`
 #   ./kobo/kobo.sh up               start (generates kobo-env/ first if missing)
 #   ./kobo/kobo.sh down | ps | pull | restart
 #   ./kobo/kobo.sh logs [service]   follow the front end's logs (e.g. kpi, enketo_express)

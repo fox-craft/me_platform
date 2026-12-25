@@ -23,7 +23,7 @@ SOCIALACCOUNT_PROVIDERS = {
         'APPS': [
             {
                 'provider_id': KEYCLOAK_PROVIDER_ID,
-                'name': 'IITA single sign-on',
+                'name': 'Single sign-on',
                 'client_id': KEYCLOAK_KOBO_CLIENT_ID,
                 'secret': os.environ['KEYCLOAK_KOBO_CLIENT_SECRET'],
                 'settings': {'server_url': KEYCLOAK_ISSUER},

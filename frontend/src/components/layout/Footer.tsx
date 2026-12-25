@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
+import { DevelopedBy } from "./DevelopedBy";
 
 export function Footer() {
   return (
@@ -14,11 +15,9 @@ export function Footer() {
     >
       <Stack direction={{ xs: "column", sm: "row" }} spacing={0.5} sx={{ justifyContent: "space-between" }}>
         <Typography variant="caption" color="text.secondary">
-          © {new Date().getFullYear()} International Institute of Tropical Agriculture
+          © {new Date().getFullYear()} Integrated Data Collection and M&amp;E System · Demo
         </Typography>
-        <Typography variant="caption" color="text.secondary">
-          M&amp;E Platform v0.1.0
-        </Typography>
+        <DevelopedBy height={22} />
       </Stack>
     </Box>
   );

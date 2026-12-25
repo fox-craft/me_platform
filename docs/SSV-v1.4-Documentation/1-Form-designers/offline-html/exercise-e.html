@@ -77,7 +77,7 @@
 <tr><td>6</td><td>Participant title/position in the organization</td><td>text</td></tr>
 <tr><td>7</td><td>Please enter your primary phone number.</td><td>text</td></tr>
 <tr><td>8</td><td>How would you classify this event?</td><td>Scaling/Piloting Event</td></tr>
-<tr><td>9</td><td>Select your Project (Projects are listed in alphabetical order)</td><td>AID-I GLR; IITA Accelerated Innovation Delivery Initiative (AID-I) for Mozambique; City Regions Food Systems, RUNRES … Phase II</td></tr>
+<tr><td>9</td><td>Select your Project (Projects are listed in alphabetical order)</td><td>AID-I GLR; Amilen Accelerated Innovation Delivery Initiative (AID-I) for Mozambique; City Regions Food Systems, RUNRES … Phase II</td></tr>
 <tr><td></td><td><strong>trainingDetails</strong></td><td></td></tr>
 <tr><td>10</td><td>Select type of the event that was organized.</td><td>Input Distribution; Demonstration field; Stakeholder meetings (e.g service provider, trader, researcher, Meeting with policy makers, lobbying)</td></tr>
 <tr><td>11</td><td>Specify Other type of Event</td><td>text</td></tr>
@@ -121,8 +121,8 @@
 <tbody>
 <tr><td>Country · Project</td><td>Rwanda · City Regions Food Systems, RUNRES (…) Phase II</td></tr>
 <tr><td>Classification · Event type</td><td>Scaling/Piloting Event · Stakeholder meetings (e.g service provider, trader, researcher, …)</td></tr>
-<tr><td>Partner · Partner type</td><td>International Institute of Tropical Agriculture · Non Governmental Organisation (NGO)</td></tr>
-<tr><td>Admin 1 · Admin 2 · Town · Venue</td><td>Kigali · Gasabo · Kacyiru · IITA Rwanda office</td></tr>
+<tr><td>Partner · Partner type</td><td>Amilen Africa · Non Governmental Organisation (NGO)</td></tr>
+<tr><td>Admin 1 · Admin 2 · Town · Venue</td><td>Kigali · Gasabo · Kacyiru · Amilen Rwanda office</td></tr>
 <tr><td>Start · End</td><td>2026-09-15 · 2026-09-15</td></tr>
 <tr><td>Title</td><td>Review meeting on HQCP production SOPs and business case</td></tr>
 <tr><td>Delivery · Focus</td><td>Blended (In-person and Virtual) · Advisory Recommendation</td></tr>
@@ -194,7 +194,7 @@
 <li>In ADM, keep the enumerator (here: who reports the event), <code>adm_mode</code>, <code>adm_date</code> and <code>adm_ssv_version</code>. Delete everything else, starting with the consent questions and every question whose skip logic refers to them, as in Exercise B; otherwise the preview fails.</li>
 <li>Turn <code>adm_mode</code> into a <strong>Calculate</strong> with the value <code>'event_report'</code>: delete the question, add a Calculate in its place whose label box reads <code>'event_report'</code>, and name it <code>adm_mode</code> in Settings → Data Column Name.</li>
 <li>Add a <strong>Calculate</strong> named <code>ssv_exempt</code> at the top of the form, outside any group, with the value <code>'adm_adm1 adm_consent'</code>.</li>
-<li>Replace the placeholder lists for this practice: the project list with RUNRES Phase II, the partner list with IITA (keep Other), the innovation list with HQCPF for animal feed (keep Other), the crop list with cassava (keep "Not crop-based" and Other), and the location lists with Rwanda → Kigali → Gasabo.</li>
+<li>Replace the placeholder lists for this practice: the project list with RUNRES Phase II, the partner list with Amilen (keep Other), the innovation list with HQCPF for animal feed (keep Other), the crop list with cassava (keep "Not crop-based" and Other), and the location lists with Rwanda → Kigali → Gasabo.</li>
 <li><strong>Do not edit</strong> the event class, type and focus lists. They are vocabulary lists: answers that do not fit go to Other (specify).</li>
 <li>Delete the two <code>[PATTERN]</code> notes (separate participant form; several innovations).</li>
 <li>In CLS, keep <code>cls_enum_comment</code> only, as in Exercise B. The other closing questions are for interviews, and one of them (the incentive confirmation) is required: left in, it would stop the report from being submitted.</li>
@@ -239,7 +239,7 @@
 <li><strong>One record per event.</strong> The original saved one submission per participant. How many events does a dashboard count from the Burundi export if it counts submissions? What would it need to count them correctly?</li>
 <li><strong>Whose fact is it?</strong> Readiness went 9, 10, 11 … 17 down the Rwanda rows. Why could that not happen in the v1.4 form, even before the 0–9 limit?</li>
 <li><strong>Age in bands (Q4).</strong> In Exercise C the answer was to ask age in years. Here the vocabulary offers <code>rsp_age_band</code>. What is different about a participant list filled in at an event, and what is lost by using bands?</li>
-<li><strong>Typed partner types (Q13).</strong> The organiser's type was typed on every row, and IITA came out as an NGO. Where should a partner's type come from, so that it cannot be wrong on one form and right on another?</li>
+<li><strong>Typed partner types (Q13).</strong> The organiser's type was typed on every row, and Amilen came out as an NGO. Where should a partner's type come from, so that it cannot be wrong on one form and right on another?</li>
 <li><strong>Labels, not codes.</strong> The export holds "In-Person" and "Female", not codes. What has to happen before such data can sit in the warehouse beside data from vocabulary forms?</li>
 <li><strong>Consent for a list.</strong> Nobody is interviewed, yet the form keeps names, phones and job titles. Who should agree to that, and when? Why does the form hide the participant list when the answer is No?</li>
 <li><strong>Counting people once.</strong> The same person can attend several events. What does <code>rsp_program_id</code> make possible, and what happens to "people reached" when it is blank?</li>

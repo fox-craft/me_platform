@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 /**
  * One-off seed steps run once per database: a marker row is written in the same transaction as the
  * seed, so a failed seed leaves no marker and is retried on the next start, and a later deletion or
- * rename of what was seeded (the IITA tenant, the super admin, demo KPIs) is never undone.
+ * rename of what was seeded (the Amilen tenant, the super admin, demo KPIs) is never undone.
  */
 @Component
 @RequiredArgsConstructor

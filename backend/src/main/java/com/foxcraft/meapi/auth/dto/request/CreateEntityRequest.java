@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.util.UUID;
 
-/** A tenant. parentId defaults to the caller's tenant (the root, IITA, for IITA admins). */
+/** A tenant. parentId defaults to the caller's tenant (the root, Amilen, for Amilen admins). */
 public record CreateEntityRequest(
         @NotBlank String name,
         String abbrev,

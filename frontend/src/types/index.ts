@@ -26,7 +26,7 @@ export interface SessionUser {
   roles: Role[];
   permissions: Permission[];
   authProvider?: string;
-  /** The user's tenant (entityId); type PARENT is the root tenant (IITA). */
+  /** The user's tenant (entityId); type PARENT is the root tenant (Amilen). */
   entity?: TenantRef | null;
   policy?: AccessPolicy | null;
 }

@@ -1,6 +1,6 @@
 # Entities (organisations)
 
-**Admin → Identity & Access → Entities** is the tree of organisations. IITA is the root; units, partners and donors sit
+**Admin → Identity & Access → Entities** is the tree of organisations. Amilen is the root; units, partners and donors sit
 below it.
 
 ## Why it matters

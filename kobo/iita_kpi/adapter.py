@@ -90,7 +90,7 @@ class KeycloakSocialAccountAdapter(SocialAccountAdapter):
                 extra_context={
                     'error_title': t('No access to data collection'),
                     'error_message': t(
-                        'Your IITA Data Collection and M&E Platform account does not include the FormBuilder. '
+                        'Your Integrated Data Collection and M&E System account does not include the FormBuilder. '
                         'Ask your administrator to give you the FormBuilder access permission.'
                     ),
                 },

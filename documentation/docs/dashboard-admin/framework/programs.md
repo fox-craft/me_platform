@@ -1,6 +1,6 @@
 # Programs
 
-**Admin → M&E Framework → Programs**: the research and delivery programs (IITA's production framework has 13).
+**Admin → M&E Framework → Programs**: the research and delivery programs (Amilen's production framework has 13).
 
 ## What a program holds
 

@@ -10,7 +10,7 @@ may not open do not appear in the menu.
 
 ## Organisation and data scope
 
-Organisations form a tree under IITA. You see **your own organisation and the ones below it**, further limited by your
+Organisations form a tree under Amilen. You see **your own organisation and the ones below it**, further limited by your
 **data scope**:
 
 | Scope | You see |

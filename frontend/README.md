@@ -1,6 +1,6 @@
-# IITA Data Collection and M&E Platform — Frontend
+# Amilen Data Collection and M&E Platform — Frontend
 
-Monitoring & Evaluation web app for the International Institute of Tropical Agriculture (IITA),
+Monitoring & Evaluation web app for the Amilen Africa (Amilen),
 built with Next.js (App Router), MUI and NextAuth v5. It signs in through Keycloak and reads all
 its data from the Spring Boot API.
 
@@ -45,7 +45,7 @@ cookie encryption and decoding for HTTP, HTTPS, and reverse-proxy URLs.
   (`apiGet`/`apiMutate`), never the API directly.
 - **App launcher** — the waffle menu in the top bar lists the platform's apps (dashboards,
   forms, the FormBuilder, account), filtered by permission; `/` sends each user to their home.
-- **Theme** — `src/lib/theme/theme.ts` defines the IITA palette (navy `#07162a`, orange
+- **Theme** — `src/lib/theme/theme.ts` defines the Amilen palette (navy `#07162a`, orange
   `#f26522`) as a light/dark MUI theme pair.
 - **Permissions** — `src/lib/permissions.tsx` (`hasPermission`, `usePermissions()`,
   `<Can permission>`, `filterMenuByPermission`). Permission strings are `resource:action`

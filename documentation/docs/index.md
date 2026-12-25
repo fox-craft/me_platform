@@ -1,4 +1,4 @@
-# IITA Data Collection and M&E Platform
+# Amilen Data Collection and M&E Platform
 
 This site is the user and operations guide for the platform. It is organised by **what you do**, not by how the
 software is built: find your role below and start there.

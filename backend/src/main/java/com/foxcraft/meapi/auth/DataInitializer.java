@@ -35,7 +35,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Startup: the one-off bootstrap creates the built-in roles, the root tenant (IITA) and the super admin
+ * Startup: the one-off bootstrap creates the built-in roles, the root tenant (Amilen) and the super admin
  * and records it (SeedMarkers.BOOTSTRAP); afterwards deleting or renaming them sticks. Setting
  * APP_BOOTSTRAP_FORCE=true for one start repeats the bootstrap, which is the way back in if the
  * super admin was lost. Every start still syncs the permission catalog (new permissions reach the

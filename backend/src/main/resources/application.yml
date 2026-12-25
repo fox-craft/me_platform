@@ -84,8 +84,8 @@ app:
     # in after the super admin was deleted. Unset it afterwards.
     force-bootstrap: ${APP_BOOTSTRAP_FORCE:false}
   parent-entity:
-    name: International Institute of Tropical Agriculture
-    abbrev: IITA
+    name: Amilen Africa
+    abbrev: AMILEN
   security:
     # the first super admin: created in the database and in Keycloak at startup (DataInitializer);
     # the password is only set in Keycloak when the account has none yet
@@ -109,7 +109,7 @@ app:
     url: ${KOBO_URL:}
     service-token: ${KOBO_SERVICE_TOKEN:}
   email-config:
-    entity: "IITA Data Collection and M&E Platform"
+    entity: "Integrated Data Collection and M&E System"
     origin: ${APP_EMAIL_ORIGIN}
     # comma separated; emailed when someone signs in through Keycloak without an account here
     access-request-recipients: ${APP_ACCESS_REQUEST_EMAILS:}

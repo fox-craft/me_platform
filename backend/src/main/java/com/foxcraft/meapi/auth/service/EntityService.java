@@ -32,7 +32,7 @@ import java.util.UUID;
 
 /**
  * Tenants (AppEntity). Callers see and manage their own tenant and its sub-tenants;
- * the root (IITA, app.parent-entity) is created on startup and cannot be moved,
+ * the root (Amilen, app.parent-entity) is created on startup and cannot be moved,
  * deactivated or deleted.
  */
 @Service

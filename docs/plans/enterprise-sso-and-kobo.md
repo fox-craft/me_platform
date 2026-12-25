@@ -48,7 +48,7 @@ Status: proposal · Scope: `backend/`, `frontend/`, `nginx/`, `docker-compose.ym
    git submodule add -f https://github.com/fox-craft/kobo-docker.git me_data
    git -C me_data checkout <pinned upstream tag, e.g. the 2.0xx release your kpi fork targets>
    ```
-2. **Fork** `kobotoolbox/kpi` → `fox-craft/kpi` and `kobotoolbox/enketo-express` → `fox-craft/enketo-express`. Branch `iita/main` off the *same release tag* kobo-docker pins. Keep IITA changes in new modules (a Django app `kobo_sso`, a theme folder) so upstream rebases stay mechanical.
+2. **Fork** `kobotoolbox/kpi` → `fox-craft/kpi` and `kobotoolbox/enketo-express` → `fox-craft/enketo-express`. Branch `iita/main` off the *same release tag* kobo-docker pins. Keep Amilen changes in new modules (a Django app `kobo_sso`, a theme folder) so upstream rebases stay mechanical.
 3. **CI images:** a GitHub Actions workflow per fork (and for `backend`, `frontend`, `keycloak`, `kobo_pipeline`) building and pushing to GHCR (`ghcr.io/fox-craft/<name>:<git-sha>` + release tags). Production (Portainer) pulls images; it never builds.
 4. **Domains:** pick the base domain. This plan uses `app.`, `auth.`, `kf.` (kpi: form builder/"forms"), `kc.` (OpenRosa endpoint ODK/KoboCollect points at), `ee.` (Enketo). If you prefer `forms.` for kpi, substitute everywhere, including kobo-install's `KOBOFORM_SUBDOMAIN`.
 5. **Repo layout additions:**
@@ -219,7 +219,7 @@ Keep tokens lean: no group lists, no permission lists (permissions are resolved 
 - In Entra, define **App Roles** on the Keycloak enterprise app (`ME.SuperAdmin`, `ME.Admin`, `ME.MealManager`, `ME.Enumerator`, `ME.Viewer`, …) and assign them to Entra security groups. Prefer App Roles over the `groups` claim: they arrive by name, not GUID, and avoid the 200-group overage, where Entra drops the claim.
 - IdP mappers:
   - one **Claim to Role** mapper per role: claim `roles`, value `ME.MealManager` → realm role `MEAL_MANAGER`, and so on.
-  - **Hardcoded Attribute** `tenant_id` = IITA root `AppEntity` id (all IITA staff land in the root tenant; admins narrow it in the IAM UI, which writes through to Keycloak).
+  - **Hardcoded Attribute** `tenant_id` = Amilen root `AppEntity` id (all Amilen staff land in the root tenant; admins narrow it in the IAM UI, which writes through to Keycloak).
   - **Username Template Importer** `${CLAIM.email}` (lowercase).
 - Caveat: with FORCE sync, a mapper removes the role it manages when the claim is gone. Don't hand-assign in Keycloak a role that an Entra mapper also manages, or it'll vanish at the next login. Revocation takes effect at the user's next IdP login (and within the 5-minute access-token lifetime after the next refresh).
 
@@ -242,7 +242,7 @@ enterprise-theme/
     messages/messages_en.properties
     resources/css/iita.css
     resources/img/{logo.svg,background.jpg,favicon.ico}
-  email/                     # IITA-branded execute-actions / verify-email emails
+  email/                     # Amilen-branded execute-actions / verify-email emails
     theme.properties
     html/  text/  messages/messages_en.properties
   account/theme.properties   # optional: parent=keycloak.v3, logo + colours
@@ -259,11 +259,11 @@ locales=en,fr
 meta=viewport==width=device-width,initial-scale=1
 ```
 
-`resources/css/iita.css` sets PatternFly variables to the palette in `frontend/src/lib/theme/theme.ts` (navy `#07162a`, orange `#f26522`) plus the logo and background. `messages_en.properties` overrides `loginTitle`, `loginAccountTitle`, `identity-provider-login-label` and the IdP button labels ("Continue with IITA Microsoft account").
+`resources/css/iita.css` sets PatternFly variables to the palette in `frontend/src/lib/theme/theme.ts` (navy `#07162a`, orange `#f26522`) plus the logo and background. `messages_en.properties` overrides `loginTitle`, `loginAccountTitle`, `identity-provider-login-label` and the IdP button labels ("Continue with Amilen Microsoft account").
 
 Select it on the realm: `loginTheme: enterprise-theme`, `emailTheme: enterprise-theme`. `start-dev` disables theme caching, so CSS edits show on reload. Prod bakes the theme into the image.
 
-**Done when:** you can sign in to `https://auth.me.test/realms/iita/account` with a local user and with Entra; an Entra user in the `ME.MealManager` group gets a token whose `roles` contains `MEAL_MANAGER` and whose `tenant_id` is IITA's id (check it at jwt.io or with `kcadm.sh`).
+**Done when:** you can sign in to `https://auth.me.test/realms/iita/account` with a local user and with Entra; an Entra user in the `ME.MealManager` group gets a token whose `roles` contains `MEAL_MANAGER` and whose `tenant_id` is Amilen's id (check it at jwt.io or with `kcadm.sh`).
 
 ---
 
@@ -359,7 +359,7 @@ Add `KEYCLOAK("keycloak", "Single sign-on")` to `AuthProvider`. `PASSWORD`, `GOO
 
 | Backend operation (existing endpoint) | Keycloak calls |
 |---|---|
-| `POST /users` (invite) | `POST /users` {username=email, email, firstName, lastName, enabled, attributes.tenant_id}; `POST /users/{id}/role-mappings/realm`; local-account users: `PUT /users/{id}/execute-actions-email` `[VERIFY_EMAIL, UPDATE_PASSWORD]` (client `me-web`, redirect to the app). SSO users get the existing IITA invitation email, minus the temporary password |
+| `POST /users` (invite) | `POST /users` {username=email, email, firstName, lastName, enabled, attributes.tenant_id}; `POST /users/{id}/role-mappings/realm`; local-account users: `PUT /users/{id}/execute-actions-email` `[VERIFY_EMAIL, UPDATE_PASSWORD]` (client `me-web`, redirect to the app). SSO users get the existing Amilen invitation email, minus the temporary password |
 | role changes (`UserAccessDialog`, approvals) | add/remove realm role mappings |
 | tenant change | update `attributes.tenant_id` |
 | `PUT /users/{id}/activate` / deactivate | `enabled` + `POST /users/{id}/logout` (kills sessions) |
@@ -443,7 +443,7 @@ Read `frontend/AGENTS.md` and `node_modules/next/dist/docs/` before changing cod
 1. **Export** existing users: `app_user` (email, names, status, entity id, role names) → JSON.
 2. **Import** into Keycloak via a one-off script (backend CLI runner `--migrate-users-to-keycloak`, using `KeycloakAdminClient`): create user, set `tenant_id`, assign realm roles; for `ACTIVE` users with a password identity, send `UPDATE_PASSWORD` + `VERIFY_EMAIL`. Store the Keycloak id as a `KEYCLOAK` `UserIdentity`.
    - Users who sign in with Entra need no password: the auto-link flow (§2.6) attaches their Entra identity on first login.
-   - BCrypt hashes aren't importable into stock Keycloak. If forcing password resets is unacceptable, add a community bcrypt password-hash provider. Recommendation: force the reset; most IITA staff will use Entra.
+   - BCrypt hashes aren't importable into stock Keycloak. If forcing password resets is unacceptable, add a community bcrypt password-hash provider. Recommendation: force the reset; most Amilen staff will use Entra.
 3. **Rehearse** on a copy of production data in a staging stack; diff effective permissions before/after for every user (`/auth/me` per user via token exchange or test tokens).
 4. **Cutover window:** deploy Keycloak + realm → run import → deploy backend and frontend together → smoke tests (§9). Rollback = redeploy the previous backend/frontend images (the DB changes are additive except the role rename, which has an inverse script).
 5. After two weeks: drop `password`, `set_password`, refresh-token table, and the old auth code.

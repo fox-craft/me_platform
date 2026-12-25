@@ -47,7 +47,7 @@ const TYPE_COLOR: Record<string, "primary" | "secondary" | "default" | "info"> =
 };
 
 /**
- * Tenants as a tree under IITA. Users of an entity see its data and its
+ * Tenants as a tree under the root organisation. Users of an entity see its data and its
  * sub-entities'; partner and donor entities are linked to projects to see theirs.
  */
 export function EntitiesView() {
@@ -76,7 +76,7 @@ export function EntitiesView() {
     <>
       <PageHeader
         title="Entities"
-        description="IITA, its offices, partners and donors. Every user belongs to one entity and sees the data of that entity and the entities under it."
+        description="The organisation, its offices, partners and donors. Every user belongs to one entity and sees the data of that entity and the entities under it."
         action={
           canManage && (
             <Button

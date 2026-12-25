@@ -135,7 +135,7 @@ export function ProgramsDashboard() {
       >
         <PageHeader
           title="Programs"
-          description="IITA's programs: their projects, funding, coverage and KPI status."
+          description="the organisation's programs: their projects, funding, coverage and KPI status."
         />
         <Stack sx={{ mb: 3, minWidth: 0 }}>
           <FilterBar />

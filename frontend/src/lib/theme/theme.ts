@@ -3,7 +3,7 @@ import { createTheme, type PaletteMode, type Theme, type ThemeOptions } from "@m
 /**
  * Design plan
  * -----------
- * Color   — brand: navy #07162a (sidebar / dark surface), orange #f26522
+ * Color   — brand: navy #0b2540 (sidebar / dark surface), azure #1f7ac4
  *           (primary accent, used sparingly), warm black #180a03 (light-mode
  *           ink, softer than pure #000), white #ffffff. Supporting neutrals
  *           are derived greys with a faint blue cast to sit next to the navy
@@ -14,19 +14,19 @@ import { createTheme, type PaletteMode, type Theme, type ThemeOptions } from "@m
  *           used for every KPI number so columns of stats align.
  * Layout  — dark navy sidebar rail that never changes with light/dark mode
  *           (constant brand anchor), paired with a light, airy content area.
- *           Structure comes from 1px hairline dividers and a 3px orange
+ *           Structure comes from 1px hairline dividers and a 3px azure
  *           left-rail indicator on the active nav item, not drop shadows.
- * Principle — Orange is spent in one place at a time (active state, primary
+ * Principle — Azure is spent in one place at a time (active state, primary
  *           actions, one key figure) so it keeps its signal value against
  *           the calmer navy/neutral field.
  */
 
 export const brand = {
-  navy: "#07162a",
-  navyElevated: "#0f2338",
-  navySoft: "#132c46",
-  orange: "#f26522",
-  orangeDark: "#c94f14",
+  navy: "#0b2540",
+  navyElevated: "#14314f",
+  navySoft: "#1a3b5e",
+  orange: "#1f7ac4",
+  orangeDark: "#165f9a",
   white: "#ffffff",
   black: "#180a03",
 };

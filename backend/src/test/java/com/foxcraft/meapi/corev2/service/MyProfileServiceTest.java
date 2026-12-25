@@ -24,26 +24,26 @@ class MyProfileServiceTest {
 
     @Test
     void aUserInAServiceUnitHasTheUnitAsDepartmentAndTheOrganisationAboveAsTenant() {
-        AppEntity iita = entity("IITA", AppEntityType.PARENT, null);
+        AppEntity iita = entity("Amilen", AppEntityType.PARENT, null);
         AppEntity cdo = entity("Capacity Development Office", AppEntityType.SERVICE_UNIT, iita);
 
         Placement placement = MyProfileService.placement(cdo);
 
-        assertThat(placement.tenant().name()).isEqualTo("IITA");
+        assertThat(placement.tenant().name()).isEqualTo("Amilen");
         assertThat(placement.department().name()).isEqualTo("Capacity Development Office");
-        assertThat(placement.hierarchy()).containsExactly("IITA", "Capacity Development Office");
+        assertThat(placement.hierarchy()).containsExactly("Amilen", "Capacity Development Office");
     }
 
     @Test
     void aUserDirectlyInAnOrganisationHasNoDepartment() {
-        AppEntity iita = entity("IITA", AppEntityType.PARENT, null);
+        AppEntity iita = entity("Amilen", AppEntityType.PARENT, null);
         AppEntity partner = entity("Partner Co", AppEntityType.PARTNER, iita);
 
         Placement placement = MyProfileService.placement(partner);
 
         assertThat(placement.tenant().name()).isEqualTo("Partner Co");
         assertThat(placement.department()).isNull();
-        assertThat(placement.hierarchy()).containsExactly("IITA", "Partner Co");
+        assertThat(placement.hierarchy()).containsExactly("Amilen", "Partner Co");
     }
 
     @Test

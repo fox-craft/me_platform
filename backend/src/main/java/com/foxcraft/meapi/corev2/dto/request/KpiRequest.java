@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * donorRelevant / sensitive: left unchanged when null (false on create). sourceEntityId: the tenant the data
- * comes from (an IITA unit); null clears it.
+ * comes from (a unit of the organisation); null clears it.
  */
 public record KpiRequest(
         @NotBlank String code,

@@ -1,4 +1,4 @@
-/* IITA M&E Platform: brand layer over Keycloak's account and admin consoles (PatternFly 5).
+/* M&E System Platform: brand layer over Keycloak's account and admin consoles (PatternFly 5).
    Mirrors the app's shell (frontend/src/lib/theme/theme.ts, components/layout/Sidebar):
    navy header and side menu with the logo on navy, an orange-tinted active item with an orange
    bar, light grey page, white cards, orange primary, Public Sans, 8px corners. */
@@ -23,24 +23,24 @@
 }
 
 :root {
-  --iita-navy: #07162a;
-  --iita-navy-elevated: #0f2338;
-  --iita-orange: #f26522;
-  --iita-orange-dark: #c94f14;
+  --iita-navy: #0b2540;
+  --iita-navy-elevated: #14314f;
+  --iita-orange: #1f7ac4;
+  --iita-orange-dark: #165f9a;
   --iita-ink: #180a03;
   --iita-muted: #5a5f6a;
   --iita-bg: #f5f6f9;
   --iita-divider: #e3e6ed;
   --iita-radius: 8px;
 
-  /* PatternFly tokens -> IITA palette */
+  /* PatternFly tokens -> Amilen palette */
   --pf-v5-global--FontFamily--text: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--FontFamily--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--FontFamily--redhat-updated--heading: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--FontFamily--redhat-updated--text: "Public Sans", "Segoe UI", Arial, sans-serif;
   --pf-v5-global--primary-color--100: var(--iita-orange);
   --pf-v5-global--primary-color--200: var(--iita-orange-dark);
-  --pf-v5-global--primary-color--light-100: #f9b48f;
+  --pf-v5-global--primary-color--light-100: #9cc9ec;
   --pf-v5-global--link--Color: var(--iita-orange-dark);
   --pf-v5-global--link--Color--hover: var(--iita-orange);
   --pf-v5-global--active-color--100: var(--iita-orange);
@@ -93,8 +93,8 @@ body {
   --pf-v5-c-nav__link--BackgroundColor: transparent;
   --pf-v5-c-nav__link--hover--BackgroundColor: rgba(255, 255, 255, 0.06);
   --pf-v5-c-nav__link--focus--BackgroundColor: rgba(255, 255, 255, 0.06);
-  --pf-v5-c-nav__link--active--BackgroundColor: rgba(242, 101, 34, 0.14);
-  --pf-v5-c-nav__link--m-current--BackgroundColor: rgba(242, 101, 34, 0.14);
+  --pf-v5-c-nav__link--active--BackgroundColor: rgba(31,122,196, 0.14);
+  --pf-v5-c-nav__link--m-current--BackgroundColor: rgba(31,122,196, 0.14);
   --pf-v5-c-nav__link--before--BorderColor: transparent;
   --pf-v5-c-nav__link--after--BorderColor: transparent;
   --pf-v5-c-nav__link--hover--after--BorderColor: transparent;
@@ -240,7 +240,7 @@ body {
   accent-color: var(--iita-orange);
 }
 .pf-v5-c-label.pf-m-blue {
-  --pf-v5-c-label--m-blue--BackgroundColor: #fef1ea;
+  --pf-v5-c-label--m-blue--BackgroundColor: #eaf3fb;
   --pf-v5-c-label--m-blue--Color: var(--iita-orange-dark);
   --pf-v5-c-label--m-blue__icon--Color: var(--iita-orange);
 }

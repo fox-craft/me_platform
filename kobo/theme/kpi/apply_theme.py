@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Applies the IITA M&E platform's look to KPI's sources, before the frontend is recompiled
+Applies the M&E System platform's look to KPI's sources, before the frontend is recompiled
 (kobo/theme/kpi/Dockerfile). Mirrors the app's theme (frontend/src/lib/theme/theme.ts): navy
-#07162a, orange #f26522 as the primary colour, Public Sans, 8px corners, the IITA logo.
+#0b2540, orange #1f7ac4 as the primary colour, Public Sans, 8px corners, the Amilen logo.
 
 KPI keeps two theme layers, both patched here:
 - the Sass palette (jsapp/scss/colors.scss), compiled into the older (MDL) screens;
@@ -20,17 +20,17 @@ from pathlib import Path
 KPI = Path(sys.argv[1])
 ASSETS = Path(sys.argv[2])
 
-# --- the IITA palette, in KPI's palette slots -------------------------------------------------
+# --- the Amilen palette, in KPI's palette slots -------------------------------------------------
 # neutrals with the app's navy cast (gray-800 is KPI's top bar and strong text → the app's navy)
 GRAYS = {  # KPI name: (value, Mantine gray index)
-    "900": ("#050f1c", 0), "800": ("#07162a", 1), "700": ("#4a5262", 2), "600": ("#7a808c", 3),
+    "900": ("#050f1c", 0), "800": ("#0b2540", 1), "700": ("#4a5262", 2), "600": ("#7a808c", 3),
     "500": ("#a3a9b5", 4), "400": ("#c8ccd5", 5), "300": ("#e3e6ed", 6), "200": ("#eef0f4", 7),
     "100": ("#f5f6f9", 8),
 }
 # KPI's primary blue scale → the app's orange
 PRIMARY = {
-    "dark-blue": "#c94f14", "hover-blue": "#d95a1a", "blue": "#f26522",
-    "mid-blue": "#f9b48f", "light-blue": "#fde0d0", "bg-blue": "#fef1ea",
+    "dark-blue": "#165f9a", "hover-blue": "#1a6cb0", "blue": "#1f7ac4",
+    "mid-blue": "#9cc9ec", "light-blue": "#d3e7f7", "bg-blue": "#eaf3fb",
 }
 # KPI's secondary teal (success, deployed, selection) → the app's "on track" green
 SECONDARY = {
@@ -56,7 +56,7 @@ def must(text, anchor, path):
 
 # 1. Sass palette: reassign at the end of the module, so every `colors.$kobo-…` use takes it
 def sass_palette(text):
-    lines = ["", "// ---- IITA M&E platform palette (kobo/theme/kpi/apply_theme.py) ----"]
+    lines = ["", "// ---- M&E System platform palette (kobo/theme/kpi/apply_theme.py) ----"]
     for name, (value, _) in GRAYS.items():
         must(text, f"$kobo-gray-{name}:", "colors.scss")
         lines.append(f"$kobo-gray-{name}: {value};")
@@ -75,7 +75,7 @@ def mantine_theme(text):
         pattern = re.compile(rf"(\n    {name}: \[\n)(.*?)(\n    \],)", re.S)
         if not pattern.search(text):
             sys.exit(f"apply_theme: Mantine colour '{name}' not found; update apply_theme.py")
-        body = "\n".join(f"      '{v}', // [{i}] IITA" for i, v in enumerate(values))
+        body = "\n".join(f"      '{v}', // [{i}] Amilen" for i, v in enumerate(values))
         return pattern, lambda m: m.group(1) + body + m.group(3)
 
     grays = [v for v, _ in sorted(GRAYS.values(), key=lambda g: g[1])] + ["#ffffff"]
@@ -138,13 +138,13 @@ def fonts_ts(text):
 edit(KPI / "jsapp/js/fonts.ts", fonts_ts)
 
 # 4. The logo in the top bar (wide and, on small screens, the mark) and the favicon
-shutil.copy(ASSETS / "iita_logo.png", KPI / "jsapp/img/iita_logo.png")
-shutil.copy(ASSETS / "iita_mark.png", KPI / "jsapp/img/iita_mark.png")
+shutil.copy(ASSETS / "brand_logo.png", KPI / "jsapp/img/brand_logo.png")
+shutil.copy(ASSETS / "brand_mark.png", KPI / "jsapp/img/brand_mark.png")
 
 
 def navigation(text):
-    for old, new in (("url('../img/kobologo_symbol.svg')", "url('../img/iita_mark.png')"),
-                     ("url('../img/kobologo.svg')", "url('../img/iita_logo.png')")):
+    for old, new in (("url('../img/kobologo_symbol.svg')", "url('../img/brand_mark.png')"),
+                     ("url('../img/kobologo.svg')", "url('../img/brand_logo.png')")):
         must(text, old, "_kobo.navigation.scss")
         text = text.replace(old, new)
     return text
@@ -157,10 +157,10 @@ for favicon in (KPI / "static/favicon.png", KPI / "jsapp/img/favicon.png", KPI /
 shutil.copy(ASSETS / "favicon.ico", KPI / "static/favicon.ico")
 # the app's other icons (home screen, manifest): the platform's mark instead of Kobo's
 for icon in ("static/android-chrome-192x192.png", "static/android-chrome-256x256.png"):
-    shutil.copy(ASSETS / "iita_mark.png", KPI / icon)
+    shutil.copy(ASSETS / "brand_mark.png", KPI / icon)
 
-# 5. The browser tab title: "IITA Data Collection and M&E Platform" instead of "KoboToolbox"
-PLATFORM = "IITA Data Collection and M&E Platform"
+# 5. The browser tab title: "Integrated Data Collection and M&E System" instead of "KoboToolbox"
+PLATFORM = "Integrated Data Collection and M&E System"
 
 
 def page_title(text):
@@ -192,4 +192,4 @@ print(f"{retitled} page titles renamed")
 edit(KPI / "jsapp/js/components/header/accountMenu.tsx",
      lambda text: (must(text, "window.location.replace('')", "accountMenu.tsx"),
                    text.replace("window.location.replace('')", "window.location.replace('/iita-sso/logout/')"))[1])
-print("IITA theme applied")
+print("Amilen theme applied")

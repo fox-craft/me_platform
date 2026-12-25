@@ -1,4 +1,4 @@
-# IITA layer over kobo-docker's front end (applied last by kobo/kobo.sh):
+# Amilen layer over kobo-docker's front end (applied last by kobo/kobo.sh):
 # - joins the platform's network, where the gateway routes forms./kc./ee.<BASE_DOMAIN> to
 #   kobo's nginx and resolves those names (and auth.<BASE_DOMAIN>, Keycloak) for the containers;
 # - publishes no ports (the gateway is the only edge);

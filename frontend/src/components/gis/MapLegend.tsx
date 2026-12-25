@@ -32,7 +32,7 @@ function ClusterExplainer() {
           height: 26,
           flexShrink: 0,
           borderRadius: "50%",
-          background: "conic-gradient(#f26522 0 200deg, #1f77b4 200deg 300deg, #2ca02c 300deg 360deg)",
+          background: "conic-gradient(#1f7ac4 0 200deg, #1f77b4 200deg 300deg, #2ca02c 300deg 360deg)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",

@@ -6,13 +6,13 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * The platform's emails, in one IITA-branded HTML layout (navy header, orange accent,
+ * The platform's emails, in one branded HTML layout (navy header, orange accent,
  * the frontend theme's colours). Every value from users is HTML-escaped.
  */
 public final class EmailTemplates {
-    static final String PLATFORM = "IITA Monitoring &amp; Evaluation Platform";
-    private static final String NAVY = "#07162a";
-    private static final String ORANGE = "#f26522";
+    static final String PLATFORM = "Integrated Data Collection and M&E System";
+    private static final String NAVY = "#0b2540";
+    private static final String ORANGE = "#1f7ac4";
 
     public record Email(String subject, String html) {
     }
@@ -31,12 +31,12 @@ public final class EmailTemplates {
         body.append(p("You have been given access to the " + PLATFORM + "."));
         body.append(table(List.of(
                 row("Account", esc(email)),
-                row("Organisation", esc(entityName == null ? "International Institute of Tropical Agriculture" : entityName)),
+                row("Organisation", esc(entityName == null ? "Amilen Africa" : entityName)),
                 row("Role", esc(roles.isEmpty() ? "-" : String.join(", ", roles))))));
         body.append(p("Sign in the same way as before, with <strong>" + esc(email) + "</strong>."));
         body.append(button("Go to the platform", signInUrl));
         body.append(small("If you were not expecting this email, you can ignore it."));
-        return new Email("Your access to the IITA Data Collection and M&E Platform", layout("Welcome to the platform", body.toString()));
+        return new Email("Your access to the Integrated Data Collection and M&E System", layout("Welcome to the platform", body.toString()));
     }
 
     /** Invitation for someone whose institution signs in through its own SSO (signInName). */
@@ -47,13 +47,13 @@ public final class EmailTemplates {
         body.append(p("You have been given access to the " + PLATFORM + "."));
         body.append(table(List.of(
                 row("Account", esc(email)),
-                row("Organisation", esc(entityName == null ? "International Institute of Tropical Agriculture" : entityName)),
+                row("Organisation", esc(entityName == null ? "Amilen Africa" : entityName)),
                 row("Role", esc(roles.isEmpty() ? "-" : String.join(", ", roles))))));
         body.append(p("Sign in with your organisation account (<strong>" + esc(signInName) + "</strong>): "
                 + "there is no separate password for the platform."));
         body.append(button("Go to the platform", signInUrl));
         body.append(small("If you were not expecting this invitation, you can ignore this email."));
-        return new Email("Your access to the IITA Data Collection and M&E Platform", layout("Welcome to the platform", body.toString()));
+        return new Email("Your access to the Integrated Data Collection and M&E System", layout("Welcome to the platform", body.toString()));
     }
 
     /**
@@ -106,7 +106,7 @@ public final class EmailTemplates {
                 <tr><td align="center">
                 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%%;background:#ffffff;border-radius:8px;overflow:hidden">
                 <tr><td style="background:%s;padding:20px 28px;color:#ffffff">
-                  <div style="font-size:20px;font-weight:bold;letter-spacing:.5px">IITA</div>
+                  <div style="font-size:20px;font-weight:bold;letter-spacing:.5px">Amilen Africa</div>
                   <div style="font-size:13px;opacity:.85">%s</div>
                 </td></tr>
                 <tr><td style="height:4px;background:%s"></td></tr>
@@ -115,7 +115,7 @@ public final class EmailTemplates {
                   %s
                 </td></tr>
                 <tr><td style="padding:16px 28px;background:#f9fafb;font-size:12px;color:#6b7280">
-                  International Institute of Tropical Agriculture &middot; %s<br>This is an automated message; please do not reply.
+                  Amilen Africa &middot; %s<br>This is an automated message; please do not reply.
                 </td></tr>
                 </table></td></tr></table></body></html>"""
                 .formatted(NAVY, PLATFORM, ORANGE, NAVY, heading, content, PLATFORM);

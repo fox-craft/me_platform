@@ -210,7 +210,7 @@ export const AUTH_PROVIDER_LABELS: Record<AuthProvider, string> = {
 };
 
 export const ENTITY_TYPE_LABELS: Record<EntityType, string> = {
-  PARENT: "Parent (IITA)",
+  PARENT: "Parent (root organisation)",
   MEMBER: "Member / office",
   PARTNER: "Partner",
   DONOR: "Donor",

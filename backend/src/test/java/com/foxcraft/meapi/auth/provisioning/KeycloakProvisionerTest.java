@@ -34,7 +34,7 @@ class KeycloakProvisionerTest {
     private final AppConfig appConfig = new AppConfig();
     private final KeycloakProvisioner provisioner = new KeycloakProvisioner(keycloak, roles, appConfig, emails);
 
-    private static final IdentityProvider ENTRA = new IdentityProvider("iita-entra", "IITA Microsoft account",
+    private static final IdentityProvider ENTRA = new IdentityProvider("iita-entra", "Amilen Microsoft account",
             Set.of("iita.org"), Set.of("MEL_STAFF"));
 
     @BeforeEach
@@ -52,7 +52,7 @@ class KeycloakProvisionerTest {
 
         provisioner.handle(ProvisioningAction.INVITE, user);
 
-        verify(emails).ssoInvitation(user, "IITA Microsoft account");
+        verify(emails).ssoInvitation(user, "Amilen Microsoft account");
         verify(keycloak, never()).sendActionsEmail(anyString(), anyCollection(), anyString());
     }
 

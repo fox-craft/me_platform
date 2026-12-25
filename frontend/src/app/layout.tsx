@@ -15,8 +15,8 @@ const publicSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "IITA Data Collection and M&E Platform", template: "%s · IITA Data Collection and M&E Platform" },
-  description: "Monitoring & Evaluation platform for the International Institute of Tropical Agriculture",
+  title: { default: "Integrated Data Collection and M&E System", template: "%s · Integrated Data Collection and M&E System" },
+  description: "Integrated data collection and monitoring & evaluation system",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

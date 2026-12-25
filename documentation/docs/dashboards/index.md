@@ -6,7 +6,7 @@ The dashboards answer three questions at three levels:
 
 | Level | Question | Where |
 |---|---|---|
-| **Institution** | How is IITA doing on its institutional KPIs? | [Institutional overview](institutional-overview.md), [KPIs](kpis.md) |
+| **Institution** | How is Amilen doing on its institutional KPIs? | [Institutional overview](institutional-overview.md), [KPIs](kpis.md) |
 | **Program** | How is each program doing, and which projects drive it? | [Programs and projects](programs-and-projects.md) |
 | **Project** | How is one project doing against its targets, and where? | [Programs and projects](programs-and-projects.md), [GIS map](gis-map.md) |
 

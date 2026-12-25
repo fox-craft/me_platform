@@ -1,6 +1,6 @@
 # SSV v1.4 Documentation
 
-The Standardized Survey Vocabulary (SSV) gives every survey concept IITA measures one
+The Standardized Survey Vocabulary (SSV) gives every survey concept Amilen measures one
 name, one question and one set of answer codes. This package documents version 1.4.
 Start with the overview, then open the track for your role.
 

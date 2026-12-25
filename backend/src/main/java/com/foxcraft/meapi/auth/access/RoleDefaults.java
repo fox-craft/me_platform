@@ -15,6 +15,11 @@ import java.util.Optional;
 public final class RoleDefaults {
     public static final String SUPER_ADMIN = "SUPER_ADMIN";
     public static final String ADMIN = "ADMIN";
+    /** Read-only role for demo users: sees every module, changes nothing. */
+    public static final String DEMO_VIEWER = "DEMO_VIEWER";
+
+    /** Built-in roles created at every start when missing, not only in the one-off bootstrap. */
+    public static final java.util.Set<String> ENSURED = java.util.Set.of(DEMO_VIEWER);
 
     public record Definition(String name, String displayName, String description, DataScope scope,
             boolean publishedOnly, boolean donorKpisOnly, boolean aggregatesOnly, List<String> permissionPatterns) {
@@ -77,6 +82,14 @@ public final class RoleDefaults {
             new Definition("PARTNER", "Partner",
                     "Views aggregates of the projects their organisation is linked to; enters data where agreed.",
                     DataScope.TENANT, false, false, true, with(VIEW, "outcomes:enter")),
+            new Definition(DEMO_VIEWER, "Demo Viewer",
+                    "Read-only access to every module of the platform, for demonstrations to prospective clients. "
+                            + "Can open and browse everything but cannot create, change, delete, approve or assign anything.",
+                    DataScope.GLOBAL, false, false, false,
+                    List.of("dashboard:*", "reports:view", "programs:view", "projects:view", "kpis:view",
+                            "mappings:view", "targets:view", "outcomes:view", "forms:view", "data:view",
+                            "data:sensitive:view", "export:reports", "export:aggregates", "admin:framework:view",
+                            "admin:iam:view", "users:view", "roles:view", "tenants:view")),
             new Definition("DONOR", "Donor / External User",
                     "Views published, donor-relevant KPI aggregates of their projects; exports reports.",
                     DataScope.TENANT, true, true, true, with(VIEW, "export:reports")));

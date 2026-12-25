@@ -10,7 +10,7 @@ PR20) with each KPI's latest institution-level value and status.
 | **Code, name, details** | identity, for example `PR1` |
 | **Unit** | what the value measures |
 | **Aggregation method** | how many values become one: count, distinct count, sum, average, weighted average, percentage, ratio or latest |
-| **Source** | the organisation unit that supplies the data (a service unit under IITA) |
+| **Source** | the organisation unit that supplies the data (a service unit under Amilen) |
 | **Donor relevant** | shown to donor-restricted roles |
 | **Sensitive** | its breakdowns and individual data need the sensitive-data permission |
 | **Disaggregation defaults** | the default breakdowns (for example sex), admin-area mapping and filters, which indicators may inherit |
